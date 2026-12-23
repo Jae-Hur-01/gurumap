@@ -100,7 +100,7 @@
   <div id="treemap-tooltip" class="tooltip-float fixed opacity-0 bg-slate-900/95 dark:bg-slate-800/95 text-white text-xs rounded-xl px-3.5 py-2.5 shadow-xl border border-white/10 max-w-[235px]"></div>
 
   <!-- Toast Notification -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-4 md:right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-[#0f172a]/85 border-b border-slate-200/80 dark:border-slate-800">
@@ -120,29 +120,30 @@
           </div>
         </div>
 
-        <!-- Primary Navigation Tabs -->
-        <nav class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 overflow-x-auto custom-scrollbar" role="tablist">
-          <button data-tab="explore" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap" role="tab" aria-selected="true">
-            <i data-lucide="compass" class="w-4 h-4"></i>
+        <!-- Primary Navigation Tabs (Desktop md+) -->
+        <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 shrink-0" role="tablist" aria-label="Primary navigation">
+          <button data-tab="explore" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap" role="tab" aria-selected="true">
+            <i data-lucide="compass" class="w-4 h-4 shrink-0"></i>
             <span data-i18n="nav.explore">Explore</span>
             <span id="nav-explore-count" class="inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 tabular-nums">28</span>
           </button>
-          <button data-tab="portfolio" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
-            <i data-lucide="briefcase" class="w-4 h-4"></i>
-            <span data-i18n="nav.portfolio" class="hidden md:inline">My Portfolio</span>
-            <span data-i18n="nav.portfolioShort" class="md:hidden">Mine</span>
-            <span id="nav-portfolio-count" class="px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 tabular-nums">8</span>
+          <button data-tab="portfolio" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
+            <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
+            <span data-i18n="nav.portfolio">My Portfolio</span>
+            <span id="nav-portfolio-count" class="inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 tabular-nums">8</span>
           </button>
-          <button data-tab="signals" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
-            <i data-lucide="radio" class="w-4 h-4 text-rose-500"></i>
-            <span data-i18n="nav.signals" class="hidden md:inline">Live Signals</span>
-            <span data-i18n="nav.signalsShort" class="md:hidden">Signals</span>
-            <span id="nav-signals-count" class="hidden sm:inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-rose-50 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 tabular-nums">15</span>
+          <button data-tab="rankings" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
+            <i data-lucide="trophy" class="w-4 h-4 shrink-0 text-amber-500"></i>
+            <span data-i18n="nav.returns">Returns</span>
           </button>
-          <button data-tab="matcher" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span data-i18n="nav.match" class="hidden md:inline">Similarity Match</span>
-            <span data-i18n="nav.matchShort" class="md:hidden">Match</span>
+          <button data-tab="signals" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
+            <i data-lucide="radio" class="w-4 h-4 shrink-0 text-rose-500"></i>
+            <span data-i18n="nav.signals">Live Signals</span>
+            <span id="nav-signals-count" class="inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-rose-50 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 tabular-nums">15</span>
+          </button>
+          <button data-tab="matcher" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
+            <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+            <span data-i18n="nav.matchShort">Match</span>
           </button>
         </nav>
 
@@ -187,7 +188,7 @@
   </div>
 
   <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-12">
 
     <!-- ==================== EXPLORER VIEW (SHARED FOR SUPERINVESTORS & MEGA FUNDS) ==================== -->
     <section id="tab-explorer" class="tab-panel space-y-5">
@@ -798,66 +799,151 @@
           </div>
         </div>
 
-        <!-- Feature #4: 1-Year Return Leaderboard & Battle Chart -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      </div>
+    </section>
+
+    <!-- ==================== RETURNS / LEADERBOARD VIEW ==================== -->
+    <section id="tab-rankings" class="tab-panel hidden space-y-5">
+      <!-- Header Banner -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <i data-lucide="trophy" class="w-4 h-4"></i>
+              </div>
+              <h2 data-i18n="ret.title" class="text-base font-bold text-slate-900 dark:text-white">Returns Leaderboard</h2>
+              <span id="battle-rank-pill" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200 tabular-nums">You ranked —</span>
+              <span id="returns-source-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70">Est. · Starter</span>
+            </div>
+            <p data-i18n="ret.disclosure" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed max-w-3xl">
+              Est. · Current holdings backtest — weights reflect current disclosed holdings held across the trailing window rather than historical trade timing.
+            </p>
+          </div>
+
+          <!-- Period Switcher (3M / 6M / 1Y / 2Y) -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60" role="group" aria-label="Return period">
+              <button type="button" data-ret-period="3M" data-i18n="ret.p3M" class="ret-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">3M</button>
+              <button type="button" data-ret-period="6M" data-i18n="ret.p6M" class="ret-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">6M</button>
+              <button type="button" data-ret-period="1Y" data-i18n="ret.p1Y" class="ret-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap">1Y</button>
+              <button type="button" data-ret-period="2Y" data-i18n="ret.p2Y" class="ret-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">2Y</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips + Opponent Toggle -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-slate-100 dark:border-slate-800/80">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Category filter">
+            <button type="button" data-ret-cat="all" data-i18n="ret.catAll" class="ret-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-blue-600 text-white shadow-sm whitespace-nowrap">All</button>
+            <button type="button" data-ret-cat="superinvestor" data-i18n="ret.catSuper" class="ret-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Superinvestors</button>
+            <button type="button" data-ret-cat="megafund" data-i18n="ret.catMega" class="ret-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Mega Funds</button>
+            <button type="button" data-ret-cat="congress" data-i18n="ret.catCongress" class="ret-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Congress</button>
+          </div>
+          <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 text-[11px] font-semibold self-start sm:self-auto shrink-0">
+            <button id="battle-target-super" type="button" data-i18n="ret.followMatch" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap">Follow #1 Match</button>
+            <button id="battle-target-mega" type="button" data-i18n="ret.topPerformer" class="px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">#1 Performer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-blue-50/80 dark:bg-blue-950/35 border border-blue-200/70 dark:border-blue-900/50 px-4 py-3">
+          <div data-i18n="ret.myPortfolio" class="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">My Portfolio</div>
+          <div class="flex items-baseline justify-between gap-2 mt-0.5">
+            <span id="battle-mine-return" class="text-xl sm:text-2xl font-extrabold tabular-nums text-blue-700 dark:text-blue-300">—%</span>
+            <span id="battle-mine-sub" class="text-[11px] font-semibold text-blue-700/80 dark:text-blue-300/80 truncate">—</span>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-4 py-3 shadow-sm min-w-0">
+          <div id="battle-target-label" class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Selected Opponent</div>
+          <div class="flex items-baseline justify-between gap-2 mt-0.5">
+            <span id="battle-target-return" class="text-xl sm:text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">—%</span>
+            <span id="battle-target-sub" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">—</span>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-4 py-3 shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">S&amp;P 500 (SPY)</div>
+          <div class="flex items-baseline justify-between gap-2 mt-0.5">
+            <span id="battle-spy-return" class="text-xl sm:text-2xl font-extrabold tabular-nums text-slate-700 dark:text-slate-200">—%</span>
+            <span data-i18n="ret.benchmark" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Benchmark</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard (Horizontal Bars) + Interactive Comparison Curve -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left/Main: Full Ranked Leaderboard with Horizontal Bar Visuals -->
+        <div class="lg:col-span-7 flex flex-col bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+          <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span id="leaderboard-scope-header">Rank · Manager</span>
+            <span id="leaderboard-period-header">1Y Return</span>
+          </div>
+          <!-- Pinned SPY Benchmark Row -->
+          <div id="leaderboard-spy-pinned" class="px-4 py-2.5 border-b border-slate-200/70 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-800/40 flex items-center justify-between text-xs"></div>
+          <div id="return-leaderboard-list" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[600px] overflow-y-auto custom-scrollbar"></div>
+        </div>
+
+        <!-- Right: Interactive 3-Line Trajectory Chart -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 lg:sticky lg:top-20">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <h4 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i>
-                  1-Year Return Leaderboard
-                </h4>
-                <span id="battle-rank-pill" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200 tabular-nums">You ranked —</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">SIMULATED 1Y</span>
-              </div>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Ranks follow your active scope above (Superinvestors / Mega Funds / All). Click any row to plot against My Portfolio &amp; SPY. Illustrative simulated 1Y returns.</p>
+              <h3 data-i18n="ret.chartTitle" class="text-sm font-bold text-slate-900 dark:text-white">Cumulative Return Comparison</h3>
+              <p id="ret-chart-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400">My Portfolio vs. selected entity &amp; SPY</p>
             </div>
-            <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 text-[11px] font-semibold self-start sm:self-auto shrink-0">
-              <button id="battle-target-super" type="button" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap">Follow #1 Match</button>
-              <button id="battle-target-mega" type="button" class="px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">#1 Performer</button>
-            </div>
+            <span id="ret-chart-period-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">1Y</span>
           </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <!-- Left: Interactive 3-Line Chart -->
-            <div class="lg:col-span-7 flex flex-col gap-3">
-              <div class="grid grid-cols-3 gap-2.5">
-                <div class="rounded-xl bg-blue-50/70 dark:bg-blue-950/35 border border-blue-200/60 dark:border-blue-900/50 px-3 py-2">
-                  <div class="text-[9px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">My Portfolio</div>
-                  <span id="battle-mine-return" class="text-base sm:text-lg font-extrabold tabular-nums text-blue-700 dark:text-blue-300">—%</span>
-                  <div id="battle-mine-sub" class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Simulated 1Y</div>
-                </div>
-                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 px-3 py-2 min-w-0">
-                  <div id="battle-target-label" class="text-[9px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 truncate">Selected Opponent</div>
-                  <span id="battle-target-return" class="text-base sm:text-lg font-extrabold tabular-nums text-slate-900 dark:text-white">—%</span>
-                  <div id="battle-target-sub" class="text-[10px] text-slate-500 dark:text-slate-400 truncate">—</div>
-                </div>
-                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 px-3 py-2">
-                  <div class="text-[9px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">S&amp;P 500 (SPY)</div>
-                  <span id="battle-spy-return" class="text-base sm:text-lg font-extrabold tabular-nums text-slate-600 dark:text-slate-300">—%</span>
-                  <div class="text-[10px] text-slate-500 dark:text-slate-400">Benchmark</div>
-                </div>
-              </div>
-              <div class="relative h-72 flex-1">
-                <canvas id="return-battle-chart"></canvas>
-              </div>
-            </div>
-
-            <!-- Right: Ranked 1Y Leaderboard -->
-            <div class="lg:col-span-5 flex flex-col border border-slate-200/80 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50/40 dark:bg-slate-950/30">
-              <div class="px-3.5 py-2.5 bg-slate-100/80 dark:bg-slate-800/70 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                <span id="leaderboard-scope-header">Rank · Manager</span>
-                <span>Sim. 1Y Return</span>
-              </div>
-              <!-- Pinned SPY Benchmark Row -->
-              <div id="leaderboard-spy-pinned" class="px-3.5 py-2 border-b border-slate-200/70 dark:border-slate-800 bg-slate-100/50 dark:bg-slate-800/40 flex items-center justify-between text-xs"></div>
-              <div id="return-leaderboard-list" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[296px] overflow-y-auto custom-scrollbar"></div>
-            </div>
+          <div class="relative h-72">
+            <canvas id="return-battle-chart"></canvas>
           </div>
+          <p id="ret-meta-note" class="text-[10px] text-slate-400 dark:text-slate-500 leading-relaxed">
+            Click any row in the leaderboard to plot it against your portfolio and SPY.
+          </p>
         </div>
       </div>
     </section>
   </main>
+
+
+  <!-- Mobile Bottom Fixed 5-Tab Bar (< 768px) -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]" style="padding-bottom: env(safe-area-inset-bottom);" role="tablist" aria-label="Mobile navigation">
+    <div class="grid grid-cols-5 h-16">
+      <button type="button" data-tab="explore" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-blue-600 dark:text-blue-400" role="tab" aria-selected="true">
+        <span class="relative inline-flex items-center justify-center">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+          <span id="mob-nav-explore-count" class="absolute -top-1.5 -right-3.5 px-1 min-w-[16px] h-3.5 rounded-full text-[9px] font-bold leading-none flex items-center justify-center bg-blue-600 text-white tabular-nums">28</span>
+        </span>
+        <span data-i18n="nav.explore" class="truncate max-w-full px-0.5">Explore</span>
+      </button>
+      <button type="button" data-tab="portfolio" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-slate-500 dark:text-slate-400" role="tab" aria-selected="false">
+        <span class="relative inline-flex items-center justify-center">
+          <i data-lucide="briefcase" class="w-5 h-5"></i>
+          <span id="mob-nav-portfolio-count" class="absolute -top-1.5 -right-3 px-1 min-w-[15px] h-3.5 rounded-full text-[9px] font-bold leading-none flex items-center justify-center bg-slate-500 dark:bg-slate-600 text-white tabular-nums">8</span>
+        </span>
+        <span data-i18n="nav.portfolioShort" class="truncate max-w-full px-0.5">Mine</span>
+      </button>
+      <button type="button" data-tab="rankings" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-slate-500 dark:text-slate-400" role="tab" aria-selected="false">
+        <span class="relative inline-flex items-center justify-center">
+          <i data-lucide="trophy" class="w-5 h-5"></i>
+        </span>
+        <span data-i18n="nav.returns" class="truncate max-w-full px-0.5">Returns</span>
+      </button>
+      <button type="button" data-tab="signals" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-slate-500 dark:text-slate-400" role="tab" aria-selected="false">
+        <span class="relative inline-flex items-center justify-center">
+          <i data-lucide="radio" class="w-5 h-5"></i>
+          <span id="mob-nav-signals-count" class="absolute -top-1.5 -right-3.5 px-1 min-w-[16px] h-3.5 rounded-full text-[9px] font-bold leading-none flex items-center justify-center bg-rose-500 text-white tabular-nums">15</span>
+        </span>
+        <span data-i18n="nav.signalsShort" class="truncate max-w-full px-0.5">Signals</span>
+      </button>
+      <button type="button" data-tab="matcher" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-slate-500 dark:text-slate-400" role="tab" aria-selected="false">
+        <span class="relative inline-flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </span>
+        <span data-i18n="nav.matchShort" class="truncate max-w-full px-0.5">Match</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- ==================== MODAL: ADD / EDIT POSITION ==================== -->
   <div id="position-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
@@ -1677,9 +1763,38 @@
         'nav.portfolioShort': 'Mine',
         'nav.signals': 'Live Signals',
         'nav.signalsShort': 'Signals',
+        'nav.returns': 'Returns',
         'nav.match': 'Similarity Match',
         'nav.matchShort': 'Match',
         'nav.intro': 'Intro',
+        'ret.title': 'Returns Leaderboard',
+        'ret.disclosure': 'Est. · Current holdings backtest — weights reflect current disclosed holdings held across the trailing window rather than historical trade timing.',
+        'ret.p3M': '3M',
+        'ret.p6M': '6M',
+        'ret.p1Y': '1Y',
+        'ret.p2Y': '2Y',
+        'ret.catAll': 'All',
+        'ret.catSuper': 'Superinvestors',
+        'ret.catMega': 'Mega Funds',
+        'ret.catCongress': 'Congress',
+        'ret.followMatch': 'Follow #1 Match',
+        'ret.topPerformer': '#1 Performer',
+        'ret.myPortfolio': 'My Portfolio',
+        'ret.benchmark': 'Benchmark',
+        'ret.chartTitle': 'Cumulative Return Comparison',
+        'ret.chartSub': 'My Portfolio vs. selected entity & SPY',
+        'ret.chartHint': 'Click any row in the leaderboard to plot it against your portfolio and SPY.',
+        'ret.colReturn': '{p} Return',
+        'ret.colScope': 'Rank · {scope} + SPY',
+        'ret.youRanked': 'You ranked #{rank} of {total} · Top {pct}%',
+        'ret.addToRank': 'Add stocks to rank',
+        'ret.empty': 'No entities match this filter.',
+        'ret.srcLive': 'yfinance · {date}',
+        'ret.srcEst': 'Est. · Starter backtest',
+        'ret.youBadge': 'YOU',
+        'ret.coverage': '{pct}% priced',
+        'ret.yourHoldings': 'Your current holdings',
+        'ret.yourHoldingsLt': 'Your holdings (Look-through)',
         'banner.disclaimer': 'Core {q} 13F & 2026 STOCK Act PTR data verified where linked; Mega Fund weights & 1Y returns include estimates. Not investment advice.',
         'banner.whySeparate': 'Why separate Gurus & Mega Funds?',
         'cat.super': 'Superinvestors (13)',
@@ -1758,12 +1873,41 @@
         'header.subtitle': '슈퍼투자자 13 · 메가 펀드 10 · 미 의회 5',
         'nav.explore': '탐색',
         'nav.portfolio': '내 포트폴리오',
-        'nav.portfolioShort': '내 포트',
+        'nav.portfolioShort': '내 포폴',
+        'nav.returns': '수익률',
         'nav.signals': '실시간 시그널',
         'nav.signalsShort': '시그널',
         'nav.match': '유사도 매칭',
         'nav.matchShort': '매칭',
         'nav.intro': '소개',
+        'ret.title': '수익률 리더보드',
+        'ret.disclosure': '추정치 · 현재 보유 종목 기준 백테스트 — 과거 매매 시점이 아닌 현재 공시 비중을 기간 동안 유지한 가정입니다.',
+        'ret.p3M': '3개월',
+        'ret.p6M': '6개월',
+        'ret.p1Y': '1년',
+        'ret.p2Y': '2년',
+        'ret.catAll': '전체',
+        'ret.catSuper': '슈퍼투자자',
+        'ret.catMega': '메가 펀드',
+        'ret.catCongress': '미 의회',
+        'ret.followMatch': '#1 매칭 비교',
+        'ret.topPerformer': '수익률 1위 비교',
+        'ret.myPortfolio': '내 포트폴리오',
+        'ret.benchmark': '벤치마크',
+        'ret.chartTitle': '누적 수익률 비교',
+        'ret.chartSub': '내 포트폴리오 vs 선택 투자자 & SPY',
+        'ret.chartHint': '리더보드의 행을 클릭하면 내 포트폴리오 및 SPY와 함께 비교 그래프에 표시됩니다.',
+        'ret.colReturn': '{p} 수익률',
+        'ret.colScope': '순위 · {scope} + SPY',
+        'ret.youRanked': '전체 {total}개 중 #{rank}위 · 상위 {pct}%',
+        'ret.addToRank': '종목을 추가해 순위를 확인하세요',
+        'ret.empty': '선택한 조건에 맞는 투자자가 없습니다.',
+        'ret.srcLive': 'yfinance · {date}',
+        'ret.srcEst': '추정치 · 초기 백테스트',
+        'ret.youBadge': '나',
+        'ret.coverage': '{pct}% 가격 반영',
+        'ret.yourHoldings': '현재 보유 종목 기준',
+        'ret.yourHoldingsLt': 'ETF 분해 비중 기준',
         'banner.disclaimer': '핵심 {q} 13F 및 2026 STOCK Act PTR 공시는 링크된 출처 기준 검증됨 · 메가 펀드 비중/1년 수익률은 추정치 포함 · 투자 자문 아님',
         'banner.whySeparate': '왜 거장과 메가 펀드를 분리했나요?',
         'cat.super': '슈퍼투자자 (13)',
@@ -1905,7 +2049,10 @@
 
     let state = {
       lang: detectInitialLang(),
-      activeTab: 'explore', // 'explore' | 'portfolio' | 'signals' | 'matcher'
+      activeTab: 'explore', // 'explore' | 'portfolio' | 'rankings' | 'signals' | 'matcher'
+      returnsPeriod: '1Y', // '3M' | '6M' | '1Y' | '2Y'
+      returnsCategory: 'all', // 'all' | 'superinvestor' | 'megafund' | 'congress'
+      returnsData: null,
       explorerCategory: 'superinvestor',
       explorerSearch: '',
       explorerStyle: 'All',
@@ -2426,18 +2573,28 @@
         const isActive = btn.dataset.tab === tabId;
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         btn.className = isActive
-          ? 'nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap'
-          : 'nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
+          ? 'nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap'
+          : 'nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
+      });
+
+      document.querySelectorAll('.mob-nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.className = isActive
+          ? 'mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors text-blue-600 dark:text-blue-400'
+          : 'mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-slate-500 dark:text-slate-400';
       });
 
       const showExplorer = tabId === 'explore';
       document.getElementById('tab-explorer').classList.toggle('hidden', !showExplorer);
       document.getElementById('tab-portfolio').classList.toggle('hidden', tabId !== 'portfolio');
+      document.getElementById('tab-rankings').classList.toggle('hidden', tabId !== 'rankings');
       document.getElementById('tab-signals').classList.toggle('hidden', tabId !== 'signals');
       document.getElementById('tab-matcher').classList.toggle('hidden', tabId !== 'matcher');
 
       if (showExplorer) renderExplorer();
       else if (tabId === 'portfolio') renderPortfolioTab();
+      else if (tabId === 'rankings') renderRankingsTab();
       else if (tabId === 'signals') renderSignalsTab();
       else if (tabId === 'matcher') renderMatcherTab();
       refreshIcons();
@@ -3111,6 +3268,8 @@
       const topSuper = superResults[0];
 
       document.getElementById('nav-portfolio-count').textContent = myStats.items.length;
+      const mobPortBadge = document.getElementById('mob-nav-portfolio-count');
+      if (mobPortBadge) mobPortBadge.textContent = myStats.items.length;
       document.getElementById('kpi-total-value').textContent = fmtCurrency(myStats.totalValue);
       document.getElementById('kpi-positions-label').textContent = `${myStats.items.length} active position${myStats.items.length === 1 ? '' : 's'}`;
       document.getElementById('kpi-total-cost').textContent = fmtCurrency(myStats.totalCost);
@@ -3376,6 +3535,8 @@
     // ==================== RENDER: LIVE SIGNALS TAB ====================
     function renderSignalsTab() {
       document.getElementById('nav-signals-count').textContent = POST_13F_SIGNALS.length;
+      const mobSigBadge = document.getElementById('mob-nav-signals-count');
+      if (mobSigBadge) mobSigBadge.textContent = POST_13F_SIGNALS.length;
 
       // Update filter button styles
       document.querySelectorAll('.sig-tier-btn').forEach(btn => {
@@ -3665,7 +3826,6 @@
         : `<span class="text-xs text-slate-400">None</span>`;
 
       drawComparisonCharts(myStats, compared);
-      drawReturnBattleChart(allResults, superResults, megaResults, congressResults, myStats, computeSimilarityScores().effective);
       refreshIcons();
     }
 
@@ -4338,32 +4498,200 @@
       return salt % 17;
     }
 
-    function drawReturnBattleChart(allResults, superResults, megaResults, congressResults, myStats, effective) {
-      const spySeries = (() => {
-        let level = 100;
-        return SPY_MONTHLY.map(r => {
-          level *= (1 + r);
-          return Number((level - 100).toFixed(2));
+    const PERIOD_DAY_COUNTS = { '3M': 91, '6M': 182, '1Y': 365, '2Y': 730 };
+    const PERIOD_MONTH_COUNTS = { '3M': 3, '6M': 6, '1Y': 12, '2Y': 24 };
+
+    function getTickerReturnFallback(ticker, sector, period) {
+      const alpha = SECTOR_MONTHLY_ALPHA[sector] || SECTOR_MONTHLY_ALPHA['Other'];
+      const salt = getDeterministicSalt(ticker);
+      const count = PERIOD_MONTH_COUNTS[period] || 12;
+      let level = 1;
+      for (let i = 0; i < count; i++) {
+        const m = i % 12;
+        const jitter = Math.sin((i + 1) * 1.45 + salt) * 0.008;
+        level *= (1 + SPY_MONTHLY[m] + (alpha[m] || 0) * 0.72 + jitter);
+      }
+      return Number(((level - 1) * 100).toFixed(2));
+    }
+
+    function getSpyReturnForPeriod(period) {
+      const rd = state.returnsData;
+      if (rd && rd.tickers && rd.tickers.SPY && typeof rd.tickers.SPY[period] === 'number') {
+        return rd.tickers.SPY[period];
+      }
+      const count = PERIOD_MONTH_COUNTS[period] || 12;
+      let level = 1;
+      for (let i = 0; i < count; i++) {
+        level *= (1 + SPY_MONTHLY[i % 12]);
+      }
+      return Number(((level - 1) * 100).toFixed(2));
+    }
+
+    function computePortfolioPeriodReturn(myStats, effective, period) {
+      const rd = state.returnsData;
+      const tickerMap = (rd && rd.tickers) ? rd.tickers : null;
+      const items = state.unwrapETFs
+        ? Object.entries(effective.tickerWeights || {}).map(([ticker, weight]) => ({
+            ticker: ticker.toUpperCase(),
+            weight: Number(weight) || 0,
+            sector: (TICKER_META[ticker.toUpperCase()] && TICKER_META[ticker.toUpperCase()][1]) || 'Other'
+          }))
+        : (myStats.items || []).map(it => ({
+            ticker: String(it.ticker || '').toUpperCase(),
+            weight: myStats.totalValue > 0 ? (it.value / myStats.totalValue) * 100 : 0,
+            sector: it.sector || 'Other'
+          }));
+
+      const valid = items.filter(it => it.ticker && it.weight > 0 && it.ticker !== 'OTHER' && it.ticker !== 'CASH');
+      if (valid.length === 0) return { ret: 0, coveragePct: 0, usedLive: false };
+
+      let wSum = 0;
+      let rSum = 0;
+      let totalW = 0;
+      let liveW = 0;
+      valid.forEach(it => {
+        totalW += it.weight;
+        const liveVal = tickerMap && tickerMap[it.ticker] && typeof tickerMap[it.ticker][period] === 'number'
+          ? tickerMap[it.ticker][period]
+          : null;
+        if (liveVal !== null) {
+          wSum += it.weight;
+          rSum += it.weight * liveVal;
+          liveW += it.weight;
+        } else {
+          const fb = getTickerReturnFallback(it.ticker, it.sector, period);
+          wSum += it.weight;
+          rSum += it.weight * fb;
+        }
+      });
+
+      const coveragePct = totalW > 0 ? Number(((liveW / totalW) * 100).toFixed(1)) : 0;
+      return {
+        ret: wSum > 0 ? Number((rSum / wSum).toFixed(2)) : 0,
+        coveragePct,
+        usedLive: Boolean(rd && rd.isEstimate === false && liveW > 0)
+      };
+    }
+
+    function computeEntityPeriodReturn(inv, invSectorMap, period) {
+      const rd = state.returnsData;
+      if (rd && rd.entities && rd.entities[inv.id] && typeof rd.entities[inv.id][period] === 'number') {
+        return {
+          ret: rd.entities[inv.id][period],
+          coveragePct: typeof rd.entities[inv.id].coveragePct === 'number' ? rd.entities[inv.id].coveragePct : null
+        };
+      }
+      if (rd && rd.tickers && Array.isArray(inv.holdings)) {
+        let wSum = 0;
+        let rSum = 0;
+        let totalW = 0;
+        inv.holdings.forEach(h => {
+          const t = String(h.ticker || '').toUpperCase();
+          const w = Number(h.weight) || 0;
+          if (!t || w <= 0 || t === 'OTHER' || t === 'CASH') return;
+          totalW += w;
+          const v = rd.tickers[t] && typeof rd.tickers[t][period] === 'number' ? rd.tickers[t][period] : null;
+          if (v !== null) {
+            wSum += w;
+            rSum += w * v;
+          }
         });
-      })();
-      const spyEnd = spySeries[11];
+        if (wSum > 0) {
+          return {
+            ret: Number((rSum / wSum).toFixed(2)),
+            coveragePct: totalW > 0 ? Number(((wSum / totalW) * 100).toFixed(1)) : null
+          };
+        }
+      }
+      const s = simulateCumulativeSeries(invSectorMap, getDeterministicSalt(inv.id));
+      const base = s[11];
+      const scale = period === '3M' ? 0.28 : period === '6M' ? 0.52 : period === '2Y' ? 2.15 : 1.0;
+      return { ret: Number((base * scale).toFixed(2)), coveragePct: null };
+    }
 
-      const scopedPool = state.matchScope === 'superinvestor'
-        ? superResults
-        : state.matchScope === 'megafund'
-          ? megaResults
-          : state.matchScope === 'congress'
-            ? congressResults
-            : allResults;
+    function buildPeriodCurve(endRet, sectorWeights, salt, period) {
+      const count = PERIOD_MONTH_COUNTS[period] || 12;
+      const baseSeries = [];
+      let lvl = 100;
+      for (let i = 0; i < count; i++) {
+        const m = i % 12;
+        let alpha = 0;
+        Object.entries(sectorWeights || {}).forEach(([sec, w]) => {
+          const arr = SECTOR_MONTHLY_ALPHA[sec] || SECTOR_MONTHLY_ALPHA['Other'];
+          alpha += (w / 100) * (arr[m] || 0);
+        });
+        const jitter = Math.sin((i + 1) * 1.7 + salt) * 0.0035;
+        lvl *= (1 + SPY_MONTHLY[m] + alpha * 0.72 + jitter);
+        baseSeries.push(lvl - 100);
+      }
+      const rawEnd = baseSeries[baseSeries.length - 1] || 0;
+      const factor = Math.abs(rawEnd) > 0.05 ? (endRet / rawEnd) : 0;
+      return baseSeries.map((v, idx) => {
+        if (idx === baseSeries.length - 1) return Number(endRet.toFixed(2));
+        return Number((Math.abs(rawEnd) > 0.05 ? v * factor : (endRet * (idx + 1)) / count).toFixed(2));
+      });
+    }
 
-      const mySeries = myStats.items.length > 0
-        ? simulateCumulativeSeries(effective.sectorWeights, 0.4)
-        : new Array(12).fill(0);
-      const mineEnd = mySeries[11];
+    function getPeriodAxisLabels(period) {
+      if (period === '3M') {
+        return state.lang === 'ko' ? ['1개월', '2개월', '3개월'] : ['M1', 'M2', 'M3'];
+      }
+      if (period === '6M') {
+        return state.lang === 'ko' ? ['1M', '2M', '3M', '4M', '5M', '6M'] : ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'];
+      }
+      if (period === '2Y') {
+        const out = [];
+        for (let i = 1; i <= 24; i++) out.push(i % 4 === 0 || i === 1 ? `M${i}` : '');
+        return out;
+      }
+      return BATTLE_MONTHS;
+    }
 
-      // Build simulated 1Y entries for scoped pool + S&P 500 + My Portfolio
+    function renderRankingsTab() {
+      const { allResults, myStats, effective } = computeSimilarityScores();
+      const period = state.returnsPeriod || '1Y';
+      const cat = state.returnsCategory || 'all';
+      const pLabel = t('ret.p' + period);
+
+      // Update period buttons
+      document.querySelectorAll('.ret-period-btn').forEach(btn => {
+        const isActive = btn.dataset.retPeriod === period;
+        btn.className = isActive
+          ? 'ret-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap'
+          : 'ret-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
+      });
+
+      // Update category chips
+      document.querySelectorAll('.ret-cat-btn').forEach(btn => {
+        const isActive = btn.dataset.retCat === cat;
+        btn.className = isActive
+          ? 'ret-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-blue-600 text-white shadow-sm whitespace-nowrap'
+          : 'ret-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
+      });
+
+      // Update source badge
+      const srcBadge = document.getElementById('returns-source-badge');
+      const rd = state.returnsData;
+      if (srcBadge) {
+        if (rd && rd.isEstimate === false && rd.asOfDate) {
+          srcBadge.textContent = t('ret.srcLive', { date: rd.asOfDate });
+          srcBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60';
+        } else {
+          srcBadge.textContent = t('ret.srcEst');
+          srcBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60';
+        }
+      }
+
+      const scopedPool = cat === 'all'
+        ? allResults
+        : allResults.filter(r => r.investor.category === cat);
+
+      const spyEnd = getSpyReturnForPeriod(period);
+      const mineCalc = computePortfolioPeriodReturn(myStats, effective, period);
+      const mineEnd = myStats.items.length > 0 ? mineCalc.ret : 0;
+
       const entries = scopedPool.map(r => {
-        const series = simulateCumulativeSeries(r.invSectorMap, getDeterministicSalt(r.investor.id));
+        const calc = computeEntityPeriodReturn(r.investor, r.invSectorMap, period);
         return {
           id: r.investor.id,
           type: 'manager',
@@ -4372,8 +4700,10 @@
           initials: r.investor.initials,
           accent: r.investor.accent,
           category: r.investor.category,
-          series,
-          ret: series[11]
+          sectorMap: r.invSectorMap,
+          ret: calc.ret,
+          coveragePct: calc.coveragePct,
+          overall: r.overall
         };
       });
 
@@ -4381,24 +4711,26 @@
         id: 'SPY_BENCH',
         type: 'spy',
         name: 'S&P 500 (SPY)',
-        subtitle: 'Market Benchmark',
+        subtitle: t('ret.benchmark'),
         initials: 'SP',
         accent: '#64748b',
         category: 'benchmark',
-        series: spySeries,
-        ret: spyEnd
+        sectorMap: {},
+        ret: spyEnd,
+        coveragePct: 100
       };
 
       const mineEntry = {
         id: 'MY_PORTFOLIO',
         type: 'mine',
-        name: 'My Portfolio',
-        subtitle: state.unwrapETFs ? 'Your holdings (Look-through)' : 'Your current holdings',
+        name: t('ret.myPortfolio'),
+        subtitle: state.unwrapETFs ? t('ret.yourHoldingsLt') : t('ret.yourHoldings'),
         initials: 'ME',
         accent: '#2563eb',
         category: 'mine',
-        series: mySeries,
-        ret: mineEnd
+        sectorMap: effective.sectorWeights,
+        ret: mineEnd,
+        coveragePct: mineCalc.coveragePct
       };
 
       const ranked = [...entries, spyEntry, mineEntry].sort((a, b) => b.ret - a.ret);
@@ -4407,15 +4739,29 @@
       const topPct = Math.max(1, Math.round((myRank / totalCount) * 100));
 
       document.getElementById('battle-rank-pill').textContent = myStats.items.length > 0
-        ? `You ranked #${myRank} out of ${totalCount} · Top ${topPct}%`
-        : 'Add stocks to rank';
+        ? t('ret.youRanked', { rank: myRank, total: totalCount, pct: topPct })
+        : t('ret.addToRank');
 
-      const scopeLabel = state.matchScope === 'superinvestor' ? 'Superinvestors' : state.matchScope === 'megafund' ? 'Mega Funds' : state.matchScope === 'congress' ? 'Congress' : 'All';
-      document.getElementById('leaderboard-scope-header').textContent = `Rank · ${scopeLabel} + SPY`;
+      const scopeLabel = cat === 'superinvestor'
+        ? t('ret.catSuper')
+        : cat === 'megafund'
+          ? t('ret.catMega')
+          : cat === 'congress'
+            ? t('ret.catCongress')
+            : t('ret.catAll');
+      document.getElementById('leaderboard-scope-header').textContent = t('ret.colScope', { scope: scopeLabel });
+      document.getElementById('leaderboard-period-header').textContent = t('ret.colReturn', { p: pLabel });
+      const pillEl = document.getElementById('ret-chart-period-pill');
+      if (pillEl) pillEl.textContent = pLabel;
+      const subEl = document.getElementById('ret-chart-subtitle');
+      if (subEl) subEl.textContent = t('ret.chartSub');
+      const hintEl = document.getElementById('ret-meta-note');
+      if (hintEl) hintEl.textContent = t('ret.chartHint');
 
-      // Update pinned SPY reference row
+      const fmtRet = v => `${v >= 0 ? '+' : ''}${Number(v).toFixed(1)}%`;
+
+      // Pinned SPY reference row
       const spyRank = ranked.findIndex(e => e.type === 'spy') + 1;
-      const fmtRet = v => `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`;
       document.getElementById('leaderboard-spy-pinned').innerHTML = `
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-6 text-center text-[10px] font-bold text-slate-400 tabular-nums">#${spyRank}</span>
@@ -4443,118 +4789,169 @@
           targetEntry = entries.find(e => e.id === topMatchId) || entries[0];
         }
       }
+
+      const maxAbs = Math.max(1, ...ranked.map(e => Math.abs(e.ret)));
+
+      // Render leaderboard rows with horizontal bars
+      const lbEl = document.getElementById('return-leaderboard-list');
+      if (entries.length === 0) {
+        lbEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">${escapeHtml(t('ret.empty'))}</div>`;
+      } else {
+        lbEl.innerHTML = ranked.map((e, i) => {
+          const rankNum = i + 1;
+          const isMine = e.type === 'mine';
+          const isSpy = e.type === 'spy';
+          const isSelected = e.type === 'manager' && targetEntry && e.id === targetEntry.id;
+          const barWidth = Math.max(4, Math.min(100, (Math.abs(e.ret) / maxAbs) * 100));
+          const barColor = isMine
+            ? 'bg-blue-600 dark:bg-blue-500'
+            : isSpy
+              ? 'bg-slate-400 dark:bg-slate-500'
+              : e.ret >= 0
+                ? 'bg-emerald-500 dark:bg-emerald-400'
+                : 'bg-rose-500 dark:bg-rose-400';
+
+          const covTag = (e.type === 'manager' && typeof e.coveragePct === 'number' && e.coveragePct < 99.5)
+            ? `<span class="text-[9px] text-slate-400 tabular-nums">· ${escapeHtml(t('ret.coverage', { pct: e.coveragePct.toFixed(0) }))}</span>`
+            : '';
+
+          if (isMine) {
+            return `
+              <div class="px-4 py-3 bg-blue-600/10 dark:bg-blue-500/20 border-l-4 border-blue-600 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-6 text-center text-xs font-extrabold text-blue-700 dark:text-blue-300 tabular-nums">#${rankNum}</span>
+                    <div class="w-7 h-7 rounded-lg bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">ME</div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-extrabold text-blue-900 dark:text-white truncate">${escapeHtml(e.name)}</span>
+                        <span class="px-1.5 py-0.2 rounded bg-blue-600 text-white text-[9px] font-bold">${escapeHtml(t('ret.youBadge'))}</span>
+                      </div>
+                      <div class="text-[10px] text-blue-700/80 dark:text-blue-300/80 truncate">${escapeHtml(e.subtitle)}</div>
+                    </div>
+                  </div>
+                  <span class="text-xs font-extrabold tabular-nums text-blue-700 dark:text-blue-300 shrink-0">${fmtRet(e.ret)}</span>
+                </div>
+                <div class="pl-8">
+                  <div class="h-1.5 w-full rounded-full bg-blue-200/70 dark:bg-blue-900/50 overflow-hidden">
+                    <div class="h-full rounded-full ${barColor} transition-all duration-300" style="width:${barWidth.toFixed(1)}%"></div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          if (isSpy) {
+            return `
+              <div class="px-4 py-2.5 bg-slate-100/60 dark:bg-slate-800/35 space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-6 text-center text-[11px] font-bold text-slate-400 tabular-nums">#${rankNum}</span>
+                    <div class="w-7 h-7 rounded-lg bg-slate-500 text-white text-[10px] font-bold flex items-center justify-center shrink-0">SP</div>
+                    <div class="min-w-0">
+                      <div class="font-bold text-slate-700 dark:text-slate-200 truncate">S&amp;P 500 (SPY)</div>
+                      <div class="text-[10px] text-slate-400 truncate">${escapeHtml(e.subtitle)}</div>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold tabular-nums text-slate-600 dark:text-slate-300 shrink-0">${fmtRet(e.ret)}</span>
+                </div>
+                <div class="pl-8">
+                  <div class="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700/70 overflow-hidden">
+                    <div class="h-full rounded-full ${barColor} transition-all duration-300" style="width:${barWidth.toFixed(1)}%"></div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <button type="button" data-lb-id="${e.id}" class="lb-manager-row w-full text-left px-4 py-2.5 space-y-1.5 transition-colors ${
+              isSelected
+                ? 'bg-indigo-50/90 dark:bg-indigo-950/40 ring-1 ring-inset ring-indigo-400/40'
+                : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
+            }">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-6 text-center text-[11px] font-bold tabular-nums ${rankNum <= 3 ? 'text-amber-500' : 'text-slate-400'}">#${rankNum}</span>
+                  <div class="w-7 h-7 rounded-lg text-white text-[10px] font-bold flex items-center justify-center shrink-0" style="background:${e.accent}">${e.initials}</div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHtml(e.name)}</span>
+                      ${e.category === 'congress' ? `<span class="px-1 py-0.2 rounded bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 text-[8px] font-bold">PTR</span>` : ''}
+                      ${isSelected ? `<span class="px-1 py-0.2 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-[8px] font-bold">VS</span>` : ''}
+                    </div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(e.subtitle)} ${covTag}</div>
+                  </div>
+                </div>
+                <span class="text-xs font-extrabold tabular-nums ${e.ret >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'} shrink-0">${fmtRet(e.ret)}</span>
+              </div>
+              <div class="pl-8">
+                <div class="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full ${barColor} transition-all duration-300" style="width:${barWidth.toFixed(1)}%"></div>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        lbEl.querySelectorAll('.lb-manager-row').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.battleSelectedId = btn.dataset.lbId;
+            renderRankingsTab();
+          });
+        });
+      }
+
       if (!targetEntry) return;
 
-      // Render leaderboard rows
-      const lbEl = document.getElementById('return-leaderboard-list');
-      lbEl.innerHTML = ranked.map((e, i) => {
-        const rankNum = i + 1;
-        const isMine = e.type === 'mine';
-        const isSpy = e.type === 'spy';
-        const isSelected = e.type === 'manager' && e.id === targetEntry.id;
-
-        if (isMine) {
-          return `
-            <div class="px-3.5 py-2.5 bg-blue-600/10 dark:bg-blue-500/20 border-l-4 border-blue-600 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-6 text-center text-xs font-extrabold text-blue-700 dark:text-blue-300 tabular-nums">#${rankNum}</span>
-                <div class="w-7 h-7 rounded-lg bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">ME</div>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-xs font-extrabold text-blue-900 dark:text-white truncate">My Portfolio</span>
-                    <span class="px-1.5 py-0.2 rounded bg-blue-600 text-white text-[9px] font-bold">YOU</span>
-                  </div>
-                  <div class="text-[10px] text-blue-700/80 dark:text-blue-300/80 truncate">${escapeHtml(e.subtitle)}</div>
-                </div>
-              </div>
-              <span class="text-xs font-extrabold tabular-nums text-blue-700 dark:text-blue-300 shrink-0">${fmtRet(e.ret)}</span>
-            </div>
-          `;
-        }
-
-        if (isSpy) {
-          return `
-            <div class="px-3.5 py-2 bg-slate-100/60 dark:bg-slate-800/35 flex items-center justify-between gap-2 text-xs">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-6 text-center text-[11px] font-bold text-slate-400 tabular-nums">#${rankNum}</span>
-                <div class="w-7 h-7 rounded-lg bg-slate-500 text-white text-[10px] font-bold flex items-center justify-center shrink-0">SP</div>
-                <div class="min-w-0">
-                  <div class="font-bold text-slate-700 dark:text-slate-200 truncate">S&amp;P 500 (SPY)</div>
-                  <div class="text-[10px] text-slate-400 truncate">Benchmark</div>
-                </div>
-              </div>
-              <span class="text-xs font-bold tabular-nums text-slate-600 dark:text-slate-300 shrink-0">${fmtRet(e.ret)}</span>
-            </div>
-          `;
-        }
-
-        return `
-          <button type="button" data-lb-id="${e.id}" class="lb-manager-row w-full text-left px-3.5 py-2 flex items-center justify-between gap-2 transition-colors ${
-            isSelected
-              ? 'bg-indigo-50/90 dark:bg-indigo-950/40 ring-1 ring-inset ring-indigo-400/40'
-              : 'hover:bg-slate-100/70 dark:hover:bg-slate-800/50'
-          }">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-6 text-center text-[11px] font-bold tabular-nums ${rankNum <= 3 ? 'text-amber-500' : 'text-slate-400'}">#${rankNum}</span>
-              <div class="w-7 h-7 rounded-lg text-white text-[10px] font-bold flex items-center justify-center shrink-0" style="background:${e.accent}">${e.initials}</div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHtml(e.name)}</span>
-                  ${e.category === 'congress' ? `<span class="px-1 py-0.2 rounded bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 text-[8px] font-bold">PTR</span>` : ''}
-                  ${isSelected ? `<span class="px-1 py-0.2 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-[8px] font-bold">VS</span>` : ''}
-                </div>
-                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(e.subtitle)}</div>
-              </div>
-            </div>
-            <span class="text-xs font-extrabold tabular-nums ${e.ret >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'} shrink-0">${fmtRet(e.ret)}</span>
-          </button>
-        `;
-      }).join('');
-
-      lbEl.querySelectorAll('.lb-manager-row').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.battleSelectedId = btn.dataset.lbId;
-          drawReturnBattleChart(allResults, superResults, megaResults, congressResults, myStats, effective);
-        });
-      });
-
-      // Update summary stat cards
+      // Update KPI summary cards
       document.getElementById('battle-mine-return').textContent = fmtRet(mineEnd);
-      document.getElementById('battle-mine-sub').textContent = `Rank #${myRank} of ${totalCount}`;
-      document.getElementById('battle-target-label').textContent = targetEntry.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
+      document.getElementById('battle-mine-sub').textContent = myStats.items.length > 0 ? `#${myRank} / ${totalCount}` : '—';
+      document.getElementById('battle-target-label').textContent = targetEntry.category === 'megafund'
+        ? t('ret.catMega')
+        : targetEntry.category === 'congress'
+          ? t('ret.catCongress')
+          : t('ret.catSuper');
       document.getElementById('battle-target-sub').textContent = targetEntry.name;
       document.getElementById('battle-target-return').textContent = fmtRet(targetEntry.ret);
       document.getElementById('battle-target-return').style.color = targetEntry.accent;
       document.getElementById('battle-spy-return').textContent = fmtRet(spyEnd);
 
-      // Draw Chart.js line chart
+      // Draw Chart.js cumulative curve
+      const labels = getPeriodAxisLabels(period);
+      const mySeries = myStats.items.length > 0
+        ? buildPeriodCurve(mineEnd, effective.sectorWeights, 0.4, period)
+        : new Array(labels.length).fill(0);
+      const targetSeries = buildPeriodCurve(targetEntry.ret, targetEntry.sectorMap, getDeterministicSalt(targetEntry.id), period);
+      const spySeries = buildPeriodCurve(spyEnd, {}, 0, period);
+
       const ctx = document.getElementById('return-battle-chart').getContext('2d');
       if (returnBattleChart) { returnBattleChart.destroy(); returnBattleChart = null; }
 
       returnBattleChart = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: BATTLE_MONTHS,
+          labels,
           datasets: [
             {
-              label: 'My Portfolio',
+              label: t('ret.myPortfolio'),
               data: mySeries,
               borderColor: '#2563eb',
               backgroundColor: 'rgba(37, 99, 235, 0.08)',
               borderWidth: 2.5,
               tension: 0.32,
-              pointRadius: 2.5,
+              pointRadius: period === '2Y' ? 0 : 2.5,
               pointHoverRadius: 5,
               fill: true
             },
             {
               label: targetEntry.name,
-              data: targetEntry.series,
+              data: targetSeries,
               borderColor: targetEntry.accent,
               backgroundColor: 'transparent',
               borderWidth: 2.5,
               tension: 0.32,
-              pointRadius: 2.5,
+              pointRadius: period === '2Y' ? 0 : 2.5,
               pointHoverRadius: 5,
               fill: false
             },
@@ -4593,7 +4990,7 @@
           scales: {
             x: {
               grid: { display: false },
-              ticks: { color: isDarkMode() ? '#94a3b8' : '#475569', font: { size: 11 } }
+              ticks: { color: isDarkMode() ? '#94a3b8' : '#475569', font: { size: 10 }, maxRotation: 0 }
             },
             y: {
               grid: { color: isDarkMode() ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.2)' },
@@ -4621,11 +5018,19 @@
     function renderAll() {
       syncQuarterLabels();
       applyStaticI18n();
-      document.getElementById('nav-explore-count').textContent = SUPERINVESTORS.length + MEGAFUNDS.length + CONGRESS.length;
+      const totalEntCount = SUPERINVESTORS.length + MEGAFUNDS.length + CONGRESS.length;
+      document.getElementById('nav-explore-count').textContent = totalEntCount;
       document.getElementById('nav-portfolio-count').textContent = state.portfolio.length;
       document.getElementById('nav-signals-count').textContent = POST_13F_SIGNALS.length;
+      const mobExp = document.getElementById('mob-nav-explore-count');
+      const mobPort = document.getElementById('mob-nav-portfolio-count');
+      const mobSig = document.getElementById('mob-nav-signals-count');
+      if (mobExp) mobExp.textContent = totalEntCount;
+      if (mobPort) mobPort.textContent = state.portfolio.length;
+      if (mobSig) mobSig.textContent = POST_13F_SIGNALS.length;
       if (state.activeTab === 'explore') renderExplorer();
       else if (state.activeTab === 'portfolio') renderPortfolioTab();
+      else if (state.activeTab === 'rankings') renderRankingsTab();
       else if (state.activeTab === 'signals') renderSignalsTab();
       else if (state.activeTab === 'matcher') renderMatcherTab();
       refreshIcons();
@@ -4633,7 +5038,7 @@
 
     // ==================== EVENT WIRING ====================
     function bindEvents() {
-      document.querySelectorAll('.nav-tab').forEach(btn => {
+      document.querySelectorAll('.nav-tab, .mob-nav-tab').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
@@ -4922,15 +5327,28 @@
       });
 
       // Share Card modal events
+      document.querySelectorAll('.ret-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.returnsPeriod = btn.dataset.retPeriod;
+          renderRankingsTab();
+        });
+      });
+      document.querySelectorAll('.ret-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.returnsCategory = btn.dataset.retCat;
+          state.battleSelectedId = null;
+          renderRankingsTab();
+        });
+      });
       document.getElementById('battle-target-super').addEventListener('click', () => {
         state.battleTargetMode = 'match';
         state.battleSelectedId = null;
-        renderMatcherTab();
+        renderRankingsTab();
       });
       document.getElementById('battle-target-mega').addEventListener('click', () => {
         state.battleTargetMode = 'top';
         state.battleSelectedId = null;
-        renderMatcherTab();
+        renderRankingsTab();
       });
 
       document.getElementById('btn-open-share-card').addEventListener('click', openShareCardModal);
@@ -5147,10 +5565,11 @@
       if (window.location && window.location.protocol === 'file:') return;
       let changed = false;
 
-      const [sigRes, holdRes, cfgRes] = await Promise.allSettled([
+      const [sigRes, holdRes, cfgRes, retRes] = await Promise.allSettled([
         fetch('./data/signals.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
         fetch('./data/holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
-        fetch('./config/entities.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))
+        fetch('./config/entities.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
+        fetch('./data/returns.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))
       ]);
 
       if (cfgRes.status === 'fulfilled' && cfgRes.value && Array.isArray(cfgRes.value.superinvestors)) {
@@ -5182,6 +5601,8 @@
           POST_13F_SIGNALS = sortSignalsNewestFirst(valid);
           const navBadge = document.getElementById('nav-signals-count');
           if (navBadge) navBadge.textContent = POST_13F_SIGNALS.length;
+          const mobNavSig = document.getElementById('mob-nav-signals-count');
+          if (mobNavSig) mobNavSig.textContent = POST_13F_SIGNALS.length;
           const updEl = document.getElementById('signals-feed-updated');
           if (updEl && data.updatedAt) {
             const dt = new Date(data.updatedAt);
@@ -5225,6 +5646,11 @@
           syncQuarterLabels(getLatestQuarterLabel(invMap));
           changed = true;
         }
+      }
+
+      if (retRes.status === 'fulfilled' && retRes.value && typeof retRes.value === 'object' && (retRes.value.tickers || retRes.value.entities)) {
+        state.returnsData = retRes.value;
+        changed = true;
       }
 
       if (changed) renderAll();
