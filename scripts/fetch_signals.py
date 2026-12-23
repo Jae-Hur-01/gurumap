@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Fetch recent SEC EDGAR filings for GuruMap's 12 Superinvestors and merge them
+Fetch recent SEC EDGAR filings for GuruMap's 13 Superinvestors and merge them
 cleanly into data/signals.json without wiping existing verified seed items.
 
 Zero external dependencies (Python 3.12+ stdlib only).
@@ -25,7 +25,7 @@ MAX_SIGNALS = 40
 REQUEST_DELAY_SEC = 0.2
 LOOKBACK_DAYS = 180
 
-# Verified SEC EDGAR CIKs for GuruMap's 12 Superinvestors
+# Verified SEC EDGAR CIKs for GuruMap's 13 Superinvestors
 SUPERINVESTOR_CIKS = [
     ("berkshire", "Warren Buffett", "Berkshire Hathaway", "0001067983"),
     ("pershing", "Bill Ackman", "Pershing Square", "0002026053"),
@@ -39,6 +39,7 @@ SUPERINVESTOR_CIKS = [
     ("baupost", "Seth Klarman", "Baupost Group", "0001061768"),
     ("tigerglobal", "Chase Coleman", "Tiger Global", "0001167483"),
     ("thirdpoint", "Dan Loeb", "Third Point", "0001040273"),
+    ("thiel", "Peter Thiel", "Thiel Macro LLC", "0001562087"),
 ]
 
 TARGET_FORMS = {
