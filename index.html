@@ -2825,11 +2825,9 @@
         }).join('');
       }
 
-      // Highlight quick-add chips cleanly if already held
-      document.querySelectorAll('.btn-quick-etf').forEach(b => {
-        const t = b.dataset.quickEtf;
-        b.classList.toggle('opacity-50', heldEtfTickers.includes(t));
-      });
+      // Only show + Add VOO / + Add QQQ quick-add chips when the user holds 0 supported ETFs
+      const quickAddWrap = document.getElementById('etf-quick-add-chips');
+      if (quickAddWrap) quickAddWrap.classList.toggle('hidden', heldEtfTickers.length > 0);
 
       drawMyPortfolioCharts(myStats, eff);
       refreshIcons();
