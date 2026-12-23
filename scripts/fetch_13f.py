@@ -22,23 +22,25 @@ from collections import defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOLDINGS_PATH = ROOT / "data" / "holdings.json"
+ENTITIES_CONFIG_PATH = ROOT / "config" / "entities.json"
 
 REQUEST_DELAY_SEC = 0.2
 TOP_HOLDINGS_LIMIT = 15
+STALE_DAYS_THRESHOLD = 110
 # SEC began requiring exact-dollar values (instead of thousands) on Jan 3, 2023.
 EXACT_DOLLAR_CUTOFF = dt.date(2023, 1, 3)
 
 # Verified SEC EDGAR CIKs for GuruMap's 12 Superinvestors
 SUPERINVESTOR_CIKS = [
     ("berkshire", "Warren Buffett", "Berkshire Hathaway", "0001067983"),
-    ("pershing", "Bill Ackman", "Pershing Square", "0001336528"),
+    ("pershing", "Bill Ackman", "Pershing Square", "0002026053"),
     ("scion", "Michael Burry", "Scion Asset Management", "0001649339"),
     ("ark", "Cathie Wood", "ARK Invest", "0001697748"),
     ("duquesne", "Stanley Druckenmiller", "Duquesne Family Office", "0001536411"),
     ("appaloosa", "David Tepper", "Appaloosa LP", "0001656456"),
     ("himalaya", "Li Lu", "Himalaya Capital", "0001709323"),
     ("icahn", "Carl Icahn", "Icahn Enterprises", "0000921669"),
-    ("oaktree", "Howard Marks", "Oaktree Capital", "0000949509"),
+    ("oaktree", "Howard Marks", "Oaktree Capital", "0001001085"),
     ("baupost", "Seth Klarman", "Baupost Group", "0001061768"),
     ("tigerglobal", "Chase Coleman", "Tiger Global", "0001167483"),
     ("thirdpoint", "Dan Loeb", "Third Point", "0001040273"),
@@ -369,6 +371,87 @@ def load_existing() -> dict:
     }
 
 
+
+def load_superinvestors(config_path: pathlib.Path = ENTITIES_CONFIG_PATH) -> list[dict]:
+    """Load Superinvestor registry from config/entities.json with safe fallback."""
+    if config_path.exists():
+        try:
+            raw = json.loads(config_path.read_text(encoding="utf-8"))
+            items = raw.get("superinvestors") if isinstance(raw, dict) else None
+            if isinstance(items, list) and items:
+                out = []
+                for e in items:
+                    cik_raw = str(e.get("cik", "")).strip()
+                    if not cik_raw or not e.get("id"):
+                        continue
+                    out.append({
+                        "id": str(e["id"]).strip(),
+                        "name": str(e.get("name", e["id"])).strip(),
+                        "firm": str(e.get("firm", "")).strip(),
+                        "cik": cik_raw.zfill(10),
+                        "status": str(e.get("status", "active")).strip().lower(),
+                        "note": str(e.get("note", "")).strip(),
+                        "filerLabel": str(e.get("filerLabel", "")).strip(),
+                    })
+                if out:
+                    return out
+        except Exception as exc:
+            print(f"[warn] Failed to parse {config_path}: {exc}; using built-in fallback", file=sys.stderr)
+    return [
+        {"id": eid, "name": name, "firm": firm, "cik": cik, "status": "archived" if eid == "scion" else "active", "note": "", "filerLabel": ""}
+        for eid, name, firm, cik in SUPERINVESTOR_CIKS
+    ]
+
+
+def check_13f_health(
+    submissions: dict,
+    today: dt.date | None = None,
+    stale_days: int = STALE_DAYS_THRESHOLD,
+) -> tuple[bool, str]:
+    """Return (is_stale, reason) if newest 13F* is 13F-NT or latest 13F-HR is older than stale_days."""
+    ref_today = today or dt.date.today()
+    recent = submissions.get("filings", {}).get("recent", {})
+    forms = recent.get("form", [])
+    filing_dates = recent.get("filingDate", [])
+
+    newest_13f_form = None
+    newest_13f_date = None
+    latest_hr_date = None
+
+    for idx, form in enumerate(forms):
+        f_upper = str(form or "").upper().strip()
+        fdate_str = filing_dates[idx] if idx < len(filing_dates) else ""
+        if f_upper.startswith("13F"):
+            if newest_13f_form is None:
+                newest_13f_form = f_upper
+                newest_13f_date = fdate_str
+        if f_upper in ("13F-HR", "13F-HR/A") and latest_hr_date is None and fdate_str:
+            latest_hr_date = fdate_str
+        if newest_13f_form is not None and latest_hr_date is not None:
+            break
+
+    if newest_13f_form in ("13F-NT", "13F-NT/A"):
+        return True, f"Newest 13F filing is {newest_13f_form} ({newest_13f_date or 'unknown date'}) — holdings may be filed under a parent/successor CIK"
+
+    if not latest_hr_date:
+        return True, "No 13F-HR filing found in recent EDGAR submissions"
+
+    try:
+        filed_dt = dt.date.fromisoformat(latest_hr_date[:10])
+    except ValueError:
+        return False, ""
+
+    age_days = (ref_today - filed_dt).days
+    if age_days > stale_days:
+        return True, f"Latest 13F-HR is {age_days} days old (filed {latest_hr_date}; threshold {stale_days}d)"
+
+    return False, ""
+
+
+def emit_gh_warning(name: str, cik10: str, reason: str) -> None:
+    print(f"::warning title=13F CIK Check::{name} ({cik10}): {reason}")
+
+
 def find_latest_13f(submissions: dict) -> tuple[str, str, str] | None:
     recent = submissions.get("filings", {}).get("recent", {})
     forms = recent.get("form", [])
@@ -392,12 +475,31 @@ def main() -> int:
     user_agent = get_user_agent()
     updated_count = 0
 
-    for investor_id, name, firm, cik10 in SUPERINVESTOR_CIKS:
+    entities = load_superinvestors()
+    today_utc = dt.datetime.now(dt.timezone.utc).date()
+
+    for ent in entities:
+        investor_id = ent["id"]
+        name = ent["name"]
+        firm = ent["firm"]
+        cik10 = ent["cik"]
+        is_archived = ent.get("status") == "archived"
         try:
             sub = http_get_json(f"https://data.sec.gov/submissions/CIK{cik10}.json", user_agent)
             time.sleep(REQUEST_DELAY_SEC)
+
+            is_stale, stale_reason = (False, "")
+            if not is_archived:
+                is_stale, stale_reason = check_13f_health(sub, today=today_utc)
+                if is_stale:
+                    emit_gh_warning(name, cik10, stale_reason)
+
             latest = find_latest_13f(sub)
             if not latest:
+                if not is_archived and investor_id in investors_map:
+                    investors_map[investor_id]["stale"] = True
+                    investors_map[investor_id]["staleReason"] = stale_reason or "No 13F-HR found in recent filings"
+                    updated_count += 1
                 print(f"[skip] {name}: no 13F-HR found in recent filings")
                 continue
 
@@ -424,7 +526,7 @@ def main() -> int:
                 print(f"[warn] {name}: XML parsed empty; preserving existing entry")
                 continue
 
-            investors_map[investor_id] = {
+            entry_payload = {
                 "name": name,
                 "firm": firm,
                 "quarter": quarter_label_from_date(report_date),
@@ -432,8 +534,14 @@ def main() -> int:
                 "reportDate": report_date,
                 "accessionNumber": acc,
                 "sourceUrl": f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodashes}/{acc}-index.htm",
+                "status": ent.get("status", "active"),
+                "stale": bool(is_stale),
+                **({"staleReason": stale_reason} if is_stale and stale_reason else {}),
+                **({"filerLabel": ent["filerLabel"]} if ent.get("filerLabel") else {}),
+                **({"note": ent["note"]} if ent.get("note") else {}),
                 **parsed,
             }
+            investors_map[investor_id] = entry_payload
             updated_count += 1
             print(f"[ok] {name}: {parsed['totalHoldings']} equity longs, {parsed['aum']} ({quarter_label_from_date(report_date)})")
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
