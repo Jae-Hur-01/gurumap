@@ -1,0 +1,38 @@
+name: Sync 13F Holdings XML
+
+on:
+  schedule:
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-13f:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch & parse latest SEC 13F-HR Information Tables
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)' }}
+        run: python3 scripts/fetch_13f.py
+
+      - name: Commit updated data/holdings.json if changed
+        run: |
+          if git diff --quiet data/holdings.json; then
+            echo "No changes to data/holdings.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/holdings.json
+          git commit -m "chore: sync SEC 13F-HR holdings XML"
+          git push
