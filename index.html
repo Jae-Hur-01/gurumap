@@ -242,9 +242,21 @@
           <div id="explorer-style-pills" class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-0.5"></div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400 px-0.5">
-          <span id="explorer-filter-count">Showing 13 of 13</span>
-          <span data-i18n="explore.badgeCaption" class="text-[10px] sm:text-[11px]">Badge shows live similarity % vs. My Portfolio</span>
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-[11px] text-slate-500 dark:text-slate-400 px-0.5">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+            <span id="explorer-filter-count" class="font-medium text-slate-600 dark:text-slate-300 tabular-nums">Showing 13 of 13</span>
+            <span class="hidden sm:inline text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
+            <span data-i18n="explore.badgeCaption" class="text-[10px] sm:text-[11px]">Badge shows live similarity % vs. My Portfolio</span>
+          </div>
+          <label class="inline-flex items-center gap-1.5 shrink-0">
+            <span data-i18n="explore.sortLabel" class="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400">Sort</span>
+            <select id="explorer-card-sort" aria-label="Sort investors" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 cursor-pointer transition-colors">
+              <option value="featured" data-i18n="explore.sortFeatured">Featured</option>
+              <option value="aum" data-i18n="explore.sortAum">Largest AUM</option>
+              <option value="match" data-i18n="explore.sortMatch">Best Match %</option>
+              <option value="latest" data-i18n="explore.sortLatest">Latest Filing</option>
+            </select>
+          </label>
         </div>
 
         <!-- Scrollable Compact Selector Grid -->
@@ -1417,6 +1429,9 @@
       { id: 'scion', category: 'superinvestor', name: 'Michael Burry', firm: 'Scion Asset Management', style: 'Value', accent: '#b45309', aum: '$43.7M+',
         summary: 'Contrarian 2026 public & Substack disclosures spanning healthcare, battered consumer names, FLUT, DKNG & JD.',
         holdings: makeHoldings([['UNH',22.0,0],['REGN',20.0,0],['LULU',18.0,0],['META',13.0,0],['EL',10.0,0],['FLUT',6.5,100,true],['DKNG',5.5,100,true],['JD',5.0,100,true]]) },
+      { id: 'thiel', category: 'superinvestor', name: 'Peter Thiel', firm: 'Thiel Macro LLC', style: 'Macro', accent: '#334155', aum: '$460.2M',
+        summary: 'Q3 2026 13F ($460.2M, 5 holdings): concentrated pivot into SOXX (35.0% new $161M), AMZN (26.8%), VIST (26.8%, +58.6%), VST (11.2%) & MSFT (0.2%).',
+        holdings: makeHoldings([['SOXX',35.0,100,true],['AMZN',26.8,0],['VIST',26.8,58.6],['VST',11.2,0],['MSFT',0.2,100,true]]) },
       { id: 'ark', category: 'superinvestor', name: 'Cathie Wood', firm: 'ARK Invest', style: 'Growth', accent: '#7c3aed', aum: '$16B',
         summary: 'Q3 2026 13F: Disruptive innovation focus led by TSLA, SpaceX (SPCX), SHOP, PLTR, AMZN, APGE & TXG.',
         holdings: makeHoldings([['TSLA',9.4,22.2],['SPCX',7.2,50.7],['SHOP',3.9,-24.3],['PLTR',3.8,-18.8],['AMZN',3.3,6.7],['APGE',3.1,-11.2],['TXG',3.1,-37.3],['TEM',3.8,4.0],['GOOGL',2.7,60.0],['CRSP',3.0,0]]) },
@@ -1441,9 +1456,6 @@
       { id: 'tigerglobal', category: 'superinvestor', name: 'Chase Coleman', firm: 'Tiger Global', style: 'Tech', accent: '#7c3aed', aum: '$20.17B',
         summary: 'Q3 2026 13F ($20.17B, 45 holdings): Led by NVDA (13.6%), AMZN (11.5%), META (8.1%), TSM (7.1%), MSFT & GOOGL.',
         holdings: makeHoldings([['NVDA',13.6,7.2],['AMZN',11.5,-4.2],['META',8.1,-20.4],['TSM',7.1,-35.8],['MSFT',5.8,0],['GOOGL',5.7,-42.3],['CPAY',4.1,0],['CBRS',3.9,48.3],['LRCX',3.6,-30.7],['SE',3.4,-43.4]]) },
-      { id: 'thiel', category: 'superinvestor', name: 'Peter Thiel', firm: 'Thiel Macro LLC', style: 'Macro', accent: '#334155', aum: '$460.2M',
-        summary: 'Q3 2026 13F ($460.2M, 5 holdings): concentrated pivot into SOXX (35.0% new $161M), AMZN (26.8%), VIST (26.8%, +58.6%), VST (11.2%) & MSFT (0.2%).',
-        holdings: makeHoldings([['SOXX',35.0,100,true],['AMZN',26.8,0],['VIST',26.8,58.6],['VST',11.2,0],['MSFT',0.2,100,true]]) },
       { id: 'thirdpoint', category: 'superinvestor', name: 'Dan Loeb', firm: 'Third Point', style: 'Activist', accent: '#0e7490', aum: '$4.59B',
         summary: 'Q3 2026 13F ($4.59B, 39 holdings): New top stakes in META ($475M), UNM & NVDA; exited WBD & AMZN; cut GOOGL -42%.',
         holdings: makeHoldings([['META',10.3,100,true],['UNM',9.2,100,true],['NVDA',8.5,100,true],['MSFT',7.0,0],['TSM',6.5,0],['GOOGL',5.0,-42.0],['CORZ',4.2,0],['V',3.8,0]]) }
@@ -1675,6 +1687,11 @@
         'cat.congress': 'Congress (5)',
         'explore.searchPh': 'Search name, firm, or ticker (e.g. AAPL)...',
         'explore.badgeCaption': 'Badge shows live similarity % vs. My Portfolio',
+        'explore.sortLabel': 'Sort',
+        'explore.sortFeatured': 'Featured',
+        'explore.sortAum': 'Largest AUM',
+        'explore.sortMatch': 'Best Match %',
+        'explore.sortLatest': 'Latest Filing',
         'explore.donut': 'Donut Chart',
         'explore.treemap': 'Treemap',
         'explore.yourMatch': 'Your Match Score',
@@ -1754,6 +1771,11 @@
         'cat.congress': '미 의회 (5)',
         'explore.searchPh': '이름, 운용사, 티커 검색 (예: AAPL)...',
         'explore.badgeCaption': '배지는 내 포트폴리오와의 실시간 일치율(%)입니다',
+        'explore.sortLabel': '정렬',
+        'explore.sortFeatured': '인기순',
+        'explore.sortAum': 'AUM순',
+        'explore.sortMatch': '일치율순',
+        'explore.sortLatest': '최신 공시순',
         'explore.donut': '도넛 차트',
         'explore.treemap': '트리맵',
         'explore.yourMatch': '내 일치율',
@@ -1893,6 +1915,7 @@
       explorerViewMode: 'pie',
       selectedHoldingTicker: null,
       explorerSort: 'weight-desc',
+      explorerCardSort: 'featured',
       myChartMode: 'ticker',
       blendTickerWeight: 0.5,
       includeSignalsInMatch: false,
@@ -2421,7 +2444,49 @@
     }
 
     // ==================== RENDER: EXPLORER (SUPERINVESTORS / MEGA FUNDS) ====================
-    function renderExplorer() {
+    function parseEntityAum(inv) {
+      if (typeof inv.aumBillions === 'number' && isFinite(inv.aumBillions)) return inv.aumBillions;
+      const raw = String(inv.aum || '').replace(/,/g, '');
+      const m = raw.match(/([0-9]+(?:\.[0-9]+)?)\s*([TBMK])?/i);
+      if (!m) return 0;
+      const num = parseFloat(m[1]);
+      if (!isFinite(num)) return 0;
+      const unit = (m[2] || '').toUpperCase();
+      if (unit === 'T') return num * 1000;
+      if (unit === 'B') return num;
+      if (unit === 'M') return num / 1000;
+      if (unit === 'K') return num / 1000000;
+      return num;
+    }
+
+    function parseEntityFilingTimestamp(inv) {
+      if (inv.filedDate) {
+        const ts = Date.parse(inv.filedDate);
+        if (!isNaN(ts)) return ts;
+      }
+      const txt = `${inv.filingNote || ''} ${inv.summary || ''} ${inv.quarter || ''}`;
+      const fullDate = txt.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2}),?\s+(20\d{2})\b/i);
+      if (fullDate) {
+        const ts = Date.parse(`${fullDate[1]} ${fullDate[2]}, ${fullDate[3]}`);
+        if (!isNaN(ts)) return ts;
+      }
+      const monthYear = txt.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(20\d{2})\b/i);
+      if (monthYear) {
+        const ts = Date.parse(`${monthYear[1]} 1, ${monthYear[2]}`);
+        if (!isNaN(ts)) return ts;
+      }
+      const qm = txt.match(/Q([1-4])\s*(20\d{2})/i);
+      if (qm) {
+        const q = parseInt(qm[1], 10);
+        const yr = parseInt(qm[2], 10);
+        const approx = q === 1 ? `${yr}-05-15` : q === 2 ? `${yr}-08-14` : q === 3 ? `${yr}-11-15` : `${yr + 1}-02-14`;
+        const ts = Date.parse(approx);
+        if (!isNaN(ts)) return ts;
+      }
+      return 0;
+    }
+
+        function renderExplorer() {
       const { allResults, myStats } = computeSimilarityScores();
       const scoreById = {};
       allResults.forEach(r => { scoreById[r.investor.id] = r; });
@@ -2494,6 +2559,28 @@
           inv.holdings.some(h => h.ticker.toLowerCase().includes(q) || h.company.toLowerCase().includes(q))
         );
       });
+
+      const cardSortEl = document.getElementById('explorer-card-sort');
+      const cardSort = state.explorerCardSort || 'featured';
+      if (cardSortEl && cardSortEl.value !== cardSort) cardSortEl.value = cardSort;
+
+      if (cardSort !== 'featured' && filtered.length > 1) {
+        const orderIndex = {};
+        pool.forEach((p, idx) => { orderIndex[p.id] = idx; });
+        filtered.sort((a, b) => {
+          let diff = 0;
+          if (cardSort === 'aum') {
+            diff = parseEntityAum(b) - parseEntityAum(a);
+          } else if (cardSort === 'match') {
+            const sa = scoreById[a.id] ? scoreById[a.id].score : 0;
+            const sb = scoreById[b.id] ? scoreById[b.id].score : 0;
+            diff = sb - sa;
+          } else if (cardSort === 'latest') {
+            diff = parseEntityFilingTimestamp(b) - parseEntityFilingTimestamp(a);
+          }
+          return diff !== 0 ? diff : (orderIndex[a.id] - orderIndex[b.id]);
+        });
+      }
 
       document.getElementById('explorer-filter-count').textContent = t('explore.showing', { shown: filtered.length, total: pool.length });
       const grid = document.getElementById('investor-selector-grid');
@@ -4563,6 +4650,13 @@
         document.getElementById('explorer-search').value = '';
         renderExplorer();
       });
+      const explorerCardSortEl = document.getElementById('explorer-card-sort');
+      if (explorerCardSortEl) {
+        explorerCardSortEl.addEventListener('change', (e) => {
+          state.explorerCardSort = e.target.value || 'featured';
+          renderExplorer();
+        });
+      }
       document.getElementById('btn-reset-explorer-filter').addEventListener('click', () => {
         state.explorerSearch = '';
         state.explorerStyle = 'All';
