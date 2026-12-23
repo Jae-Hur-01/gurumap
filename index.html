@@ -266,6 +266,7 @@
                 <span id="explorer-investor-style" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">—</span>
                 <span id="explorer-entity-cat-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 uppercase tracking-wide">—</span>
                 <a id="explorer-source-link" href="https://www.sec.gov/edgar/searchedgar/companysearch" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/40 dark:text-emerald-300 dark:hover:bg-emerald-900/60 border border-emerald-200/70 dark:border-emerald-800/60 transition-colors whitespace-nowrap">View SEC 13F Filings ↗</a>
+                <span id="explorer-status-badge" class="hidden"></span>
               </div>
               <p id="explorer-investor-firm" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">—</p>
             </div>
@@ -1725,6 +1726,9 @@
         'source.sec13f': 'View SEC 13F Filings ↗',
         'source.ptr': 'Official PTR Portal ↗',
         'source.nbim': 'NBIM Holdings ↗',
+        'status.archived': 'Archived · Final 13F',
+        'status.brookfield': 'Via Brookfield 13F',
+        'status.stale': 'Check CIK / Stale',
       },
       ko: {
         'header.subtitle': '슈퍼투자자 12 · 메가 펀드 10 · 미 의회 5',
@@ -1801,6 +1805,9 @@
         'source.sec13f': 'SEC 13F 공시 원문 ↗',
         'source.ptr': '의회 PTR 공시 ↗',
         'source.nbim': 'NBIM 보유현황 ↗',
+        'status.archived': '아카이브 · 최종 13F',
+        'status.brookfield': 'Brookfield 통합 공시',
+        'status.stale': 'CIK 점검 필요',
       }
     };
 
@@ -1957,14 +1964,14 @@
     const ENTITY_SOURCES = {
       // Superinvestors (12) — verified SEC EDGAR 13F-HR CIKs
       berkshire:   { url: sec13fUrl('0001067983'), labelKey: 'source.sec13f', title: 'Berkshire Hathaway Inc. (CIK 0001067983)' },
-      pershing:    { url: sec13fUrl('0001336528'), labelKey: 'source.sec13f', title: 'Pershing Square Capital Management (CIK 0001336528)' },
+      pershing:    { url: sec13fUrl('0002026053'), labelKey: 'source.sec13f', title: 'Pershing Square Inc. (CIK 0002026053)' },
       scion:       { url: sec13fUrl('0001649339'), labelKey: 'source.sec13f', title: 'Scion Asset Management (CIK 0001649339)' },
       ark:         { url: sec13fUrl('0001697748'), labelKey: 'source.sec13f', title: 'ARK Investment Management (CIK 0001697748)' },
       duquesne:    { url: sec13fUrl('0001536411'), labelKey: 'source.sec13f', title: 'Duquesne Family Office (CIK 0001536411)' },
       appaloosa:   { url: sec13fUrl('0001656456'), labelKey: 'source.sec13f', title: 'Appaloosa LP (CIK 0001656456)' },
       himalaya:    { url: sec13fUrl('0001709323'), labelKey: 'source.sec13f', title: 'Himalaya Capital Management (CIK 0001709323)' },
       icahn:       { url: sec13fUrl('0000921669'), labelKey: 'source.sec13f', title: 'Icahn Enterprises / Carl Icahn (CIK 0000921669)' },
-      oaktree:     { url: sec13fUrl('0000949509'), labelKey: 'source.sec13f', title: 'Oaktree Capital Management (CIK 0000949509)' },
+      oaktree:     { url: sec13fUrl('0001001085'), labelKey: 'source.sec13f', title: 'Brookfield Corp. — Oaktree consolidated 13F-HR/A (CIK 0001001085)' },
       baupost:     { url: sec13fUrl('0001061768'), labelKey: 'source.sec13f', title: 'Baupost Group LLC (CIK 0001061768)' },
       tigerglobal: { url: sec13fUrl('0001167483'), labelKey: 'source.sec13f', title: 'Tiger Global Management (CIK 0001167483)' },
       thirdpoint:  { url: sec13fUrl('0001040273'), labelKey: 'source.sec13f', title: 'Third Point LLC (CIK 0001040273)' },
@@ -1986,6 +1993,33 @@
       khanna:      { url: 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
       tuberville:  { url: 'https://efdsearch.senate.gov/search/', labelKey: 'source.ptr', title: 'U.S. Senate Electronic Financial Disclosures (eFD)' },
     };
+
+    // Embedded fallback status/notes synced with config/entities.json
+    const ENTITY_META_REGISTRY = {
+      scion: { status: 'archived', note: 'SEC adviser registration terminated Nov 2025; final 13F-HR is Q3 2025 (filed Nov 3, 2025)' },
+      oaktree: { status: 'active', filerLabel: 'Brookfield Corp.', note: 'Consolidated under Brookfield Corp after Jul 2026 acquisition; standalone Oaktree files 13F-NT' },
+      pershing: { status: 'active', note: 'Pershing Square Inc. (NYSE: PS) consolidated filer' },
+    };
+
+    function getEntityStatusBadgeHtml(investor, compact = false) {
+      if (!investor) return '';
+      const reg = ENTITY_META_REGISTRY[investor.id] || {};
+      const status = investor.status || reg.status || 'active';
+      const note = investor.note || reg.note || '';
+      const filerLabel = investor.filerLabel || reg.filerLabel || '';
+      const pad = compact ? 'px-1.5 py-0.2 text-[9px]' : 'px-2 py-0.5 text-[10px]';
+      if (investor.stale) {
+        const tip = investor.staleReason || note || 'Latest 13F filing looks stale or switched to 13F-NT.';
+        return `<span title="${escapeHtml(tip)}" class="inline-flex items-center ${pad} rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800/60 whitespace-nowrap">${escapeHtml(t('status.stale'))}</span>`;
+      }
+      if (status === 'archived') {
+        return `<span title="${escapeHtml(note)}" class="inline-flex items-center ${pad} rounded-full font-semibold bg-slate-200/80 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-300/70 dark:border-slate-700 whitespace-nowrap">${escapeHtml(t('status.archived'))}</span>`;
+      }
+      if (filerLabel && /brookfield/i.test(filerLabel)) {
+        return `<span title="${escapeHtml(note)}" class="inline-flex items-center ${pad} rounded-full font-semibold bg-sky-50 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60 whitespace-nowrap">${escapeHtml(t('status.brookfield'))}</span>`;
+      }
+      return '';
+    }
 
     function getEntitySource(investor) {
       if (!investor) return null;
@@ -2487,9 +2521,12 @@
                     : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                 }">${t('explore.matchBadge', { pct: sim.overall.toFixed(0) })}</span>
               </div>
-              <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
-                <span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300">${escapeHtml(inv.style)}</span>
-                <span class="font-semibold text-slate-600 dark:text-slate-300 tabular-nums">${inv.aum}</span>
+              <div class="flex items-center justify-between gap-1 text-[10px] text-slate-500 dark:text-slate-400">
+                <div class="flex items-center gap-1 min-w-0 overflow-hidden">
+                  <span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(inv.style)}</span>
+                  ${getEntityStatusBadgeHtml(inv, true)}
+                </div>
+                <span class="font-semibold text-slate-600 dark:text-slate-300 tabular-nums shrink-0">${inv.aum}</span>
               </div>
             </button>
           `;
@@ -2522,6 +2559,17 @@
           srcLinkEl.classList.remove('hidden');
         } else {
           srcLinkEl.classList.add('hidden');
+        }
+      }
+      const statusBadgeEl = document.getElementById('explorer-status-badge');
+      if (statusBadgeEl) {
+        const badgeHtml = getEntityStatusBadgeHtml(investor, false);
+        if (badgeHtml) {
+          statusBadgeEl.innerHTML = badgeHtml;
+          statusBadgeEl.classList.remove('hidden');
+        } else {
+          statusBadgeEl.innerHTML = '';
+          statusBadgeEl.classList.add('hidden');
         }
       }
       document.getElementById('inspector-match-badge').textContent = `${invSim.overall.toFixed(1)}% match`;
@@ -4981,10 +5029,33 @@
       if (window.location && window.location.protocol === 'file:') return;
       let changed = false;
 
-      const [sigRes, holdRes] = await Promise.allSettled([
+      const [sigRes, holdRes, cfgRes] = await Promise.allSettled([
         fetch('./data/signals.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
-        fetch('./data/holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))
+        fetch('./data/holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
+        fetch('./config/entities.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))
       ]);
+
+      if (cfgRes.status === 'fulfilled' && cfgRes.value && Array.isArray(cfgRes.value.superinvestors)) {
+        cfgRes.value.superinvestors.forEach(e => {
+          if (!e || !e.id) return;
+          ENTITY_META_REGISTRY[e.id] = {
+            ...(ENTITY_META_REGISTRY[e.id] || {}),
+            ...(e.status ? { status: e.status } : {}),
+            ...(e.note ? { note: e.note } : {}),
+            ...(e.filerLabel ? { filerLabel: e.filerLabel } : {}),
+          };
+          if (e.cik && /^\d{1,10}$/.test(String(e.cik))) {
+            const cik10 = String(e.cik).padStart(10, '0');
+            ENTITY_SOURCES[e.id] = {
+              ...(ENTITY_SOURCES[e.id] || {}),
+              url: sec13fUrl(cik10),
+              labelKey: 'source.sec13f',
+              title: `${e.filerLabel || e.firm || e.name} (CIK ${cik10})`,
+            };
+          }
+        });
+        changed = true;
+      }
 
       if (sigRes.status === 'fulfilled' && sigRes.value && Array.isArray(sigRes.value.signals)) {
         const data = sigRes.value;
@@ -5024,6 +5095,12 @@
           if (remote.quarter) inv.quarter = String(remote.quarter);
           if (remote.filedDate) inv.filedDate = String(remote.filedDate);
           if (remote.totalHoldings) inv.totalHoldings = Number(remote.totalHoldings);
+          if (typeof remote.stale === 'boolean') inv.stale = remote.stale;
+          if (remote.staleReason) inv.staleReason = String(remote.staleReason);
+          if (remote.status) inv.status = String(remote.status);
+          if (remote.note) inv.note = String(remote.note);
+          if (remote.filerLabel) inv.filerLabel = String(remote.filerLabel);
+          if (remote.sourceUrl) inv.sourceUrl = String(remote.sourceUrl);
           syncedCount += 1;
         });
         if (syncedCount > 0) {
