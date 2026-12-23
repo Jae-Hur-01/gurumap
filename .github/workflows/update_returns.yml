@@ -1,0 +1,40 @@
+name: Update Returns
+
+on:
+  schedule:
+    # Weekdays after US market close (22:30 UTC / 5:30 PM EST / 6:30 PM EDT)
+    - cron: '30 22 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-returns:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install --upgrade pip && pip install yfinance pandas
+
+      - name: Fetch trailing market returns (3M / 6M / 1Y / 2Y)
+        run: python scripts/fetch_returns.py
+
+      - name: Commit and push updated returns.json if changed
+        run: |
+          if git diff --quiet data/returns.json && [ -z "$(git status --porcelain data/returns.json)" ]; then
+            echo "No changes to data/returns.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/returns.json
+          git commit -m "chore: update market returns [skip ci]"
+          git push
