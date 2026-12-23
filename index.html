@@ -4595,32 +4595,60 @@
       });
     }
 
-    async function loadLiveSignalsFeed() {
+    async function loadLiveFeeds() {
       // Skip fetch when opened directly from disk (file://) to avoid browser console noise
       if (window.location && window.location.protocol === 'file:') return;
-      try {
-        const res = await fetch('./data/signals.json', { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data || !Array.isArray(data.signals) || data.signals.length === 0) return;
+      let changed = false;
+
+      const [sigRes, holdRes] = await Promise.allSettled([
+        fetch('./data/signals.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
+        fetch('./data/holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))
+      ]);
+
+      if (sigRes.status === 'fulfilled' && sigRes.value && Array.isArray(sigRes.value.signals)) {
+        const data = sigRes.value;
         const valid = data.signals.filter(sig => sig && sig.investorId && getEntityById(sig.investorId));
-        if (valid.length === 0) return;
-        POST_13F_SIGNALS = sortSignalsNewestFirst(valid);
-        const navBadge = document.getElementById('nav-signals-count');
-        if (navBadge) navBadge.textContent = POST_13F_SIGNALS.length;
-        const updEl = document.getElementById('signals-feed-updated');
-        if (updEl && data.updatedAt) {
-          const dt = new Date(data.updatedAt);
-          const label = Number.isNaN(dt.getTime())
-            ? String(data.updatedAt).slice(0, 10)
-            : dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-          updEl.textContent = `Feed updated: ${label}`;
-          updEl.classList.remove('hidden');
+        if (valid.length > 0) {
+          POST_13F_SIGNALS = sortSignalsNewestFirst(valid);
+          const navBadge = document.getElementById('nav-signals-count');
+          if (navBadge) navBadge.textContent = POST_13F_SIGNALS.length;
+          const updEl = document.getElementById('signals-feed-updated');
+          if (updEl && data.updatedAt) {
+            const dt = new Date(data.updatedAt);
+            const label = Number.isNaN(dt.getTime())
+              ? String(data.updatedAt).slice(0, 10)
+              : dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            updEl.textContent = `Feed updated: ${label}`;
+            updEl.classList.remove('hidden');
+          }
+          changed = true;
         }
-        renderAll();
-      } catch (err) {
-        // Silently keep embedded verified signals if feed is unavailable
       }
+
+      if (holdRes.status === 'fulfilled' && holdRes.value && holdRes.value.investors && typeof holdRes.value.investors === 'object') {
+        const invMap = holdRes.value.investors;
+        let syncedCount = 0;
+        SUPERINVESTORS.forEach(inv => {
+          const remote = invMap[inv.id];
+          if (!remote || !Array.isArray(remote.holdings) || remote.holdings.length === 0) return;
+          inv.holdings = remote.holdings.map(h => ({
+            ticker: String(h.ticker || '').toUpperCase(),
+            company: String(h.company || h.ticker || ''),
+            sector: String(h.sector || 'Other'),
+            weight: Number(h.weight) || 0,
+            change: Number(h.change) || 0,
+            isNew: Boolean(h.isNew)
+          })).filter(h => h.ticker && h.weight > 0);
+          if (remote.aum) inv.aum = String(remote.aum);
+          if (remote.quarter) inv.quarter = String(remote.quarter);
+          if (remote.filedDate) inv.filedDate = String(remote.filedDate);
+          if (remote.totalHoldings) inv.totalHoldings = Number(remote.totalHoldings);
+          syncedCount += 1;
+        });
+        if (syncedCount > 0) changed = true;
+      }
+
+      if (changed) renderAll();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -4628,7 +4656,7 @@
       bindEvents();
       bindWelcomeEvents();
       renderAll();
-      loadLiveSignalsFeed();
+      loadLiveFeeds();
       let hideWelcome = false;
       try {
         hideWelcome = localStorage.getItem(WELCOME_HIDE_KEY) === '1';
