@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T00:00:00Z",
+  "updatedAt": "2026-12-23T14:16:00Z",
   "superinvestors": [
     {
       "id": "berkshire",
@@ -98,6 +98,14 @@
       "cik": "0001040273",
       "status": "active",
       "note": ""
+    },
+    {
+      "id": "thiel",
+      "name": "Peter Thiel",
+      "firm": "Thiel Macro LLC",
+      "cik": "0001562087",
+      "status": "active",
+      "note": "Concentrated macro & tech portfolio (Q3 2026 13F-HR filed Nov 16, 2026)"
     }
   ]
 }
