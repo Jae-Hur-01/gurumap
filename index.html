@@ -435,7 +435,7 @@
         <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-base font-bold text-slate-900 dark:text-white">My Positions</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Add, edit, delete positions or paste CSV rows. Similarity updates live across all 45 managers.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Add, edit, delete positions or paste CSV rows. Similarity updates live across all 27 entities.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-open-csv" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
@@ -1279,7 +1279,7 @@
       'STZ': ['Constellation Brands', 'Consumer Staples'],
       'GLD': ['SPDR Gold Shares', 'Materials'],
       'TLT': ['iShares 20+ Yr Treasury', 'Financials'],
-      'SPY': ['SPDR S&P 500 ETF', 'Financials'],
+      'SPY': ['SPDR S&P 500 ETF', 'Index ETF'],
       'QQQ': ['Invesco QQQ Trust', 'Technology'],
       'IWM': ['iShares Russell 2000', 'Financials'],
       'IEP': ['Icahn Enterprises', 'Industrials'],
@@ -2709,6 +2709,8 @@
         document.getElementById('kpi-top-match-score').textContent = '0% match';
       }
 
+      // ETF look-through effective exposure (computed before table so rows can show Unwrapped badges)
+      const eff = getEffectivePortfolioExposure(myStats);
       const tbody = document.getElementById('portfolio-tbody');
       const emptyState = document.getElementById('portfolio-empty-state');
 
@@ -2721,13 +2723,22 @@
         tbody.innerHTML = sortedItems.map(item => {
           const gPos = item.gainDollar >= 0;
           const guruCount = countGurusHolding(item.ticker);
+          const etfSpec = ETF_LOOKTHROUGH[item.ticker];
+          const etfBadge = etfSpec
+            ? (state.unwrapETFs
+                ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">Unwrapped → ${etfSpec.holdings.length}</span>`
+                : `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">ETF</span>`)
+            : '';
           return `
             <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
               <td class="px-5 py-3">
                 <div class="flex items-center gap-2.5">
                   <span class="w-2 h-7 rounded-full shrink-0" style="background:${getSectorColor(item.sector)}"></span>
                   <div>
-                    <div class="font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(item.ticker)}</div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(item.ticker)}</span>
+                      ${etfBadge}
+                    </div>
                     <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.company || item.ticker)} · ${escapeHtml(item.sector)}</div>
                   </div>
                 </div>
@@ -2783,7 +2794,6 @@
       }
 
       // ETF look-through UI sync
-      const eff = getEffectivePortfolioExposure(myStats);
       const heldEtfTickers = myStats.items.filter(i => ETF_LOOKTHROUGH[i.ticker]).map(i => i.ticker);
       document.getElementById('toggle-unwrap-etfs').checked = state.unwrapETFs;
       document.getElementById('etf-active-badge').classList.toggle('hidden', !state.unwrapETFs);
@@ -2792,7 +2802,7 @@
       document.getElementById('etf-preview-toggle-label').textContent = state.showEtfPreview ? 'Hide Effective Exposure' : 'Show Effective Exposure';
       document.getElementById('etf-helper-text').textContent = state.unwrapETFs
         ? (eff.unwrappedEtfs.length > 0
-            ? `Unwrapped ${eff.unwrappedEtfs.map(e => e.ticker).join(', ')} into underlying stocks (using illustrative ETF top-holding weights).`
+            ? `Unwrapped ${eff.unwrappedEtfs.map(e => `${e.ticker} (${e.weight.toFixed(1)}% → ${e.count} stocks)`).join(', ')} into underlying stocks (illustrative top-holding weights).`
             : 'No supported ETFs in your portfolio yet — try "+ Add VOO" or "+ Add QQQ".')
         : 'Expand VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX & ARKK into underlying stocks for true sector & similarity math.';
 
@@ -2832,10 +2842,27 @@
 
       let labels = [], data = [], colors = [];
       if (state.myChartMode === 'ticker') {
-        const sorted = [...myStats.items].sort((a, b) => b.weight - a.weight);
-        labels = sorted.map(i => i.ticker);
-        data = sorted.map(i => Number(i.weight.toFixed(2)));
-        colors = sorted.map(i => getSectorColor(i.sector));
+        if (state.unwrapETFs && effData.unwrappedEtfs.length > 0) {
+          const sortedEff = Object.entries(effData.tickerWeights).sort((a, b) => b[1] - a[1]);
+          const topEff = sortedEff.slice(0, 10);
+          const restSum = sortedEff.slice(10).reduce((acc, e) => acc + e[1], 0);
+          labels = topEff.map(([t]) => t);
+          data = topEff.map(([, w]) => Number(w.toFixed(2)));
+          colors = topEff.map(([t]) => {
+            const meta = TICKER_META[t];
+            return getSectorColor(meta ? meta[1] : 'Other');
+          });
+          if (restSum > 0.05) {
+            labels.push('Other');
+            data.push(Number(restSum.toFixed(2)));
+            colors.push('#94a3b8');
+          }
+        } else {
+          const sorted = [...myStats.items].sort((a, b) => b.weight - a.weight);
+          labels = sorted.map(i => i.ticker);
+          data = sorted.map(i => Number(i.weight.toFixed(2)));
+          colors = sorted.map(i => getSectorColor(i.sector));
+        }
       } else {
         const entries = Object.entries(effData.sectorWeights).sort((a, b) => b[1] - a[1]);
         labels = entries.map(e => e[0]);
