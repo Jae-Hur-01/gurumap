@@ -19,6 +19,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SIGNALS_PATH = ROOT / "data" / "signals.json"
+ENTITIES_CONFIG_PATH = ROOT / "config" / "entities.json"
 
 MAX_SIGNALS = 40
 REQUEST_DELAY_SEC = 0.2
@@ -27,14 +28,14 @@ LOOKBACK_DAYS = 180
 # Verified SEC EDGAR CIKs for GuruMap's 12 Superinvestors
 SUPERINVESTOR_CIKS = [
     ("berkshire", "Warren Buffett", "Berkshire Hathaway", "0001067983"),
-    ("pershing", "Bill Ackman", "Pershing Square", "0001336528"),
+    ("pershing", "Bill Ackman", "Pershing Square", "0002026053"),
     ("scion", "Michael Burry", "Scion Asset Management", "0001649339"),
     ("ark", "Cathie Wood", "ARK Invest", "0001697748"),
     ("duquesne", "Stanley Druckenmiller", "Duquesne Family Office", "0001536411"),
     ("appaloosa", "David Tepper", "Appaloosa LP", "0001656456"),
     ("himalaya", "Li Lu", "Himalaya Capital", "0001709323"),
     ("icahn", "Carl Icahn", "Icahn Enterprises", "0000921669"),
-    ("oaktree", "Howard Marks", "Oaktree Capital", "0000949509"),
+    ("oaktree", "Howard Marks", "Oaktree Capital", "0001001085"),
     ("baupost", "Seth Klarman", "Baupost Group", "0001061768"),
     ("tigerglobal", "Chase Coleman", "Tiger Global", "0001167483"),
     ("thirdpoint", "Dan Loeb", "Third Point", "0001040273"),
@@ -49,6 +50,32 @@ TARGET_FORMS = {
     "SC 13G/A": ("13D/13G", "Added", "Amended 13G/A"),
     "4": ("Form 4", "Added", "Insider Form 4"),
 }
+
+
+
+def load_superinvestors(config_path: pathlib.Path = ENTITIES_CONFIG_PATH) -> list[dict]:
+    """Load Superinvestor registry from config/entities.json with safe fallback."""
+    if config_path.exists():
+        try:
+            raw = json.loads(config_path.read_text(encoding="utf-8"))
+            items = raw.get("superinvestors") if isinstance(raw, dict) else None
+            if isinstance(items, list) and items:
+                return [
+                    {
+                        "id": str(e["id"]).strip(),
+                        "name": str(e.get("name", e["id"])).strip(),
+                        "firm": str(e.get("firm", "")).strip(),
+                        "cik": str(e.get("cik", "")).strip().zfill(10),
+                        "status": str(e.get("status", "active")).strip().lower(),
+                    }
+                    for e in items if e.get("id") and e.get("cik")
+                ]
+        except Exception as exc:
+            print(f"[warn] Failed to parse {config_path}: {exc}; using built-in fallback", file=sys.stderr)
+    return [
+        {"id": eid, "name": name, "firm": firm, "cik": cik, "status": "archived" if eid == "scion" else "active"}
+        for eid, name, firm, cik in SUPERINVESTOR_CIKS
+    ]
 
 
 def get_user_agent() -> str:
@@ -209,7 +236,11 @@ def main() -> int:
     fetched: list[dict] = []
     successes = 0
 
-    for investor_id, name, firm, cik10 in SUPERINVESTOR_CIKS:
+    for ent in load_superinvestors():
+        investor_id, name, firm, cik10 = ent["id"], ent["name"], ent["firm"], ent["cik"]
+        if ent.get("status") == "archived":
+            print(f"[skip] {name} ({cik10}): archived entity")
+            continue
         try:
             payload = fetch_edgar_submissions(cik10, user_agent)
             items = extract_recent_signals(investor_id, name, firm, cik10, payload, cutoff)
