@@ -138,7 +138,7 @@
           </button>
           <button data-tab="signals" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
             <i data-lucide="radio" class="w-4 h-4 shrink-0 text-rose-500"></i>
-            <span data-i18n="nav.signals">Live Signals</span>
+            <span data-i18n="nav.signals">News &amp; Activity</span>
             <span id="nav-signals-count" class="inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-rose-50 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 tabular-nums">15</span>
           </button>
           <button data-tab="matcher" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
@@ -360,11 +360,44 @@
 
     <!-- ==================== TAB: MY PORTFOLIO & GAIN/LOSS TRACKER ==================== -->
     <section id="tab-portfolio" class="tab-panel hidden space-y-5">
-      <!-- KPI Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Compact Mobile Summary Card (< 768px) -->
+      <div class="md:hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 space-y-3">
+        <div>
+          <div class="flex items-center justify-between">
+            <span data-i18n="kpi.totalValue" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Total Value</span>
+            <span class="p-1 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+              <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mt-1">
+            <span id="mob-kpi-total-value" class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">$0.00</span>
+            <span id="mob-kpi-gain-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 tabular-nums">+$0.00 (+0.00%)</span>
+          </div>
+        </div>
+        <div class="border-t border-slate-100 dark:border-slate-800 pt-3 grid grid-cols-2 gap-3 items-start">
+          <div class="min-w-0">
+            <div data-i18n="kpi.mobInvested" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Invested</div>
+            <div class="mt-0.5 flex flex-wrap items-baseline gap-1">
+              <span id="mob-kpi-total-cost" class="text-sm font-bold text-slate-900 dark:text-white tabular-nums">$0.00</span>
+              <span id="mob-kpi-positions-label" class="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">(0 active)</span>
+            </div>
+          </div>
+          <div class="min-w-0 text-right border-l border-slate-100 dark:border-slate-800 pl-3">
+            <div data-i18n="kpi.mobTopMatch" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Top Match</div>
+            <button id="mob-kpi-top-match-btn" type="button" class="mt-0.5 inline-flex items-center justify-end gap-0.5 max-w-full text-right hover:underline">
+              <span id="mob-kpi-top-match-name" class="text-xs font-bold text-slate-900 dark:text-white truncate">—</span>
+              <span id="mob-kpi-top-match-score" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 tabular-nums shrink-0">—%</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards (Desktop md+) -->
+      <div class="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Value</span>
+            <span data-i18n="kpi.totalValue" class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Value</span>
             <span class="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
               <i data-lucide="wallet" class="w-4 h-4"></i>
             </span>
@@ -375,18 +408,18 @@
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Cost Basis</span>
+            <span data-i18n="kpi.costBasis" class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Cost Basis</span>
             <span class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               <i data-lucide="receipt" class="w-4 h-4"></i>
             </span>
           </div>
           <div id="kpi-total-cost" class="text-2xl font-bold text-slate-900 dark:text-white mt-2 tabular-nums">$0.00</div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Invested capital</p>
+          <p data-i18n="kpi.investedCapital" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Invested capital</p>
         </div>
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Gain / Loss</span>
+            <span data-i18n="kpi.totalGainLoss" class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Gain / Loss</span>
             <span id="kpi-gain-icon-wrap" class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
               <i data-lucide="trending-up" class="w-4 h-4"></i>
             </span>
@@ -397,7 +430,7 @@
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Top Superinvestor</span>
+            <span data-i18n="kpi.topSuper" class="text-xs font-medium text-slate-500 dark:text-slate-400">Top Superinvestor</span>
             <span class="p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400">
               <i data-lucide="sparkles" class="w-4 h-4"></i>
             </span>
@@ -462,6 +495,10 @@
               <i data-lucide="upload" class="w-3.5 h-3.5"></i>
               <span data-i18n="port.importCsv">Import CSV</span>
             </button>
+            <button id="btn-clear-portfolio" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-rose-200/80 dark:border-rose-900/60 bg-white dark:bg-slate-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span data-i18n="port.clearAll">Clear all</span>
+            </button>
             <button id="btn-reset-portfolio" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
               <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
               <span data-i18n="port.resetSample">Reset Sample</span>
@@ -494,9 +531,12 @@
           <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
             <i data-lucide="inbox" class="w-6 h-6"></i>
           </div>
-          <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">Your portfolio is empty</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Add a position, paste CSV rows, or reload the starter sample.</p>
-          <button id="empty-add-btn" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700">Add First Position</button>
+          <p data-i18n="port.emptyTitle" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Your portfolio is empty</p>
+          <p data-i18n="port.emptyDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Add a position, paste CSV rows, or reload the starter sample.</p>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button id="empty-add-btn" data-i18n="port.emptyAdd" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors">Add First Position</button>
+            <button id="empty-restore-btn" type="button" data-i18n="port.restoreDemo" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">Restore demo</button>
+          </div>
         </div>
       </div>
 
@@ -538,12 +578,12 @@
             </div>
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <h2 data-i18n="sig.title" class="text-base font-bold text-slate-900 dark:text-white">Live Signals &amp; Post-13F News</h2>
+                <h2 data-i18n="sig.title" class="text-base font-bold text-slate-900 dark:text-white">News &amp; Activity</h2>
                 <span data-i18n="sig.verified" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">VERIFIED LINKS</span>
                 <span id="signals-feed-updated" class="hidden text-[10px] text-slate-400 dark:text-slate-500 whitespace-nowrap"></span>
               </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 max-w-2xl">
-                Bridges the 45-day SEC Form 13F lag with tiered post-quarter updates. Official 13D/13G and Form 4 filings are high-confidence; media/interview signals are unconfirmed and never overwrite baseline 13F data.
+              <p data-i18n="sig.subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 max-w-2xl">
+                Tracks verified post-13F news, official 13D/13G &amp; Form 4 filings, and Congress disclosures between quarterly reports. Media items are unconfirmed and never overwrite baseline 13F data.
               </p>
             </div>
           </div>
@@ -934,7 +974,7 @@
           <i data-lucide="radio" class="w-5 h-5"></i>
           <span id="mob-nav-signals-count" class="absolute -top-1.5 -right-3.5 px-1 min-w-[16px] h-3.5 rounded-full text-[9px] font-bold leading-none flex items-center justify-center bg-rose-500 text-white tabular-nums">15</span>
         </span>
-        <span data-i18n="nav.signalsShort" class="truncate max-w-full px-0.5">Signals</span>
+        <span data-i18n="nav.signalsShort" class="truncate max-w-full px-0.5">News</span>
       </button>
       <button type="button" data-tab="matcher" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-slate-500 dark:text-slate-400" role="tab" aria-selected="false">
         <span class="relative inline-flex items-center justify-center">
@@ -1761,8 +1801,8 @@
         'nav.explore': 'Explore',
         'nav.portfolio': 'My Portfolio',
         'nav.portfolioShort': 'Mine',
-        'nav.signals': 'Live Signals',
-        'nav.signalsShort': 'Signals',
+        'nav.signals': 'News & Activity',
+        'nav.signalsShort': 'News',
         'nav.returns': 'Returns',
         'nav.match': 'Similarity Match',
         'nav.matchShort': 'Match',
@@ -1817,7 +1857,25 @@
         'port.effExpTitle': 'Effective Underlying Exposure (Top 12)',
         'port.myPositions': 'My Positions',
         'port.importCsv': 'Import CSV',
+        'kpi.totalValue': 'Total Value',
+        'kpi.costBasis': 'Total Cost Basis',
+        'kpi.investedCapital': 'Invested capital',
+        'kpi.totalGainLoss': 'Total Gain / Loss',
+        'kpi.topSuper': 'Top Superinvestor',
+        'kpi.mobInvested': 'Invested',
+        'kpi.mobTopMatch': 'Top Match',
+        'kpi.activePositions': '{n} active position{s}',
+        'kpi.mobActive': '({n} active)',
+        'kpi.matchSuffix': '{pct}% match',
+        'kpi.addStocks': 'Add stocks',
+        'port.clearAll': 'Clear all',
+        'port.clearConfirm': 'Clear all holdings from your portfolio? You can restore the default sample anytime.',
+        'port.clearedToast': 'All holdings cleared',
         'port.resetSample': 'Reset Sample',
+        'port.emptyTitle': 'Your portfolio is empty',
+        'port.emptyDesc': 'Add a position, paste CSV rows, or reload the starter sample.',
+        'port.emptyAdd': 'Add First Position',
+        'port.restoreDemo': 'Restore demo',
         'port.addPosition': 'Add Position',
         'port.allocTitle': 'Allocation Breakdown',
         'port.byTicker': 'By Ticker',
@@ -1839,7 +1897,8 @@
         'th.return': 'Gain / Loss',
         'th.guruOverlap': 'Guru Overlap',
         'th.actions': 'Actions',
-        'sig.title': 'Live Signals & Post-13F News',
+        'sig.title': 'News & Activity',
+        'sig.subtitle': 'Tracks verified post-13F news, official 13D/13G & Form 4 filings, and Congress disclosures between quarterly reports. Media items are unconfirmed and never overwrite baseline 13F data.',
         'sig.verified': 'VERIFIED LINKS',
         'sig.allTiers': 'All Tiers',
         'sig.official': 'Official Filings',
@@ -1875,8 +1934,8 @@
         'nav.portfolio': '내 포트폴리오',
         'nav.portfolioShort': '내 포폴',
         'nav.returns': '수익률',
-        'nav.signals': '실시간 시그널',
-        'nav.signalsShort': '시그널',
+        'nav.signals': '뉴스 · 동향',
+        'nav.signalsShort': '뉴스',
         'nav.match': '유사도 매칭',
         'nav.matchShort': '매칭',
         'nav.intro': '소개',
@@ -1930,7 +1989,25 @@
         'port.effExpTitle': '실제 기초자산 노출 (상위 12)',
         'port.myPositions': '내 보유 종목',
         'port.importCsv': 'CSV 가져오기',
+        'kpi.totalValue': '총 평가액',
+        'kpi.costBasis': '투자 원금',
+        'kpi.investedCapital': '투자 원금 기준',
+        'kpi.totalGainLoss': '평가 손익',
+        'kpi.topSuper': '최고 일치 거장',
+        'kpi.mobInvested': '투자 원금',
+        'kpi.mobTopMatch': '최고 일치',
+        'kpi.activePositions': '{n}개 보유 종목',
+        'kpi.mobActive': '({n}종목)',
+        'kpi.matchSuffix': '{pct}% 일치',
+        'kpi.addStocks': '종목을 추가하세요',
+        'port.clearAll': '전체 삭제',
+        'port.clearConfirm': '보유 종목을 모두 삭제할까? 기본 샘플로 다시 복원할 수도 있어.',
+        'port.clearedToast': '보유 종목을 모두 삭제했어',
         'port.resetSample': '샘플 초기화',
+        'port.emptyTitle': '보유 종목이 비어 있어요',
+        'port.emptyDesc': '종목을 추가하거나 CSV를 붙여넣거나 기본 샘플을 복원해 보세요.',
+        'port.emptyAdd': '첫 종목 추가',
+        'port.restoreDemo': '기본값 복원',
         'port.addPosition': '종목 추가',
         'port.allocTitle': '자산 비중 분포',
         'port.byTicker': '종목별',
@@ -1952,7 +2029,8 @@
         'th.return': '수익률',
         'th.guruOverlap': '거장 중복',
         'th.actions': '관리',
-        'sig.title': '실시간 시그널 & 13F 이후 뉴스',
+        'sig.title': '뉴스 · 동향',
+        'sig.subtitle': '분기 13F 공시 사이의 검증된 뉴스, 공식 13D/13G·Form 4 공시, 미 의회 거래 동향을 추적합니다. 미디어 보도는 미확인 참고용이며 기본 13F 데이터를 덮어쓰지 않습니다.',
         'sig.verified': '공식 출처 링크',
         'sig.allTiers': '전체 등급',
         'sig.official': '공식 공시',
@@ -3270,8 +3348,12 @@
       document.getElementById('nav-portfolio-count').textContent = myStats.items.length;
       const mobPortBadge = document.getElementById('mob-nav-portfolio-count');
       if (mobPortBadge) mobPortBadge.textContent = myStats.items.length;
+      const activeCount = myStats.items.length;
+      const clearBtn = document.getElementById('btn-clear-portfolio');
+      if (clearBtn) clearBtn.disabled = activeCount === 0;
+
       document.getElementById('kpi-total-value').textContent = fmtCurrency(myStats.totalValue);
-      document.getElementById('kpi-positions-label').textContent = `${myStats.items.length} active position${myStats.items.length === 1 ? '' : 's'}`;
+      document.getElementById('kpi-positions-label').textContent = t('kpi.activePositions', { n: activeCount, s: activeCount === 1 ? '' : 's' });
       document.getElementById('kpi-total-cost').textContent = fmtCurrency(myStats.totalCost);
 
       const isPos = myStats.totalGainDollar >= 0;
@@ -3290,12 +3372,33 @@
       }`;
       gainIconWrap.innerHTML = `<i data-lucide="${isPos ? 'trending-up' : 'trending-down'}" class="w-4 h-4"></i>`;
 
-      if (topSuper && myStats.items.length > 0) {
+      // Sync Mobile Compact Summary Card
+      const mobVal = document.getElementById('mob-kpi-total-value');
+      const mobCost = document.getElementById('mob-kpi-total-cost');
+      const mobPosLbl = document.getElementById('mob-kpi-positions-label');
+      const mobGainPill = document.getElementById('mob-kpi-gain-pill');
+      if (mobVal) mobVal.textContent = fmtCurrency(myStats.totalValue);
+      if (mobCost) mobCost.textContent = fmtCurrency(myStats.totalCost);
+      if (mobPosLbl) mobPosLbl.textContent = t('kpi.mobActive', { n: activeCount });
+      if (mobGainPill) {
+        mobGainPill.textContent = `${fmtCurrency(myStats.totalGainDollar, true)} (${fmtPct(myStats.totalGainPct, 2, true)})`;
+        mobGainPill.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
+          isPos ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'
+        }`;
+      }
+
+      const mobMatchName = document.getElementById('mob-kpi-top-match-name');
+      const mobMatchScore = document.getElementById('mob-kpi-top-match-score');
+      if (topSuper && activeCount > 0) {
         document.getElementById('kpi-top-match-name').textContent = topSuper.investor.name;
-        document.getElementById('kpi-top-match-score').textContent = `${topSuper.overall.toFixed(1)}% match`;
+        document.getElementById('kpi-top-match-score').textContent = t('kpi.matchSuffix', { pct: topSuper.overall.toFixed(1) });
+        if (mobMatchName) mobMatchName.textContent = topSuper.investor.name;
+        if (mobMatchScore) mobMatchScore.textContent = `${topSuper.overall.toFixed(1)}%`;
       } else {
-        document.getElementById('kpi-top-match-name').textContent = 'Add stocks';
-        document.getElementById('kpi-top-match-score').textContent = '0% match';
+        document.getElementById('kpi-top-match-name').textContent = t('kpi.addStocks');
+        document.getElementById('kpi-top-match-score').textContent = t('kpi.matchSuffix', { pct: '0' });
+        if (mobMatchName) mobMatchName.textContent = t('kpi.addStocks');
+        if (mobMatchScore) mobMatchScore.textContent = '0%';
       }
 
       // ETF look-through effective exposure (computed before table so rows can show Unwrapped badges)
@@ -5096,10 +5199,15 @@
         state.matchScope = state.explorerCategory;
         switchTab('matcher');
       });
-      document.getElementById('kpi-top-match-btn').addEventListener('click', () => {
+      const jumpToTopMatch = () => {
+        const { superResults } = computeSimilarityScores();
         state.matchScope = 'superinvestor';
+        if (superResults[0]) state.comparedInvestorId = superResults[0].investor.id;
         switchTab('matcher');
-      });
+      };
+      document.getElementById('kpi-top-match-btn').addEventListener('click', jumpToTopMatch);
+      const mobTopMatchBtn = document.getElementById('mob-kpi-top-match-btn');
+      if (mobTopMatchBtn) mobTopMatchBtn.addEventListener('click', jumpToTopMatch);
       document.getElementById('hero-card-super').addEventListener('click', () => {
         const { superResults } = computeSimilarityScores();
         if (superResults[0]) {
@@ -5216,6 +5324,25 @@
         closePositionModal();
         renderAll();
       });
+
+      document.getElementById('btn-clear-portfolio').addEventListener('click', () => {
+        if (state.portfolio.length === 0) return;
+        if (!window.confirm(t('port.clearConfirm'))) return;
+        state.portfolio = [];
+        savePortfolio();
+        renderAll();
+        showToast(t('port.clearedToast'), 'info');
+      });
+
+      const emptyRestoreBtn = document.getElementById('empty-restore-btn');
+      if (emptyRestoreBtn) {
+        emptyRestoreBtn.addEventListener('click', () => {
+          state.portfolio = DEFAULT_PORTFOLIO.map(p => ({ ...p }));
+          savePortfolio();
+          renderAll();
+          showToast(state.lang === 'ko' ? '기본 샘플 포트폴리오를 복원했어' : 'Starter portfolio restored', 'info');
+        });
+      }
 
       document.getElementById('btn-reset-portfolio').addEventListener('click', () => {
         openConfirmModal('Reset to Starter Portfolio?', 'Replace your holdings with the default 8 starter US stocks?', () => {
