@@ -520,6 +520,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-base font-bold text-slate-900 dark:text-white">Live Signals &amp; Post-13F News</h2>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">VERIFIED LINKS</span>
+                <span id="signals-feed-updated" class="hidden text-[10px] text-slate-400 dark:text-slate-500 whitespace-nowrap"></span>
               </div>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 max-w-2xl">
                 Bridges the 45-day SEC Form 13F lag with tiered post-quarter updates. Official 13D/13G and Form 4 filings are high-confidence; media/interview signals are unconfirmed and never overwrite baseline 13F data.
@@ -1553,7 +1554,7 @@
     const WELCOME_HIDE_KEY = 'gurumap_hide_welcome_v1';
 
     // ==================== VERIFIED RECENT 13F / PTR / NEWS SIGNALS ====================
-    const POST_13F_SIGNALS = [
+    let POST_13F_SIGNALS = [
       { id: 's1', investorId: 'berkshire', ticker: 'AAPL', action: 'Added', tier: '13D/13G', deltaWeight: 0,
         headline: 'Berkshire Q3 2026 13F ($304.2B, 30 stocks): AAPL 25.0%, AXP 15.2%, GOOGL/GOOG 12.0%, KO 11.3%, BAC 8.2% (-5.7%).',
         source: 'Gotrade · Q3 2026 13F', relativeDate: 'Nov 18, 2026', impactNote: 'Top 5 = ~72%',
@@ -4594,11 +4595,40 @@
       });
     }
 
+    async function loadLiveSignalsFeed() {
+      // Skip fetch when opened directly from disk (file://) to avoid browser console noise
+      if (window.location && window.location.protocol === 'file:') return;
+      try {
+        const res = await fetch('./data/signals.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !Array.isArray(data.signals) || data.signals.length === 0) return;
+        const valid = data.signals.filter(sig => sig && sig.investorId && getEntityById(sig.investorId));
+        if (valid.length === 0) return;
+        POST_13F_SIGNALS = sortSignalsNewestFirst(valid);
+        const navBadge = document.getElementById('nav-signals-count');
+        if (navBadge) navBadge.textContent = POST_13F_SIGNALS.length;
+        const updEl = document.getElementById('signals-feed-updated');
+        if (updEl && data.updatedAt) {
+          const dt = new Date(data.updatedAt);
+          const label = Number.isNaN(dt.getTime())
+            ? String(data.updatedAt).slice(0, 10)
+            : dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          updEl.textContent = `Feed updated: ${label}`;
+          updEl.classList.remove('hidden');
+        }
+        renderAll();
+      } catch (err) {
+        // Silently keep embedded verified signals if feed is unavailable
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedState();
       bindEvents();
       bindWelcomeEvents();
       renderAll();
+      loadLiveSignalsFeed();
       let hideWelcome = false;
       try {
         hideWelcome = localStorage.getItem(WELCOME_HIDE_KEY) === '1';
