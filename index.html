@@ -237,9 +237,9 @@
           <div id="explorer-style-pills" class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-0.5"></div>
         </div>
 
-        <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 px-0.5">
-          <span id="explorer-filter-count">Showing 35 of 35</span>
-          <span class="hidden sm:inline">Badge shows live similarity % vs. My Portfolio</span>
+        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400 px-0.5">
+          <span id="explorer-filter-count">Showing 12 of 12</span>
+          <span class="text-[10px] sm:text-[11px]">Badge shows live similarity % vs. My Portfolio</span>
         </div>
 
         <!-- Scrollable Compact Selector Grid -->
@@ -2206,11 +2206,11 @@
                     <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(inv.firm)}</div>
                   </div>
                 </div>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums shrink-0 ${
+                <span class="px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] font-bold tabular-nums whitespace-nowrap shrink-0 ${
                   sim.overall >= 50
                     ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
                     : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
-                }">${sim.overall.toFixed(0)}%</span>
+                }">${sim.overall.toFixed(0)}% match</span>
               </div>
               <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
                 <span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300">${escapeHtml(inv.style)}</span>
