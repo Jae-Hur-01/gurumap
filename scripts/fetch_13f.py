@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Fetch and parse official SEC EDGAR Form 13F-HR Information Table XML files
-for GuruMap's 12 Superinvestors and update data/holdings.json safely.
+for GuruMap's 13 Superinvestors and update data/holdings.json safely.
 
 Zero external dependencies (Python 3.12+ stdlib only).
 """
@@ -30,7 +30,7 @@ STALE_DAYS_THRESHOLD = 110
 # SEC began requiring exact-dollar values (instead of thousands) on Jan 3, 2023.
 EXACT_DOLLAR_CUTOFF = dt.date(2023, 1, 3)
 
-# Verified SEC EDGAR CIKs for GuruMap's 12 Superinvestors
+# Verified SEC EDGAR CIKs for GuruMap's 13 Superinvestors
 SUPERINVESTOR_CIKS = [
     ("berkshire", "Warren Buffett", "Berkshire Hathaway", "0001067983"),
     ("pershing", "Bill Ackman", "Pershing Square", "0002026053"),
@@ -44,6 +44,7 @@ SUPERINVESTOR_CIKS = [
     ("baupost", "Seth Klarman", "Baupost Group", "0001061768"),
     ("tigerglobal", "Chase Coleman", "Tiger Global", "0001167483"),
     ("thirdpoint", "Dan Loeb", "Third Point", "0001040273"),
+    ("thiel", "Peter Thiel", "Thiel Macro LLC", "0001562087"),
 ]
 
 # Core CUSIP -> (ticker, company, sector) lookup for common 13F issuers
