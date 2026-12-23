@@ -114,7 +114,7 @@
           <div class="leading-tight">
             <div class="flex items-center gap-1.5 sm:gap-2">
               <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">GuruMap</span>
-              <span id="header-quarter-badge" class="inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/60">Q3 2026</span>
+              <span id="header-quarter-badge" class="inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/60">Q3 2026 · Live</span>
             </div>
             <p data-i18n="header.subtitle" class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">13 Superinvestors · 10 Mega · 5 Congress</p>
           </div>
@@ -449,7 +449,7 @@
           <div class="flex items-start sm:items-center gap-3">
             <label class="relative inline-flex items-center cursor-pointer shrink-0">
               <input id="toggle-unwrap-etfs" type="checkbox" class="sr-only peer" />
-              <div class="w-10 h-5 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500/30 rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+              <div id="unwrap-etfs-track" class="relative w-10 h-5 rounded-full bg-slate-300 dark:bg-slate-600 border border-slate-300/80 dark:border-slate-500/60 transition-colors peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-indigo-500/35 after:content-[''] after:absolute after:top-[1px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:shadow-sm after:transition-transform peer-checked:bg-indigo-600 peer-checked:border-indigo-600 peer-checked:after:translate-x-5"></div>
             </label>
             <div>
               <div class="flex flex-wrap items-center gap-2">
@@ -974,7 +974,7 @@
           <i data-lucide="radio" class="w-5 h-5"></i>
           <span id="mob-nav-signals-count" class="absolute -top-1.5 -right-3.5 px-1 min-w-[16px] h-3.5 rounded-full text-[9px] font-bold leading-none flex items-center justify-center bg-rose-500 text-white tabular-nums">15</span>
         </span>
-        <span data-i18n="nav.signalsShort" class="truncate max-w-full px-0.5">News</span>
+        <span data-i18n="nav.signalsShort" class="truncate whitespace-nowrap max-w-full px-0.5">News</span>
       </button>
       <button type="button" data-tab="matcher" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-slate-500 dark:text-slate-400" role="tab" aria-selected="false">
         <span class="relative inline-flex items-center justify-center">
@@ -1935,7 +1935,7 @@
         'nav.portfolioShort': '내 포폴',
         'nav.returns': '수익률',
         'nav.signals': '뉴스 · 동향',
-        'nav.signalsShort': '뉴스',
+        'nav.signalsShort': '뉴스·동향',
         'nav.match': '유사도 매칭',
         'nav.matchShort': '매칭',
         'nav.intro': '소개',
@@ -2111,7 +2111,7 @@
         }
       }
       const disc = document.getElementById('banner-disclaimer-text');
-      const curQ = (document.getElementById('header-quarter-badge')?.textContent || 'Q3 2026').trim();
+      const curQ = (document.getElementById('header-quarter-badge')?.textContent || 'Q3 2026').replace(/\s*·\s*Live$/i, '').trim();
       if (disc) {
         disc.innerHTML = t('banner.disclaimer', { q: `<span id="banner-quarter-text">${escapeHtml(curQ)}</span>` });
       }
@@ -3139,6 +3139,7 @@
           plugins: {
             legend: {
               position: 'right',
+              onClick: () => {},
               labels: {
                 boxWidth: 10, boxHeight: 10, font: { size: 10, family: 'Inter' },
                 color: isDarkMode() ? '#cbd5e1' : '#334155',
@@ -3487,7 +3488,17 @@
 
       // ETF look-through UI sync
       const heldEtfTickers = myStats.items.filter(i => ETF_LOOKTHROUGH[i.ticker]).map(i => i.ticker);
-      document.getElementById('toggle-unwrap-etfs').checked = state.unwrapETFs;
+      const unwrapInput = document.getElementById('toggle-unwrap-etfs');
+      if (unwrapInput) unwrapInput.checked = state.unwrapETFs;
+      const unwrapTrack = document.getElementById('unwrap-etfs-track');
+      if (unwrapTrack) {
+        unwrapTrack.classList.toggle('bg-indigo-600', state.unwrapETFs);
+        unwrapTrack.classList.toggle('border-indigo-600', state.unwrapETFs);
+        unwrapTrack.classList.toggle('bg-slate-300', !state.unwrapETFs);
+        unwrapTrack.classList.toggle('dark:bg-slate-600', !state.unwrapETFs);
+        unwrapTrack.classList.toggle('border-slate-300/80', !state.unwrapETFs);
+        unwrapTrack.classList.toggle('dark:border-slate-500/60', !state.unwrapETFs);
+      }
       document.getElementById('etf-active-badge').classList.toggle('hidden', !state.unwrapETFs);
       const previewBtn = document.getElementById('btn-toggle-etf-preview');
       previewBtn.classList.toggle('hidden', !state.unwrapETFs || eff.unwrappedEtfs.length === 0);
@@ -3567,7 +3578,7 @@
           options: {
             responsive: true, maintainAspectRatio: false, cutout: '60%',
             plugins: {
-              legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11, family: 'Inter' }, color: isDarkMode() ? '#cbd5e1' : '#334155' } },
+              legend: { position: 'right', onClick: () => {}, labels: { boxWidth: 10, font: { size: 11, family: 'Inter' }, color: isDarkMode() ? '#cbd5e1' : '#334155' } },
               tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw.toFixed(1)}%` } }
             }
           }
@@ -5683,7 +5694,7 @@
       if (!resolved) return;
       const badgeEl = document.getElementById('header-quarter-badge');
       const bannerEl = document.getElementById('banner-quarter-text');
-      if (badgeEl) badgeEl.textContent = resolved;
+      if (badgeEl) badgeEl.textContent = `${resolved} · Live`;
       if (bannerEl) bannerEl.textContent = resolved;
     }
 
