@@ -497,8 +497,8 @@
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Return by Position (%)</h3>
-            <span class="text-[11px] text-slate-400">Unrealized %</span>
+            <h3 id="my-bar-chart-title" class="text-sm font-bold text-slate-900 dark:text-white">Return by Position (%)</h3>
+            <span id="my-bar-chart-subtitle" class="text-[11px] text-slate-400">Unrealized %</span>
           </div>
           <div class="relative h-64">
             <canvas id="my-portfolio-gains-bar"></canvas>
@@ -2883,24 +2883,63 @@
       }
 
       const ctxBar = document.getElementById('my-portfolio-gains-bar').getContext('2d');
+      const barTitleEl = document.getElementById('my-bar-chart-title');
+      const barSubEl = document.getElementById('my-bar-chart-subtitle');
       if (myPortfolioGainsChart) { myPortfolioGainsChart.destroy(); myPortfolioGainsChart = null; }
-      const byGain = [...myStats.items].sort((a, b) => b.gainPct - a.gainPct);
-      if (byGain.length > 0) {
-        myPortfolioGainsChart = new Chart(ctxBar, {
-          type: 'bar',
-          data: {
-            labels: byGain.map(i => i.ticker),
-            datasets: [{ label: 'Gain/Loss %', data: byGain.map(i => Number(i.gainPct.toFixed(2))), backgroundColor: byGain.map(i => i.gainPct >= 0 ? '#10b981' : '#f43f5e'), borderRadius: 6 }]
-          },
-          options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw >= 0 ? '+' : ''}${c.raw.toFixed(2)}%` } } },
-            scales: {
-              x: { grid: { display: false }, ticks: { color: isDarkMode() ? '#94a3b8' : '#475569', font: { size: 11, weight: '600' } } },
-              y: { grid: { color: isDarkMode() ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.2)' }, ticks: { color: isDarkMode() ? '#94a3b8' : '#64748b', callback: v => `${v}%` } }
+
+      if (state.unwrapETFs && effData.unwrappedEtfs.length > 0) {
+        if (barTitleEl) barTitleEl.textContent = state.myChartMode === 'sector' ? 'Effective Sector Exposure (%)' : 'Effective Exposure (%)';
+        if (barSubEl) barSubEl.textContent = state.myChartMode === 'sector' ? 'Look-through sectors' : 'Look-through top 12';
+        const barEntries = state.myChartMode === 'sector'
+          ? Object.entries(effData.sectorWeights).sort((a, b) => b[1] - a[1])
+          : Object.entries(effData.tickerWeights).sort((a, b) => b[1] - a[1]).slice(0, 12);
+        if (barEntries.length > 0) {
+          myPortfolioGainsChart = new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+              labels: barEntries.map(([k]) => state.myChartMode === 'sector' ? shortSector(k) : k),
+              datasets: [{
+                label: 'Effective Weight %',
+                data: barEntries.map(([, w]) => Number(w.toFixed(2))),
+                backgroundColor: barEntries.map(([k]) => {
+                  if (state.myChartMode === 'sector') return getSectorColor(k);
+                  const meta = TICKER_META[k];
+                  return getSectorColor(meta ? meta[1] : 'Other');
+                }),
+                borderRadius: 6
+              }]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw.toFixed(1)}% (Look-through)` } } },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: isDarkMode() ? '#94a3b8' : '#475569', font: { size: 11, weight: '600' } } },
+                y: { beginAtZero: true, grid: { color: isDarkMode() ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.2)' }, ticks: { color: isDarkMode() ? '#94a3b8' : '#64748b', callback: v => `${v}%` } }
+              }
             }
-          }
-        });
+          });
+        }
+      } else {
+        if (barTitleEl) barTitleEl.textContent = 'Return by Position (%)';
+        if (barSubEl) barSubEl.textContent = 'Unrealized %';
+        const byGain = [...myStats.items].sort((a, b) => b.gainPct - a.gainPct);
+        if (byGain.length > 0) {
+          myPortfolioGainsChart = new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+              labels: byGain.map(i => i.ticker),
+              datasets: [{ label: 'Gain/Loss %', data: byGain.map(i => Number(i.gainPct.toFixed(2))), backgroundColor: byGain.map(i => i.gainPct >= 0 ? '#10b981' : '#f43f5e'), borderRadius: 6 }]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw >= 0 ? '+' : ''}${c.raw.toFixed(2)}%` } } },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: isDarkMode() ? '#94a3b8' : '#475569', font: { size: 11, weight: '600' } } },
+                y: { grid: { color: isDarkMode() ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.2)' }, ticks: { color: isDarkMode() ? '#94a3b8' : '#64748b', callback: v => `${v}%` } }
+              }
+            }
+          });
+        }
       }
     }
 
