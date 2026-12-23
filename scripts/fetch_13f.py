@@ -1,0 +1,455 @@
+#!/usr/bin/env python3
+"""
+Fetch and parse official SEC EDGAR Form 13F-HR Information Table XML files
+for GuruMap's 12 Superinvestors and update data/holdings.json safely.
+
+Zero external dependencies (Python 3.12+ stdlib only).
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import pathlib
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from collections import defaultdict
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+HOLDINGS_PATH = ROOT / "data" / "holdings.json"
+
+REQUEST_DELAY_SEC = 0.2
+TOP_HOLDINGS_LIMIT = 15
+# SEC began requiring exact-dollar values (instead of thousands) on Jan 3, 2023.
+EXACT_DOLLAR_CUTOFF = dt.date(2023, 1, 3)
+
+# Verified SEC EDGAR CIKs for GuruMap's 12 Superinvestors
+SUPERINVESTOR_CIKS = [
+    ("berkshire", "Warren Buffett", "Berkshire Hathaway", "0001067983"),
+    ("pershing", "Bill Ackman", "Pershing Square", "0001336528"),
+    ("scion", "Michael Burry", "Scion Asset Management", "0001649339"),
+    ("ark", "Cathie Wood", "ARK Invest", "0001697748"),
+    ("duquesne", "Stanley Druckenmiller", "Duquesne Family Office", "0001536411"),
+    ("appaloosa", "David Tepper", "Appaloosa LP", "0001656456"),
+    ("himalaya", "Li Lu", "Himalaya Capital", "0001709323"),
+    ("icahn", "Carl Icahn", "Icahn Enterprises", "0000921669"),
+    ("oaktree", "Howard Marks", "Oaktree Capital", "0000949509"),
+    ("baupost", "Seth Klarman", "Baupost Group", "0001061768"),
+    ("tigerglobal", "Chase Coleman", "Tiger Global", "0001167483"),
+    ("thirdpoint", "Dan Loeb", "Third Point", "0001040273"),
+]
+
+# Core CUSIP -> (ticker, company, sector) lookup for common 13F issuers
+CUSIP_MAP: dict[str, tuple[str, str, str]] = {
+    "037833100": ("AAPL", "Apple Inc.", "Technology"),
+    "025816109": ("AXP", "American Express Co.", "Financials"),
+    "02079K305": ("GOOGL", "Alphabet Inc.", "Communication Services"),
+    "02079K107": ("GOOG", "Alphabet Inc. Class C", "Communication Services"),
+    "191216100": ("KO", "The Coca-Cola Co.", "Consumer Staples"),
+    "060505104": ("BAC", "Bank of America Corp.", "Financials"),
+    "166764100": ("CVX", "Chevron Corp.", "Energy"),
+    "674599105": ("OXY", "Occidental Petroleum", "Energy"),
+    "615369105": ("MCO", "Moody's Corp.", "Financials"),
+    "H1467J104": ("CB", "Chubb Limited", "Financials"),
+    "500754106": ("KHC", "Kraft Heinz Co.", "Consumer Staples"),
+    "247361702": ("DAL", "Delta Air Lines", "Industrials"),
+    "23918K108": ("DVA", "DaVita Inc.", "Healthcare"),
+    "526057104": ("LEN", "Lennar Corp.", "Consumer Discretionary"),
+    "023135106": ("AMZN", "Amazon.com Inc.", "Consumer Discretionary"),
+    "594918104": ("MSFT", "Microsoft Corp.", "Technology"),
+    "67066G104": ("NVDA", "NVIDIA Corp.", "Technology"),
+    "30303M102": ("META", "Meta Platforms Inc.", "Communication Services"),
+    "88160R101": ("TSLA", "Tesla Inc.", "Consumer Discretionary"),
+    "90353T100": ("UBER", "Uber Technologies", "Industrials"),
+    "92826C839": ("V", "Visa Inc.", "Financials"),
+    "78409V104": ("SPGI", "S&P Global Inc.", "Financials"),
+    "45866F104": ("ICE", "Intercontinental Exchange", "Financials"),
+    "H01301128": ("ALC", "Alcon AG", "Healthcare"),
+    "64110L106": ("NFLX", "Netflix Inc.", "Communication Services"),
+    "084670702": ("BRK.B", "Berkshire Hathaway", "Financials"),
+    "722304102": ("PDD", "PDD Holdings Inc.", "Consumer Discretionary"),
+    "874039100": ("TSM", "Taiwan Semiconductor", "Technology"),
+    "595112103": ("MU", "Micron Technology", "Technology"),
+    "632307104": ("NTRA", "Natera Inc.", "Healthcare"),
+    "91332U101": ("U", "Unity Software Inc.", "Technology"),
+    "G7997R103": ("STX", "Seagate Technology", "Technology"),
+    "457669307": ("INSM", "Insmed Inc.", "Healthcare"),
+    "451100101": ("IEP", "Icahn Enterprises", "Financials"),
+    "12662P108": ("CVI", "CVR Energy Inc.", "Energy"),
+    "126633205": ("UAN", "CVR Partners LP", "Energy"),
+    "036752103": ("ELV", "Elevance Health", "Healthcare"),
+    "76131D103": ("QSR", "Restaurant Brands Intl.", "Consumer Discretionary"),
+    "372460105": ("GPC", "Genuine Parts Co.", "Consumer Discretionary"),
+    "31488V107": ("FERG", "Ferguson Enterprises", "Industrials"),
+    "95082P105": ("WCC", "WESCO International", "Industrials"),
+    "907818108": ("UNP", "Union Pacific Corp.", "Industrials"),
+    "G0403H108": ("AON", "Aon plc", "Financials"),
+    "12572Q105": ("CME", "CME Group Inc.", "Financials"),
+    "82509L107": ("SHOP", "Shopify Inc.", "Technology"),
+    "69608A108": ("PLTR", "Palantir Technologies", "Technology"),
+    "91324P102": ("UNH", "UnitedHealth Group", "Healthcare"),
+    "75886F107": ("REGN", "Regeneron Pharma", "Healthcare"),
+    "550021109": ("LULU", "Lululemon Athletica", "Consumer Discretionary"),
+    "47215P106": ("JD", "JD.com Inc.", "Consumer Discretionary"),
+    "91529Y106": ("UNM", "Unum Group", "Financials"),
+    "512807306": ("LRCX", "Lam Research Corp.", "Technology"),
+    "81141R100": ("SE", "Sea Ltd.", "Communication Services"),
+    "27579R104": ("EWBC", "East West Bancorp", "Financials"),
+    "88034P109": ("TME", "Tencent Music Ent.", "Communication Services"),
+    "227046109": ("CROX", "Crocs Inc.", "Consumer Discretionary"),
+    "35671D857": ("FCX", "Freeport-McMoRan", "Materials"),
+}
+
+# Fallback normalized issuer name -> (ticker, sector)
+ISSUER_NAME_MAP: list[tuple[str, str, str]] = [
+    ("APPLE INC", "AAPL", "Technology"),
+    ("MICROSOFT", "MSFT", "Technology"),
+    ("NVIDIA", "NVDA", "Technology"),
+    ("AMAZON", "AMZN", "Consumer Discretionary"),
+    ("ALPHABET", "GOOGL", "Communication Services"),
+    ("META PLATFORMS", "META", "Communication Services"),
+    ("TESLA", "TSLA", "Consumer Discretionary"),
+    ("AMERICAN EXPRESS", "AXP", "Financials"),
+    ("BANK OF AMERICA", "BAC", "Financials"),
+    ("COCA COLA", "KO", "Consumer Staples"),
+    ("COCA-COLA", "KO", "Consumer Staples"),
+    ("CHEVRON", "CVX", "Energy"),
+    ("OCCIDENTAL PETROLEUM", "OXY", "Energy"),
+    ("MOODY", "MCO", "Financials"),
+    ("CHUBB", "CB", "Financials"),
+    ("KRAFT HEINZ", "KHC", "Consumer Staples"),
+    ("BERKSHIRE HATHAWAY", "BRK.B", "Financials"),
+    ("UBER TECHNOLOGIES", "UBER", "Industrials"),
+    ("TAIWAN SEMICONDUCTOR", "TSM", "Technology"),
+    ("MICRON TECHNOLOGY", "MU", "Technology"),
+    ("NATERA", "NTRA", "Healthcare"),
+    ("UNITY SOFTWARE", "U", "Technology"),
+    ("SEAGATE", "STX", "Technology"),
+    ("ICAHN ENTERPRISES", "IEP", "Financials"),
+    ("CVR ENERGY", "CVI", "Energy"),
+    ("ELEVANCE HEALTH", "ELV", "Healthcare"),
+    ("RESTAURANT BRANDS", "QSR", "Consumer Discretionary"),
+    ("SHOPIFY", "SHOP", "Technology"),
+    ("PALANTIR", "PLTR", "Technology"),
+    ("PDD HOLDINGS", "PDD", "Consumer Discretionary"),
+    ("VISA INC", "V", "Financials"),
+    ("NETFLIX", "NFLX", "Communication Services"),
+    ("PERSHING SQUARE", "PS", "Financials"),
+]
+
+
+def get_user_agent() -> str:
+    return os.environ.get(
+        "SEC_USER_AGENT",
+        "GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)",
+    ).strip()
+
+
+def http_get_bytes(url: str, user_agent: str, accept: str = "*/*") -> bytes:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": user_agent,
+            "Accept": accept,
+        },
+    )
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        return resp.read()
+
+
+def http_get_json(url: str, user_agent: str) -> dict:
+    return json.loads(http_get_bytes(url, user_agent, "application/json").decode("utf-8"))
+
+
+def quarter_label_from_date(iso_date: str) -> str:
+    try:
+        d = dt.date.fromisoformat(iso_date)
+        q = (d.month - 1) // 3 + 1
+        return f"Q{q} {d.year}"
+    except ValueError:
+        return "Latest 13F"
+
+
+def format_aum(aum_usd: float) -> tuple[str, float]:
+    billions = aum_usd / 1_000_000_000.0
+    if billions >= 1.0:
+        return (f"${billions:.2f}B" if billions < 10 else f"${billions:.1f}B", round(billions, 2))
+    millions = aum_usd / 1_000_000.0
+    return (f"${millions:.1f}M", round(billions, 3))
+
+
+def strip_ns(tag: str) -> str:
+    return tag.split("}", 1)[-1] if "}" in tag else tag
+
+
+def resolve_ticker(cusip: str, issuer_name: str, existing_by_name: dict[str, tuple[str, str]]) -> tuple[str, str, str]:
+    c_up = cusip.strip().upper()
+    if c_up in CUSIP_MAP:
+        return CUSIP_MAP[c_up]
+
+    norm = re.sub(r"\s+", " ", issuer_name.strip().upper())
+    for key, (tk, sec) in existing_by_name.items():
+        if key and (key in norm or norm in key):
+            return (tk, issuer_name.strip().title(), sec)
+
+    for needle, tk, sec in ISSUER_NAME_MAP:
+        if needle in norm:
+            return (tk, issuer_name.strip().title(), sec)
+
+    # Compact fallback symbol from issuer name
+    words = [w for w in re.sub(r"[^A-Z0-9 ]", "", norm).split() if w not in {"INC", "CORP", "CO", "LLC", "LP", "LTD", "PLC", "HOLDINGS", "GROUP", "NEW", "THE"}]
+    fallback_ticker = (words[0][:5] if words else c_up[:5]) or "EQTY"
+    return (fallback_ticker, issuer_name.strip().title(), "Other")
+
+
+def pick_infotable_xml(index_json: dict) -> str | None:
+    items = index_json.get("directory", {}).get("item", [])
+    xml_files = [
+        str(it.get("name", ""))
+        for it in items
+        if str(it.get("name", "")).lower().endswith(".xml")
+        and str(it.get("name", "")).lower() != "primary_doc.xml"
+    ]
+    if not xml_files:
+        return None
+    for name in xml_files:
+        low = name.lower()
+        if "infotable" in low or "info_table" in low or "table" in low:
+            return name
+    return xml_files[0]
+
+
+def parse_infotable_xml(
+    xml_bytes: bytes,
+    filed_date: str,
+    existing_holdings: list[dict] | None = None,
+    top_n: int = TOP_HOLDINGS_LIMIT,
+) -> dict | None:
+    """
+    Parse SEC 13F Information Table XML bytes.
+    Returns aggregated equity-long summary dict or None if no valid holdings.
+    """
+    try:
+        root = ET.fromstring(xml_bytes)
+    except ET.ParseError:
+        return None
+
+    # Determine whether values are reported in exact dollars (2023+) or thousands (pre-2023)
+    try:
+        fdate = dt.date.fromisoformat(filed_date)
+        multiplier = 1.0 if fdate >= EXACT_DOLLAR_CUTOFF else 1000.0
+    except ValueError:
+        multiplier = 1.0
+
+    existing_by_name: dict[str, tuple[str, str]] = {}
+    existing_weight_by_ticker: dict[str, float] = {}
+    for h in existing_holdings or []:
+        tk = str(h.get("ticker", "")).strip()
+        co = str(h.get("company", "")).strip().upper()
+        sec = str(h.get("sector", "Other")).strip()
+        if tk:
+            existing_weight_by_ticker[tk] = float(h.get("weight", 0) or 0)
+        if co:
+            clean_co = re.sub(r"\b(INC|CORP|CO|LTD|PLC|CLASS [ABC])\b\.?", "", co).strip()
+            if len(clean_co) >= 4:
+                existing_by_name[clean_co] = (tk, sec)
+
+    aggregated: dict[str, dict] = defaultdict(lambda: {"name": "", "value": 0.0, "shares": 0.0})
+    options_count = 0
+
+    for elem in root.iter():
+        if strip_ns(elem.tag) != "infoTable":
+            continue
+
+        fields: dict[str, str] = {}
+        shares_val = 0.0
+        for child in elem:
+            ctag = strip_ns(child.tag)
+            if ctag == "shrsOrPrnAmt":
+                for sub in child:
+                    if strip_ns(sub.tag) == "sshPrnamt" and sub.text:
+                        try:
+                            shares_val = float(sub.text.replace(",", "").strip())
+                        except ValueError:
+                            shares_val = 0.0
+            else:
+                fields[ctag] = (child.text or "").strip()
+
+        put_call = fields.get("putCall", "").upper()
+        if put_call in {"PUT", "CALL"}:
+            options_count += 1
+            continue
+
+        cusip = fields.get("cusip", "").upper()
+        name = fields.get("nameOfIssuer", "")
+        raw_val = fields.get("value", "0").replace(",", "").strip()
+        try:
+            value_usd = float(raw_val) * multiplier
+        except ValueError:
+            continue
+        if value_usd <= 0 or not (cusip or name):
+            continue
+
+        key = cusip or name.upper()
+        aggregated[key]["name"] = aggregated[key]["name"] or name
+        aggregated[key]["value"] += value_usd
+        aggregated[key]["shares"] += shares_val
+
+    if not aggregated:
+        return None
+
+    total_usd = sum(v["value"] for v in aggregated.values())
+    if total_usd <= 0:
+        return None
+
+    rows = sorted(aggregated.items(), key=lambda kv: kv[1]["value"], reverse=True)
+    holdings_out: list[dict] = []
+    used_weight = 0.0
+
+    for cusip_key, info in rows[:top_n]:
+        weight = round((info["value"] / total_usd) * 100.0, 2)
+        if weight <= 0:
+            continue
+        tk, company, sector = resolve_ticker(cusip_key, info["name"], existing_by_name)
+        prev_w = existing_weight_by_ticker.get(tk)
+        is_new = prev_w is None and bool(existing_weight_by_ticker)
+        holdings_out.append(
+            {
+                "ticker": tk,
+                "company": company,
+                "sector": sector,
+                "weight": weight,
+                "change": 0 if prev_w is None else round(weight - prev_w, 1),
+                "isNew": is_new,
+                "cusip": cusip_key if len(cusip_key) == 9 else "",
+            }
+        )
+        used_weight += weight
+
+    remainder = round(100.0 - used_weight, 2)
+    if remainder > 0.05 and len(rows) > top_n:
+        holdings_out.append(
+            {
+                "ticker": "OTHER",
+                "company": f"Other ({len(rows) - top_n} positions)",
+                "sector": "Other",
+                "weight": remainder,
+                "change": 0,
+                "isNew": False,
+            }
+        )
+
+    aum_str, aum_billions = format_aum(total_usd)
+    return {
+        "aum": aum_str,
+        "aumBillions": aum_billions,
+        "totalHoldings": len(rows),
+        "optionsExcluded": options_count,
+        "holdings": holdings_out,
+    }
+
+
+def load_existing() -> dict:
+    if HOLDINGS_PATH.exists():
+        try:
+            data = json.loads(HOLDINGS_PATH.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and isinstance(data.get("investors"), dict):
+                return data
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"[warn] Failed to parse existing {HOLDINGS_PATH}: {exc}", file=sys.stderr)
+    return {
+        "updatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": "verified-seed + sec-edgar-13f-xml",
+        "investors": {},
+    }
+
+
+def find_latest_13f(submissions: dict) -> tuple[str, str, str] | None:
+    recent = submissions.get("filings", {}).get("recent", {})
+    forms = recent.get("form", [])
+    filing_dates = recent.get("filingDate", [])
+    report_dates = recent.get("reportDate", [])
+    accessions = recent.get("accessionNumber", [])
+
+    for idx, form in enumerate(forms):
+        if form == "13F-HR":
+            acc = accessions[idx] if idx < len(accessions) else ""
+            fdate = filing_dates[idx] if idx < len(filing_dates) else ""
+            rdate = report_dates[idx] if idx < len(report_dates) else fdate
+            if acc and fdate:
+                return (acc, fdate, rdate)
+    return None
+
+
+def main() -> int:
+    doc = load_existing()
+    investors_map: dict = doc.setdefault("investors", {})
+    user_agent = get_user_agent()
+    updated_count = 0
+
+    for investor_id, name, firm, cik10 in SUPERINVESTOR_CIKS:
+        try:
+            sub = http_get_json(f"https://data.sec.gov/submissions/CIK{cik10}.json", user_agent)
+            time.sleep(REQUEST_DELAY_SEC)
+            latest = find_latest_13f(sub)
+            if not latest:
+                print(f"[skip] {name}: no 13F-HR found in recent filings")
+                continue
+
+            acc, filed_date, report_date = latest
+            existing_entry = investors_map.get(investor_id, {})
+            cik_int = str(int(cik10))
+            acc_nodashes = acc.replace("-", "")
+
+            idx_url = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodashes}/index.json"
+            index_json = http_get_json(idx_url, user_agent)
+            time.sleep(REQUEST_DELAY_SEC)
+
+            xml_name = pick_infotable_xml(index_json)
+            if not xml_name:
+                print(f"[skip] {name}: no information table XML in {acc}")
+                continue
+
+            xml_url = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodashes}/{xml_name}"
+            xml_bytes = http_get_bytes(xml_url, user_agent, "application/xml,text/xml")
+            time.sleep(REQUEST_DELAY_SEC)
+
+            parsed = parse_infotable_xml(xml_bytes, filed_date, existing_entry.get("holdings"))
+            if not parsed or not parsed.get("holdings"):
+                print(f"[warn] {name}: XML parsed empty; preserving existing entry")
+                continue
+
+            investors_map[investor_id] = {
+                "name": name,
+                "firm": firm,
+                "quarter": quarter_label_from_date(report_date),
+                "filedDate": filed_date,
+                "reportDate": report_date,
+                "accessionNumber": acc,
+                "sourceUrl": f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodashes}/{acc}-index.htm",
+                **parsed,
+            }
+            updated_count += 1
+            print(f"[ok] {name}: {parsed['totalHoldings']} equity longs, {parsed['aum']} ({quarter_label_from_date(report_date)})")
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+            print(f"[warn] Skipped {name} ({cik10}): {exc}", file=sys.stderr)
+            time.sleep(REQUEST_DELAY_SEC)
+
+    if updated_count > 0:
+        doc["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        HOLDINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        HOLDINGS_PATH.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"[updated] Synced {updated_count} investor(s) into {HOLDINGS_PATH}")
+    else:
+        print("[info] No investors updated; preserving existing data/holdings.json unchanged.")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
