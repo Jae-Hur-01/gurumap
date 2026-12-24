@@ -1,86 +1,73 @@
 {
-  "updatedAt": "2026-12-24T03:06:57Z",
-  "asOfDate": "2026-12-24",
-  "isStarter": false,
+  "updatedAt": "2026-12-23T00:00:00Z",
+  "asOfDate": "2026-12-23",
+  "isStarter": true,
   "note": "Illustrative equal-weight public media mention baskets — NOT SEC 13F filings or verified personal holdings.",
   "entities": {
     "jim_cramer": {
       "source": "Public news RSS mentions (not 13F)",
-      "articleCount": 100,
-      "mentionCount": 28,
+      "articleCount": 0,
+      "mentionCount": 0,
       "preservedPrevious": false,
       "holdings": [
         {
-          "ticker": "MU",
+          "ticker": "NVDA",
           "weight": 10.0,
-          "mentions": 9
+          "mentions": 0
         },
         {
           "ticker": "AMD",
           "weight": 10.0,
-          "mentions": 3
-        },
-        {
-          "ticker": "NVDA",
-          "weight": 10.0,
-          "mentions": 3
+          "mentions": 0
         },
         {
           "ticker": "AMZN",
           "weight": 10.0,
-          "mentions": 3
+          "mentions": 0
         },
         {
-          "ticker": "IBM",
+          "ticker": "GOOGL",
           "weight": 10.0,
-          "mentions": 2
+          "mentions": 0
         },
         {
-          "ticker": "ANET",
+          "ticker": "META",
           "weight": 10.0,
-          "mentions": 2
+          "mentions": 0
+        },
+        {
+          "ticker": "MSFT",
+          "weight": 10.0,
+          "mentions": 0
+        },
+        {
+          "ticker": "AAPL",
+          "weight": 10.0,
+          "mentions": 0
+        },
+        {
+          "ticker": "AVGO",
+          "weight": 10.0,
+          "mentions": 0
         },
         {
           "ticker": "CRWD",
           "weight": 10.0,
-          "mentions": 2
+          "mentions": 0
         },
         {
-          "ticker": "PANW",
+          "ticker": "LLY",
           "weight": 10.0,
-          "mentions": 2
-        },
-        {
-          "ticker": "MRK",
-          "weight": 10.0,
-          "mentions": 1
-        },
-        {
-          "ticker": "HOOD",
-          "weight": 10.0,
-          "mentions": 1
+          "mentions": 0
         }
       ],
-      "sampleHeadlines": [
-        {
-          "title": "Cramer's lightning round: 'I want to own the stock of Merck' - CNBC",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNX1huQUVoVjNRQXdQRVJQU3VpRHQzWkU1UGw2WnIyR28wbGJiTlgtZjBwQ1h2Rm9Ed0M4TzM5cUxMTGVWOUVxNmdqaUpyU3BOdUIxaEZPZWFMVHkyY2FLY1ZBc0dpQ2h4ODlxVEhJSHoxbS1BZDdxbm1lN2tPVlQ2ZUlKbGIyWG02aXR1NXo0YjltcXp3MU5LeNIBngFBVV95cUxPQWVtRGl0Ry1kbFJ1YnpiR3diRXBqUURSalh1bDVlSGVNS2xEVXFJY1RQTlJ6bVBabHQ1M3BTT0otVmFTZUh3bjFvb3lUVzh0djJPTVU3VFJ1TXhrT2thSjJVc1I2MlFMcW1sbXNydk9ncjNNOHVRMURUckdTZVE3RGNHem1ZZzcwVjZoRmVnd0Q5dk0wU1IyUGZoeTZDZw?oc=5"
-        },
-        {
-          "title": "Cramer's lightning round: Buy IBM - CNBC",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8xSl9NblgxSWQxYXN1bXh5bVEzWlpKMDA5UklMVlBqY25sRm1Bc1E4aVlTMUxYYk1XYkhiVXptd1RMTUtzU0tqUS03MUk2MGVXdGJROTBQLXJmZWRiV1ZQbVh3MHQyTUN0MWMwdVRnVGFJYTI1Vzln0gF8QVVfeXFMTlJtYTBINzB2QUxrNFV4WmpmUXJWMlRzMkdTZllGc1ByTkNadDBXNjJOR0RqZ2I0WW1ja243OEF5dXpJWHRSMUVVcldrRTVjc0FPdHdKWjctZU0zOFlqblJ6Qk1Rb05RRkZ2YzBBZkozeFFldnFxeDRBUzZRMA?oc=5"
-        },
-        {
-          "title": "Jim Cramer on what investors should make of the gains in Cisco and Arista Networks - CNBC",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPcnBibE1nQzNoYTZtemZ1SWp4OHZLLXNuTmNDRDgzNE5mbkhOMXlyeE9PTE1IYUlZY2hBN0V3ZEVJZ1hXcnA4cXdJU2l6WkcwTnlHMkljM2V1UDl1NjlOdXRGREdEUWFicWVJX3hjNHR4cGVwbDVKTW9yUnJXYzM0SEhEWmptVmVrUmsxbzUyc0VWdXdyRFd1N3BXWlVrTmM1MHU5RndPc0dmbHNLMGZKdGJOMUxTelp1RnJHeFl2TVprRlE?oc=5"
-        }
-      ]
+      "sampleHeadlines": []
     },
     "jeon_ingu": {
       "source": "Public media mention themes (not personal holdings)",
-      "articleCount": 61,
+      "articleCount": 0,
       "mentionCount": 0,
-      "preservedPrevious": true,
+      "preservedPrevious": false,
       "holdings": [
         {
           "ticker": "NVDA",
@@ -110,6 +97,65 @@
         {
           "ticker": "TSLA",
           "weight": 16.6,
+          "mentions": 0
+        }
+      ],
+      "sampleHeadlines": []
+    },
+    "trump": {
+      "source": "Public media reporting summary (not raw OGE filing)",
+      "articleCount": 0,
+      "mentionCount": 0,
+      "preservedPrevious": false,
+      "holdings": [
+        {
+          "ticker": "DJT",
+          "weight": 10.0,
+          "mentions": 0
+        },
+        {
+          "ticker": "NVDA",
+          "weight": 10.0,
+          "mentions": 0
+        },
+        {
+          "ticker": "AAPL",
+          "weight": 10.0,
+          "mentions": 0
+        },
+        {
+          "ticker": "MSFT",
+          "weight": 10.0,
+          "mentions": 0
+        },
+        {
+          "ticker": "GOOGL",
+          "weight": 10.0,
+          "mentions": 0
+        },
+        {
+          "ticker": "AMZN",
+          "weight": 10.0,
+          "mentions": 0
+        },
+        {
+          "ticker": "INTC",
+          "weight": 10.0,
+          "mentions": 0
+        },
+        {
+          "ticker": "TSLA",
+          "weight": 10.0,
+          "mentions": 0
+        },
+        {
+          "ticker": "VOO",
+          "weight": 10.0,
+          "mentions": 0
+        },
+        {
+          "ticker": "VIG",
+          "weight": 10.0,
           "mentions": 0
         }
       ],
