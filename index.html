@@ -1155,11 +1155,11 @@
 
         <div class="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-300">
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="radio" name="csv-mode" value="append" checked class="accent-blue-600" />
+            <input type="radio" name="csv-mode" value="append" class="accent-blue-600" />
             <span data-i18n="csv.modeAppend">Append / Merge</span>
           </label>
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="radio" name="csv-mode" value="replace" class="accent-blue-600" />
+            <input type="radio" name="csv-mode" value="replace" checked class="accent-blue-600" />
             <span data-i18n="csv.modeReplace">Replace Portfolio</span>
           </label>
         </div>
@@ -3995,7 +3995,7 @@
               </td>
               <td class="px-4 py-3 text-right tabular-nums text-slate-700 dark:text-slate-200 font-medium">${item.shares.toLocaleString('en-US', { maximumFractionDigits: 4 })}</td>
               <td class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${fmtCurrency(item.avgCost)}</td>
-              <td class="px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}</td>
+              <td class="px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}${item.priceSource === "csv_snapshot" ? `<div class="text-[10px] font-normal text-slate-500">${state.lang === "ko" ? "CSV 가격" : "CSV price"}${item.importedAt ? " · " + escapeHtml(String(item.importedAt).slice(0,10)) : ""}</div>` : ""}</td>
               <td class="px-4 py-3 text-right tabular-nums font-bold text-slate-900 dark:text-white">${fmtCurrency(item.value)}</td>
               <td class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${item.weight.toFixed(1)}%</td>
               <td class="px-4 py-3 text-right">
@@ -6221,6 +6221,908 @@
         return -1;
       }
 
+      function findExactPriceHeader(headers, aliases) {
+        return headers.findIndex(h => aliases.includes(h) || aliases.some(a => h === a + ' usd' || h === a + ' 
+        try {
+          if (typeof state !== 'undefined' && state && state.returnsData && state.returnsData.isEstimate === false && state.returnsData.tickers && state.returnsData.tickers[ticker]) {
+            const entry = state.returnsData.tickers[ticker];
+            const lp = Number(entry.price || entry.lastPrice);
+            if (Number.isFinite(lp) && lp > 0) return lp;
+          }
+        } catch (err) {}
+        return 0;
+      }
+
+      function getFallbackPrice(ticker) {
+        const lp = getLivePrice(ticker);
+        return lp > 0 ? lp : 0;
+      }
+
+      function parseSmartPortfolioCSV(raw) {
+        const cleanRaw = String(raw || '').replace(/^\uFEFF/, '').trim();
+        if (!cleanRaw) return { mode: 'empty', rows: [], meta: null };
+        const delim = detectDelimiter(cleanRaw);
+        const table = parseDelimitedTable(cleanRaw, delim);
+        if (table.length === 0) return { mode: 'empty', rows: [], meta: null };
+
+        // 1. Check first 10 rows for Robinhood Activity or Brokerage Positions header
+        const scanLimit = Math.min(10, table.length);
+        for (let r = 0; r < scanLimit; r++) {
+          const nh = table[r].map(normalizeHeader);
+          if (nh.length < 3) continue;
+
+          // 1A. Robinhood Activity / History CSV: trans code + instrument + quantity
+          const idxTrans = findHeaderIndex(nh, ['trans code', 'transaction code']);
+          const idxInst = findHeaderIndex(nh, ['instrument', 'symbol', 'ticker']);
+          const idxQty = findHeaderIndex(nh, ['quantity', 'qty', 'shares']);
+          if (idxTrans >= 0 && idxInst >= 0 && idxQty >= 0) {
+            const idxPrice = findHeaderIndex(nh, ['price', 'avg price', 'last price']);
+            const idxAmt = findHeaderIndex(nh, ['amount', 'total amount', 'net amount']);
+            const idxDate = findHeaderIndex(nh, ['activity date', 'process date', 'settle date', 'date']);
+            const idxDesc = findHeaderIndex(nh, ['description', 'desc', 'memo']);
+            const dataRows = table.slice(r + 1).filter(cols => cols.length >= 3);
+
+            // Track trans codes seen across valid activity rows
+            const transCounts = {};
+            for (const cols of dataRows) {
+              const tc = String(cols[idxTrans] || '').trim().toUpperCase();
+              if (tc) transCounts[tc] = (transCounts[tc] || 0) + 1;
+            }
+
+            // Deterministic date parser (explicit MM/DD/YYYY + YYYY-MM-DD, fallback Date.parse)
+            const parseActivityDate = (rawDate) => {
+              const s = String(rawDate || '').replace(/["']/g, '').trim();
+              if (!s) return 0;
+              let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+              if (m) {
+                const yr = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+                return Date.UTC(yr, Number(m[1]) - 1, Number(m[2]));
+              }
+              m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+              if (m) {
+                return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+              }
+              const parsed = Date.parse(s);
+              return Number.isFinite(parsed) ? parsed : 0;
+            };
+
+            const getTransRank = (cols) => {
+              const tc = String(cols[idxTrans] || '').replace(/["']/g, '').trim().toUpperCase();
+              if (tc === 'BUY' || tc === 'BOT') return 0;
+              if (tc === 'SELL' || tc === 'SLD') return 1;
+              return 2;
+            };
+
+            // Sort chronologically ascending; on same date, process BUY/BOT before SELL/SLD
+            if (idxDate >= 0) {
+              dataRows.sort((a, b) => {
+                const ta = parseActivityDate(a[idxDate]);
+                const tb = parseActivityDate(b[idxDate]);
+                if (ta !== tb) return ta - tb;
+                return getTransRank(a) - getTransRank(b);
+              });
+            }
+
+            const agg = {};
+            const cdivSnapshots = {};
+            const DUST_EPS = 0.001;
+
+            for (const cols of dataRows) {
+              const tc = String(cols[idxTrans] || '').replace(/["']/g, '').trim().toUpperCase();
+              const ticker = isValidEquityTicker(cols[idxInst]);
+              if (!ticker) continue;
+
+              // Capture latest CDIV dividend share count snapshot per ticker
+              if (tc === 'CDIV' && idxDesc >= 0) {
+                const desc = String(cols[idxDesc] || '');
+                const m = desc.match(/(\d[\d,]*(?:\.\d+)?)\s+shares\b/i);
+                if (m) {
+                  const sh = sanitizeNumber(m[1]);
+                  if (Number.isFinite(sh) && sh > 0) {
+                    const dt = idxDate >= 0 ? parseActivityDate(cols[idxDate]) : 0;
+                    const prev = cdivSnapshots[ticker];
+                    if (!prev || dt >= prev.dateTs) {
+                      cdivSnapshots[ticker] = { shares: sh, dateTs: dt };
+                    }
+                  }
+                }
+                continue;
+              }
+
+              // Stock trades only (explicitly exclude option codes BTO/STC/STO/BTC)
+              const isBuy = tc === 'BUY' || tc === 'BOT';
+              const isSell = tc === 'SELL' || tc === 'SLD';
+              if (!isBuy && !isSell) continue;
+
+              const qty = Math.abs(sanitizeNumber(cols[idxQty]));
+              if (!Number.isFinite(qty) || qty <= 0) continue;
+
+              let unitPrice = idxPrice >= 0 ? Math.abs(sanitizeNumber(cols[idxPrice])) : NaN;
+              if ((!Number.isFinite(unitPrice) || unitPrice <= 0) && idxAmt >= 0) {
+                const amt = Math.abs(sanitizeNumber(cols[idxAmt]));
+                if (Number.isFinite(amt) && amt > 0) unitPrice = amt / qty;
+              }
+
+              if (!agg[ticker]) agg[ticker] = { shares: 0, costTotal: 0, lastPrice: 0 };
+              const rec = agg[ticker];
+              if (isBuy) {
+                const p = Number.isFinite(unitPrice) && unitPrice > 0 ? unitPrice : rec.lastPrice;
+                rec.shares += qty;
+                if (p > 0) {
+                  rec.costTotal += qty * p;
+                  rec.lastPrice = p;
+                }
+              } else if (isSell) {
+                const avg = rec.shares > 0 ? rec.costTotal / rec.shares : 0;
+                rec.shares -= qty;
+                if (Number.isFinite(unitPrice) && unitPrice > 0) rec.lastPrice = unitPrice;
+                if (rec.shares < DUST_EPS) {
+                  rec.shares = 0;
+                  rec.costTotal = 0;
+                } else {
+                  rec.costTotal = rec.shares * avg;
+                }
+              }
+            }
+
+            const rows = [];
+            Object.entries(agg).forEach(([ticker, rec]) => {
+              if (rec.shares < DUST_EPS) return;
+              const avgCost = rec.costTotal > 0 ? rec.costTotal / rec.shares : rec.lastPrice;
+              const liveP = getLivePrice(ticker);
+              const currentPrice = liveP > 0 ? liveP : (rec.lastPrice > 0 ? rec.lastPrice : avgCost);
+              if (avgCost > 0 && currentPrice > 0) {
+                const meta = TICKER_META[ticker];
+                rows.push({
+                  ticker,
+                  company: meta ? meta[0] : ticker,
+                  sector: meta ? meta[1] : 'Other',
+                  shares: Number(rec.shares.toFixed(4)),
+                  avgCost: Number(avgCost.toFixed(2)),
+                  currentPrice: Number(currentPrice.toFixed(2))
+                });
+              }
+            });
+
+            const meta = {
+              totalRows: dataRows.length,
+              transCodes: Object.keys(transCounts).sort((a, b) => transCounts[b] - transCounts[a]),
+              cdivFallback: false
+            };
+
+            if (rows.length > 0) {
+              return { mode: 'robinhood_activity', rows, meta };
+            }
+
+            // Smart CDIV fallback ONLY when BUY/SELL yielded 0 open positions
+            const cdivEntries = Object.entries(cdivSnapshots);
+            if (cdivEntries.length > 0) {
+              const cdivRows = cdivEntries.filter(([ticker]) => getLivePrice(ticker) > 0).map(([ticker, snap]) => {
+                const metaInfo = TICKER_META[ticker];
+                const fallbackPrice = Number(getFallbackPrice(ticker).toFixed(2));
+                return {
+                  ticker,
+                  company: metaInfo ? metaInfo[0] : ticker,
+                  sector: metaInfo ? metaInfo[1] : 'Other',
+                  shares: Number(snap.shares.toFixed(4)),
+                  avgCost: fallbackPrice,
+                  currentPrice: fallbackPrice
+                };
+              });
+              return {
+                mode: 'robinhood_cdiv',
+                rows: cdivRows,
+                meta: { ...meta, cdivFallback: true }
+              };
+            }
+
+            return { mode: 'robinhood_activity', rows: [], meta };
+          }
+
+          // 1B. Brokerage Positions CSV
+          const idxTicker = findHeaderIndex(nh, ['symbol', 'ticker', 'instrument']);
+          const idxShares = findHeaderIndex(nh, ['quantity', 'qty', 'shares', 'total shares']);
+          if (idxTicker >= 0 && idxShares >= 0) {
+            const idxAvgCost = findHeaderIndex(nh, ['average cost basis', 'cost basis per share', 'average cost', 'avg cost', 'avgcost', 'avg price', 'average price', 'cost/share', 'cost per share']);
+            const idxTotalCost = findHeaderIndex(nh, ['cost basis total', 'total cost', 'cost basis']);
+            const idxCurrPrice = findExactPriceHeader(nh, ['last price', 'current price', 'currentprice', 'mark price', 'price', 'last']);
+            const idxMarketVal = findHeaderIndex(nh, ['current value', 'market value', 'equity', 'total value', 'value']);
+
+            const hasCostOrPrice = idxAvgCost >= 0 || idxTotalCost >= 0 || idxCurrPrice >= 0 || idxMarketVal >= 0;
+            if (hasCostOrPrice) {
+              const rows = [];
+              const incomplete = [];
+              for (let i = r + 1; i < table.length; i++) {
+                const cols = table[i];
+                if (cols.length < 2) continue;
+                const ticker = isValidEquityTicker(cols[idxTicker]);
+                if (!ticker) continue;
+                const shares = sanitizeNumber(cols[idxShares]);
+                if (!Number.isFinite(shares) || shares <= 0) continue;
+
+                let avgCost = idxAvgCost >= 0 ? sanitizeNumber(cols[idxAvgCost]) : NaN;
+                const totalCost = idxTotalCost >= 0 ? sanitizeNumber(cols[idxTotalCost]) : NaN;
+                let currentPrice = idxCurrPrice >= 0 ? sanitizeNumber(cols[idxCurrPrice]) : NaN;
+                const marketVal = idxMarketVal >= 0 ? sanitizeNumber(cols[idxMarketVal]) : NaN;
+
+                if ((!Number.isFinite(currentPrice) || currentPrice <= 0) && Number.isFinite(marketVal) && marketVal > 0) {
+                  currentPrice = marketVal / shares;
+                }
+                if ((!Number.isFinite(avgCost) || avgCost <= 0) && Number.isFinite(totalCost) && totalCost > 0) {
+                  avgCost = totalCost / shares;
+                }
+                if (!(Number.isFinite(currentPrice) && currentPrice > 0 && Number.isFinite(avgCost) && avgCost > 0)) {
+                  incomplete.push(ticker);
+                  continue;
+                }
+
+                if (Number.isFinite(avgCost) && avgCost > 0 && Number.isFinite(currentPrice) && currentPrice > 0) {
+                  const meta = TICKER_META[ticker];
+                  rows.push({
+                    ticker,
+                    company: meta ? meta[0] : ticker,
+                    sector: meta ? meta[1] : 'Other',
+                    shares, avgCost, currentPrice,
+                    priceSource: 'csv_snapshot'
+                  });
+                }
+              }
+              return { mode: 'positions', rows, meta: { incomplete } };
+            }
+          }
+        }
+
+        // 2. Fallback: existing positional 4-column format (with quote/$ /comma sanitization)
+        const rows = [];
+        for (const cols of table) {
+          if (cols.length < 4) continue;
+          const rawT = String(cols[0] || '').replace(/["'*]/g, '').trim().toUpperCase();
+          if (!rawT || rawT === 'TICKER' || rawT === 'SYMBOL' || rawT === 'INSTRUMENT') continue;
+          const ticker = isValidEquityTicker(rawT);
+          if (!ticker) continue;
+          const shares = sanitizeNumber(cols[1]);
+          const avgCost = sanitizeNumber(cols[2]);
+          const currentPrice = sanitizeNumber(cols[3]);
+          if (Number.isFinite(shares) && shares > 0 && Number.isFinite(avgCost) && avgCost > 0 && Number.isFinite(currentPrice) && currentPrice > 0) {
+            const meta = TICKER_META[ticker];
+            rows.push({
+              ticker,
+              company: meta ? meta[0] : ticker,
+              sector: meta ? meta[1] : 'Other',
+              shares: Number(shares.toFixed(4)),
+              avgCost: Number(avgCost.toFixed(2)),
+              currentPrice: Number(currentPrice.toFixed(2))
+            });
+          }
+        }
+        return { mode: 'four_column', rows, meta: null };
+      }
+
+      function previewCsvDetection(raw) {
+        const detEl = document.getElementById('csv-detected-msg');
+        const errEl = document.getElementById('csv-error-msg');
+        if (!detEl) return;
+        if (!raw || !raw.trim()) {
+          detEl.classList.add('hidden');
+          return;
+        }
+        const res = parseSmartPortfolioCSV(raw);
+        if (res.rows.length === 0) {
+          detEl.classList.add('hidden');
+          return;
+        }
+        const key = res.mode === 'robinhood_cdiv'
+          ? 'csv.detRobinhoodCdiv'
+          : res.mode === 'robinhood_activity'
+            ? 'csv.detRobinhood'
+            : res.mode === 'positions'
+              ? 'csv.detPositions'
+              : 'csv.detFourCol';
+        detEl.textContent = t(key, { n: res.rows.length, s: res.rows.length === 1 ? '' : 's' });
+        detEl.classList.remove('hidden');
+        if (errEl) errEl.classList.add('hidden');
+      }
+
+      function handleCsvFileSelected(file) {
+        if (!file) return;
+        const nameEl = document.getElementById('csv-file-name');
+        if (nameEl) nameEl.textContent = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const text = String(reader.result || '');
+          const ta = document.getElementById('csv-textarea');
+          if (ta) ta.value = text;
+          previewCsvDetection(text);
+        };
+        reader.readAsText(file);
+      }
+
+      const csvFileInput = document.getElementById('csv-file-input');
+      if (csvFileInput) {
+        csvFileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleCsvFileSelected(file);
+        });
+      }
+
+      const csvDropzone = document.getElementById('csv-dropzone');
+      if (csvDropzone) {
+        ['dragenter', 'dragover'].forEach(evt => {
+          csvDropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            csvDropzone.classList.add('border-blue-500', 'bg-blue-50/60', 'dark:bg-blue-950/30');
+          });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+          csvDropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            csvDropzone.classList.remove('border-blue-500', 'bg-blue-50/60', 'dark:bg-blue-950/30');
+          });
+        });
+        csvDropzone.addEventListener('drop', (e) => {
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleCsvFileSelected(file);
+        });
+      }
+
+      document.getElementById('csv-textarea').addEventListener('input', (e) => {
+        previewCsvDetection(e.target.value);
+      });
+
+      document.getElementById('btn-submit-csv').addEventListener('click', () => {
+        const raw = document.getElementById('csv-textarea').value.trim();
+        const errEl = document.getElementById('csv-error-msg');
+        if (!raw) {
+          errEl.textContent = t('csv.errEmpty');
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const res = parseSmartPortfolioCSV(raw);
+        if (res.mode === 'positions' && res.meta?.incomplete?.length) {
+          errEl.textContent = (state.lang === 'ko' ? '가격 또는 매입 단가 누락: ' : 'Missing price or cost basis: ') + res.meta.incomplete.join(', ') + (state.lang === 'ko' ? ' · CSV를 수정한 후 다시 가져오세요. 기존 포트폴리오는 유지됩니다.' : ' · Correct the CSV and retry. Existing portfolio is unchanged.');
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (res.rows.length === 0) {
+          if (res.mode === 'robinhood_activity' && res.meta && res.meta.totalRows > 0) {
+            const codes = res.meta.transCodes.length > 0 ? res.meta.transCodes.slice(0, 5).join(', ') : 'none';
+            errEl.textContent = t('csv.errRobinhoodNoOpen', { rows: res.meta.totalRows, codes });
+          } else {
+            errEl.textContent = t('csv.errInvalid');
+          }
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const mode = document.querySelector('input[name="csv-mode"]:checked').value;
+        if (mode === 'append' && res.mode === 'positions' && res.rows.some(row => state.portfolio.some(p => p.ticker === row.ticker))) {
+          if (!window.confirm(state.lang === 'ko' ? '중복 종목의 수량이 합산됩니다. 동일 계좌의 최신 파일이라면 전체 교체를 선택하세요. 계속할까요?' : 'Overlapping positions will be added together. For a new snapshot of the same account, choose Replace instead. Continue?')) return;
+        }
+        if (res.mode === 'positions') {
+          res.rows = res.rows.map(row => ({...row, importedAt: new Date().toISOString()}));
+        }
+        if (mode === 'replace') {
+          state.portfolio = res.rows;
+        } else {
+          res.rows.forEach(row => {
+            const idx = state.portfolio.findIndex(p => p.ticker === row.ticker);
+            if (idx >= 0) {
+              const ex = state.portfolio[idx];
+              const totalShares = ex.shares + row.shares;
+              const newAvg = (ex.shares * ex.avgCost + row.shares * row.avgCost) / totalShares;
+              state.portfolio[idx] = { ...ex, shares: Number(totalShares.toFixed(4)), avgCost: Number(newAvg.toFixed(2)), currentPrice: res.mode === 'positions' ? row.currentPrice : (getLivePrice(row.ticker) || ex.currentPrice || row.currentPrice), priceSource: res.mode === 'positions' ? 'csv_snapshot' : undefined, importedAt: row.importedAt };
+            } else {
+              state.portfolio.push(row);
+            }
+          });
+        }
+        savePortfolio();
+        closeCsvModal();
+        document.getElementById('csv-textarea').value = '';
+        if (csvFileInput) csvFileInput.value = '';
+        renderAll();
+        const modeLabel = res.mode === 'robinhood_cdiv'
+          ? (state.lang === 'ko' ? 'Robinhood 배당 추정' : 'Robinhood CDIV Est.')
+          : res.mode === 'robinhood_activity'
+            ? (state.lang === 'ko' ? 'Robinhood 거래내역' : 'Robinhood Activity')
+          : res.mode === 'positions'
+            ? (state.lang === 'ko' ? '증권사 보유종목' : 'Brokerage Positions')
+            : (state.lang === 'ko' ? '4열 포맷' : '4-column');
+        showToast(t('csv.toastImported', { n: res.rows.length, s: res.rows.length === 1 ? '' : 's', mode: modeLabel }));
+      });
+
+      const btnSyncPrices = document.getElementById('btn-sync-prices');
+      if (btnSyncPrices) {
+        btnSyncPrices.addEventListener('click', () => {
+          const tickersMap = (state.returnsData && state.returnsData.tickers) ? state.returnsData.tickers : null;
+          if (!tickersMap || state.portfolio.length === 0) {
+            showToast(t('port.syncNone'));
+            return;
+          }
+          let updated = 0;
+          state.portfolio = state.portfolio.map((pos) => {
+            const lp = getLivePrice(pos.ticker);
+            if (lp > 0) {
+              updated++;
+              return { ...pos, currentPrice: Number(lp.toFixed(2)), priceSource: 'market_feed', importedAt: undefined };
+            }
+            return pos;
+          });
+          if (updated === 0) {
+            showToast(t('port.syncNone'));
+            return;
+          }
+          savePortfolio();
+          renderAll();
+          const asOf = (state.returnsData && state.returnsData.asOfDate) ? state.returnsData.asOfDate : 'latest';
+          showToast(t('port.syncDone', {
+            n: updated,
+            total: state.portfolio.length,
+            s: state.portfolio.length === 1 ? '' : 's',
+            date: asOf
+          }));
+        });
+      }
+
+      document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
+      document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+        if (typeof state.pendingConfirmAction === 'function') state.pendingConfirmAction();
+        closeConfirmModal();
+      });
+
+      document.getElementById('blend-slider').addEventListener('input', (e) => {
+        state.blendTickerWeight = (100 - Number(e.target.value)) / 100;
+        renderMatcherTab();
+      });
+
+      document.getElementById('toggle-include-signals').addEventListener('change', (e) => {
+        state.includeSignalsInMatch = e.target.checked;
+        if (!e.target.checked) state.includeNewsInMatch = false;
+        renderMatcherTab();
+        showToast(e.target.checked ? 'Experimental post-13F signal adjustments ON' : 'Reverted to baseline 13F only', 'info');
+      });
+      document.getElementById('toggle-include-news').addEventListener('change', (e) => {
+        state.includeNewsInMatch = e.target.checked;
+        renderMatcherTab();
+      });
+
+      document.querySelectorAll('.sig-group-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.signalsFilterGroup = btn.dataset.sigGroup;
+          if (state.signalsFilterGroup !== 'media') state.signalsFilterMediaEntity = 'all';
+          renderSignalsTab();
+        });
+      });
+      document.querySelectorAll('.sig-media-ent-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.signalsFilterMediaEntity = btn.dataset.sigMediaEnt;
+          renderSignalsTab();
+        });
+      });
+      document.querySelectorAll('.sig-tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => { state.signalsFilterTier = btn.dataset.sigTier; renderSignalsTab(); });
+      });
+      document.querySelectorAll('.sig-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => { state.signalsFilterCategory = btn.dataset.sigCat; renderSignalsTab(); });
+      });
+      document.querySelectorAll('.sig-action-btn').forEach(btn => {
+        btn.addEventListener('click', () => { state.signalsFilterAction = btn.dataset.sigAction; renderSignalsTab(); });
+      });
+      document.getElementById('btn-reset-signals-filter').addEventListener('click', () => {
+        state.signalsFilterGroup = 'all';
+        state.signalsFilterMediaEntity = 'all';
+        state.signalsFilterTier = 'all';
+        state.signalsFilterCategory = 'all';
+        state.signalsFilterAction = 'all';
+        renderSignalsTab();
+      });
+
+      // Share Card modal events
+      document.querySelectorAll('.ret-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.returnsPeriod = btn.dataset.retPeriod;
+          renderRankingsTab();
+        });
+      });
+      document.querySelectorAll('.ret-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.returnsCategory = btn.dataset.retCat;
+          state.battleSelectedId = null;
+          renderRankingsTab();
+        });
+      });
+      document.getElementById('battle-target-super').addEventListener('click', () => {
+        state.battleTargetMode = 'match';
+        state.battleSelectedId = null;
+        renderRankingsTab();
+      });
+      document.getElementById('battle-target-mega').addEventListener('click', () => {
+        state.battleTargetMode = 'top';
+        state.battleSelectedId = null;
+        renderRankingsTab();
+      });
+
+      document.getElementById('btn-open-share-card').addEventListener('click', openShareCardModal);
+      document.getElementById('btn-close-share-modal').addEventListener('click', closeShareCardModal);
+      document.getElementById('btn-download-persona-png').addEventListener('click', () => {
+        try {
+          const canvas = document.getElementById('persona-share-canvas');
+          const link = document.createElement('a');
+          link.download = 'gurumap-investor-persona.png';
+          link.href = canvas.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          showToast('Downloaded Persona Card PNG!');
+        } catch (err) {
+          showToast('Could not download PNG in this browser.', 'error');
+        }
+      });
+      document.getElementById('btn-copy-persona-text').addEventListener('click', () => {
+        const text = buildPersonaSummaryText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('Copied persona summary!');
+          }).catch(() => {
+            fallbackCopyText(text);
+          });
+        } else {
+          fallbackCopyText(text);
+        }
+      });
+      function fallbackCopyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied persona summary!');
+        } catch (e) {
+          showToast('Copy failed — please copy manually.', 'error');
+        }
+        ta.remove();
+      }
+
+      // ETF Look-Through toggle & quick-add chips
+      document.getElementById('toggle-unwrap-etfs').addEventListener('change', (e) => {
+        state.unwrapETFs = e.target.checked;
+        if (state.unwrapETFs) state.showEtfPreview = true;
+        renderAll();
+        showToast(state.unwrapETFs ? 'ETF look-through enabled' : 'Using direct ticker weights', 'info');
+      });
+      document.getElementById('btn-toggle-etf-preview').addEventListener('click', () => {
+        state.showEtfPreview = !state.showEtfPreview;
+        renderPortfolioTab();
+      });
+      document.querySelectorAll('.btn-quick-etf').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ticker = btn.dataset.quickEtf;
+          const etf = ETF_LOOKTHROUGH[ticker];
+          if (!etf) return;
+          const existingIdx = state.portfolio.findIndex(p => p.ticker === ticker);
+          if (existingIdx >= 0) {
+            state.unwrapETFs = true;
+            state.showEtfPreview = true;
+            renderAll();
+            showToast(`${ticker} is already in your portfolio — unwrapped view ON!`, 'info');
+            return;
+          }
+          state.portfolio.push({
+            ticker,
+            company: `${etf.label} ETF`,
+            sector: 'Index ETF',
+            shares: 10,
+            avgCost: Number((etf.price * 0.92).toFixed(2)),
+            currentPrice: etf.price
+          });
+          state.unwrapETFs = true;
+          state.showEtfPreview = true;
+          savePortfolio();
+          renderAll();
+          showToast(`Added 10 shares of ${ticker} & unwrapped!`);
+        });
+      });
+
+      // Escape key closes open modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePositionModal();
+          closeCsvModal();
+          closeConfirmModal();
+          closeShareCardModal();
+        }
+      });
+
+      ['position-modal', 'csv-modal', 'confirm-modal', 'share-card-modal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) {
+            closePositionModal(); closeCsvModal(); closeConfirmModal(); closeShareCardModal();
+          }
+        });
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (state.activeTab === 'explore' && state.explorerViewMode === 'treemap') {
+            drawTreemap(getEntityById(getSelectedExplorerId()));
+          }
+        }, 120);
+      });
+    }
+
+    // ==================== WELCOME MODAL ====================
+    function openWelcomeModal() {
+      const m = document.getElementById('welcome-modal');
+      if (!m) return;
+      const cb = document.getElementById('welcome-dont-show');
+      if (cb) {
+        try {
+          cb.checked = localStorage.getItem(WELCOME_HIDE_KEY) === '1';
+        } catch (err) {}
+      }
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      refreshIcons();
+    }
+
+    function closeWelcomeModal() {
+      const m = document.getElementById('welcome-modal');
+      if (!m) return;
+      const cb = document.getElementById('welcome-dont-show');
+      if (cb) {
+        try {
+          if (cb.checked) localStorage.setItem(WELCOME_HIDE_KEY, '1');
+          else localStorage.removeItem(WELCOME_HIDE_KEY);
+        } catch (err) {}
+      }
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function bindWelcomeEvents() {
+      const btnOpen = document.getElementById('btn-open-welcome');
+      const btnClose = document.getElementById('welcome-modal-close');
+      const modal = document.getElementById('welcome-modal');
+      const ctaMatch = document.getElementById('welcome-cta-match');
+      const ctaPortfolio = document.getElementById('welcome-cta-portfolio');
+      const ctaExplore = document.getElementById('welcome-cta-explore');
+
+      if (btnOpen) btnOpen.addEventListener('click', openWelcomeModal);
+      if (btnClose) btnClose.addEventListener('click', closeWelcomeModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeWelcomeModal();
+        });
+      }
+      if (ctaMatch) {
+        ctaMatch.addEventListener('click', () => {
+          closeWelcomeModal();
+          switchTab('matcher');
+        });
+      }
+      if (ctaPortfolio) {
+        ctaPortfolio.addEventListener('click', () => {
+          closeWelcomeModal();
+          switchTab('portfolio');
+        });
+      }
+      if (ctaExplore) {
+        ctaExplore.addEventListener('click', () => {
+          closeWelcomeModal();
+          switchTab('explore');
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          closeWelcomeModal();
+        }
+      });
+    }
+
+    function getLatestQuarterLabel(investors) {
+      const list = Array.isArray(investors)
+        ? investors
+        : (investors && typeof investors === 'object' ? Object.values(investors) : []);
+      let best = null;
+      for (const inv of list) {
+        if (!inv || !inv.quarter || inv.verificationStatus !== 'xml_parsed' || inv.status === 'archived') continue;
+        const m = String(inv.quarter).trim().match(/^Q([1-4])\s+(\d{4})$/i);
+        if (!m) continue;
+        const qNum = Number(m[1]);
+        const year = Number(m[2]);
+        if (!best || year > best.year || (year === best.year && qNum > best.qNum)) {
+          best = { year, qNum, label: `Q${qNum} ${year}` };
+        }
+      }
+      return best ? best.label : null;
+    }
+
+    function syncQuarterLabels(label) {
+      const resolved = label || getLatestQuarterLabel(SUPERINVESTORS);
+      if (!resolved) {
+        const el = document.getElementById('header-quarter-badge');
+        if (el) el.textContent = '13F · verification pending';
+        return;
+      }
+      const badgeEl = document.getElementById('header-quarter-badge');
+      const bannerEl = document.getElementById('banner-quarter-text');
+      if (badgeEl) badgeEl.textContent = `${resolved} · 13F`;
+      if (bannerEl) bannerEl.textContent = resolved;
+    }
+
+    async function loadLiveFeeds() {
+      // Skip fetch when opened directly from disk (file://) to avoid browser console noise
+      if (window.location && window.location.protocol === 'file:') return;
+      let changed = false;
+
+      const [sigRes, holdRes, cfgRes, retRes, mediaRes] = await Promise.allSettled([
+        fetch('./data/signals.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
+        fetch('./data/holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
+        fetch('./config/entities.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
+        fetch('./data/returns.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
+        fetch('./data/media_holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))
+      ]);
+
+      for (const [key, result] of [['holdings', holdRes], ['signals', sigRes], ['media', mediaRes], ['returns', retRes]]) {
+        feedFreshness[key] = result.status === 'fulfilled' && result.value ? result.value.updatedAt : null;
+      }
+      feedFreshness.priceDate = retRes.status === 'fulfilled' && retRes.value ? retRes.value.asOfDate : null;
+      renderFeedFreshness();
+
+      if (cfgRes.status === 'fulfilled' && cfgRes.value && Array.isArray(cfgRes.value.superinvestors)) {
+        cfgRes.value.superinvestors.forEach(e => {
+          if (!e || !e.id) return;
+          ENTITY_META_REGISTRY[e.id] = {
+            ...(ENTITY_META_REGISTRY[e.id] || {}),
+            ...(e.status ? { status: e.status } : {}),
+            ...(e.note ? { note: e.note } : {}),
+            ...(e.filerLabel ? { filerLabel: e.filerLabel } : {}),
+          };
+          if (e.cik && /^\d{1,10}$/.test(String(e.cik))) {
+            const cik10 = String(e.cik).padStart(10, '0');
+            ENTITY_SOURCES[e.id] = {
+              ...(ENTITY_SOURCES[e.id] || {}),
+              url: sec13fUrl(cik10),
+              labelKey: 'source.sec13f',
+              title: `${e.filerLabel || e.firm || e.name} (CIK ${cik10})`,
+            };
+          }
+        });
+        changed = true;
+      }
+
+      if (sigRes.status === 'fulfilled' && sigRes.value && Array.isArray(sigRes.value.signals)) {
+        const data = sigRes.value;
+        const valid = data.signals.filter(sig => sig && sig.investorId && getEntityById(sig.investorId));
+        if (valid.length > 0) {
+          POST_13F_SIGNALS = sortSignalsNewestFirst(valid);
+          const navBadge = document.getElementById('nav-signals-count');
+          if (navBadge) navBadge.textContent = POST_13F_SIGNALS.length;
+          const mobNavSig = document.getElementById('mob-nav-signals-count');
+          if (mobNavSig) mobNavSig.textContent = POST_13F_SIGNALS.length;
+          const updEl = document.getElementById('signals-feed-updated');
+          if (updEl && data.updatedAt) {
+            const dt = new Date(data.updatedAt);
+            const label = Number.isNaN(dt.getTime())
+              ? String(data.updatedAt).slice(0, 10)
+              : dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            updEl.textContent = `Feed updated: ${label}`;
+            updEl.classList.remove('hidden');
+          }
+          changed = true;
+        }
+      }
+
+      if (holdRes.status === 'fulfilled' && holdRes.value && holdRes.value.investors && typeof holdRes.value.investors === 'object') {
+        const invMap = holdRes.value.investors;
+        let syncedCount = 0;
+        SUPERINVESTORS.forEach(inv => {
+          const remote = invMap[inv.id];
+          if (!remote || !Array.isArray(remote.holdings)) return;
+          inv.verificationStatus = remote.verificationStatus || 'unverified';
+          inv.summary = inv.verificationStatus === 'xml_parsed' ? 'SEC XML parsed; long-only weights. Ticker mapping may be incomplete.' : 'Unverified snapshot; not an independently confirmed SEC portfolio.';
+          inv.summaryKo = inv.verificationStatus === 'xml_parsed' ? 'SEC XML 파싱 데이터. 롱 포지션 기준이며 티커 매핑은 일부 미확인일 수 있습니다.' : '미검증 스냅샷이며 SEC 확인 완료 포트폴리오가 아닙니다.';
+          inv.filedDate = remote.filedDate || ''; inv.quarter = remote.quarter || ''; inv.reportDate = remote.reportDate || '';
+          inv.sourceUrl = remote.sourceUrl || '';
+          if (remote.name) inv.name = remote.name;
+          if (inv.id === 'oaktree') {
+            inv.summary += ' Brookfield combination report, not Howard Marks personal or standalone Oaktree holdings.';
+            inv.summaryKo += ' Brookfield 복수 운용사 통합 공시이며 Howard Marks 개인 또는 Oaktree 단독 보유 종목이 아닙니다.';
+          }
+          if (remote.firm) inv.firm = remote.firm;
+          inv.holdings = remote.holdings.map(h => ({
+            ticker: String(h.ticker || '').toUpperCase(),
+            company: String(h.company || h.ticker || ''),
+            sector: String(h.sector || 'Other'),
+            weight: Number(h.weight) || 0,
+            qChange: (h.qChange !== undefined && h.qChange !== null && Number.isFinite(Number(h.qChange)))
+              ? Number(h.qChange)
+              : (h.change !== undefined && h.change !== null && Number.isFinite(Number(h.change)) ? Number(h.change) : null),
+            isNew: Boolean(h.isNew)
+          })).filter(h => h.ticker && h.weight > 0);
+          inv.valueUnitValidation = remote.valueUnitValidation || null;
+          const unitSuspect = inv.valueUnitValidation?.status === 'suspected_thousands';
+          inv.aum = unitSuspect ? 'N/A' : (remote.aum || 'N/A');
+          inv.aumBillions = unitSuspect ? null : (remote.aumBillions ?? null);
+          if (unitSuspect) {
+            inv.summary += ' Reported value withheld due to a suspected filing unit discrepancy.';
+            inv.summaryKo += ' 공시 금액 단위 오류가 의심되어 총액을 표시하지 않습니다.';
+          }
+          if (remote.quarter) inv.quarter = String(remote.quarter);
+          if (remote.filedDate) inv.filedDate = String(remote.filedDate);
+          if (remote.totalHoldings !== undefined) inv.totalHoldings = Number(remote.totalHoldings);
+          if (typeof remote.stale === 'boolean') inv.stale = remote.stale;
+          if (remote.staleReason) inv.staleReason = String(remote.staleReason);
+          if (remote.status) inv.status = String(remote.status);
+          if (inv.id === 'scion') inv.status = 'archived';
+          if (remote.note) inv.note = String(remote.note);
+          if (remote.filerLabel) inv.filerLabel = String(remote.filerLabel);
+          if (remote.sourceUrl) inv.sourceUrl = String(remote.sourceUrl);
+          syncedCount += 1;
+        });
+        if (syncedCount > 0) {
+          syncQuarterLabels(getLatestQuarterLabel(invMap));
+          changed = true;
+        }
+      }
+
+      if (retRes.status === 'fulfilled' && retRes.value && typeof retRes.value === 'object' && (retRes.value.tickers || retRes.value.entities)) {
+        state.returnsData = retRes.value;
+        changed = true;
+      }
+
+      if (mediaRes.status === 'fulfilled' && mediaRes.value && typeof mediaRes.value === 'object' && mediaRes.value.entities) {
+        state.mediaHoldingsMeta = mediaRes.value;
+        let mediaUpdated = 0;
+        Object.entries(mediaRes.value.entities).forEach(([entId, payload]) => {
+          const target = MEDIA_FUN.find(e => e.id === entId);
+          if (!target || !payload || !Array.isArray(payload.holdings) || payload.holdings.length === 0) return;
+          const rows = payload.holdings
+            .filter(h => h && h.ticker && Number(h.weight) > 0)
+            .map(h => [String(h.ticker).trim().toUpperCase(), Number(h.weight), 0, false]);
+          if (rows.length > 0) {
+            target.holdings = makeHoldings(rows);
+            if (payload.source) target.filingNote = payload.source;
+            target.mediaMentions = Number(payload.mentionCount) || 0;
+            target.mediaArticles = Number(payload.articleCount) || 0;
+            target.mediaAsOf = mediaRes.value.asOfDate || '';
+            mediaUpdated++;
+          }
+        });
+        if (mediaUpdated > 0) changed = true;
+      }
+
+      if (changed) renderAll();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+      syncQuarterLabels(null);
+      bindEvents();
+      bindWelcomeEvents();
+      renderAll();
+      loadLiveFeeds();
+      let hideWelcome = false;
+      try {
+        hideWelcome = localStorage.getItem(WELCOME_HIDE_KEY) === '1';
+      } catch (err) {}
+      if (!hideWelcome) openWelcomeModal();
+    });
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
+));
+      }
+
       function getLivePrice(ticker) {
         try {
           if (typeof state !== 'undefined' && state && state.returnsData && state.returnsData.isEstimate === false && state.returnsData.tickers && state.returnsData.tickers[ticker]) {
@@ -6422,9 +7324,9 @@
           const idxTicker = findHeaderIndex(nh, ['symbol', 'ticker', 'instrument']);
           const idxShares = findHeaderIndex(nh, ['quantity', 'qty', 'shares', 'total shares']);
           if (idxTicker >= 0 && idxShares >= 0) {
-            const idxAvgCost = findHeaderIndex(nh, ['average cost basis', 'cost basis per share', 'average cost', 'avg cost', 'avg price', 'average price', 'cost/share']);
+            const idxAvgCost = findHeaderIndex(nh, ['average cost basis', 'cost basis per share', 'average cost', 'avg cost', 'avgcost', 'avg price', 'average price', 'cost/share', 'cost per share']);
             const idxTotalCost = findHeaderIndex(nh, ['cost basis total', 'total cost', 'cost basis']);
-            const idxCurrPrice = findHeaderIndex(nh, ['last price', 'current price', 'mark price', 'price', 'last']);
+            const idxCurrPrice = findExactPriceHeader(nh, ['last price', 'current price', 'currentprice', 'mark price', 'price', 'last']);
             const idxMarketVal = findHeaderIndex(nh, ['current value', 'market value', 'equity', 'total value', 'value']);
 
             const hasCostOrPrice = idxAvgCost >= 0 || idxTotalCost >= 0 || idxCurrPrice >= 0 || idxMarketVal >= 0;
