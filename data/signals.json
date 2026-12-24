@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T21:39:37Z",
+  "updatedAt": "2026-12-24T22:02:08Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -20,7 +20,8 @@
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaGd2b29xeHlmakdlTlJYNW5UQnBnZUo1ZEw1cmhDVG5UM2ctYVJVOVFKcl81QnBSelYwWDU3RGxlTkM3bzlDNjdPbkhvNGROWUpaUUJ0RGNkU1RLSXBwa0NVX0VldUlvUmN0d0FwOXdNb1pnc2pYOXlrVjVPOG9DUGVfLVZ4VjRkUGVLQ2JrQTZIV3lFc1dqcC1MZ0JqdFJmaHQtY1BkMmlMMnc2R1FXclZhRnE3S1BNMUE?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Burry 의 '큰 짧은' 명성은 영국에서 가장 큰 housebuilder Barratt - Reuters"
+      "title_ko": "'빅쇼트' 주인공 마이클 버리, 영국 최대 주택건설사 바라트 지분 인수 - 로이터",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "scion-news-2026-12-24-dfbc649262b3c805ea77",
@@ -40,7 +41,8 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQY1JJemJJSmQ2S3N5M0NjVXRJN1B2UlhPQ2Zvc2drUEJsQjFnblRVMHlQekJyMXNTSnpGUnA2dW8zdy1vZnVvY3Z0OXFyNi04OVRoQmFJVTRhSmRIaDNTUmhmNjZLVVNwbEdTalI0WkQweGQ1R29yUkFWMnN3N3BlWGtndkF5RUhKXzJXUmdfeE1CeUM3eXFfamg1clFJV1pSZ2t6d2g2bFlBOHI5eXZ3ZEh0TQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Michael Burry는 Broadcom을 구입, Nvidia의 통치 페이드로 '자연적인 우승자' - CNBC"
+      "title_ko": "마이클 버리, 브로드컴 매수하며 '엔비디아 시대 저물 때 자연스러운 승자' 평가 - CNBC",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "tigerglobal-news-2026-12-24-1d002957f27841b897cb",
@@ -60,27 +62,8 @@
       "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQMVBENkRIMlFneURVcmR0ZTRZMUNPRjlhUnpGZERNYV9VWkpmdGZ6OHlLZ3NmLTZpVTNGTXFHdGVFb1lyN0tRUGxZbmdJeWp5RUgycWVFUFF3QUVKandOYUx0eXNGUVplaXNHR3BPLTJYWGZEM1NMRkVmbmlhYWV4bmFmcWNoWkJZM2t6d0pvNjQwNWdtRXVQc0RhYm1sTzQtdmltc29yaW4wczJadVZINC1lWjJYV2ZuT3B5TUpBTWh2MXpkT194dExiZTZ5ZEJfaW5zTTB3a1I1TGxDeTRLNWJ4cG9LNU9ySWRjNFNUemZUZFZfUDV5cGo4S2dtbXE3WC04WnRoTGlOUVE0Qjl0NXZrSTZLQQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Billionaire Chase Coleman Bought 602,700 럭셔리 자동차 회사 Already 구매 주문 2028 - 글로브 및 메일"
-    },
-    {
-      "id": "baupost-news-2026-12-24-75eb0c5027a993aa6a5f",
-      "investorId": "baupost",
-      "entity_id": "baupost",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Billionaire Chase Coleman Bought 602,700 Shares of a Luxury Car Company Already Taking Orders Into 2028 - 24/7 Wall St.",
-      "source": "24/7 Wall St.",
-      "publishedAt": "2026-12-24T20:36:00+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQQlo4UVNNRWpWbGFuMDFwb0lGSWEzWjVNSkhuMFQtelVYVlBzdU1Ra3BfR21VUTlTemRjTFBFcWRyOXp5Q0YyMVQ4TDNkbkg3QUpoc3VMRW90ck5jRlZSN3dWZ2EySGpiMjF5eEZEZ0RoZDlKNjRMNEdWSnZFTnNlRG1oSGdETGJVZnFtOUFoQlRndU1TbFVPLW1TUnEyQ0Q0cHhiMENkRnpnb04tWnd2SkN0VGNHVFBVa0ZOOTUxTC0xRll6V2hvVTJMU2RHcEdyU192ajhzQ0dXT05CMjk0?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Billionaire Chase Coleman Bought 602,700 럭셔리 자동차 회사 Already 구매 주문 2028 - 24/7 벽 St."
+      "title_ko": "억만장자 체이스 콜먼, 2028년까지 주문 밀려든 럭셔리 자동차 기업 주식 60만 2,700주 매수 - 더 글로브 앤 메일",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "duquesne-news-2026-12-24-c7112fd8dc9bda715a20",
@@ -100,7 +83,8 @@
       "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQenZyQnpDNUQ3Z01mOEZpV0JqSHREWXYzcEVZUllaaC1zYlhiTnoxX2lkelBZSlFmSjdQRUVHaGZjWTUzTlRBVVdJa0g4VUJnRHQxV1dZcDlPQXNfX3ItWmhPVlRraWdnWEd3Z0Q3TmxYLXF4UkxGcDVlYmphRnI2TVpDUnptSnRpbTJhZUlBRkRicEZSR1A5X1BmSkpVZUw5U1NTVXVBU2xoYXpzVk00QVQ4WWtHWDEtVWFMSWY0dEhvQUpWMTUwLURtWWhFQmhjdWtUR2FVZHJaLVNrTWpVRlJuX09vZFhIUkFpTHhQLWhwc1ZyS1VER0R0TnRJNGpEZWU4?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Stanley Druckenmiller는 인공 지능 (AI) 혁명의 Palantir Stock Earlier를 덤프했습니다. 왜 그는 그냥 Bought 그것 다시. - Motley Fool"
+      "title_ko": "스탠리 드러켄밀러, 인공지능(AI) 혁명 초기 팰런티어 주식 처분… 다시 매수한 이유는 - 더 모틀리 풀",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "berkshire-news-2026-12-24-2c2ce703c887ca12e13e",
@@ -120,7 +104,8 @@
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYlZyNW5sMWpjUXA4TEx6bXhZMmoyTnZzdnRvc2hQV3Q3TjRzYUoxdGN6cjVtMndPaXl4VHpOdHQySGs4WkgxVVdCRml1cUxGVzZJLXRpeGlZV3B3cXMyaHF5RjUzck96dnF4Q0VwNWZoWVFLc1dlODRzWnpNWjVkc2hRWFFMbmotM3ZTZ0ttQm5RMDZfaWFnNGl2UG9pQ2lu?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Berkshire Hathaway Stock을 구입해야 하는가? - Yahoo 금융"
+      "title_ko": "은행주 약세장 속 버크셔 하서웨이 주식 매수해야 할까 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-24-f0781f129a334dfc4a18",
@@ -140,7 +125,8 @@
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPS0hRZVdlZ01uOGU5YVA3LUphTzVuRk13bXZHcFIzYVh6SEhvRXY5dTVKbnd6emY5R241YkFTMWpjVFZhQzNuY2c2RHp6RDBHNEtVTmh5Z2g4THZMZHdoV2ZUWEpxUU9kd3B3bUg5Q1pybUdEZ2NueDRsSUVyZ0tNTzNLdnFWUFZJT2hfQ2hQMzV5cmpmNi1KZ3JwaVhBSThOOTVvR0M5RnM4NHNSVjgwM2FkNndGQW5xOEFyTV9fcW4tX00?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie Wood는 Trump 질문 칩 Curbs, Ark Trims Anthropic로 더 많은 TSMC 주식을 구매합니다 - 대만 Semiconducto - Benzinga"
+      "title_ko": "캐시 우드, 트럼프의 반도체 규제 의문 제기 속 TSMC 주식 추가 매수 및 아크의 앤스로픽 지분 축소 - 벤징가",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "trump-news-2026-12-24-10d45de4f867affa4714",
@@ -160,47 +146,8 @@
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOd01TUkMyRHAxMHF3V1dQM1lUMU9fX2RkVHNiM3FiOXpfYUszQXNHajhJdUtFSnVRdUllZzA2aU15YVVXaVExbDlnTHRxNm8xeUlBNlpWTXIzb3FFQjdzUkVNb3hENU5lekZkYVRYaVRnTV8wUUNCNXBCWXF5SnJaek1scVZFaF9KV3k2R2NxZWR5VW4wU2YyWk1LVnpJV0tYRXJwWjJaZ0hCblhlMmNYRzR2TWZiUXFCR1RVeVpTMTZ3a1dGNmNaMg?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "트럼프는 중국과 무역 truce의 확장을 방해 한 후 칩 수출 청구서를 서명합니다 - PBS"
-    },
-    {
-      "id": "himalaya-news-2026-12-24-4ab456c9e809be5b1f17",
-      "investorId": "himalaya",
-      "entity_id": "himalaya",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "A $21 Billion Fund Has 45% of Its Stock Portfolio in Alphabet. The Stock Has Slid 15% Since Sept. 30 - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-24T19:18:45+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdk04ZHpzdVRUX0h4bkliLWhTV2pqNlVMcmJXSGVpd1FmZHhJLWthR1p2NW55UV9lSlFmaEJhak1obWFPMGIza3cxNFFnMXZKdG9JYlp4ODBwTXU4dW9jY1EwTzB3d0luc3VMUEdzSUZJb3NUWnM2V2pqNlJLMThKYjZNcWYxbVQxVkZHaU16NFpnTHUzbms4RHhFWGVlc052N2M0MTVrcXh1X3o4bTBab3p0MWZHbzZYamtlbXZmX1BpY0dnMjJZYWZGZmt5ZUE?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "A $ 21 억 기금은 Alphabet에서 주식 포트폴리오의 45 %가 있습니다. 주식은 9월 30일 이후 15% 상승했습니다 - TIKR.com"
-    },
-    {
-      "id": "himalaya-news-2026-12-24-5ae02f6f4d2758c10af6",
-      "investorId": "himalaya",
-      "entity_id": "himalaya",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "A $21 Billion Fund Holds Just 7 Stocks, and 84% of Its Stock Portfolio Is in 3, Including PDD - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-24T19:18:45+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUUVwVExTRzdvZW1JY0llQ2hLa1VDTWV5V05iSGdMRVE4OTdzTVRYeE9PRlRJWTdsdU44T3VvTktkeVRiQnQ5TkdRUTc0Z3Qyaks5cWVEM0pHdXNBT0dmMndvbHh0LUw4MXpxRFFNQ2hHaDhXZnh5My1yNDNXbFl1Q0tYZmVGWV95NGt2YV9YRE5tdVhjeG11WlVsWmNnNHE1LU9vX3Jkc2M5bFM4aEpRRmpuS0xmOFoxWUpsZDNsX2FqRmpELXNZ?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "A $ 21 억 기금은 단지 7 주식, 및 84%의 주식 포트폴리오를 보유 PDD - TIKR.com을 포함하여 3에서,"
+      "title_ko": "트럼프, 중국과 무역 휴전 연장 발표 후 반도체 수출 법안 서명 방침 밝혀 - PBS",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "trump-news-2026-12-24-73659beb428a5c47f4b3",
@@ -220,27 +167,8 @@
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOWVNvNXVaRWdEbF9tTmh1b1lCZm9GbC0zMklnbkR4eUZhcEpwa0JMckItSE9SQ19YSUxFRTBEVlFSZjlUWU4wRFl6YXV0M0ZiVG1qOFNrTUFEQVFSQWczRVpid2x5Yi1QSnRfamNiSEQ2NEM3M25RUlpCRFlGM1NWVXZ4NFFHZU9IaS1LeFlBVm9jMVFsQkJYVXBDOTY?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "트럼프는 예약에도 불구하고 수출 통제 청구서에 서명합니다 - NBC 뉴스"
-    },
-    {
-      "id": "thiel-news-2026-12-24-888feb643905714bf584",
-      "investorId": "thiel",
-      "entity_id": "thiel",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Insider Selling on Palantir Spooks the Crowd; It Hasn’t Slowed My Buying - AOL.co.uk",
-      "source": "AOL.co.uk",
-      "publishedAt": "2026-12-24T15:27:37+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYkNLN2RBMjI0RzNmUkRtSWpXNDBqNDRKMlhPc0ViMHNEeHJEcldQS2drLUVGdlJyNDlqMElka0dFc0V4UVc5Z282Vy10VmFrWnJ0SVh3OEdaaFppLUg3aW1VampBTDNJc2pPcjlhV1F6cDNsU3NSNUxERm5tRzFFcFRQWF9hM3otcXRr?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Palantir Spooks에 내부 판매; 그것은 내 구매를 감속하지 않습니다 - AOL.co.uk"
+      "title_ko": "트럼프, 우려에도 불구하고 포괄적인 수출 통제 법안에 서명할 것 - NBC 뉴스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "pershing-news-2026-12-24-2b66652ae55fb01d4e85",
@@ -260,27 +188,29 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaU02LWExRGxLOXRCZl92R0hSb05kUHAzS3ZGS0t1RkR6Ry10VDA4S2pEVEpSR0k3YWJzVWlyQXRjbmdwcG5aQzMxdmEzbVZ0QzRsSWdGTnc1OFJzcDJaUmVMb1h0dXI5VXdDeXVBbHU0YnBiMG1jX2JtaHRlTDlBYzd5eWxjWkZzOVlKb0RsSnVPc2NjeWc?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Billionaire Bill Ackman Has $4.2 이 2 No-Brainer Artificial Intelligence (AI) 주식에서 억 달러 투자 - Yahoo Finance"
+      "title_ko": "억만장자 빌 애크먼, 확실한 인공지능(AI) 주식 2개 종목에 42억 달러 투자 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "himalaya-news-2026-12-24-1fd4844b93ffdc885130",
-      "investorId": "himalaya",
-      "entity_id": "himalaya",
+      "id": "thirdpoint-news-2026-12-24-e77f575b5ffdac729ea3",
+      "investorId": "thirdpoint",
+      "entity_id": "thirdpoint",
       "category": "media",
       "ticker": "MEDIA",
       "action": "MEDIA",
       "tier": "News",
       "deltaWeight": 0,
-      "headline": "Citadel Securities CEO Peng Zhao leads $25 million Asian American safety fund - Billionaires.Africa",
-      "source": "Billionaires.Africa",
-      "publishedAt": "2026-12-24T13:00:53+00:00",
+      "headline": "Brad Gerstner and Dan Loeb Each Have 10% or More of Their Stock Portfolios in Meta - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-24T13:20:47+00:00",
       "relativeDate": "Dec 24, 2026",
       "dateISO": "2026-12-24",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxONTJUTW1iZlZKUDJSM2RIMkxTMWh2WVFHS1FWXzJxakhmWjV5UGNZQ2oyeFRLSTdZR2Y3SUxJaERTYklPV3dzUm5BU2xOYXVYQlhZeTJhUTk0M1EtSVpPRVlYcHFPWTc4NFV6OHBZNGZkT3Q5U1BvTkpSWjlBdG51ZWV0STNBTFZsSGx6eWU0a0dGY0trUjl3dU1vTTFQSGhNaUFsdXhpVF9pTGx4ZmtDdm5OWEtEMnhsSlJUcQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVHUwYWpQOUoxWEl0Nk5BektJMUdDX3hNZkItNjJoQzNLNjZrem5WcWF6WDVQTHhQa3R5eVN0YW1vYURneWtpanBlamszT1R0TDRXZ0dmUFktemk5S25Pam9BcjZkbGdrbVV3NWRvMHE4N0lvZFlGZ0xlS2Y2YUVSMDExR3AyTG5uMmlBeTJYbU1md1pSZEw1cVNBb1NvN2pOWlloa3VUajVUTHlM?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Citadel Securities CEO 인 Peng Zhao는 25 만 명의 아시아 미국 안전 기금을 이끌고 있습니다. - 억만 장자. 주요 특징"
+      "title_ko": "브래드 거스트너와 댄 로브, 주식 포트폴리오의 10% 이상을 메타에 투자 - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "trump-news-2026-12-24-a49e72ebedb46e917e0f",
@@ -300,27 +230,8 @@
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRXRKN3Z0andHTXp5WjRNQ2xkUjcxS2tCeHpfdG9EeFRpaGM1Q2IxZFM4akNkQm5IZkt6NnEwRFNsNUQ2VUpYaXdaQW5LZEFsNC1OcHhKNWczS0QxSDZ6RE9qbGFieUdvaHpsNldGczhQa1hTQjF2aGZiSl9wcUhlaENId0I5VWx1cGJFZ1NCM0IyY2M2LWtKRkVDX3I4WDYz0gGmAUFVX3lxTE9Dc2ZEcnpkNmxPUVphbjRJcnBpaGNsM0EyVXlsQTFwdmg3TWZXekcxSUR0cGp3RWttdU5NMkRFVkZlV280MHV1V0RQOWtrTzlLQTlRQkE5eGpXaF9Yajh2NC1ITkdqSmhYcFY2ZFlLeE9nTjFKWUdKaG12WDlVTzl3VWIxeTdJRldpOFpsbEdXM29abG1KejFLLWdnWVBBVEtXSHdtU2c?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "트럼프는 사무실에서 1 년 동안 21,000의 증권 거래를 공개 - ABC 뉴스 - 뉴스, 최신 뉴스 및 동영상"
-    },
-    {
-      "id": "thiel-news-2026-12-24-65aea4ed2a7f5b3cbad5",
-      "investorId": "thiel",
-      "entity_id": "thiel",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "The Bunker Boom: Tech’s Elite Prepares for the AI Apocalypse - www.trendingtopics.eu",
-      "source": "www.trendingtopics.eu",
-      "publishedAt": "2026-12-24T05:34:46+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1pZ2oxRGRnVFFSZzNoV1g5M0xLaFpJVnBGWFVJRGRyQ01YdUcyc0xFZ3ZOdUYycWpQZWNGalRWU3N2Q2F5Ti1sZzZJR1JubUxRenlhN2FOSFZ3WlJWVkU2dUxka2dWck5nVk56RkNOcFhlb1hwMEE?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Bunker 붐 : AI Apocalypse에 대한 기술 엘리트 준비 - www.trendingtopics.eu"
+      "title_ko": "트럼프, 취임 첫해 증권 거래 21,000건 공개",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "himalaya-news-2026-12-24-fcf6b881e0ab155383d3",
@@ -340,27 +251,8 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOb2JLNGNOX3ZYVFk0blZWamlnMnNLc1RTejJRcTRaa0xFZGFpQW5IUjh5YUE4ZC14dlRSWG80S2Y5YWRLMlgyVU9FSUI1ZVNJcEcwZEhhZ3ZrSG9DLVlaQ2J2al9DcDhVLWIteHM5WlRUSlM1M29kMlVVN3IzMFE3eDIwcVBrWkVWRmJpNFFZbkNGeTAxUnBuemNHbmhPRmI4UFdUclBrUmUzaVdYT0dRRFpNTQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Li Lu's Himalaya Capital Management 13F 포트폴리오 추적 - Q3 2026 업데이트 - 알파를보고"
-    },
-    {
-      "id": "thiel-news-2026-12-24-7b4fc697b9d35d4f2a5f",
-      "investorId": "thiel",
-      "entity_id": "thiel",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "The Most Secretive Billionaire-Maker in Silicon Valley: How He Single-Handedly Manages $1 Billion in Investments - 36Kr",
-      "source": "36Kr",
-      "publishedAt": "2026-12-24T00:42:00+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0tUGoxdER0ZGxXOVBMcFpNVnpNbG5CMHJ5RnZrTEpqdktwMHRyQVdfNWRDVE5ReS1tZmNZS1NkTkJuZEt0U096Q0xoME1rcE9tQU9z?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "실리콘 밸리의 가장 비밀 억만 장자-Maker : 그는 단일 해체적으로 투자 $ 1 억 관리 - 36Kr"
+      "title_ko": "리 루의 힐말라야 캐피탈 매니지먼트 13F 포트폴리오 추적 – 2026년 3분기 업데이트",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "trump-news-2026-12-24-u-s-and-china-agree-to-extend-their",
@@ -379,7 +271,8 @@
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9sNU9QYTdpSU9GUzNlejZjdnBUTk5ETlRYakVWZHZRZjJWZXdyZ0w2ak1GeC05ai1vMF9MMVJSQTJ3NW9TUVlkU1JCbG5VMTRGLWVTaXZWWXBDNFBfLUplZy1ZZ0h1aWt4a0ZyWG1lWlpqdnE5UE1vcDh0NG9XQQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "미국 및 중국은 7 월까지 6 개월 동안 무역 부대를 확장 동의합니다 - NPR"
+      "title_ko": "미·중, 무역 휴전 6개월 연장에 합의... 7월까지 연장",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "oaktree-news-2026-12-23-7f72195c850688c0aa8d",
@@ -399,27 +292,8 @@
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOUm56OTJZQmVGRFZzSWd6a3pzT0xXVzR1SWg5MnFsN1JJa0RURHNoWTRJMFZEbmdvRjZSczYzVXBRUmY5QW1NbXo4WnU3Mmp1STFlbG54RUw4WHVQNktXZXZ0VjN5anNvNWJDQ1NieTZSWXFIUndnLXBlOTBVMXlPems5MFdfT2c?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브룩 필드 브룩 필드 재생 가능 (BEPC) - GuruFocus"
-    },
-    {
-      "id": "baupost-news-2026-12-23-398a4faf979b9c734ddd",
-      "investorId": "baupost",
-      "entity_id": "baupost",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "CoreWeave Soars 7% as Altimeter’s Brad Gerstner Buys Back In: “Too Cheap to Ignore” - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-23T20:23:08+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOWUFlM0NJaXYwOFFJS3Q0TFpTUmZJV21yLWpROFZ5alltZjRJd1dKN3pFRXB5QzRMS3duQ0xRNkpKbThZdXhzbmgzSndITDJiQ3lkOV9ZLVE0TWpGaWpXQlhzQW1Bb2doSWR1ZUJ2cUtzRXU2TzRrMW1NM3FTQlBudWs2ZnRaWWN5ZGlvd3h1YWlXRkloQlllUGstSzZ4SXk0TUdMUm5WaU8tOXVYTjNBZ0J0a0NvU0hLSzJIVjlmalRqZ2o0cWRjNFVVTy05ZUxUT1dsS2g5cVJJUlpwM1E?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "CoreWeave Soars 7% as Altimeter’s Brad Gerstner 에서 구입: “Ignore에 싸다” - TIKR.com"
+      "title_ko": "브룩필드, 브룩필드 리뉴어블(BEPC) 인수",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "appaloosa-news-2026-12-23-9a3690a846de0884dda7",
@@ -439,7 +313,8 @@
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWWtUZVVzV2VENEtwM1JEdEdPLVF6UnloSnFKRXJ0Z3o3dE9oN1J6OHVfTFJHYVJ3UGJRVEJ5QnBybE9LV0J5aXpEakdDWDNPMkU0TkhTNlBucjhkZWx2bU1rMTNjWVlzQXlHalJpUk1ZOEpjNXRfcXFtaEowcjRwNTV1NklVOEJqcVFxaW9xWU1wak1UU2dPbw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "David Tepper 및 기타 Big Funds Piled Into 소프트웨어 주식. 코어 과학은 아래로 32% 이후. 시간 구매? - Yahoo 금융"
+      "title_ko": "데이비드 테퍼 등 대형 펀드, 소프트웨어 주식 대거 매수... 코어 사이언티픽은 그후 32% 하락, 지금이 매수 타이밍인가?",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "oaktree-news-2026-12-23-96627af594abcd963105",
@@ -459,7 +334,8 @@
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQnM2MVFjeVltaXJTUWppNkJoWTBBOXBvX1U5MFlEd3VpUk9xVVZianhldkZfeTM2ZjRKdkt0eHhZOThERXJEaFpEMjlWZmJrUnBJS3FLZkdyeENCSFdlSG9lSTBad1h5REt3N0lsc1N0TmtiWTF5SFdCOWx5bkhJNktIQjlCTHUxSlpzRDFRTENUWHBCYVBnLV8xM2hnN21XSEt4Sl9vWDY?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "BN 10 % 소유자 브룩 필드는 3,590,936 공유 $ 37.9M에 $ 10.56 - Quantisnow"
+      "title_ko": "BN 10% 지분 보유자 브룩필드, 3,590,936주를 3,790만 달러에 매수 (주당 10.56달러)",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-23-d9fcaa977b3fd2e3c961",
@@ -479,7 +355,8 @@
       "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPX1hKM204SGhmejhxcG1kemRtWDQ1U0psMGJiR1hTeW1Wejl2cjNweG1NUTVQanQxZV9lUy1YaWRTRmRGS05tMzltak5ZVWlIUWw3MkcydTJvejYzdkhCZldCVndXTzFqUVVWWThRcThkVEI2MElOd2ptd0REUDlmR19SSFdDMEprMG41SG5IUjQ0d0QwaHl5WExMMG5peTZnNDhLRDRHRUppUkhYX3IxZFRWVUtmVERJS1hEcF9WWnBCQVpNVXFWeGd4dnlyeUxCb2VtcHB6U1h6aVcyRHg1a1E4OWpONFNMbXptT3VKNGhUaTluQ2NaZlZUTWZXTmlZck9TM25Taw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie Wood's ARK는 대만 반도체 스테이크 20%를 올렸습니다. TSM은 그 뻗기에 상승 8% - 24/7 벽 St."
+      "title_ko": "캐시 우드의 ARK, 일주일 만에 대만반도체(TSMC) 지분 20% 확대하고 엔비디아는 절반 가까이 줄여... 그사이 TSMC 8% 상승",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "jim_cramer-news-2026-12-23-07b43a4df74391e1cb76",
@@ -499,47 +376,8 @@
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdTZDbU5QMmFzaE1NMXc3OUJqNkdtZHRTdHdERHZxbEp5M0x4RFFDMnFEM2pkTGVla0N3ekZjczlodXRTcnBsb1dEU1EtTVpFU0FqODEzSDlxWTZFaThWa1NRMmZQV1FWX0pKaE1Db2x0c19rcFo1UWNkYzRqVGdyNkdUaHN2cnE1emllNkZpVkVBZw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Jim Cramer 4 주식에서 Fed Hike 후 피하기 위해 1 재고 - Yahoo Finance"
-    },
-    {
-      "id": "baupost-news-2026-12-23-1dd1e5948a7fa0e868cd",
-      "investorId": "baupost",
-      "entity_id": "baupost",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Jim Cramer Would Sell Fidelity National Information Services on One Condition - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-23T15:14:02+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPN1JFcDgwSzFFcjZUWGRvM2xUcXZzcmxNZWxiTDRfdmVhbUR0OGFldEdSVE9QbmRKaDRyQk9kQnlGQ1FsdnlGbHQxUy1icXdrbl9ZWDRwZjJXSlpBWTVtYTRmcGM4cllsQ0FTY2VZX29oa08zTVlvVUJ0Z1o4QU5KemFna1FpTlFCaE50UjA2TGh6dURQdFFTMXF4V1JwY2M?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Jim Cramer는 하나의 조건에서 Fidelity National Information Services를 판매 할 것입니다 - Yahoo Finance"
-    },
-    {
-      "id": "baupost-news-2026-12-23-1dcb26f1870240a629d7",
-      "investorId": "baupost",
-      "entity_id": "baupost",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "A $1.6 Billion Fund Bought These 3 Dividend Stocks Last Quarter - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-23T14:09:58+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSEVZanJULVVmMkRYVFZDNXNCME55XzkwdlY1NFM0UTU2Sm51U0dabkU1cXZSQlg5aUkxelJQZmpWLW5kc3d0UklfRmY1dWJzYVI0OXlYVmxDTFBIdmN2dDlMVF9NWFZ1cmxuc09fOGlCUjdsLVZ6WVFUcXcwRTVoUzhRYmhUVFl5U1pxdVBSTVJRZw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "$1.6 억 펀드 이 3 분할 주식 마지막 쿼터 - TIKR.com"
+      "title_ko": "짐 크레이머, 연준 금리 인상 후 매수할 주식 4개와 피해야 할 주식 1개 언급",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-23-9f7004408765b64d85f7",
@@ -559,7 +397,8 @@
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQLVVwOTZseXFMMjB3dUhscXVYbTFhVUFfdzVVb0FtTVNUeHp3Qi11YlVuWUZ2Z09OYmlBOWk5dmd4eWcyQ2lrS0p0V0VJVnJ6aldvOVotdHNSQVlMZlc4VlhJcWJjRVR3VkRPTjVJNUJLd2NlRGtnYmdZTW13OUxlMGhNWHduS1R1c0Vvc3VOcWZ6QzdGdUFF?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie 우드의 ARK 투자 구매 이 Fintech 주식, 추가 ACHR 에 대한 세 번째 스트레이트 일 - 여기에 두 주식 그것은 그들의 높은 근처 판매 - Yahoo Finance"
+      "title_ko": "캐시 우드의 ARK 인베스트, 핀테크 주식 매수 및 ACHR 사흘 연속 추가... 고점 근처에서 매도한 두 종목은?",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "scion-news-2026-12-23-9cac34cea379dc0db7ac",
@@ -579,7 +418,8 @@
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdnZnM0U5UGlBVVRLV1JPYTZMYmY4LU96X25RLVFfMWFMelF2LTlDUzZKNWFXYk52OUtBQ2dMSmVUYzF4Rjk0U0Y3N3dwY0FMZ2RoTXcxUlZoTFZSS3R6ZWtyQWNJN3hOVVRibnNQdnNOd3oyNjRBUG9lbDBuT19NTU9vQ2hHd3RDTGxEU19R?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "5 최고의 AI 주식 2027 년 Nvidia Rebound에서 마이클 Burry Bets로 구매 - Yahoo Finance"
+      "title_ko": "마이클 버리의 엔비디아 반등 베팅 속 2027년에 매수할 최고의 AI 주식 5선",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "trump-news-2026-12-23-d5b7aa10971aa7dcdd56",
@@ -599,7 +439,8 @@
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUVhGQ0trY05yMXh0d3lLUUJZSGZIa25HWlloUXBQWlNBZmJIcWh2WFBMZlFwZzV2cjlpTzhaMEVFRndFdkxFTEZDSFZJbk9Zekg2SEIyR3NuVktOVnBrWVFSZzB3bVBYaW9Wa3ZfbnQxZ21qZHN0WXVUOFltNDlGdDVHVURoQzhfTlZlaDVjY0ZmM1pBak5vSDBMMldUSnZ3Qk9weU9mM3ZWVjNxV3c?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "독점적 인 | 트럼프는 중국으로 빌 제한 칩 수출을 말하며 무역 전쟁, 아래로 재고 가격을 구동 - WSJ"
+      "title_ko": "단독 | 트럼프, 대중국 반도체 수출 제한 법안이 무역전쟁 유발하고 주가 하락시킬 것 - WSJ",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "oaktree-news-2026-12-23-ddb2bc8212ad61d80cac",
@@ -619,27 +460,8 @@
       "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQbUlOX3lRbkhNY2VVeGZ1TEltRk9XdVhIVUxBeThpbDRnNzVTUEdEZVFBWHBGMzNUVzRSZEdydGhiWklZdk9kLXVVb3RWdGx3cmc5M2k2N3hkMEJTYUNOQzFjR2ItNkpCNDhZTlNZQTI2LWVkU29YMGJfc2x4V1NybXlQTVVad3pYZVVFQVlIb3VQYjlGUnVaeHBXLXFQQV9jRnk2REtUT0FCLUpRdXBBWWZUWTRsaXY1YmV5ZEdaMjgxekxGUWZnUnZhUmdodEZVRFMtVjZONkFxdDRqaFF3MGhwZFEzV2M?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Form 4 BROOKFIELD REAL ESTATE INCOME TRUST INC.: Brookfield Corp Ltd. (10% 소유자) 용: 21 12월 - Investing.com 남아프리카 공화국"
-    },
-    {
-      "id": "baupost-news-2026-12-23-5307cea0e3623ee21f26",
-      "investorId": "baupost",
-      "entity_id": "baupost",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Alphabet Holds 29 Stocks, but 95% of Its Stock Portfolio Is One: $84 Billion of SpaceX - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-23T19:18:45+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaU4yV05MZjFncHQzZlF0MUlzSmgwLTdpR3lwQmppRlI1MHBneHQwb1JWRXNtUTdVSWFQQjhsbzhGdEg1OUFRQlBVd01OaXdfZVhWSF9XV1VkS1oxbE1zeXhHd0V1Y2V2clNqejliZVE1ZEh5R3dNYUlqdFhTV1ZIQURfemJfeVFxcFNzRjNVbmhuYlBybWpJelY2RURDOGZuZUxvSVoyZzd5WTB5MUE?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "알파벳은 29 주식을 보유하지만 주식 포트폴리오의 95 %는 1 : $ 84 억 SpaceX - TIKR.com"
+      "title_ko": "Form 4 브룩필드 리얼에스테이트 인컴 트러스트: 브룩필드 코퍼레이트 (10% 지분 소유자), 12월 21일자 - Investing.com 남아프리카공화국",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "oaktree-news-2026-12-23-a8764ea979e8764bb99d",
@@ -659,7 +481,8 @@
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNXBkaFBUR05pWWxjVUxNaXdMTzZERkM1b0FFU3lTZE5oTmtHMFdfamRRaFJvTENIdEJ4YTgtb3pkVXREMXNqNEpLeDNjWGMwWkRFSUtTTkhPenU3eEJwQzNUX3BFRURqb3hqdmU4NV9yTDFPaGs5SWN6aEMxdGxZMUs2R0pJcW5GbFRDdjVoSlJGUi1Kd28yRDV3ZjlTX2cw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Brookfield Corp는 122,824 BREIT 클래스를 취득했습니다. 10.27 - kalkine.com"
+      "title_ko": "브룩필드 코퍼레이트, BREIT 클래스 I 주식 122,824주를 10.27달러에 인수 - kalkine.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "oaktree-news-2026-12-23-ee2a3a337a386f091e8f",
@@ -679,7 +502,8 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeF9PRmxyeDJLY29paUdsVUdVemNxNTN0T2dNMFZOYzRKVzkyVDM5Z19sWElmT0RGaVhQVU5HOVlCWG90aVMxTXZLbTlyV2VYS2Z3WWg5MkJzUEFkc0gyU1hzeGJqWjU5Y2ZGbEFqVEw1dlgtYkgxemZtQU93dmFVVDdHclJ1Z2s3c3N3Yy1KRm1VT2VZVmNqUHpB?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브룩 필드 Corp. RBC - 무무"
+      "title_ko": "브룩필드 코퍼레이트, RBC로부터 아웃퍼폼(시장수익률 상회) 의견 유지 - Moomoo",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "pershing-news-2026-12-23-743552f53a572c9f1314",
@@ -699,7 +523,8 @@
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQX1B4em1zalp1N2JCR2JYdWQxWXVvdlp6bWtTYTVJMDg3ZkZ5LTZpUjB2NmNFRUdRck1QLWd1UDBiR1dyWWJDNW8xUllVTlZtb19oUG1hV0VPd3lxSmpYaFU4TTJnRnBLVkxYUzRhSWJxdWEwalQwMVFiUnhHZTNIOEFTVU1tZE1JRDBiZ3pyMVo5dkct?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Bill Ackman Wants Fannie Mae, Freddie Mac Shares Put Into Trump 계정 : 첫 번째 시간 홈 구매자를위한 'A Head Start' - Yahoo Finance"
+      "title_ko": "빌 애크먼, 패니매·프레디맥 주식을 트럼프 계좌에 예치 원해: 첫 주택 구매자를 위한 '출발점' - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "appaloosa-news-2026-12-23-bb07d01e9a2ad9127f72",
@@ -719,7 +544,8 @@
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNV1hjUnlKdDdrNG9LMXRzOHlEc3dteTZSN0d4akNVd1N1amZrOHkzYnhqX0JNcm5DamhpYUZCQ1hUY1lUMVdkOGM0MG1PUnJwa0NuWERMQnFQUHFnLVZvRW1sMzUtRlpPVGFHU2RUMmd3Wmg0RFh1X3lHdmdRZUFyXzB6TGNtaGs?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "데이비드 테퍼 (David Tepper)는 AI 투자 h를 의심 ... - Pluang"
+      "title_ko": "데이비드 테퍼, AI 투자가... 의문 제기 - Pluang",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "jim_cramer-news-2026-12-23-jim-cramer-sends-blunt-warning-to-or",
@@ -738,7 +564,8 @@
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPa21tRVotVTViaFZhU1RRbDhkQnRPZ1Ayc1BIazVSbVRFc1paVTB5VXVlRDZWRkt4a1JXdGlCRjFNVGM3RHp5Qi1BSnJoQjdMVVpxdnFkcE9CSjFSYjRTbWpuak4zQ0NlMm9QRzcxcFlOcEF6RDh6SktqdzNsYXNKSkw3OGZ2ME9aRVFUbE5Xd0d3ZnJBZGhwaVctNA?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "짐 크래머는 오라클 재고 곰에 blunt 경고를 보냅니다 - Yahoo Finance"
+      "title_ko": "짐 크레이머, 오라클 주식 하락론자들에게 직설적인 경고 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "scion-news-2026-12-22-ba2888b433779ace9810",
@@ -758,7 +585,8 @@
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPam5RaGJJQy1DSXA5RW9lQWlBUHFYM2JKajg5QWE5ZDcwYXg3WDFWemF2dVlIalpXbXRNTk9Na0ZsYldUcENSZVJlTmJZNXkyLXNOSzVfSnhuRUtUMlZSQzVlclFKU1BpZFo0WktjbW5ncmNFdVdKYUFEVlZ5VDlLOUttUHdSTkxPX01LcnFoUDJSTERwa3NuSzRhVQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Michael Burry는 소매 소비자 및 Fintech 주식의 더 많은 것을, 분리되는 자료 쇼 2022년부터 제일 휴일 판매를 구매합니다 - Yahoo Finance"
+      "title_ko": "마이클 버리, 소매 소비재 및 핀테크 주식 추가 매수… 별도 데이터에서는 2022년 이후 최고의 연말 쇼핑 시즌 실적 기록 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "berkshire-news-2026-12-22-c3ba3f02196d06f405cd",
@@ -778,7 +606,8 @@
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcWtnYmU0R1h4d3VsQ0todEFTc2RMWUVqeGd2UEVKZkYzMFlmaEo1bmtZY0dteFVlY2xpYXJGM2ZWaG1aRWtfT3pRTmFlZEo5elhXYnpfdmVzWDcwSGFSbVFKV3JhTmRfNmlOOTRvd1owYkxMa1FZOWMxUmRRWWlDMVpYNFpTZGMtWFhSdTFFZ3FqSlBub3A4VzVFMElCdw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Berkshire Hathaway는 Delta Air Lines 지분을 10.6% 증가시킵니다. - ch-aviation"
+      "title_ko": "버크셔 해서웨이, 델타항공 지분 10.6%로 확대 - ch-aviation",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-22-451ff4837eab8c957438",
@@ -798,7 +627,8 @@
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPczNIcFFwNUktZ1dienNwcWt3WkRBdjJzZEZwbUlIMkE0MGF0R3Jxdmd0bWdqRGpQRnlkdFFkNk9SS1EyVjlLTDI2Y3ROQW1Hb1VMa09UUGdTdGcwRU5zZlpCc01UOVVydHZreDZOMktrcVpnNkpOdkstemliLW1uNnNaYW84MVlpWlV0NVl5ZjlTU25JZWJKTERfQ1ExVWloVWYwLQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "4 Megacaps Cathie Wood 저 판매, 과 왜 그녀 Might Be Wrong - The Motley Fool"
+      "title_ko": "캐시 우드가 방금 매도한 대형 기술주 4개, 그리고 그녀가 틀렸을 수도 있는 이유 - 더 모틀리 풀",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-22-a6efdcbdf3a432175b85",
@@ -818,7 +648,8 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOTnF2Q2dfWGY2RVhoMUZzRHhBUE53cjBEV2NCd0RValphT0lmeG9TeDNrZkU5VnNELVc0aE80SThMc3RhNVJycThmRm4xNFhXUFFha0xKSEpRWTZUc21XMzFBTldQWUZuRnFQblN1UWFVSWNiQlA1VWNBUUtuN3VpTnU5bGFsQjBOVHR0LUx4VFhCNC04NzljanJn?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "이것은 월요일에 Cathie Wood Bought 만 주식입니다 - Yahoo Finance"
+      "title_ko": "캐시 우드가 월요일에 매수한 유일한 주식 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "thirdpoint-news-2026-12-22-59ea24c82255c8e14a50",
@@ -838,7 +669,8 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeS1qN1otYkhObzY4SlNCOWM2T01aV19YMEpuTHp0Mi03Qi1rNWJUNXFtVjhmQ3pkTGtNUEIzMGVfYzJ2U0Z5al9NQVdpOHhuYjJ6SGMyb0pfeHhjWXZUVXo4WmtQZkFYQXd6a3NuS1BnNjk5ZEM3UHJzT2V3dGpSQlUtSFcyb19oY0hUdk9YZTR4TkhOTnF1aG1JYWdnaWh4dEE?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Billionaire Daniel Loeb의 세 번째 포인트는 모든 20 백만 워너 브라더스를 판매했습니다. 디스커버리 공유 및 $ 475 백만 메타 스테이크를 엽니 다 - Yahoo Finance"
+      "title_ko": "억만장자 다니엘 롭의 서드 포인트, 워너 브라더스 디스커버리 주식 2,000만 주 전량 매각 및 4억 7,500만 달러 규모의 메타 지분 신규 인수 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "thirdpoint-news-2026-12-22-104567a3234c8164ae1a",
@@ -858,7 +690,8 @@
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZEt4U1A1NUE0cFVnQlBScHRabmtJdGIwMUhxTC0wMGF2OGk2MmR0eFpwdFI2RHBCMldYYkRxbmJ2QzVBeWZsZmcxMF90M0tNSmVBenBET0YyRWtVQUNaeHdHYm9DX2UxVHhjekNmYmFTbE44QlZoczA1YXQ4dm5JWEh1TUI2eEkwZ1ZUM3F3?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Dan Loeb 과 4 다른 큰 펀드 Bought Bank of America. 그것은 그것의 높은 밑에 29%입니다. Bargain 또는 트랩? - Yahoo Finance"
+      "title_ko": "댄 롭과 다른 대형 펀드 4곳, 뱅크오브아메리카 매수… 고점 대비 29% 하락, 저가 매수인가 함정인가? - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "pershing-news-2026-12-22-84451c5560ced7fdc7c3",
@@ -878,7 +711,8 @@
       "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQVnluTW0tOFFLUEdYWVR0ZHZfNF9lN3VvRE1vOTBnUGZDRFA2WVhKMEMyYmk5QThySHFIb1NjRndqdzF6OUFnSXZHS0d4M2JtQ0lHMEJ6YWNfY2JHRnBDWVF5ZlRUeF9kVE4zQ1VrbDR3c1ZKVXUwakVZZzdIN2JMWllHZnJTUE94dFZ3ZzltSmxzY3NweWJFd0s3SkR0QUM4ZlVxOE1nclRuS0tNd2c4ZXBuNXFmbGhqYzEzS2x3aUd3R3Y4ck1aWktDSTdjZldlN0lELUNpRERCU0JPclB3LUJZRmhaVWRfNURpejhydFdNV0xLUDhySWVPNUR3a0tVcjd0eU1TM0FRTnVaTzd6V1VGZFp4bEJoUUhTeTlrYzJjSFowRHlkSQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Billionaire Bill Ackman Says Stocks are \"Stupid Cheap\" 2 인공 지능 (AI) 2027 전에 손을 구입하는 주식. - 글로브와 메일"
+      "title_ko": "억만장자 빌 애크먼, 주식이 \"터무니없이 싸다\"고 언급… 2027년 되기 전에 쓸어담아야 할 인공지능(AI) 주식 2선 - 더 글로브 앤드 메일",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "appaloosa-news-2026-12-22-e93ec0c315d52f90f7a4",
@@ -898,7 +732,8 @@
       "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOeHQxc2puYkFzYUtzWmRfQkxLZnJ4ZTlzWjVhYnBhNHlfQ18yeVQ4WUV0ejBlT1ljdG11WWZaNzlIeGxsd0dEcUpOOXZidmdzOVM1NUo3c2RvQXR5azVvSVlLLXRmRzU5OGRVU0NTdXF6czRZYVJ2cS1jd3k3NWJGbXlkV1ZfbWNIdko3RWE4UDJwV0gyRDZWVUQxR05DdDFoTHl3emZ5bU5sTG9TQkl5TWtZcDRzNlFJU0RpOUNxRHBieDZXMWNyc0NSX0dLZERXT0dSWUZQM2VzX01heXcyV1ozR20?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "억만 장자 데이비드 Tepper 이다 Invoking 1929 에 Warn 소개 AI Spending. Nvidia 및 Micron Stock을 판매해야합니까? - Motley Fool"
+      "title_ko": "억만장자 데이비드 테퍼, AI 지출 경고하며 1929년 언급… 엔비디아와 마이크론 주식을 매도해야 할까? - 더 모틀리 풀",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "thirdpoint-news-2026-12-22-9360c34d4fcda2b67097",
@@ -918,7 +753,8 @@
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOdlFMeWQwVHlkemZVcWxrc19JOUlFQ0RBU1ZrTXUwMzdCdFlranRKdGx1bW5BaWZQRmFIQnFuTkEtclNDSW43VUpURXJFRVZ0XzhlM3lPSkp5Z29fX1pzc0hkVV8tV2VsTWNrYlhNengwOXhTVmNJUzAtUVZIeTJyX1dmanZfX3BaMy1HQTFlaGwwSnFmdGdyZHZkWC1JcFpoY01GdVBrUkZ1YnZKWlV5cmliX3N4bVFXQmpfSENGdUdCQUNjTlE?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "미국 헤지 펀드 억만 장자 Dan Loeb는 SpaceX 지분 5배에서 $149 백만 - 억 장자. 주요 특징"
+      "title_ko": "미국 헤지펀드 억만장자 댄 롭, 스페이스X 지분 5배 늘려 1억 4,900만 달러 규모로 확대 - 빌리어네어스 아프리카",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "scion-news-2026-12-22-9a9fa8e196b0a92c0838",
@@ -938,7 +774,8 @@
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNV93R2FyYWpaTWRnTU14YUhkcEhQcXFtdUtUdWRtMzlkM0ctcFEyX2Exb2RwbnM2eUoyTUtFVG5QNl8tSmk5RjhPM0tCd0o0QTEzbWI2alJ2dnZ6OUJFWHJ6cVZvd1k2bnNHSWUtUDh0cU8xM29tR01CUl9TYV85akt1OUFHR0oyS3BLeDhTdzJfLVZLd2Y3TzVib3M?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Michael Burry 출구 Nvidia 위치, Palantir 짧은 (NVDA) - 알파벳을보고"
+      "title_ko": "마이클 버리, 엔비디아 포지션 청산 및 팔란티어 숏포지션 재구축 - 시킹 알파",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "icahn-news-2026-12-22-f65de28a5bf852d5276e",
@@ -958,7 +795,8 @@
       "url": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxPeEZwMXBOUlptYmVpaTRJU1gyOHNPbHRiM0dSZnRsZmFnQ3pERjF3RUJrTXRtZm9ZeG1ycERTVEFyTW5MYXhkTHZLZEh3Z2k5UExuTEN3cHljdENrc1F1aVFUQmYyVFN5X2d3QzlwWVFsZmpsT3lWWUo0NnFWYzk0REpkbVZyY3Y5Q3IycXo3dzhSUmpSc1poMVM3Nk1OeVlsUnRPeGxEajU3Q3lPWTFfb1RhZEpoVVg1ZFoxSDM5alF6ZUNvekw3N1pSNUE1dXJBLWZaQlB6R0kyLUFFQXV4bTEweE42RU5JUXdxM0FBRXlPcDU3REN6R1NlX1BxNUZJek9NMWwzdUkzRUlvNjZlblUwc0VaR1NCa0VubDBXRHNUVWxEbHV6VVp4V2k3NktKaEZLY2ljWnZvOTZGVmFtTWNibw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Carl Icahn의 Net Worth Fell은 1 년에 1 억 달러 미만의 그의 소유 회사 인 Payouts에서 1 억 달러 이상을 선언했습니다. 다음은 소득을 위해 1,000 단위를 버리지 않는 72 년 오래 된 것입니다."
+      "title_ko": "칼 아이칸의 순자산, 자신의 회사가 그에게 10억 달러 이상을 배당한 해에 10억 달러 아래로 하락… 소득을 위해 1,000주를 매수한 72세의 사연",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "s3",
@@ -974,9 +812,10 @@
       "url": "https://247wallst.com/investing/2026/12/22/billionaire-bill-ackman-just-walked-away-from-nearly-15-million-shares-of-this-once-promising-turnaround-stock/",
       "linkLabel": "Read article",
       "dateISO": "2026-12-22",
-      "title_ko": "Pershing Square, 2026년 3분기 중 약 1,500만 주 규모의 Hertz Global(HTZ) 보통주 전량 매도.",
+      "title_ko": "퍼싱 스퀘어, 2026년 3분기 동안 허츠 글로벌 보통주 약 1,500만 주 포지션 전량 청산",
       "category": "media",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "s6",
@@ -992,9 +831,10 @@
       "url": "https://247wallst.com/investing/2026/12/22/billionaire-daniel-loebs-third-point-sold-all-20-million-warner-bros-discovery-shares-and-opened-a-475-million-meta-stake/",
       "linkLabel": "Read article",
       "dateISO": "2026-12-22",
-      "title_ko": "Third Point, 2026년 3분기 4억 7,500만 달러 규모 Meta Platforms(META) 신규 편입 및 WBD 2,000만 주·AMZN 175만 주 전량 매도.",
+      "title_ko": "서드 포인트, 2026년 3분기 4억 7,500만 달러 규모의 메타 플랫폼스 지분을 신규 취득하고 워너 브라더스 디스커버리 2,000만 주 및 아마존 175만 주 전량 처분",
       "category": "media",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "jim_cramer-news-2026-12-22-f154ec03f0d52acc97ec",
@@ -1014,7 +854,8 @@
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNS3RUUS1HR0dLUGZwQWg4QjBNUWk4Vy1fTjJQeVQ2a05xeWtMNXFtS1ZwSVpfc1lsUTJ6UTJvVWJhMy1vRVRYaWhfUEpMZTd4X00tbFhIS2k4bklmdVdyT1A3eG9mUVpfZnh0dDZScDVkWk0tWV94aVlWUGMzYXNqYk9CRVNHWmdxbU1tSUVOc05Na0tJREVmb3dwcGhHRFh2ckROUG1yOFHSAa4BQVVfeXFMUFNQd19fUENTVTZ6c0lTaHdrX3BEaWtiUEdUMmtCSmtVZXFmNWRMOFFEeGtieTJaX202Nl9tSmkyNEp3dmRyMmJKNDdONHg3Rzk5VnU4QWRxb003QXlqVFBSSk12dEZVRVdmbmRwQzcwTnU0djdZSE5MX3Q4c1V6NEVnM19PVUdlTy1mNWNpYTJLVzl1OGpUaHNjUF8tTzh2UFhRZXk1cWs0SDhWWDVn?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "짐 크래머는이 5 주식은 당신의 아이를 위해 중대한 크리스마스 선물을 만들 것입니다 - CNBC"
+      "title_ko": "짐 크레이머, 아이들을 위한 크리스마스 선물로 좋은 주식 5선 추천 - CNBC",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "jim_cramer-news-2026-12-22-f5e85fe3a346386c6432",
@@ -1034,7 +875,8 @@
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUDdmNnRiV1U1ZF9GM3NUTWtXazRVaG9YN0lsUzl5aFFnTmE4QmhJd1N4NDNyOEhZYnI1LWNnRVVyQ2VHZGtQN21RbDNTZmtmY29JaFlTbXEyWTFGbUh0dUN2RlE3OEtud0pfeUdXajgzWDBHdW4zQXlxNVRSQlVOXzdJYU5SX0w1YlRMUm1TRDNmUEEweDFROW5QU0ZZejjSAaQBQVVfeXFMTW5nd1p3WWJEYlNydmRHS0hUR0U1ZFpJQnQ5S25zRGFNSXpoRXRwX29Vc3EwdXVhUmJMZWZTejM0Uk1RNUFocXVlN0hNQU9MZEc4OEY3d2RfT2E3aktqSi1YdDFHaEdSSnk5aE9fdUxYVS0yMy1LaXBJUmxtazFGczBfMTExRnE5M0E1cmg2Yjl3V3QyYVY2V0phdlpsVl8yeU4zcy0?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Jim Cramer는 투자자가 피하기 위해 5개의 주식 시장 ‘노플라이 존’을 식별합니다. - CNBC"
+      "title_ko": "짐 크레이머, 투자자들이 피해야 할 주식시장 '비행금지구역' 5곳 지목 - CNBC",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "icahn-news-2026-12-22-68005ea5b42907f316d7",
@@ -1054,7 +896,8 @@
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWjRpejVVeWtyYlNIYUpwTDlBeGRPY19hQ0lLMmk4V1ZJZ3hQb3UyQ1Bqc1JwNGhmeWtXSTR2TlRCZFh3OVhGeGVoZkd4NjBRVUxFY3BuWDVqd2k1UXZxS1pRc1dNLV9CSUF6NWFHRGVRTzNVY2dpOVVUSW1VQUVrTzZpTE8?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Carl Icahn의 제국은 나쁜 시장 내기에서 수십억 달러로 낮았습니다 - Financial Times"
+      "title_ko": "수십억 달러의 잘못된 시장 베팅으로 무너진 칼 아이칸의 제국 - 파이낸셜 타임스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "appaloosa-news-2026-12-22-85f8900602947c31792e",
@@ -1074,7 +917,8 @@
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYlhySDAtWmNQOEJNZmJqRlFLTF9YckM5VDlaamg1b2JYWDFOdlZaU3VvWE1wTWNMaXBka1hOT2VMRUhrR1ItcHFZd210a0VHaTBoTVk1cUZSNWc5XzRWb1ZkcjNobEtLUnYwRGkzejI5VktRTGhoM1B0MmFTTElDaFF5THZmcW93SFJLUlBoT0dnSXdEWGZaVGloTVRYdw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Billionaire David Tepper 이제는 AI 칩 붐 뒤에이 3 회사에서 $ 438 백만 승마가 있습니다 - Yahoo Finance"
+      "title_ko": "억만장자 데이비드 테퍼, AI 칩 붐 이끄는 이 3개 기업에 4억 3,800만 달러 투자 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "appaloosa-news-2026-12-22-0bb5d58632672fbd473f",
@@ -1093,27 +937,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBSQzVyNXhFam1DaklLUFJYdDRGM3c3WUJKZ1lwR2s3ZHFReFh3SjhsREdnc191T3VNcUkxU0RfaHFBNXVYbWtKRVRSaWFXdTUtaHRGN3dJQTZRODQ4aEVmVzh6el9HZW9RTjM2WW9EaWY1YS04WW8tdkJnV0w?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
-    },
-    {
-      "id": "himalaya-news-2026-12-22-678a2ad0dbcf44a71cf7",
-      "investorId": "himalaya",
-      "entity_id": "himalaya",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "NATCO Pharma (NSEI:NATCOPHARM) Stock Forecast & Analyst Predictions - Simply Wall St",
-      "source": "Simply Wall St",
-      "publishedAt": "2026-12-22T08:00:00+00:00",
-      "relativeDate": "Dec 22, 2026",
-      "dateISO": "2026-12-22",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOX1lVRlI4Z29kNVJBdG54YXBwZkhBaWs3S0p0aGhJN3V6ejZtQ01TMFE2aDNJUEgyZzhYT2hsdTdzTFV5MU5JNERnU1BNM0ZzR2dNc2FrUl9kY3NrQjNFWDE5aGdyMS1MWWhycFhWVW8tREM2WnZPak9sZVd0akRkRzZ2V3ZheGZ1MFZodk00cV9hQm1hRy1QOTB2R3BpQQ?oc=5",
-      "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "NATCO Pharma (NSEI: NATCOPHARM) 주식 예측 & 분석 예측 - 단순히 벽 St"
+      "title_ko": "스페이스X 대 오라클: 데이비드 테퍼가 양쪽 모두에 대거 투자한 이유 — 2027년 현금흐름 계산이 나오는 곳은 단 한 곳 - AOL.ca",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "icahn-news-2026-12-21-3b372a4947d107c0a05d",
@@ -1133,7 +959,8 @@
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZnhHQXhDaDFlVkVQblkyRE9tcHpMVk1XS0NReTkzYWU0cnFPSHR0d1Q1WjNUOUttN3JYUmFONzBMQVpZem9KamU1aDZNd3l3d1NKaXhGR2JOR0g1cDRGdkM1UkdoQWV6LTJYa3pXbUdPMmtveXQ2M24wdnpYR2lCUU9iLUtaeVpLMTMtd1liV3UxU2xxNjQ1aA?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Carl Icahn은 Monro (MNRO) 스테이크를 판매합니다. 주식 59% 가치 - GuruFocus"
+      "title_ko": "칼 아이칸, 몬로(MNRO) 지분 매각; 주식 59% 저평가 - 구루포커스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "berkshire-news-2026-12-21-9bec6f8513f5a494bf67",
@@ -1153,7 +980,8 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQenlFYWh0Uzlpamw0ZnBHMFlxR2QyUXM3NGZEd2JYb2R4NFM3RWw1OXFPSjNwdzV6dXp0aEJKMTJmUUxaVnlaVjVYTFp0aDQxc3hxNV9DOGItMl8yTGF3WENFU0hLUFQyQjU0cDVjUVNjcTA4RFFWMjc2bEY4TFg5Z05Da2VLcTVNemdfbHVYYVpCT2hRUHVkWVJ6cjhWNFpxeUI0b0xVdXI3RThEZHhwdWVIMA?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "왜 Berkshire Hathaway는 Delta Air Lines Stock에서 스테이크를 밀어주는 이유 - Barchart.com"
+      "title_ko": "버크셔 해서웨이가 델타항공 주식 지분을 늘리는 이유 - 바차트",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "thiel-news-2026-12-21-287351193defd2b899ca",
@@ -1173,7 +1001,176 @@
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQXzNfY2hWV3RFSWZyS1hHVnh2M3htMlJFM1l0QV9hSjdydUllNFR4LXpveWw0eTJ1eExyR05TQldEZkNsdmhpNFdGVUtJS3FzbzRybVBOdW9acmZ2S2VSbXNhYm05bjJLNXUtOXF1Tm9mU3JmZnJXVXZsa1RKbzJ0U2RuQXJTZ0U?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "피터 Thiel 판매 $290M의 PLTR 2026; 지금 가치 $409M - FourWeekMBA"
+      "title_ko": "피터 틸, 2026년에 PLTR 2억 9,000만 달러 매각; 현재 가치 4억 9,000만 달러 - 포위크MBA",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "icahn-news-2026-12-21-97700717e69bb7ec9489",
+      "investorId": "icahn",
+      "entity_id": "icahn",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Carl Icahn Trims Centuri Holdings (CTRI) Stake - GuruFocus",
+      "source": "GuruFocus",
+      "publishedAt": "2026-12-21T19:00:53+00:00",
+      "relativeDate": "Dec 21, 2026",
+      "dateISO": "2026-12-21",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQzJaR1RsUkVnSjBkV1BrYkpoUGJJN1VqZUVVZUF2Z015aUhXWHpON3lLdkxlbnI1OUZTZkNoXzFsY2lyQ2pCWWdoemtzYk0xZGdiMlBuc3AzaUU2OUpscnlvU1JPQV9FWlowS3M5akZSV0Qtd2dZM2xqb2xlN1B0UTV0cDl6NUI4eFpF?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "칼 아이칸, 센추리 홀딩스(CTRI) 지분 축소 - 구루포커스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "berkshire-news-2026-12-20-a7ae262a723fd0a70f65",
+      "investorId": "berkshire",
+      "entity_id": "berkshire",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Berkshire Hathaway’s Delta Air Lines Stake Now Tops 10% - Barron's",
+      "source": "Barron's",
+      "publishedAt": "2026-12-20T15:29:00+00:00",
+      "relativeDate": "Dec 20, 2026",
+      "dateISO": "2026-12-20",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQN2drZGZfUnVzX0pyZGR6SHhtUEJTRWFqd3FLdlEwaEMtVVdIeE80Q0pNS1R6SFdkaVdoa2szOVhPMzBMZmQyWDBmblhONmtseC0zUFdnM1BVdEJSX2d1OGtYaEhzSTFicTNNWW9IWHZlVjVCZEI4cF9nTERHS2lxS2RwTlZVMTRWZmc?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "버크셔 해서웨이의 델타항공 지분, 이제 10% 돌파 - 배런스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "duquesne-news-2026-12-20-fdadc191f48dc5821971",
+      "investorId": "duquesne",
+      "entity_id": "duquesne",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Stanley Druckenmiller bought 202,125 SpaceX sha... - Pluang",
+      "source": "Pluang",
+      "publishedAt": "2026-12-20T11:05:14+00:00",
+      "relativeDate": "Dec 20, 2026",
+      "dateISO": "2026-12-20",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQRGtlSURGTmZwdDdTRU5oWmlYelZVMzVFalp1T20xNmZrTlhIbkZRdWZIb3gyWjd1RFZGQ3JrU3RZdFlJUG5RZnVuNWNuRzVJR3JCYWZJZnNXSVlXTHNOazFqVUluM0dIU1N1NnhPemNxdWpsR2ZaLUpzcU9RWUZmZS1R?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "스탠리 드러켄밀러, 스페이스X 주식 20만 2,125주 매수 - 플루앙",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "duquesne-news-2026-12-20-815cb2f2500176275d4d",
+      "investorId": "duquesne",
+      "entity_id": "duquesne",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Stanley Druckenmiller Hasn’t Returned to Nvidia Yet. But He Just Opened a Position in This High-Growth AI Big Spender. - Yahoo Finance",
+      "source": "Yahoo Finance",
+      "publishedAt": "2026-12-20T11:05:02+00:00",
+      "relativeDate": "Dec 20, 2026",
+      "dateISO": "2026-12-20",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQajVnaVJmVTJHdURIb2JsNmwxMlZsUVk2cXBycXBFc2VDcUdvSUNKT284WUszRkIzVkZhOG16MUpGekpjVElyQUN0TmJhZVBoNGpubXdQajVEa1lMMnN3VVJoSHJzQWZhTlAyWkRlQklvMTBMX0dGeU1KWVVJWk5yU2l4c01aOGp1b1VwTnJhUFpONE16MEJWTERGUEo4eTR3OG1r?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "스탠리 드러켄밀러, 아직 엔비디아 재매수 안 해… 하지만 이 고성장 AI 대형 투자처의 지분을 새로 취득했다 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "duquesne-news-2026-12-20-65586efb53587f6849e6",
+      "investorId": "duquesne",
+      "entity_id": "duquesne",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Stanley Druckenmiller buys into SpaceX and returns to Palantir in Q3 filing - Crypto Briefing",
+      "source": "Crypto Briefing",
+      "publishedAt": "2026-12-20T10:52:35+00:00",
+      "relativeDate": "Dec 20, 2026",
+      "dateISO": "2026-12-20",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5wbVpDRWlQUTZpbEFNRHUxT1gwaHlLNmhwQ3lBeGNfRW9QeWhKeXZSb2JKM0ZfV0o4b1M1TjVYYmZEMnh2LUZBb25ON2tiMVVCWEdHblhHWFRQQUdNM0JUd29pNXhvTFNQM19jMC0yWW85MUJ4a3VJel9raw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "스탠리 드러켄밀러, 3분기 공시서 스페이스X 매수하고 팔란티어 재매수 - 크립토 브리핑",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "berkshire-news-2026-12-20-b763345ee6425b50c989",
+      "investorId": "berkshire",
+      "entity_id": "berkshire",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Berkshire Hathaway Owns Alphabet. Here's Why Warren Buffett's Successor Might Buy More. - Yahoo Finance",
+      "source": "Yahoo Finance",
+      "publishedAt": "2026-12-20T10:48:01+00:00",
+      "relativeDate": "Dec 20, 2026",
+      "dateISO": "2026-12-20",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWjBwRFFEQzlTQ2t2bkdZZUxxNmwtS3JRR2IybHRqbU5xUHRCYWVxM2NSSmQwek5YZkhRajgyQ2xsTW1hUGtlbHpMR3NFQVM4bFdUeHMzT0NpdGdGci1ZN1ZISTlnVVM4eDJmNTNIaTZDbFhpTTNfSlYydmtiVEcyeGF4MWsxWUU1bUVHaVJjeVNtejhHZUdfZnJjUFB6VlprTWV1ZkpR?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "버크셔 해서웨이, 알파벳 보유… 워런 버핏의 후계자가 추가 매수할 수 있는 이유 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "tigerglobal-news-2026-12-20-3b7e255275440aac4285",
+      "investorId": "tigerglobal",
+      "entity_id": "tigerglobal",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Tiger Global's Chase Coleman Loads Up on Nvidia, Broadcom, and TSMC in Q1 AI Bet - finance.biggo.com",
+      "source": "finance.biggo.com",
+      "publishedAt": "2026-12-20T15:13:51+00:00",
+      "relativeDate": "Dec 20, 2026",
+      "dateISO": "2026-12-20",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zRTUxTEtRcW9fOFJ4bkdzVmF4cmZLM2tiN0dDdy1Sdmg2YWQ2RlZnbWxPTWZ6TlVHUTNpbVk5NDVkOEpYSE5tQk1aTWtEWVc5Z0FtUVFDM3pMOHdHNFRIMA?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "타이거 글로벌의 체이스 콜먼, 1분기 AI 베팅에서 엔비디아, 브로드컴, TSMC 대량 매수 - 파이낸스.빅고.닷컴",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "icahn-news-2026-12-19-3ea12f140a75bb04834c",
+      "investorId": "icahn",
+      "entity_id": "icahn",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Activist investor Carl Icahn sells his entire Monro stake for $33.3 million - Billionaires.Africa",
+      "source": "Billionaires.Africa",
+      "publishedAt": "2026-12-19T15:55:00+00:00",
+      "relativeDate": "Dec 19, 2026",
+      "dateISO": "2026-12-19",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQQ2oybjJQNkItTVdtNDNtTjU1eTB3ZnQ0c1A0RGhfaDgxcWNzd1pJMmpxU2NlZFMyeE5pQnA5SHUwdzc4WmZKQzBnbFhaYXZ4V0NKaWZZQmU2dU9FdDNHS19IWEw0Y0xHV2dubk9pc1B5NEppMEc3QTQ2b2dpdmI0ZmE0NDEwcm1GbnFNLXRHWjVZdmpNRFQtQUZnSHlVeFJQOGZlT0p5Tmd1dktCMDFGeExXdVctQ1NsQ2c?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "행동주의 투자자 칼 아이칸, 3,330만 달러에 몬로 지분 전량 매각 - 빌리어네어스.아프리카",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "edgar-berkshire-000119312526503585",
@@ -1192,6 +1189,48 @@
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "Berkshire Hathaway는 EDGAR로 SEC 양식 4 (기간 종료 2026-12-16)을 제출했습니다."
+    },
+    {
+      "id": "duquesne-news-2026-12-18-30cb9512d3f5fe28966c",
+      "investorId": "duquesne",
+      "entity_id": "duquesne",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It's Sliding 5% on Micron's Demand Warning - 24/7 Wall St.",
+      "source": "24/7 Wall St.",
+      "publishedAt": "2026-12-18T17:58:00+00:00",
+      "relativeDate": "Dec 18, 2026",
+      "dateISO": "2026-12-18",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPZTFpdHN4RDItQUhpWkhkQU9nYnhOaDNKWC04N1h2Wk9BdW5tWnBXcjlIVmZuWFVjbmxvNG5BaERsU0pUdUk1MGFyUm11bEFESkMyRjVXOUUyVzRiTE52UDMxLUFXRW14djRNZGxSUS1PR3M4OGJmWUl0aWRSdjU2V2s0OWtQWk1YMG5feTVMSFB4c285VkJUR2w2bWM2UE9qcW5UNEVtM19pM3RkUml6MmpwQVZWTWpuNFV1aE5Tc0VuRk9oa2s5ZFBoQ19hUHVBb1J6a1JEN1o1Q1BzSVl5cWo3M2FGS2t0ZDNSRHNDMG9rVjlMcU9VMlZnMA?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "스탠리 드러켄밀러, 3분기에 웨스턴 디지털 지분 신규 취득… 오늘 마이크론의 수요 경고로 5% 하락 중 - 24/7 월스트리트",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pershing-news-2026-12-18-0aeb91113e917e791cf0",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Billionaire Bill Ackman Says He’s Still Not Interested in Nvidia After Its Massive Sell-Off. Here’s Why. - The Motley Fool",
+      "source": "The Motley Fool",
+      "publishedAt": "2026-12-18T10:43:01+00:00",
+      "relativeDate": "Dec 18, 2026",
+      "dateISO": "2026-12-18",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOZ3I1U3RlZTJXdFpGOC1KTW9tdVRzUjlLZ0Izc3pwY0dEcmIxX3RCcUdEQXBpNzM5ZTFzaDVRVnRiX3doQTQxR3Y2cFBLQ1BURFpCZmVla0pXT2x2Z21RQURrN1NIbDl0NElwTkFKZWZvcC1mR3YwTWlETmZmWFctdEw5WVBFcHVRbXhNYU9idGdXclplNlV2bUg4a2xzMEtYYVBkMkJyMFdPd280VGF3ci1tRTRKSUoybkxqX29qc2FGZFVqWVpTZ0R2NzBFUldSTTJEQUpKcGhXRXM?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "억만장자 빌 애크먼, 엔비디아의 대규모 매도세 이후에도 여전히 관심 없다고 밝혀… 그 이유는 - 모틀리 풀",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "edgar-icahn-000153949726003273",
