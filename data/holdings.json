@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T10:47:23Z",
+  "updatedAt": "2026-12-24T10:55:06Z",
   "source": "SEC XML parsed where marked; other snapshots unverified",
   "investors": {
     "berkshire": {
@@ -373,6 +373,10 @@
           "tickerSource": "OpenFIGI"
         }
       ],
+      "valueUnitValidation": {
+        "status": "no_scale_anomaly_detected",
+        "comparedPositions": 6
+      },
       "mappedWeightPct": 100.0
     },
     "pershing": {
@@ -581,6 +585,10 @@
           "tickerSource": "OpenFIGI"
         }
       ],
+      "valueUnitValidation": {
+        "status": "no_scale_anomaly_detected",
+        "comparedPositions": 9
+      },
       "mappedWeightPct": 93.441
     },
     "scion": {
@@ -655,6 +663,10 @@
           "reportedSharesOrPrincipal": 48334.0
         }
       ],
+      "valueUnitValidation": {
+        "status": "insufficient_peers",
+        "comparedPositions": 0
+      },
       "mappedWeightPct": 80.7198
     },
     "ark": {
@@ -2833,6 +2845,10 @@
           "tickerSource": "OpenFIGI"
         }
       ],
+      "valueUnitValidation": {
+        "status": "no_scale_anomaly_detected",
+        "comparedPositions": 29
+      },
       "mappedWeightPct": 98.3196
     },
     "duquesne": {
@@ -3568,6 +3584,12 @@
           "tickerSource": "OpenFIGI"
         }
       ],
+      "valueUnitValidation": {
+        "status": "suspected_thousands",
+        "matchedPositions": 19,
+        "comparedPositions": 19,
+        "medianRatio": 999.997
+      },
       "mappedWeightPct": 95.7041
     },
     "appaloosa": {
@@ -3872,6 +3894,10 @@
           "reportedSharesOrPrincipal": 477336.0
         }
       ],
+      "valueUnitValidation": {
+        "status": "no_scale_anomaly_detected",
+        "comparedPositions": 16
+      },
       "mappedWeightPct": 94.1605
     },
     "himalaya": {
@@ -3987,6 +4013,10 @@
           "reportedSharesOrPrincipal": 110600.0
         }
       ],
+      "valueUnitValidation": {
+        "status": "insufficient_peers",
+        "comparedPositions": 3
+      },
       "mappedWeightPct": 100.0
     },
     "icahn": {
@@ -4131,6 +4161,10 @@
           "tickerSource": "OpenFIGI"
         }
       ],
+      "valueUnitValidation": {
+        "status": "insufficient_peers",
+        "comparedPositions": 2
+      },
       "mappedWeightPct": 100.0
     },
     "oaktree": {
@@ -7414,6 +7448,10 @@
           "tickerSource": "OpenFIGI"
         }
       ],
+      "valueUnitValidation": {
+        "status": "no_scale_anomaly_detected",
+        "comparedPositions": 18
+      },
       "mappedWeightPct": 84.014
     },
     "baupost": {
@@ -7682,6 +7720,12 @@
           "tickerSource": "OpenFIGI"
         }
       ],
+      "valueUnitValidation": {
+        "status": "suspected_thousands",
+        "matchedPositions": 9,
+        "comparedPositions": 9,
+        "medianRatio": 1000.0
+      },
       "mappedWeightPct": 100.0
     },
     "tigerglobal": {
@@ -8236,6 +8280,10 @@
           "tickerSource": "OpenFIGI"
         }
       ],
+      "valueUnitValidation": {
+        "status": "no_scale_anomaly_detected",
+        "comparedPositions": 26
+      },
       "mappedWeightPct": 100.0
     },
     "thirdpoint": {
@@ -8705,6 +8753,10 @@
           "reportedSharesOrPrincipal": 367499.0
         }
       ],
+      "valueUnitValidation": {
+        "status": "no_scale_anomaly_detected",
+        "comparedPositions": 19
+      },
       "mappedWeightPct": 98.0191
     },
     "thiel": {
@@ -8790,6 +8842,10 @@
           "reportedSharesOrPrincipal": 2000.0
         }
       ],
+      "valueUnitValidation": {
+        "status": "insufficient_peers",
+        "comparedPositions": 3
+      },
       "mappedWeightPct": 65.0226
     }
   },
