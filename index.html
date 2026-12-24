@@ -2118,7 +2118,7 @@
         'sig.verified': 'SOURCE LINKS',
         'sig.groupAll': 'All',
         'sig.groupFilings': 'SEC Filings',
-        'sig.groupMedia': 'Media & Fun',
+        'sig.groupMedia': 'News',
         'sig.mediaBadge': 'Media',
         'sig.mediaJeon': 'Jeon In-gu',
         'sig.mediaSubLabel': 'Media Source:',
@@ -2364,7 +2364,7 @@
         'sig.verified': '출처 링크',
         'sig.groupAll': '전체',
         'sig.groupFilings': '공식 공시',
-        'sig.groupMedia': '미디어·재미',
+        'sig.groupMedia': '뉴스',
         'sig.mediaBadge': '미디어',
         'sig.mediaJeon': '전인구',
         'sig.mediaSubLabel': '미디어 출처:',
@@ -2552,7 +2552,7 @@
       showEtfPreview: false,
       battleTargetMode: 'match', // 'match' | 'top'
       battleSelectedId: null,
-      signalsFilterGroup: 'filing', // 'all' | 'filing' | 'media'
+      signalsFilterGroup: 'all', // 'all' | 'filing' | 'media'
       signalsFilterMediaEntity: 'all', // 'all' | 'trump' | 'jim_cramer' | 'jeon_ingu'
       signalsFilterTier: 'all', // 'all' | 'official' | 'news'
       signalsFilterCategory: 'all', // 'all' | 'superinvestor' | 'megafund'
@@ -6682,6 +6682,9 @@
       document.querySelectorAll('.sig-group-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.signalsFilterGroup = btn.dataset.sigGroup;
+          state.signalsFilterTier = 'all';
+          state.signalsFilterCategory = 'all';
+          state.signalsFilterAction = 'all';
           if (state.signalsFilterGroup !== 'media') state.signalsFilterMediaEntity = 'all';
           renderSignalsTab();
         });
@@ -6693,7 +6696,7 @@
         });
       });
       document.querySelectorAll('.sig-tier-btn').forEach(btn => {
-        btn.addEventListener('click', () => { state.signalsFilterTier = btn.dataset.sigTier; renderSignalsTab(); });
+        btn.addEventListener('click', () => { state.signalsFilterTier = btn.dataset.sigTier; if (state.signalsFilterTier === 'news') state.signalsFilterGroup = 'media'; if (state.signalsFilterTier === 'official') state.signalsFilterGroup = 'filing'; renderSignalsTab(); });
       });
       document.querySelectorAll('.sig-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => { state.signalsFilterCategory = btn.dataset.sigCat; renderSignalsTab(); });
