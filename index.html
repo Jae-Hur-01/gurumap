@@ -3358,7 +3358,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           active
             ? 'bg-slate-900 text-white border-slate-900 dark:bg-blue-600 dark:border-blue-600'
             : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
-        }">${escapeHtml(st)}</button>`;
+        }">${escapeHtml(st === "All" ? t("common.all") : tStyle(st))}</button>`;
       }).join('');
       pillsEl.querySelectorAll('.exp-style-pill').forEach(btn => {
         btn.addEventListener('click', () => {
