@@ -1016,7 +1016,7 @@
 
   <!-- Mobile Bottom Fixed 5-Tab Bar (< 768px) -->
   <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]" style="padding-bottom: env(safe-area-inset-bottom);" role="tablist" aria-label="Mobile navigation">
-    <div class="grid grid-cols-5 h-16">
+    <div class="grid grid-cols-4 h-16">
       <button type="button" data-tab="explore" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-blue-600 dark:text-blue-400" role="tab" aria-selected="true">
         <span class="relative inline-flex items-center justify-center">
           <i data-lucide="compass" class="w-5 h-5"></i>
@@ -2085,7 +2085,7 @@
         'csv.cancel': 'Cancel',
         'csv.importBtn': 'Import Rows',
         'csv.errEmpty': 'Upload a CSV file or paste at least one row first.',
-        'csv.errInvalid': 'No valid holdings found. Supports Brokerage Positions CSV, Robinhood Activity CSV, or: ticker, shares, avgCost, currentPrice',
+        'csv.errInvalid': 'No valid holdings found. Supports Brokerage Positions CSV or: ticker, shares, avgCost, currentPrice',
         'csv.detRobinhood': 'Detected: Robinhood Activity ({n} open ticker{s})',
         'csv.detRobinhoodCdiv': 'Detected: Robinhood Activity ({n} ticker{s} from CDIV dividend snapshots — check avg cost)',
         'csv.errRobinhoodNoOpen': 'Found {rows} rows ({codes}), but no BUY/SELL open positions in this date range. Export from your first purchase date, or use a positions CSV.',
@@ -2331,7 +2331,7 @@
         'csv.cancel': '취소',
         'csv.importBtn': '가져오기',
         'csv.errEmpty': 'CSV 파일을 업로드하거나 최소 한 줄 이상 붙여넣어 주세요.',
-        'csv.errInvalid': '유효한 종목을 찾지 못했어요. 증권사 보유종목 CSV, Robinhood 거래내역 CSV 또는 ticker, shares, avgCost, currentPrice 형식을 지원해요.',
+        'csv.errInvalid': '유효한 종목을 찾지 못했어요. 증권사 보유종목 CSV 또는 ticker, shares, avgCost, currentPrice 형식을 지원해요.',
         'csv.detRobinhood': '감지됨: Robinhood 거래내역 (보유 {n}종목)',
         'csv.detRobinhoodCdiv': '감지됨: Robinhood 거래내역 (배당 내역 기준 {n}종목 추정 — 평단가는 확인 필요)',
         'csv.errRobinhoodNoOpen': '총 {rows}개 행({codes})을 확인했지만 이 기간에 BUY/SELL 보유 종목이 없어요. 첫 매수일부터 내보내거나 보유종목 CSV를 사용해 주세요.',
@@ -3088,6 +3088,7 @@
     }
 
     function switchTab(tabId) {
+      if (tabId === 'rankings') tabId = 'explore';
       if (tabId === 'superinvestors') {
         state.explorerCategory = 'superinvestor';
         tabId = 'explore';
