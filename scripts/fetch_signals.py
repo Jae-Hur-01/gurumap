@@ -406,11 +406,55 @@ def news_priority(item: dict) -> tuple:
     return (transaction, preferred, item.get("publishedAt", item.get("dateISO", "")))
 
 
+def news_title(item: dict) -> str:
+    title = str(item.get("headline") or item.get("title") or "").strip()
+    source = str(item.get("source") or "").strip()
+    if source and title.lower().endswith(" - " + source.lower()):
+        title = title[:-(len(source) + 3)]
+    return re.sub(r"[^a-z0-9가-힣]+", " ", title.lower()).strip()
+
+
+def news_event_tokens(item: dict) -> set[str]:
+    aliases = {"buys":"buy", "bought":"buy", "purchases":"buy", "purchased":"buy",
+               "sells":"sell", "sold":"sell", "shares":"share", "stocks":"stock"}
+    stop = {"a","an","the","of","in","on","to","for","as","and","with","by","is","says","that"}
+    return {aliases.get(w,w) for w in news_title(item).split() if w not in stop}
+
+
+def same_news_event(a: dict, b: dict) -> bool:
+    if a.get("investorId") != b.get("investorId"):
+        return False
+    ta, tb = news_title(a), news_title(b)
+    if ta and ta == tb:
+        return True
+    try:
+        da = dt.date.fromisoformat(str(a.get("publishedAt") or a.get("dateISO") or "")[:10])
+        db = dt.date.fromisoformat(str(b.get("publishedAt") or b.get("dateISO") or "")[:10])
+    except ValueError:
+        return False
+    if abs((da-db).days) > 3:
+        return False
+    x,y = news_event_tokens(a),news_event_tokens(b)
+    if (x & {"buy","sell"}) != (y & {"buy","sell"}):
+        return False
+    if {w for w in x if w.isdigit()} != {w for w in y if w.isdigit()}:
+        return False
+    return len(x & y) >= 5 and len(x & y) / max(1,len(x | y)) >= 0.72
+
+
+def deduplicate_news(rows: list[dict]) -> list[dict]:
+    kept = []
+    for row in sorted(rows, key=news_priority, reverse=True):
+        if not any(same_news_event(row, prev) for prev in kept):
+            kept.append(row)
+    return kept
+
+
 def fetch_investor_news(ent: dict, cutoff_date: dt.date, user_agent: str) -> list[dict]:
     rows = _fetch_media_rss_news(investor_news_url(ent), ent["id"], "MEDIA",
         "Google News RSS", "Reported investment news; not an independently verified trade",
         cutoff_date, user_agent, max_items=30)
-    return sorted(rows, key=news_priority, reverse=True)[:MAX_NEWS_PER_ENTITY]
+    return deduplicate_news(rows)[:MAX_NEWS_PER_ENTITY]
 
 
 def fetch_trump_market_news(cutoff_date: dt.date, user_agent: str, max_items: int = 3) -> list[dict]:
@@ -524,7 +568,7 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
 
     # Cap media items so official SEC filings are never drowned out
     filings = [x for x in merged if x.get("category") != "media"]
-    media = [x for x in merged if x.get("category") == "media"]
+    media = deduplicate_news([x for x in merged if x.get("category") == "media"])
     capped_media = []
     group_counts = {True: 0, False: 0}
     per_entity = {}
@@ -534,7 +578,7 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
         is_media = eid in MEDIA_ENTITY_IDS
         if group_counts[is_media] >= (MAX_MEDIA_SIGNALS if is_media else MAX_INVESTOR_NEWS):
             continue
-        headline = re.sub(r"[^a-z0-9가-힣]+", " ", str(item.get("headline", "")).rsplit(" - ", 1)[0].lower()).strip()
+        headline = news_title(item)
         key = (eid, headline)
         if key in seen_headlines or per_entity.get(eid, 0) >= MAX_NEWS_PER_ENTITY:
             continue
