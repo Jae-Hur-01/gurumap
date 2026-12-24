@@ -31,6 +31,12 @@ JIM_CRAMER_RSS = (
     "q=%22Jim+Cramer%22+(%22Charitable+Trust%22+OR+%22Investing+Club%22+OR+%22Mad+Money%22)"
     "&hl=en-US&gl=US&ceid=US:en"
 )
+TRUMP_MEDIA_RSS = (
+    "https://news.google.com/rss/search?"
+    "q=%22Donald+Trump%22+(stock+OR+portfolio+OR+disclosure+OR+DJT+OR+Nvidia+OR+Apple+OR+Intel)"
+    "&hl=en-US&gl=US&ceid=US:en"
+)
+
 JEON_INGU_RSS = (
     "https://news.google.com/rss/search?"
     "q=%22%EC%A0%84%EC%9D%B8%EA%B5%AC%22+%EB%AF%B8%EA%B5%AD%EC%A3%BC%EC%8B%9D+OR+%22%EC%A0%84%EC%9D%B8%EA%B5%AC%EA%B2%BD%EC%A0%9C%EC%97%B0%EA%B5%AC%EC%86%8C%22"
@@ -43,6 +49,7 @@ USER_AGENT = "GuruMap-MediaBot/1.0 (+https://github.com/Jae-Hur-01/gurumap)"
 
 # ~85+ major US equities/ETFs (company names -> canonical ticker; avoids ambiguous 1-2 letter words)
 EN_NAME_TO_TICKER: List[Tuple[str, str]] = [
+    ("trump media", "DJT"),
     ("nvidia", "NVDA"),
     ("apple", "AAPL"),
     ("microsoft", "MSFT"),
@@ -144,7 +151,7 @@ EN_NAME_TO_TICKER: List[Tuple[str, str]] = [
 
 # Explicit 3-5 letter ticker tokens safe to match with word boundaries
 EN_SAFE_TICKERS = {
-    "NVDA", "AAPL", "MSFT", "GOOGL", "GOOG", "AMZN", "META", "AVGO",
+    "DJT", "VIG", "NVDA", "AAPL", "MSFT", "GOOGL", "GOOG", "AMZN", "META", "AVGO",
     "CRWD", "LLY", "PANW", "WFC", "COF", "COST", "SBUX", "CRM",
     "INTC", "TSLA", "PLTR", "GEV", "NFLX", "ORCL", "TSM", "ASML",
     "AMD", "QCOM", "TXN", "AMAT", "LRCX", "MRVL", "ANET", "SNOW",
@@ -385,6 +392,24 @@ def main() -> None:
         prev_entry=prev_entities.get("jeon_ingu"),
     )
 
+
+    # 3. Donald Trump (neutral EN media summary RSS — NOT raw OGE filing scraping)
+    try:
+        trump_rss_items = fetch_rss_items(TRUMP_MEDIA_RSS)
+        print(f"Fetched {len(trump_rss_items)} RSS items for trump.")
+    except (urllib.error.URLError, ET.ParseError, TimeoutError, OSError) as exc:
+        print(f"WARN: trump RSS fetch failed: {exc}", file=sys.stderr)
+        trump_rss_items = []
+
+    trump_entry = scan_entity(
+        items=trump_rss_items,
+        extractor=extract_tickers_en,
+        max_tickers=10,
+        min_required=4,
+        source_label="Public media reporting summary (not raw OGE filing)",
+        prev_entry=prev_entities.get("trump"),
+    )
+
     payload = {
         "updatedAt": now_iso,
         "asOfDate": today,
@@ -393,12 +418,13 @@ def main() -> None:
         "entities": {
             "jim_cramer": jim_cramer,
             "jeon_ingu": jeon_ingu,
+            "trump": trump_entry,
         },
     }
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {OUTPUT_PATH} (jim_cramer={len(jim_cramer.get('holdings', []))}, jeon_ingu={len(jeon_ingu.get('holdings', []))}).")
+    print(f"Wrote {OUTPUT_PATH} (jim_cramer={len(jim_cramer.get('holdings', []))}, jeon_ingu={len(jeon_ingu.get('holdings', []))}, trump={len(trump_entry.get('holdings', []))}).")
 
 
 if __name__ == "__main__":
