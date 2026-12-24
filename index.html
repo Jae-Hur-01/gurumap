@@ -248,7 +248,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-slate-400">
       <div class="flex items-center gap-1.5">
         <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-        <span id="banner-disclaimer-text"><span id="banner-quarter-text">Verification pending</span> · Source links alone do not verify holdings. Not investment advice.</span>
+        <span id="banner-disclaimer-text" class="min-w-0 whitespace-normal break-words"><span id="banner-quarter-text">Verification pending</span> · Source links alone do not verify holdings. Not investment advice.</span>
       </div>
       <div class="hidden lg:flex items-center gap-1.5 info-popover-wrap relative shrink-0">
         <button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:border-blue-400 transition-colors">
@@ -265,6 +265,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-12">
+      <div id="sample-portfolio-notice" hidden role="note" class="mb-2 px-3 py-2 rounded-lg border border-amber-300 text-xs text-amber-800 dark:text-amber-200"></div>
     <div id="data-freshness" class="mb-4 text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1" aria-live="polite"></div>
 
     <!-- ==================== EXPLORER VIEW (SHARED FOR SUPERINVESTORS & MEGA FUNDS) ==================== -->
@@ -2668,12 +2669,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
           if (Array.isArray(parsed)) {
             state.portfolio = parsed.filter(item =>
               item && typeof item.ticker === 'string' && Number(item.shares) > 0
-            );
+            ).map(item => {
+              const sample = DEFAULT_PORTFOLIO.find(p => p.ticker === item.ticker && p.shares === item.shares && p.avgCost === item.avgCost && p.currentPrice === item.currentPrice);
+              return !item.priceSource && sample ? {...item, priceSource:'sample', isSample:true} : item;
+            });
             return;
           }
         }
       } catch (e) {}
-      state.portfolio = DEFAULT_PORTFOLIO.map(p => ({ ...p }));
+      state.portfolio = DEFAULT_PORTFOLIO.map(p => ({ ...p, priceSource: 'sample', isSample: true }));
     }
 
     function savePortfolio() {
@@ -3963,7 +3967,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <div class="flex items-center gap-2.5">
                 <span class="w-2 h-6 rounded-full shrink-0" style="background:${getSectorColor(h.sector)}"></span>
                 <div>
-                  <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm flex flex-wrap items-center gap-1">${escapeHtml(h.ticker)}${h.isOptions ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">Options/LEAPS</span>` : ''}${h.isSpouse ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">Spouse</span>` : ''}${getInlineSignalPillHTML(investor.id, h.ticker)}</div>
+                  <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm flex flex-wrap items-center gap-1">${escapeHtml(h.ticker.startsWith("CUSIP:") ? (state.lang === "ko" ? "티커 미확인" : "Unmapped ticker") : h.ticker)}${h.ticker.startsWith("CUSIP:") ? `<span class="text-[10px] font-normal">${escapeHtml(h.ticker)}</span>` : ""}${h.isOptions ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">Options/LEAPS</span>` : ''}${h.isSpouse ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">Spouse</span>` : ''}${getInlineSignalPillHTML(investor.id, h.ticker)}</div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(h.company)}</div>
                 </div>
               </div>
@@ -3990,6 +3994,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     // ==================== RENDER: MY PORTFOLIO TAB ====================
+    function positionPriceLabel(item) {
+      const ko = state.lang === 'ko';
+      if (item.priceSource === 'sample' || item.isSample) return ko ? '예시 가격 · 기준일 미확인' : 'Sample price · date unknown';
+      const label = item.priceSource === 'csv_snapshot' ? (ko ? 'CSV 가격' : 'CSV price') : item.priceSource === 'manual' ? (ko ? '수동 입력 가격' : 'Manual price') : (ko ? '가격 출처 미확인' : 'Price source unknown');
+      return label + (item.importedAt ? (ko ? ' · 기록일 ' : ' · Recorded ') + String(item.importedAt).slice(0,10) : '') + (ko ? ' · 시세 기준일 미확인' : ' · quote date unknown');
+    }
+
     function renderPortfolioTab() {
       const { superResults, myStats } = computeSimilarityScores();
       const topSuper = superResults[0];
@@ -4086,7 +4097,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               </td>
               <td class="px-4 py-3 text-right tabular-nums text-slate-700 dark:text-slate-200 font-medium">${item.shares.toLocaleString('en-US', { maximumFractionDigits: 4 })}</td>
               <td class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${fmtCurrency(item.avgCost)}</td>
-              <td class="px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}${item.priceSource === "csv_snapshot" ? `<div class="text-[10px] font-normal text-slate-500">${state.lang === "ko" ? "CSV 가격" : "CSV price"}${item.importedAt ? (state.lang === "ko" ? " · 가져온 날짜 " : " · Imported ") + escapeHtml(String(item.importedAt).slice(0,10)) : ""}</div>` : ""}</td>
+              <td class="px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}${`<div class="text-[10px] font-normal text-slate-500">${escapeHtml(positionPriceLabel(item))}</div>`}</td>
               <td class="px-4 py-3 text-right tabular-nums font-bold text-slate-900 dark:text-white">${fmtCurrency(item.value)}</td>
               <td class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${item.weight.toFixed(1)}%</td>
               <td class="px-4 py-3 text-right">
@@ -4830,7 +4841,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function openPositionModal(data = null, editIndex = -1) {
       const modal = document.getElementById('position-modal');
-      document.getElementById('modal-position-title').textContent = editIndex >= 0 ? `Edit ${data.ticker}` : 'Add Position';
+      document.getElementById('modal-position-title').textContent = editIndex >= 0 ? (state.lang === 'ko' ? `${data.ticker} 편집` : `Edit ${data.ticker}`) : (state.lang === 'ko' ? '종목 추가' : 'Add Position');
       document.getElementById('form-edit-index').value = String(editIndex);
       document.getElementById('form-ticker').value = data ? data.ticker : '';
       document.getElementById('form-company').value = data ? (data.company || '') : '';
@@ -4839,6 +4850,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('form-avg-cost').value = data ? data.avgCost : '';
       document.getElementById('form-curr-price').value = data ? data.currentPrice : '';
       document.getElementById('form-error-msg').classList.add('hidden');
+      for (const option of document.getElementById('form-sector').options) option.textContent = tSector(option.value);
+      document.getElementById('form-company').placeholder = state.lang === 'ko' ? '확인된 티커는 자동 입력' : 'Auto-filled for known tickers';
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.getElementById('form-ticker').focus();
@@ -5969,6 +5982,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function renderAll() {
+      const notice = document.getElementById('sample-portfolio-notice');
+      const hasSample = state.portfolio.some(p => p.isSample || p.priceSource === 'sample');
+      notice.hidden = !hasSample;
+      notice.textContent = state.lang === 'ko' ? '샘플 종목 포함: 예시 수량과 가격이며 실제 보유 또는 실시간 시세가 아닙니다.' : 'Contains sample positions: illustrative quantities and prices, not actual holdings or live quotes.';
       renderFeedFreshness();
       syncQuarterLabels();
       applyStaticI18n();
@@ -6205,7 +6222,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const emptyRestoreBtn = document.getElementById('empty-restore-btn');
       if (emptyRestoreBtn) {
         emptyRestoreBtn.addEventListener('click', () => {
-          state.portfolio = DEFAULT_PORTFOLIO.map(p => ({ ...p }));
+          state.portfolio = DEFAULT_PORTFOLIO.map(p => ({ ...p, priceSource: 'sample', isSample: true }));
           savePortfolio();
           renderAll();
           showToast(state.lang === 'ko' ? '기본 샘플 포트폴리오를 복원했어' : 'Starter portfolio restored', 'info');
@@ -6214,7 +6231,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       document.getElementById('btn-reset-portfolio').addEventListener('click', () => {
         openConfirmModal('Reset to Starter Portfolio?', 'Replace your holdings with the default 8 starter US stocks?', () => {
-          state.portfolio = DEFAULT_PORTFOLIO.map(p => ({ ...p }));
+          state.portfolio = DEFAULT_PORTFOLIO.map(p => ({ ...p, priceSource: 'sample', isSample: true }));
           savePortfolio();
           renderAll();
           showToast('Starter portfolio restored', 'info');
@@ -7196,7 +7213,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           inv.holdings = remote.holdings.map(h => ({
             ticker: String(h.ticker || '').toUpperCase(),
             company: String(h.company || h.ticker || ''),
-            sector: String(h.sector || 'Other'),
+            sector: String((!h.sector || h.sector === 'Other') && Object.prototype.hasOwnProperty.call(TICKER_META, String(h.ticker || '').toUpperCase()) ? TICKER_META[String(h.ticker || '').toUpperCase()][1] : h.sector || 'Other'),
             weight: Number(h.weight) || 0,
             qChange: (h.qChange !== undefined && h.qChange !== null && Number.isFinite(Number(h.qChange)))
               ? Number(h.qChange)
