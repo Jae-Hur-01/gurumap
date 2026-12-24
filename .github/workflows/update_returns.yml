@@ -6,6 +6,10 @@ on:
     - cron: '30 22 * * 1-5'
   workflow_dispatch:
 
+concurrency:
+  group: gurumap-data-writes
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -26,6 +30,9 @@ jobs:
 
       - name: Fetch trailing market returns (3M / 6M / 1Y / 2Y)
         run: python scripts/fetch_returns.py
+
+      - name: Validate data before publishing
+        run: python scripts/validate_data.py
 
       - name: Commit and push updated returns.json if changed
         run: |

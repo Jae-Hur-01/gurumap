@@ -5,6 +5,10 @@ on:
     - cron: '0 13 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: gurumap-data-writes
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -27,6 +31,9 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)' }}
         run: python3 scripts/fetch_signals.py
+
+      - name: Validate data before publishing
+        run: python scripts/validate_data.py
 
       - name: Commit updated data/signals.json if changed
         run: |

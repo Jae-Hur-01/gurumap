@@ -6,6 +6,10 @@ on:
     - cron: '0 15 * * 1'
   workflow_dispatch:
 
+concurrency:
+  group: gurumap-data-writes
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -23,6 +27,9 @@ jobs:
 
       - name: Fetch public media mentions
         run: python scripts/fetch_media.py
+
+      - name: Validate data before publishing
+        run: python scripts/validate_data.py
 
       - name: Commit updated media_holdings.json if changed
         run: |
