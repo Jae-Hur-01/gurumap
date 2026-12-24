@@ -129,8 +129,7 @@ def load_entities_and_tickers() -> Tuple[Dict[str, List[dict]], List[str]]:
                     w = float(h.get("weight", 0) or 0)
                     if t and w > 0:
                         cleaned.append({"ticker": t, "weight": w})
-                if cleaned:
-                    entities[inv_id] = cleaned
+                entities[inv_id] = cleaned if inv_data.get("verificationStatus") == "xml_parsed" and inv_data.get("status") != "archived" else []
 
     # Load Media & Fun baskets from data/media_holdings.json (trump, jim_cramer, jeon_ingu)
     if MEDIA_HOLDINGS_PATH.exists():
@@ -330,7 +329,7 @@ def compute_trailing_returns(
                 out[label] = round(((last_adj / base_price) - 1.0) * 100.0, 2)
                 continue
         first_date = s.index[0]
-        if (first_date - target).days <= 15:
+        if 0 <= (first_date - target).days <= 7:
             base_price = float(s.iloc[0])
             out[label] = round(((last_adj / base_price) - 1.0) * 100.0, 2) if base_price > 0 else None
         else:
@@ -345,10 +344,10 @@ def compute_entity_returns(
     result: Dict[str, dict] = {}
     for ent_id, holdings in entities.items():
         equity_holdings = [h for h in holdings if is_valid_ticker(h["ticker"])]
-        total_eq_weight = sum(h["weight"] for h in equity_holdings)
+        total_eq_weight = sum(h["weight"] for h in holdings)
         ent_entry: dict = {}
 
-        coverage_1y = 0.0
+        coverage_by_period = {}
         for label, _ in PERIODS:
             w_sum = 0.0
             r_sum = 0.0
@@ -362,10 +361,10 @@ def compute_entity_returns(
                 ent_entry[label] = round(r_sum / w_sum, 2)
             else:
                 ent_entry[label] = None
-            if label == "1Y" and total_eq_weight > 0:
-                coverage_1y = round((w_sum / total_eq_weight) * 100.0, 1)
+            coverage_by_period[label] = round((w_sum / total_eq_weight) * 100.0, 1) if total_eq_weight else 0.0
 
-        ent_entry["coveragePct"] = coverage_1y
+        ent_entry["coveragePct"] = coverage_by_period["1Y"]
+        ent_entry["coverageByPeriod"] = coverage_by_period
         result[ent_id] = ent_entry
     return result
 
@@ -384,13 +383,21 @@ def main() -> None:
 
     ticker_returns: Dict[str, Dict[str, Optional[float]]] = {}
     latest_dates: List[dt.date] = []
+    dates_by_ticker = {}
     for t, (adj_s, raw_s) in sorted(series_map.items()):
         rets, as_of = compute_trailing_returns(adj_s, raw_s)
         ticker_returns[t] = rets
         if as_of:
             latest_dates.append(as_of)
+            dates_by_ticker[t] = as_of
 
-    as_of_date = max(latest_dates).isoformat() if latest_dates else today.isoformat()
+    if not latest_dates or not ticker_returns.get("SPY", {}).get("price"):
+        raise RuntimeError("No usable SPY market data; preserving previous snapshot")
+    benchmark_date = dates_by_ticker.get("SPY")
+    if benchmark_date is None:
+        raise RuntimeError("SPY date missing")
+    as_of_date = benchmark_date.isoformat()
+    ticker_returns = {t: r for t, r in ticker_returns.items() if dates_by_ticker.get(t) == benchmark_date}
     entity_returns = compute_entity_returns(entities, ticker_returns)
 
     payload = {

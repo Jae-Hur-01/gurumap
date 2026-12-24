@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gurumap-pwa-v1';
+const CACHE_NAME = 'gurumap-pwa-v2-audit';
 
 const STATIC_ASSETS = [
   './',
@@ -23,7 +23,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key.startsWith("gurumap-pwa-") && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       );
     }).then(() => self.clients.claim())

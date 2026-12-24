@@ -4,11 +4,12 @@
   "superinvestors": [
     {
       "id": "berkshire",
-      "name": "Warren Buffett",
+      "name": "Berkshire Hathaway",
       "firm": "Berkshire Hathaway",
       "cik": "0001067983",
       "status": "active",
-      "note": ""
+      "note": "",
+      "verificationStatus": "unverified"
     },
     {
       "id": "pershing",
@@ -16,7 +17,8 @@
       "firm": "Pershing Square",
       "cik": "0002026053",
       "status": "active",
-      "note": "Pershing Square Inc. (NYSE: PS) consolidated filer"
+      "note": "Pershing Square Inc. (NYSE: PS) consolidated filer",
+      "verificationStatus": "unverified"
     },
     {
       "id": "scion",
@@ -24,7 +26,8 @@
       "firm": "Scion Asset Management",
       "cik": "0001649339",
       "status": "archived",
-      "note": "SEC adviser registration terminated Nov 2025; final 13F-HR is Q3 2025 (filed Nov 3, 2025)"
+      "note": "SEC adviser registration terminated Nov 2025; final 13F-HR is Q3 2025 (filed Nov 3, 2025)",
+      "verificationStatus": "unverified"
     },
     {
       "id": "ark",
@@ -32,7 +35,8 @@
       "firm": "ARK Invest",
       "cik": "0001697748",
       "status": "active",
-      "note": ""
+      "note": "",
+      "verificationStatus": "unverified"
     },
     {
       "id": "duquesne",
@@ -40,7 +44,8 @@
       "firm": "Duquesne Family Office",
       "cik": "0001536411",
       "status": "active",
-      "note": ""
+      "note": "",
+      "verificationStatus": "unverified"
     },
     {
       "id": "appaloosa",
@@ -48,7 +53,8 @@
       "firm": "Appaloosa LP",
       "cik": "0001656456",
       "status": "active",
-      "note": ""
+      "note": "",
+      "verificationStatus": "unverified"
     },
     {
       "id": "himalaya",
@@ -56,7 +62,8 @@
       "firm": "Himalaya Capital",
       "cik": "0001709323",
       "status": "active",
-      "note": ""
+      "note": "",
+      "verificationStatus": "unverified"
     },
     {
       "id": "icahn",
@@ -64,7 +71,8 @@
       "firm": "Icahn Enterprises",
       "cik": "0000921669",
       "status": "active",
-      "note": ""
+      "note": "",
+      "verificationStatus": "unverified"
     },
     {
       "id": "oaktree",
@@ -73,7 +81,8 @@
       "cik": "0001001085",
       "status": "active",
       "filerLabel": "Brookfield Corp.",
-      "note": "Consolidated under Brookfield Corp after Jul 2026 acquisition; standalone Oaktree files 13F-NT"
+      "note": "Consolidated under Brookfield Corp after Jul 2026 acquisition; standalone Oaktree files 13F-NT",
+      "verificationStatus": "unverified"
     },
     {
       "id": "baupost",
@@ -81,7 +90,8 @@
       "firm": "Baupost Group",
       "cik": "0001061768",
       "status": "active",
-      "note": ""
+      "note": "",
+      "verificationStatus": "unverified"
     },
     {
       "id": "tigerglobal",
@@ -89,7 +99,8 @@
       "firm": "Tiger Global",
       "cik": "0001167483",
       "status": "active",
-      "note": ""
+      "note": "",
+      "verificationStatus": "unverified"
     },
     {
       "id": "thirdpoint",
@@ -97,7 +108,8 @@
       "firm": "Third Point",
       "cik": "0001040273",
       "status": "active",
-      "note": ""
+      "note": "",
+      "verificationStatus": "unverified"
     },
     {
       "id": "thiel",
@@ -105,7 +117,8 @@
       "firm": "Thiel Macro LLC",
       "cik": "0001562087",
       "status": "active",
-      "note": "Concentrated macro & tech portfolio (Q3 2026 13F-HR filed Nov 16, 2026)"
+      "note": "Concentrated macro & tech portfolio (Q3 2026 13F-HR filed Nov 16, 2026)",
+      "verificationStatus": "unverified"
     }
   ]
 }

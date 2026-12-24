@@ -1,38 +1,31 @@
-# GuruMap Financial-Data Accuracy & Logic Audit
+# GuruMap correctness audit — replacement package
 
-## Fixed Now
-1. **Filing classification separation (`scripts/fetch_signals.py`, `data/signals.json`, `index.html`)**
-   - Separated `13F-HR`, `Schedule 13D`, `Schedule 13G`, `Form 4`, `Congressional PTR`, and `Media News` badges.
-   - Re-tagged all 10 legacy `13F-HR` items previously misclassified as `13D/13G` and all 2 Congressional PTR items previously misclassified as `Form 4`.
-   - Added runtime `inferSignalTier()` safeguard in `index.html` so older cached feeds still render accurate badges.
-2. **Congressional PTR separation (`index.html`)**
-   - Labeled Congress entities as `PTR Transaction Ranges · Not Exact Holdings` (`PTR 거래 범위 공시 · 실보유 비중 아님`).
-3. **Returns Leaderboard accuracy (`index.html`)**
-   - Defaulted Returns Leaderboard scope to `Superinvestors` (actual 13F filers) while keeping `Congress` and `Media & Fun` fully accessible and explicitly labeled `Hypothetical Basket`.
-   - Updated `#returns-source-badge` to display `Mixed / Estimated` whenever `isEstimate !== false` or any displayed entity has `<99.5%` priced coverage.
-4. **Berkshire Hathaway Institutional 13F labeling (`index.html`)**
-   - Updated label to `Berkshire Hathaway · Institutional 13F` with factual note: Greg Abel CEO since Jan 2026, Howard Buffett Chairman since Sep 2026, Warren Buffett passed away Dec 1, 2026 (separate from personal estates).
-5. **13F Value & Top Holdings wording (`index.html`)**
-   - Replaced bare `AUM` sort label with `13F Reported Value` / `13F 공시 평가액순`.
-   - Labeled 13F detail headers as `13F Value (Top Holdings)` and showed reporting period/filing date when present.
-   - Changed header badge from `Q3 2026 · Live` to `Q3 2026 · 13F` so quarterly filings are not implied to be real-time.
-6. **Missing QoQ change handling (`index.html`)**
-   - Fixed `loadLiveHoldings()` overwriting `qChange` with `change: 0`.
-   - Displayed `N/A` when `qChange` is `null`/`undefined` instead of coercing missing data to `0%` / `Hold`.
-7. **Match Formula Transparency (`index.html`)**
-   - Added a concise heuristic formula disclosure note inside the Match tab.
-8. **Automated Validation (`scripts/validate_data.py`)**
-   - Pure Python stdlib script validating schema, ISO dates, duplicate tickers, weight sums, filing tier accuracy, and missing live prices.
+## Changes
+- `index.html`: preserved the uploaded Best Match fix; removed synthetic benchmark and intermediate return curves. Replaced the curve with a trailing-period endpoint bar comparison. Recompute returns from currently displayed holdings and ticker returns rather than stale precomputed entity aggregates. Coverage includes OTHER and unmapped positions; no estimated starter returns. SPY is a pinned reference, not a ranked manager. Personal returns use actual held tickers, not illustrative ETF look-through. Archived/unverified superinvestors are excluded from return ranking. Removed unverified Scion holdings, handled empty explorer, labeled fallback snapshots, removed misleading verified-link claims, and removed $1 CDIV fallback.
+- `data/holdings.json`, `config/entities.json`: mark all 13 supplied manager snapshots unverified pending actual EDGAR fetch; preserve claimed dates as claimed metadata, not confirmed filing dates. Scion has no holdings until historical filing is fetched. Berkshire label and UBER sector corrected. Unknown QoQ changes are null.
+- `data/returns.json`: preserve supplied ticker snapshot (not independently verified); clear obsolete precomputed entity returns. Refresh with Actions.
+- `data/signals.json`: label source-linked signals as not independently verified.
+- `scripts/fetch_13f.py`: store accession, report and filing dates, filer name, CIK, information-table URL and parsing status. Unknown CUSIPs remain unmapped rather than invented ticker symbols. Non-option denominator explicitly labeled. Unknown QoQ changes remain null. A run with no parsed filings fails rather than claiming success.
+- `scripts/fetch_returns.py`: per-period coverage, exclude unverified/archived manager data, use common SPY end date, fail if benchmark data missing.
+- `scripts/validate_data.py`: provenance checks and explicit unverified warnings.
+- `.github/workflows/*.yml`: serialize data-writing jobs and validate before publication; new validation workflow runs offline tests. `sw.js`: cache version bump and scoped cleanup.
 
-## Already Accurate
-- `scripts/fetch_returns.py` uses `auto_adjust=False` (`Close` -> `price`, `Adj Close` -> total return %), and auto-unions `data/media_holdings.json` tickers.
-- `scripts/fetch_media.py` clearly tags media baskets as non-13F entertainment/commentary feeds.
-- `scripts/fetch_signals.py` includes `import re`, Korean Hangul preservation, and caps media items inside `MAX_SIGNALS = 40`.
-- `index.html` CSV importer handles same-day `BUY`-before-`SELL` and `DUST_EPS = 0.001`.
-- Match dual-donut legend disables click-to-hide (`onClick: () => {}`), and News tab defaults to `SEC Filings`.
+## Tests performed locally
+- Python XML fixture: option exclusion, actual weights and remainder, unmapped CUSIP, missing QoQ.
+- Python coverage fixture: 100%, partial, zero, zero return.
+- Node tests against actual HTML return functions: full/partial/zero coverage, unverified data exclusion, missing benchmark, estimated feed rejection.
+- JS syntax, Python compilation, YAML parsing and JSON validator: pass. Validator intentionally reports 13 unverified snapshots.
 
-## Remaining Manual / EDGAR Verification Limitations
-- Full offline verification of every holding row against live SEC EDGAR 13F-HR XML/PDF filings and House/Senate PTR PDFs was not possible inside this sandbox.
-- Starter snapshot `data/returns.json` contains estimated returns (`isEstimate: true`) and lacks `price` keys until GitHub Actions runs **Update Returns** live.
-- Historical returns are current-holdings backtests (inherent look-ahead bias vs. historical trade timing), disclosed explicitly in the UI.
-- `makeHoldings()` normalizes displayed top-holdings rows to sum to 100% for chart rendering; full SEC 13F position lists beyond the displayed top rows should still be consulted via the linked EDGAR filing.
+## Deployment
+1. Back up current repository; overlay files from replacement ZIP at repository root (including hidden `.github` and `tests`).
+2. Set repository Actions secret `SEC_USER_AGENT` to an application name and real contact email, per SEC fair-access guidance.
+3. Run **Sync 13F Holdings XML**. Inspect logs for each filer and check actual SEC filing identity/CIK. A successful XML parse is not independent verification of ticker mapping or filer identity.
+4. After that workflow completes, run **Update Returns**. Check date and coverage, then run **Validate GuruMap** if not automatically triggered.
+5. Reload Pages, test all tabs, including Scion and missing-data scenarios. Existing browser caches may need a hard refresh.
+
+## Remaining limitations
+- This environment cannot resolve SEC hosts or install yfinance; no live EDGAR or price refresh was performed. The uploaded ticker snapshot is retained, not independently validated. All supplied manager holdings are marked unverified until successful fetch; default superinvestor leaderboard may show N/A until then.
+- Existing CIK registry and CUSIP mappings are not independently verified. SEC amendments, notices, historical filing pagination, and exact reporting-entity mapping need further work; current fetch selects latest original 13F-HR only. Top 15 plus OTHER, not full holdings list. Options excluded; value is non-option reported value, not total AUM. No actual QoQ comparison yet.
+- Mega fund, Congress and media baskets remain illustrative. Signals and seed narratives are not independently verified. Match remains heuristic, including optional signal adjustment and ETF look-through. Embedded fallback remains separate and unverified; not automatically synchronized. CSV symbol validation is still syntactic, not exchange-verified; user-entered and demo prices may be stale.
+- Current-basket trailing returns have look-ahead bias; not historical manager performance. Partial coverage is conditional on priced weight, not a full portfolio return. No real intermediate historical curve supplied.
+- Full browser interaction and external CDN loading were not tested. No repository changes or Actions runs performed by this package.

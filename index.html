@@ -120,7 +120,7 @@
           <div class="leading-tight">
             <div class="flex items-center gap-1.5 sm:gap-2">
               <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">GuruMap</span>
-              <span id="header-quarter-badge" class="inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/60">Q3 2026 · 13F</span>
+              <span id="header-quarter-badge" class="inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/60">13F · verification pending</span>
             </div>
             <p data-i18n="header.subtitle" class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">13 Superinvestors · 10 Mega · 5 Congress · 3 Fun</p>
           </div>
@@ -178,7 +178,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-slate-400">
       <div class="flex items-center gap-1.5">
         <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-        <span id="banner-disclaimer-text">Core <span id="banner-quarter-text">Q3 2026</span> 13F &amp; 2026 STOCK Act PTR data verified where linked; Mega Fund weights &amp; 1Y returns include estimates. Not investment advice.</span>
+        <span id="banner-disclaimer-text"><span id="banner-quarter-text">Verification pending</span> · Source links alone do not verify holdings. Not investment advice.</span>
       </div>
       <div class="hidden lg:flex items-center gap-1.5 info-popover-wrap relative shrink-0">
         <button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:border-blue-400 transition-colors">
@@ -242,7 +242,7 @@
         <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
         <div class="flex-1 space-y-1">
           <div class="leading-relaxed" data-i18n="media.banner">
-            <strong>Just for Fun · NOT SEC 13F Filings:</strong> These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—completely separated from the 28 official filings. Not financial advice or verified personal holdings.
+            <strong>Just for Fun · NOT SEC 13F Filings:</strong> These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—separate from institutional filings. Not financial advice or verified personal holdings.
           </div>
           <div id="media-sync-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100/90 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 border border-amber-300/70 dark:border-amber-700/60 tabular-nums"></div>
         </div>
@@ -603,7 +603,7 @@
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h2 data-i18n="sig.title" class="text-base font-bold text-slate-900 dark:text-white">News &amp; Activity</h2>
-                <span data-i18n="sig.verified" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">VERIFIED LINKS</span>
+                <span data-i18n="sig.verified" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">SOURCE LINKS</span>
                 <span id="signals-feed-updated" class="hidden text-[10px] text-slate-400 dark:text-slate-500 whitespace-nowrap"></span>
               </div>
               <p data-i18n="sig.subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 max-w-2xl">
@@ -996,7 +996,7 @@
         <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 lg:sticky lg:top-20">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 data-i18n="ret.chartTitle" class="text-sm font-bold text-slate-900 dark:text-white">Cumulative Return Comparison</h3>
+              <h3 data-i18n="ret.chartTitle" class="text-sm font-bold text-slate-900 dark:text-white">Trailing Return Comparison</h3>
               <p id="ret-chart-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400">My Portfolio vs. selected entity &amp; SPY</p>
             </div>
             <span id="ret-chart-period-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">1Y</span>
@@ -1005,7 +1005,7 @@
             <canvas id="return-battle-chart"></canvas>
           </div>
           <p id="ret-meta-note" class="text-[10px] text-slate-400 dark:text-slate-500 leading-relaxed">
-            Click any row in the leaderboard to plot it against your portfolio and SPY.
+            Observed period endpoints only; no invented intermediate prices. Current-basket hypothetical returns, not manager performance.
           </p>
         </div>
       </div>
@@ -1643,9 +1643,9 @@
       { id: 'pershing', category: 'superinvestor', name: 'Bill Ackman', firm: 'Pershing Square', style: 'Activist', accent: '#1d4ed8', aum: '$30.8B',
         summary: 'Q3 2026 13F: High-conviction positions led by UBER, AMZN, HHH, MSFT, new ICE & ALC stakes; exited HTZ.',
         holdings: makeHoldings([['PS',33.0,0],['UBER',11.4,0],['AMZN',10.0,0],['MSFT',6.8,-35.0],['HHH',6.7,0],['V',3.4,-12.0],['SPGI',3.3,0],['ICE',3.3,100,true],['ALC',3.1,100,true],['NFLX',3.0,17.8]]) },
-      { id: 'scion', category: 'superinvestor', status: 'archived', name: 'Michael Burry (Archived)', firm: 'Scion Asset Management · Historical', style: 'Value', accent: '#b45309', aum: '$43.7M+ (Historical)',
-        summary: 'ARCHIVED — Not a current active SEC 13F filer (CIK 0001649339). Below reflects last verifiable historical reference / public commentary separated from active quarterly 13F filings.',
-        holdings: makeHoldings([['UNH',22.0,0],['REGN',20.0,0],['LULU',18.0,0],['META',13.0,0],['EL',10.0,0],['FLUT',6.5,100,true],['DKNG',5.5,100,true],['JD',5.0,100,true]]) },
+      { id: 'scion', category: 'superinvestor', status: 'archived', name: 'Michael Burry (Archived)', firm: 'Scion Asset Management · Historical', style: 'Value', accent: '#b45309', aum: 'N/A',
+        summary: 'ARCHIVED — Not a current active SEC 13F filer (CIK 0001649339). No verified historical holdings loaded.',
+        holdings: [] },
       { id: 'thiel', category: 'superinvestor', name: 'Peter Thiel', firm: 'Thiel Macro LLC', style: 'Macro', accent: '#334155', aum: '$460.2M',
         summary: 'Q3 2026 13F ($460.2M, 5 holdings): concentrated pivot into SOXX (35.0% new $161M), AMZN (26.8%), VIST (26.8%, +58.6%), VST (11.2%) & MSFT (0.2%).',
         holdings: makeHoldings([['SOXX',35.0,100,true],['AMZN',26.8,0],['VIST',26.8,58.6],['VST',11.2,0],['MSFT',0.2,100,true]]) },
@@ -1853,6 +1853,12 @@
     ];
 
     [...SUPERINVESTORS, ...MEGAFUNDS, ...CONGRESS, ...MEDIA_FUN].forEach(e => { e.initials = initialsFromName(e.name); });
+    SUPERINVESTORS.forEach(inv => {
+      inv.verificationStatus = 'unverified';
+      inv.summary = 'Embedded fallback snapshot; SEC verification pending.';
+      inv.summaryKo = '내장 폴백 스냅샷 · SEC 검증 대기.';
+      inv.holdings.forEach(h => { h.qChange = null; h.isNew = false; });
+    });
     const ALL_ENTITIES = [...SUPERINVESTORS, ...MEGAFUNDS, ...CONGRESS, ...MEDIA_FUN];
 
     const DEFAULT_PORTFOLIO = [
@@ -1941,7 +1947,7 @@
           url: signal.url,
           label: signal.linkLabel || 'Source',
           isSample: false,
-          title: `Open verified source: ${signal.source || signal.url}`
+          title: `Open source: ${signal.source || signal.url}`
         };
       }
       if (investor && investor.category === 'congress') {
@@ -1992,9 +1998,9 @@
         'ret.topPerformer': '#1 Performer',
         'ret.myPortfolio': 'My Portfolio',
         'ret.benchmark': 'Benchmark',
-        'ret.chartTitle': 'Cumulative Return Comparison',
+        'ret.chartTitle': 'Trailing Return Comparison',
         'ret.chartSub': 'My Portfolio vs. selected entity & SPY',
-        'ret.chartHint': 'Click any row in the leaderboard to plot it against your portfolio and SPY.',
+        'ret.chartHint': 'Observed period endpoints only; no invented intermediate prices. Current-basket hypothetical returns, not manager performance.',
         'ret.colReturn': '{p} Return',
         'ret.colScope': 'Rank · {scope} + SPY',
         'ret.youRanked': 'You ranked #{rank} of {total} · Top {pct}%',
@@ -2006,7 +2012,7 @@
         'ret.coverage': '{pct}% priced',
         'ret.yourHoldings': 'Your current holdings',
         'ret.yourHoldingsLt': 'Your holdings (Look-through)',
-        'banner.disclaimer': 'Core {q} 13F & 2026 STOCK Act PTR data verified where linked; Mega Fund weights & 1Y returns include estimates. Not investment advice.',
+        'banner.disclaimer': '{q}: SEC XML status is shown per entity. Other baskets and PTR ranges are illustrative; source links alone do not verify holdings. Not investment advice.',
         'banner.whySeparate': 'Why separate Gurus & Mega Funds?',
         'cat.super': 'Superinvestors (13)',
         'cat.mega': 'Mega Funds (10)',
@@ -2015,7 +2021,7 @@
         'ret.catMedia': 'Media',
         'source.media': 'CNBC Investing Club ↗',
         'badge.funNot13f': 'Just for Fun · Not 13F',
-        'media.banner': '<strong>Just for Fun · NOT SEC 13F Filings:</strong> These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—completely separated from the 28 official filings. Not financial advice or verified personal holdings.',
+        'media.banner': '<strong>Just for Fun · NOT SEC 13F Filings:</strong> These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—separate from institutional filings. Not financial advice or verified personal holdings.',
         'explore.searchPh': 'Search name, firm, or ticker (e.g. AAPL)...',
         'explore.badgeCaption': 'Badge shows live similarity % vs. My Portfolio',
         'explore.sortLabel': 'Sort',
@@ -2096,7 +2102,7 @@
         'th.actions': 'Actions',
         'sig.title': 'News & Activity',
         'sig.subtitle': 'Tracks official 13F-HR, Schedule 13D, Schedule 13G, Form 4, and Congressional PTR disclosures separately from Media News. Media items never overwrite baseline 13F data.',
-        'sig.verified': 'VERIFIED LINKS',
+        'sig.verified': 'SOURCE LINKS',
         'sig.groupAll': 'All',
         'sig.groupFilings': 'SEC Filings',
         'sig.groupMedia': 'Media & Fun',
@@ -2204,9 +2210,9 @@
         'ret.topPerformer': '수익률 1위 비교',
         'ret.myPortfolio': '내 포트폴리오',
         'ret.benchmark': '벤치마크',
-        'ret.chartTitle': '누적 수익률 비교',
+        'ret.chartTitle': '기간 수익률 비교',
         'ret.chartSub': '내 포트폴리오 vs 선택 투자자 & SPY',
-        'ret.chartHint': '리더보드의 행을 클릭하면 내 포트폴리오 및 SPY와 함께 비교 그래프에 표시됩니다.',
+        'ret.chartHint': '실제 기간 수익률만 표시합니다. 현재 비중 가상 비교이며 운용 실적이 아닙니다.',
         'ret.colReturn': '{p} 수익률',
         'ret.colScope': '순위 · {scope} + SPY',
         'ret.youRanked': '전체 {total}개 중 #{rank}위 · 상위 {pct}%',
@@ -2218,7 +2224,7 @@
         'ret.coverage': '{pct}% 가격 반영',
         'ret.yourHoldings': '현재 보유 종목 기준',
         'ret.yourHoldingsLt': 'ETF 분해 비중 기준',
-        'banner.disclaimer': '핵심 {q} 13F 및 2026 STOCK Act PTR 공시는 링크된 출처 기준 검증됨 · 메가 펀드 비중/1년 수익률은 추정치 포함 · 투자 자문 아님',
+        'banner.disclaimer': '{q}: 엔티티별 SEC XML 상태를 표시합니다. 기타 바스켓과 PTR 범위는 예시이며 링크만으로 검증되지 않습니다. 투자 자문 아님',
         'banner.whySeparate': '왜 거장과 메가 펀드를 분리했나요?',
         'cat.super': '슈퍼투자자 (13)',
         'cat.mega': '메가 펀드 (10)',
@@ -2227,7 +2233,7 @@
         'ret.catMedia': '미디어',
         'source.media': 'CNBC Investing Club ↗',
         'badge.funNot13f': '재미용 · 공시 아님',
-        'media.banner': '<strong>재미용 · 공식 13F 공시 아님:</strong> 공개 방송·미디어에서 자주 언급되는 테마를 참고·비교용 균등 비중 바스켓으로 구성했습니다. 28개 공식 공시 데이터와 완전히 분리되며, 투자 자문이나 실제 개인 보유 내역이 아닙니다.',
+        'media.banner': '<strong>재미용 · 공식 13F 공시 아님:</strong> 공개 방송·미디어에서 자주 언급되는 테마를 참고·비교용 균등 비중 바스켓으로 구성했습니다. 기관 공시 데이터와 구분되며, 투자 자문이나 실제 개인 보유 내역이 아닙니다.',
         'explore.searchPh': '이름, 운용사, 티커 검색 (예: AAPL)...',
         'explore.badgeCaption': '배지는 내 포트폴리오와의 실시간 일치율(%)입니다',
         'explore.sortLabel': '정렬',
@@ -2308,7 +2314,7 @@
         'th.actions': '관리',
         'sig.title': '뉴스 · 동향',
         'sig.subtitle': '공식 13F-HR, Schedule 13D, Schedule 13G, Form 4, 미 의회 PTR 공시를 미디어 뉴스와 구분해 추적합니다. 미디어 보도는 기본 13F 데이터를 덮어쓰지 않습니다.',
-        'sig.verified': '공식 출처 링크',
+        'sig.verified': '출처 링크',
         'sig.groupAll': '전체',
         'sig.groupFilings': '공식 공시',
         'sig.groupMedia': '미디어·재미',
@@ -2783,12 +2789,12 @@
       const weightMap = {};
       const sectorMap = {};
       investor.holdings.forEach(h => {
-        weightMap[h.ticker] = h.weight;
+        weightMap[h.ticker] = (weightMap[h.ticker] || 0) + h.weight;
         sectorMap[h.ticker] = h.sector;
       });
       let appliedCount = 0;
       const appliedReasons = [];
-      if (includeOfficial || includeNews) {
+      if (investor.status !== "archived" && (includeOfficial || includeNews)) {
         getSignalsForInvestor(investor.id).forEach(s => {
           const resolvedSigTier = inferSignalTier(s, investor);
           const isOfficial = ['13F-HR', 'Schedule 13D', 'Schedule 13G', '13D/13G', 'Form 4', 'Congressional PTR'].includes(resolvedSigTier);
@@ -2947,7 +2953,7 @@
       const wSector = 1 - wTicker;
 
       function scoreMaps(invTickerMap, invSectorMap) {
-        const invTickers = Object.keys(invTickerMap).filter(t => invTickerMap[t] > 0.01);
+        const invTickers = Object.keys(invTickerMap).filter(t => invTickerMap[t] > 0.01 && t !== "OTHER" && !t.startsWith("CUSIP:"));
         const sharedTickers = myTickers.filter(t => invTickerMap[t] > 0.01);
         const investorOnly = invTickers.filter(t => myTickerMap[t] === undefined);
         const mineOnly = myTickers.filter(t => !(invTickerMap[t] > 0.01));
@@ -3305,7 +3311,7 @@
           ? `${investor.firm} · ${investor.filingNote}`
           : investor.category === 'congress'
             ? `${investor.firm} · ${state.lang === 'ko' ? 'PTR 거래 범위 공시 · 실보유 비중 아님' : 'PTR Transaction Ranges · Not Exact Holdings'}`
-            : `${investor.firm} · ${investor.aum} ${state.lang === 'ko' ? '13F 공시 평가액 (상위 보유 종목)' : '13F Value (Top Holdings)'}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}`;
+            : `${investor.firm} · ${investor.aum} ${state.lang === 'ko' ? (investor.verificationStatus === 'xml_parsed' ? '공시 비옵션 평가액' : '미검증 평가액') : (investor.verificationStatus === 'xml_parsed' ? 'Reported non-option value' : 'Unverified value')}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}`;
       document.getElementById('explorer-investor-style').textContent = investor.style;
       document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'media' ? t('badge.funNot13f') : investor.category === 'congress' ? 'Congress · STOCK Act' : investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
       const srcLinkEl = document.getElementById('explorer-source-link');
@@ -3334,7 +3340,7 @@
       document.getElementById('inspector-match-badge').textContent = `${invSim.overall.toFixed(1)}% match`;
 
       if (!state.selectedHoldingTicker || !investor.holdings.some(h => h.ticker === state.selectedHoldingTicker)) {
-        state.selectedHoldingTicker = investor.holdings[0].ticker;
+        state.selectedHoldingTicker = investor.holdings[0]?.ticker || null;
       }
 
       // Sector legend
@@ -3374,6 +3380,7 @@
 
       const svg = d3.select(svgEl);
       svg.selectAll('*').remove();
+      if (!investor.holdings.length) return;
       svg.attr('viewBox', `0 0 ${width} ${height}`);
 
       const root = d3.hierarchy({ children: investor.holdings })
@@ -3600,7 +3607,7 @@
       const sorted = [...investor.holdings].sort((a, b) => b.weight - a.weight);
       const rank = Math.max(1, sorted.findIndex(h => h.ticker === state.selectedHoldingTicker) + 1);
       const holding = sorted[rank - 1] || sorted[0];
-      if (!holding) return;
+      if (!holding) { container.textContent = "No verified holdings available."; return; }
 
       const myHolding = myStats.items.find(i => i.ticker === holding.ticker);
       const color = getSectorColor(holding.sector);
@@ -3729,7 +3736,7 @@
       else if (state.explorerSort === 'qchange-desc') holdings.sort((a, b) => b.qChange - a.qChange);
       else if (state.explorerSort === 'ticker-asc') holdings.sort((a, b) => a.ticker.localeCompare(b.ticker));
 
-      document.getElementById('explorer-table-subtitle').textContent = `${investor.firm} · ${holdings.length} sample positions (normalized to ~100%)`;
+      document.getElementById('explorer-table-subtitle').textContent = `${investor.firm} · ${holdings.length} rows · ${investor.category === "superinvestor" ? (investor.verificationStatus === "xml_parsed" ? "SEC XML parsed · long-only weights" : "Unverified snapshot") : "Illustrative basket"}`;
       const mySet = new Set(myStats.items.map(i => i.ticker));
 
       const tbody = document.getElementById('explorer-holdings-tbody');
@@ -5230,93 +5237,23 @@
       ctx.textAlign = 'left';
     }
 
-    // ==================== 1-YEAR RETURN BATTLE (SIMULATED) ====================
-    const BATTLE_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    // Illustrative sector monthly return profiles (decimal, Jan..Dec) for deterministic simulation
-    const SPY_MONTHLY = [0.018, 0.024, 0.016, -0.021, 0.029, 0.022, 0.014, 0.011, -0.008, 0.019, 0.028, 0.016];
-    const SECTOR_MONTHLY_ALPHA = {
-      'Technology':             [0.014, 0.021, 0.011, -0.018, 0.024, 0.019, 0.008, -0.005, 0.004, 0.016, 0.021, 0.012],
-      'Communication Services': [0.012, 0.017, 0.008, -0.012, 0.019, 0.015, 0.005,  0.004, 0.002, 0.013, 0.016, 0.009],
-      'Consumer Discretionary': [0.006, 0.009, 0.002, -0.014, 0.011, 0.006, 0.002, -0.004, 0.006, 0.007, 0.018, 0.005],
-      'Financials':             [0.004, 0.006, 0.009, -0.003, 0.005, 0.001, 0.011,  0.003, 0.004, 0.008, 0.014, -0.004],
-      'Healthcare':             [0.002, -0.002, 0.005, 0.004, -0.003, 0.002, 0.008, 0.006, -0.002, -0.006, 0.001, -0.003],
-      'Consumer Staples':       [-0.006, -0.008, 0.002, 0.012, -0.004, -0.002, 0.004, 0.009, 0.005, -0.007, -0.004, 0.002],
-      'Energy':                 [-0.009, 0.008, 0.018, 0.009, -0.014, -0.009, 0.005, -0.011, -0.008, 0.004, 0.009, -0.009],
-      'Industrials':            [0.005, 0.010, 0.009, -0.009, 0.008, 0.003, 0.009, 0.002, 0.003, 0.006, 0.013, 0.002],
-      'Real Estate':            [-0.012, -0.004, 0.001, -0.016, 0.006, 0.004, 0.012, 0.010, 0.007, -0.011, 0.003, -0.005],
-      'Materials':              [-0.008, 0.003, 0.009, -0.006, 0.002, -0.005, 0.006, -0.004, 0.004, -0.002, 0.004, -0.004],
-      'Utilities':              [-0.007, -0.004, 0.006, 0.014, 0.011, -0.002, 0.010, 0.008, 0.009, 0.001, 0.004, -0.003],
-      'Other':                  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-    };
-
-    function simulateCumulativeSeries(sectorWeights, salt = 0) {
-      let level = 100;
-      const out = [];
-      for (let m = 0; m < 12; m++) {
-        let alpha = 0;
-        Object.entries(sectorWeights).forEach(([sec, w]) => {
-          const arr = SECTOR_MONTHLY_ALPHA[sec] || SECTOR_MONTHLY_ALPHA['Other'];
-          alpha += (w / 100) * (arr[m] || 0);
-        });
-        // tiny deterministic variance from salt so distinct managers with similar sectors differ slightly
-        const jitter = Math.sin((m + 1) * 1.7 + salt) * 0.0035;
-        level *= (1 + SPY_MONTHLY[m] + alpha * 0.72 + jitter);
-        out.push(Number((level - 100).toFixed(2)));
-      }
-      return out;
-    }
-
-    function getDeterministicSalt(str) {
-      let salt = 0;
-      for (let i = 0; i < str.length; i++) salt += str.charCodeAt(i);
-      return salt % 17;
-    }
-
-    const PERIOD_DAY_COUNTS = { '3M': 91, '6M': 182, '1Y': 365, '2Y': 730 };
-    const PERIOD_MONTH_COUNTS = { '3M': 3, '6M': 6, '1Y': 12, '2Y': 24 };
-
-    function getTickerReturnFallback(ticker, sector, period) {
-      const alpha = SECTOR_MONTHLY_ALPHA[sector] || SECTOR_MONTHLY_ALPHA['Other'];
-      const salt = getDeterministicSalt(ticker);
-      const count = PERIOD_MONTH_COUNTS[period] || 12;
-      let level = 1;
-      for (let i = 0; i < count; i++) {
-        const m = i % 12;
-        const jitter = Math.sin((i + 1) * 1.45 + salt) * 0.008;
-        level *= (1 + SPY_MONTHLY[m] + (alpha[m] || 0) * 0.72 + jitter);
-      }
-      return Number(((level - 1) * 100).toFixed(2));
-    }
-
+    // Trailing current-basket returns; no synthetic market observations.
     function getSpyReturnForPeriod(period) {
       const rd = state.returnsData;
-      if (rd && rd.tickers && rd.tickers.SPY && typeof rd.tickers.SPY[period] === 'number') {
-        return rd.tickers.SPY[period];
-      }
-      const count = PERIOD_MONTH_COUNTS[period] || 12;
-      let level = 1;
-      for (let i = 0; i < count; i++) {
-        level *= (1 + SPY_MONTHLY[i % 12]);
-      }
-      return Number(((level - 1) * 100).toFixed(2));
+      const v = rd?.tickers?.SPY?.[period];
+      return rd?.isEstimate === false && Number.isFinite(v) ? v : null;
     }
 
     function computePortfolioPeriodReturn(myStats, effective, period) {
       const rd = state.returnsData;
-      const tickerMap = (rd && rd.tickers) ? rd.tickers : null;
-      const items = state.unwrapETFs
-        ? Object.entries(effective.tickerWeights || {}).map(([ticker, weight]) => ({
-            ticker: ticker.toUpperCase(),
-            weight: Number(weight) || 0,
-            sector: (TICKER_META[ticker.toUpperCase()] && TICKER_META[ticker.toUpperCase()][1]) || 'Other'
-          }))
-        : (myStats.items || []).map(it => ({
+      const tickerMap = rd?.isEstimate === false ? rd.tickers : null;
+      const items = (myStats.items || []).map(it => ({
             ticker: String(it.ticker || '').toUpperCase(),
             weight: myStats.totalValue > 0 ? (it.value / myStats.totalValue) * 100 : 0,
             sector: it.sector || 'Other'
           }));
 
-      const valid = items.filter(it => it.ticker && it.weight > 0 && it.ticker !== 'OTHER' && it.ticker !== 'CASH');
+      const valid = items.filter(it => it.ticker && it.weight > 0);
       if (valid.length === 0) return { ret: null, coveragePct: 0, usedLive: false };
 
       let wSum = 0;
@@ -5325,7 +5262,7 @@
       let liveW = 0;
       valid.forEach(it => {
         totalW += it.weight;
-        const liveVal = tickerMap && tickerMap[it.ticker] && typeof tickerMap[it.ticker][period] === 'number'
+        const liveVal = tickerMap && tickerMap[it.ticker] && Number.isFinite(tickerMap[it.ticker][period])
           ? tickerMap[it.ticker][period]
           : null;
         if (liveVal !== null) {
@@ -5345,73 +5282,22 @@
 
     function computeEntityPeriodReturn(inv, invSectorMap, period) {
       const rd = state.returnsData;
-      if (rd && rd.entities && rd.entities[inv.id] && typeof rd.entities[inv.id][period] === 'number') {
-        return {
-          ret: rd.entities[inv.id][period],
-          coveragePct: typeof rd.entities[inv.id].coveragePct === 'number' ? rd.entities[inv.id].coveragePct : null
-        };
+      if (rd?.isEstimate !== false || inv.status === 'archived' ||
+          (inv.category === 'superinvestor' && inv.verificationStatus !== 'xml_parsed')) {
+        return { ret: null, coveragePct: 0 };
       }
-      if (rd && rd.tickers && Array.isArray(inv.holdings)) {
-        let wSum = 0;
-        let rSum = 0;
-        let totalW = 0;
-        inv.holdings.forEach(h => {
-          const t = String(h.ticker || '').toUpperCase();
-          const w = Number(h.weight) || 0;
-          if (!t || w <= 0 || t === 'OTHER' || t === 'CASH') return;
-          totalW += w;
-          const v = rd.tickers[t] && typeof rd.tickers[t][period] === 'number' ? rd.tickers[t][period] : null;
-          if (v !== null) {
-            wSum += w;
-            rSum += w * v;
-          }
-        });
-        if (wSum > 0) {
-          return {
-            ret: Number((rSum / wSum).toFixed(2)),
-            coveragePct: totalW > 0 ? Number(((wSum / totalW) * 100).toFixed(1)) : null
-          };
+      let total = 0, priced = 0, weighted = 0;
+      for (const h of inv.holdings || []) {
+        const w = Number(h.weight);
+        if (!Number.isFinite(w) || w <= 0) continue;
+        total += w;
+        const v = rd.tickers?.[h.ticker]?.[period];
+        if (h.ticker !== 'OTHER' && h.ticker !== 'CASH' && !h.isOptions && Number.isFinite(v)) {
+          priced += w; weighted += w * v;
         }
       }
-      return { ret: null, coveragePct: 0 };
-    }
-
-    function buildPeriodCurve(endRet, sectorWeights, salt, period) {
-      const count = PERIOD_MONTH_COUNTS[period] || 12;
-      const baseSeries = [];
-      let lvl = 100;
-      for (let i = 0; i < count; i++) {
-        const m = i % 12;
-        let alpha = 0;
-        Object.entries(sectorWeights || {}).forEach(([sec, w]) => {
-          const arr = SECTOR_MONTHLY_ALPHA[sec] || SECTOR_MONTHLY_ALPHA['Other'];
-          alpha += (w / 100) * (arr[m] || 0);
-        });
-        const jitter = Math.sin((i + 1) * 1.7 + salt) * 0.0035;
-        lvl *= (1 + SPY_MONTHLY[m] + alpha * 0.72 + jitter);
-        baseSeries.push(lvl - 100);
-      }
-      const rawEnd = baseSeries[baseSeries.length - 1] || 0;
-      const factor = Math.abs(rawEnd) > 0.05 ? (endRet / rawEnd) : 0;
-      return baseSeries.map((v, idx) => {
-        if (idx === baseSeries.length - 1) return Number(endRet.toFixed(2));
-        return Number((Math.abs(rawEnd) > 0.05 ? v * factor : (endRet * (idx + 1)) / count).toFixed(2));
-      });
-    }
-
-    function getPeriodAxisLabels(period) {
-      if (period === '3M') {
-        return state.lang === 'ko' ? ['1개월', '2개월', '3개월'] : ['M1', 'M2', 'M3'];
-      }
-      if (period === '6M') {
-        return state.lang === 'ko' ? ['1M', '2M', '3M', '4M', '5M', '6M'] : ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'];
-      }
-      if (period === '2Y') {
-        const out = [];
-        for (let i = 1; i <= 24; i++) out.push(i % 4 === 0 || i === 1 ? `M${i}` : '');
-        return out;
-      }
-      return BATTLE_MONTHS;
+      return { ret: priced ? Number((weighted / priced).toFixed(2)) : null,
+        coveragePct: total ? Number((100 * priced / total).toFixed(1)) : 0 };
     }
 
     function renderRankingsTab() {
@@ -5445,17 +5331,17 @@
           const c = computeEntityPeriodReturn(r.investor, r.invSectorMap, period);
           return c.coveragePct !== null && c.coveragePct < 99.5;
         });
-        const isHypotheticalScope = cat === 'congress' || cat === 'media';
+        const isHypotheticalScope = cat === 'congress' || cat === 'media' || cat === 'all' || cat === 'megafund';
         if (rd && rd.isEstimate === false && rd.asOfDate && !hasPartialCoverage && !isHypotheticalScope) {
           srcBadge.textContent = t('ret.srcLive', { date: rd.asOfDate });
           srcBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60';
         } else if (rd && rd.isEstimate === false && rd.asOfDate) {
           srcBadge.textContent = state.lang === 'ko'
-            ? (isHypotheticalScope ? `가상 바스켓 · ${rd.asOfDate}` : `혼합 / 추정 · ${rd.asOfDate}`)
-            : (isHypotheticalScope ? `Hypothetical Basket · ${rd.asOfDate}` : `Mixed / Estimated · ${rd.asOfDate}`);
+            ? (isHypotheticalScope ? `가상 바스켓 · ${rd.asOfDate}` : `일부 가격 미확인 · ${rd.asOfDate}`)
+            : (isHypotheticalScope ? `Hypothetical Basket · ${rd.asOfDate}` : `Partial price coverage · ${rd.asOfDate}`);
           srcBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60';
         } else {
-          srcBadge.textContent = state.lang === 'ko' ? '혼합 / 추정 (Starter)' : 'Mixed / Estimated (Starter)';
+          srcBadge.textContent = state.lang === 'ko' ? '시장 데이터 없음' : 'Market data unavailable';
           srcBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60';
         }
       }
@@ -5502,7 +5388,7 @@
         id: 'MY_PORTFOLIO',
         type: 'mine',
         name: t('ret.myPortfolio'),
-        subtitle: state.unwrapETFs ? t('ret.yourHoldingsLt') : t('ret.yourHoldings'),
+        subtitle: t('ret.yourHoldings'),
         initials: 'ME',
         accent: '#2563eb',
         category: 'mine',
@@ -5511,14 +5397,14 @@
         coveragePct: mineCalc.coveragePct
       };
 
-      const rankableEntries = entries.filter(e => e.ret !== null && (e.coveragePct === null || e.coveragePct > 0));
+      const rankableEntries = entries.filter(e => e.ret !== null && e.coveragePct > 0);
       const excludedEntries = entries.filter(e => e.ret === null || (typeof e.coveragePct === 'number' && e.coveragePct <= 0));
-      const rankPool = [...rankableEntries, spyEntry];
+      const rankPool = [...rankableEntries];
       if (mineEntry.ret !== null) rankPool.push(mineEntry);
       const ranked = rankPool.sort((a, b) => b.ret - a.ret);
       const myRank = ranked.findIndex(e => e.type === 'mine') + 1;
       const totalCount = ranked.length;
-      const topPct = Math.max(1, Math.round((myRank / totalCount) * 100));
+      const topPct = Math.max(1, Math.round((myRank / Math.max(1, totalCount)) * 100));
 
       document.getElementById('battle-rank-pill').textContent = (myStats.items.length > 0 && myRank > 0)
         ? t('ret.youRanked', { rank: myRank, total: totalCount, pct: topPct })
@@ -5548,7 +5434,7 @@
       const spyRank = ranked.findIndex(e => e.type === 'spy') + 1;
       document.getElementById('leaderboard-spy-pinned').innerHTML = `
         <div class="flex items-center gap-2 min-w-0">
-          <span class="w-6 text-center text-[10px] font-bold text-slate-400 tabular-nums">#${spyRank}</span>
+          <span class="w-6 text-center text-[10px] font-bold text-slate-400 tabular-nums">—</span>
           <span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-[9px] font-bold text-slate-700 dark:text-slate-200">BENCH</span>
           <span class="font-bold text-slate-700 dark:text-slate-200 truncate">S&amp;P 500 (SPY)</span>
         </div>
@@ -5596,7 +5482,7 @@
                 ? 'bg-emerald-500 dark:bg-emerald-400'
                 : 'bg-rose-500 dark:bg-rose-400';
 
-          const covTag = ((e.type === 'manager' || e.type === 'mine') && typeof e.coveragePct === 'number' && e.coveragePct < 99.5)
+          const covTag = ((e.type === 'manager' || e.type === 'mine') && typeof e.coveragePct === 'number')
             ? `<span class="text-[9px] text-slate-400 tabular-nums">· ${escapeHtml(t('ret.coverage', { pct: e.coveragePct.toFixed(0) }))}</span>`
             : '';
 
@@ -5612,7 +5498,7 @@
                         <span class="text-xs font-extrabold text-blue-900 dark:text-white truncate">${escapeHtml(e.name)}</span>
                         <span class="px-1.5 py-0.2 rounded bg-blue-600 text-white text-[9px] font-bold">${escapeHtml(t('ret.youBadge'))}</span>
                       </div>
-                      <div class="text-[10px] text-blue-700/80 dark:text-blue-300/80 truncate">${escapeHtml(e.subtitle)}</div>
+                      <div class="text-[10px] text-blue-700/80 dark:text-blue-300/80 truncate">${escapeHtml(e.subtitle)} ${covTag}</div>
                     </div>
                   </div>
                   <span class="text-xs font-extrabold tabular-nums text-blue-700 dark:text-blue-300 shrink-0">${fmtRet(e.ret)}</span>
@@ -5687,7 +5573,7 @@
         });
       }
 
-      if (!targetEntry) return;
+      if (!targetEntry) targetEntry = { name: "N/A", ret: null, accent: "#64748b", category: "none" };
 
       // Update KPI summary cards
       document.getElementById('battle-mine-return').textContent = fmtRet(mineEnd);
@@ -5706,19 +5592,17 @@
       document.getElementById('battle-target-return').style.color = targetEntry.accent;
       document.getElementById('battle-spy-return').textContent = fmtRet(spyEnd);
 
-      // Draw Chart.js cumulative curve
-      const labels = getPeriodAxisLabels(period);
-      const mySeries = myStats.items.length > 0
-        ? buildPeriodCurve(mineEnd, effective.sectorWeights, 0.4, period)
-        : new Array(labels.length).fill(0);
-      const targetSeries = buildPeriodCurve(targetEntry.ret, targetEntry.sectorMap, getDeterministicSalt(targetEntry.id), period);
-      const spySeries = buildPeriodCurve(spyEnd, {}, 0, period);
+      // Only observed trailing endpoints are available; show bars, not invented paths.
+      const labels = [pLabel];
+      const mySeries = [mineEnd];
+      const targetSeries = [targetEntry.ret];
+      const spySeries = [spyEnd];
 
       const ctx = document.getElementById('return-battle-chart').getContext('2d');
       if (returnBattleChart) { returnBattleChart.destroy(); returnBattleChart = null; }
 
       returnBattleChart = new Chart(ctx, {
-        type: 'line',
+        type: 'bar',
         data: {
           labels,
           datasets: [
@@ -5737,7 +5621,7 @@
               label: targetEntry.name,
               data: targetSeries,
               borderColor: targetEntry.accent,
-              backgroundColor: 'transparent',
+              backgroundColor: targetEntry.accent,
               borderWidth: 2.5,
               tension: 0.32,
               pointRadius: period === '2Y' ? 0 : 2.5,
@@ -5748,7 +5632,7 @@
               label: 'S&P 500 (SPY)',
               data: spySeries,
               borderColor: '#64748b',
-              backgroundColor: 'transparent',
+              backgroundColor: '#64748b',
               borderWidth: 2,
               borderDash: [5, 5],
               tension: 0.3,
@@ -6190,7 +6074,7 @@
 
       function getLivePrice(ticker) {
         try {
-          if (typeof state !== 'undefined' && state && state.returnsData && state.returnsData.tickers && state.returnsData.tickers[ticker]) {
+          if (typeof state !== 'undefined' && state && state.returnsData && state.returnsData.isEstimate === false && state.returnsData.tickers && state.returnsData.tickers[ticker]) {
             const entry = state.returnsData.tickers[ticker];
             const lp = Number(entry.price || entry.lastPrice);
             if (Number.isFinite(lp) && lp > 0) return lp;
@@ -6201,7 +6085,7 @@
 
       function getFallbackPrice(ticker) {
         const lp = getLivePrice(ticker);
-        return lp > 0 ? lp : 1;
+        return lp > 0 ? lp : 0;
       }
 
       function parseSmartPortfolioCSV(raw) {
@@ -6363,7 +6247,7 @@
             // Smart CDIV fallback ONLY when BUY/SELL yielded 0 open positions
             const cdivEntries = Object.entries(cdivSnapshots);
             if (cdivEntries.length > 0) {
-              const cdivRows = cdivEntries.map(([ticker, snap]) => {
+              const cdivRows = cdivEntries.filter(([ticker]) => getLivePrice(ticker) > 0).map(([ticker, snap]) => {
                 const metaInfo = TICKER_META[ticker];
                 const fallbackPrice = Number(getFallbackPrice(ticker).toFixed(2));
                 return {
@@ -6566,7 +6450,7 @@
               const ex = state.portfolio[idx];
               const totalShares = ex.shares + row.shares;
               const newAvg = (ex.shares * ex.avgCost + row.shares * row.avgCost) / totalShares;
-              state.portfolio[idx] = { ...ex, shares: Number(totalShares.toFixed(4)), avgCost: Number(newAvg.toFixed(2)), currentPrice: row.currentPrice };
+              state.portfolio[idx] = { ...ex, shares: Number(totalShares.toFixed(4)), avgCost: Number(newAvg.toFixed(2)), currentPrice: getLivePrice(row.ticker) || ex.currentPrice || row.currentPrice };
             } else {
               state.portfolio.push(row);
             }
@@ -6886,7 +6770,7 @@
         : (investors && typeof investors === 'object' ? Object.values(investors) : []);
       let best = null;
       for (const inv of list) {
-        if (!inv || !inv.quarter) continue;
+        if (!inv || !inv.quarter || inv.verificationStatus !== 'xml_parsed' || inv.status === 'archived') continue;
         const m = String(inv.quarter).trim().match(/^Q([1-4])\s+(\d{4})$/i);
         if (!m) continue;
         const qNum = Number(m[1]);
@@ -6900,7 +6784,11 @@
 
     function syncQuarterLabels(label) {
       const resolved = label || getLatestQuarterLabel(SUPERINVESTORS);
-      if (!resolved) return;
+      if (!resolved) {
+        const el = document.getElementById('header-quarter-badge');
+        if (el) el.textContent = '13F · verification pending';
+        return;
+      }
       const badgeEl = document.getElementById('header-quarter-badge');
       const bannerEl = document.getElementById('banner-quarter-text');
       if (badgeEl) badgeEl.textContent = `${resolved} · 13F`;
@@ -6969,7 +6857,14 @@
         let syncedCount = 0;
         SUPERINVESTORS.forEach(inv => {
           const remote = invMap[inv.id];
-          if (!remote || !Array.isArray(remote.holdings) || remote.holdings.length === 0) return;
+          if (!remote || !Array.isArray(remote.holdings)) return;
+          inv.verificationStatus = remote.verificationStatus || 'unverified';
+          inv.summary = inv.verificationStatus === 'xml_parsed' ? 'SEC XML parsed; long-only weights. Ticker mapping may be incomplete.' : 'Unverified snapshot; not an independently confirmed SEC portfolio.';
+          inv.summaryKo = inv.verificationStatus === 'xml_parsed' ? 'SEC XML 파싱 데이터. 롱 포지션 기준이며 티커 매핑은 일부 미확인일 수 있습니다.' : '미검증 스냅샷이며 SEC 확인 완료 포트폴리오가 아닙니다.';
+          inv.filedDate = remote.filedDate || ''; inv.quarter = remote.quarter || '';
+          inv.sourceUrl = remote.sourceUrl || '';
+          if (remote.name) inv.name = remote.name;
+          if (remote.firm) inv.firm = remote.firm;
           inv.holdings = remote.holdings.map(h => ({
             ticker: String(h.ticker || '').toUpperCase(),
             company: String(h.company || h.ticker || ''),
@@ -6980,10 +6875,10 @@
               : (h.change !== undefined && h.change !== null && Number.isFinite(Number(h.change)) ? Number(h.change) : null),
             isNew: Boolean(h.isNew)
           })).filter(h => h.ticker && h.weight > 0);
-          if (remote.aum) inv.aum = String(remote.aum);
+          inv.aum = remote.aum || "N/A";
           if (remote.quarter) inv.quarter = String(remote.quarter);
           if (remote.filedDate) inv.filedDate = String(remote.filedDate);
-          if (remote.totalHoldings) inv.totalHoldings = Number(remote.totalHoldings);
+          if (remote.totalHoldings !== undefined) inv.totalHoldings = Number(remote.totalHoldings);
           if (typeof remote.stale === 'boolean') inv.stale = remote.stale;
           if (remote.staleReason) inv.staleReason = String(remote.staleReason);
           if (remote.status) inv.status = String(remote.status);
@@ -7030,6 +6925,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedState();
+      syncQuarterLabels(null);
       bindEvents();
       bindWelcomeEvents();
       renderAll();

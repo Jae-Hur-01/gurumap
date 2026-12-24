@@ -1,0 +1,14 @@
+const fs=require('fs'), assert=require('assert'), vm=require('vm');
+const html=fs.readFileSync(require('path').join(__dirname,'../index.html'),'utf8');
+const code=html.slice(html.indexOf('    function getSpyReturnForPeriod'),html.indexOf('    function renderRankingsTab'));
+const ctx={state:{returnsData:{isEstimate:false,tickers:{AAPL:{'1Y':10},SPY:{'1Y':5}}}}};
+vm.createContext(ctx);vm.runInContext(code,ctx);
+const inv={category:'superinvestor',verificationStatus:'xml_parsed',holdings:[{ticker:'AAPL',weight:60},{ticker:'OTHER',weight:40}]};
+assert.equal(ctx.computeEntityPeriodReturn(inv,{},'1Y').coveragePct,60);
+assert.equal(ctx.computeEntityPeriodReturn(inv,{},'1Y').ret,10);
+assert.equal(ctx.computeEntityPeriodReturn(inv,{},'3M').ret,null);
+inv.holdings=[{ticker:'AAPL',weight:100}];assert.equal(ctx.computeEntityPeriodReturn(inv,{},'1Y').coveragePct,100);
+inv.verificationStatus='unverified';assert.equal(ctx.computeEntityPeriodReturn(inv,{},'1Y').ret,null);
+assert.equal(ctx.getSpyReturnForPeriod('3M'),null);
+ctx.state.returnsData.isEstimate=true;assert.equal(ctx.getSpyReturnForPeriod('1Y'),null);
+console.log('Return logic tests passed');

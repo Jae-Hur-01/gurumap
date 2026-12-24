@@ -195,19 +195,8 @@ def resolve_ticker(cusip: str, issuer_name: str, existing_by_name: dict[str, tup
     if c_up in CUSIP_MAP:
         return CUSIP_MAP[c_up]
 
-    norm = re.sub(r"\s+", " ", issuer_name.strip().upper())
-    for key, (tk, sec) in existing_by_name.items():
-        if key and (key in norm or norm in key):
-            return (tk, issuer_name.strip().title(), sec)
-
-    for needle, tk, sec in ISSUER_NAME_MAP:
-        if needle in norm:
-            return (tk, issuer_name.strip().title(), sec)
-
-    # Compact fallback symbol from issuer name
-    words = [w for w in re.sub(r"[^A-Z0-9 ]", "", norm).split() if w not in {"INC", "CORP", "CO", "LLC", "LP", "LTD", "PLC", "HOLDINGS", "GROUP", "NEW", "THE"}]
-    fallback_ticker = (words[0][:5] if words else c_up[:5]) or "EQTY"
-    return (fallback_ticker, issuer_name.strip().title(), "Other")
+    # Never infer a tradeable ticker from an issuer name or a different share class.
+    return ('CUSIP:' + c_up if c_up else 'UNMAPPED', issuer_name.strip(), 'Other')
 
 
 def pick_infotable_xml(index_json: dict) -> str | None:
@@ -327,9 +316,10 @@ def parse_infotable_xml(
                 "company": company,
                 "sector": sector,
                 "weight": weight,
-                "change": 0 if prev_w is None else round(weight - prev_w, 1),
-                "isNew": is_new,
+                "change": None,
+                "isNew": False,
                 "cusip": cusip_key if len(cusip_key) == 9 else "",
+                "valueUSD": info["value"],
             }
         )
         used_weight += weight
@@ -342,7 +332,7 @@ def parse_infotable_xml(
                 "company": f"Other ({len(rows) - top_n} positions)",
                 "sector": "Other",
                 "weight": remainder,
-                "change": 0,
+                "change": None,
                 "isNew": False,
             }
         )
@@ -353,6 +343,8 @@ def parse_infotable_xml(
         "aumBillions": aum_billions,
         "totalHoldings": len(rows),
         "optionsExcluded": options_count,
+        "weightBasis": "reported non-option value",
+        "longValueUSD": total_usd,
         "holdings": holdings_out,
     }
 
@@ -465,7 +457,7 @@ def find_latest_13f(submissions: dict) -> tuple[str, str, str] | None:
             acc = accessions[idx] if idx < len(accessions) else ""
             fdate = filing_dates[idx] if idx < len(filing_dates) else ""
             rdate = report_dates[idx] if idx < len(report_dates) else fdate
-            if acc and fdate:
+            if acc and fdate and rdate and idx < len(report_dates):
                 return (acc, fdate, rdate)
     return None
 
@@ -475,6 +467,7 @@ def main() -> int:
     investors_map: dict = doc.setdefault("investors", {})
     user_agent = get_user_agent()
     updated_count = 0
+    parsed_count = 0
 
     entities = load_superinvestors()
     today_utc = dt.datetime.now(dt.timezone.utc).date()
@@ -534,6 +527,11 @@ def main() -> int:
                 "filedDate": filed_date,
                 "reportDate": report_date,
                 "accessionNumber": acc,
+                "cik": cik10,
+                "filingType": "13F-HR",
+                "verificationStatus": "xml_parsed",
+                "informationTableUrl": xml_url,
+                "reportedFilerName": sub.get("name", ""),
                 "sourceUrl": f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodashes}/{acc}-index.htm",
                 "status": ent.get("status", "active"),
                 "stale": bool(is_stale),
@@ -543,6 +541,7 @@ def main() -> int:
                 **parsed,
             }
             investors_map[investor_id] = entry_payload
+            parsed_count += 1
             updated_count += 1
             print(f"[ok] {name}: {parsed['totalHoldings']} equity longs, {parsed['aum']} ({quarter_label_from_date(report_date)})")
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
@@ -550,6 +549,7 @@ def main() -> int:
             time.sleep(REQUEST_DELAY_SEC)
 
     if updated_count > 0:
+        doc["source"] = "SEC XML parsed where marked; other snapshots unverified"
         doc["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         HOLDINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
         HOLDINGS_PATH.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -557,7 +557,7 @@ def main() -> int:
     else:
         print("[info] No investors updated; preserving existing data/holdings.json unchanged.")
 
-    return 0
+    return 0 if parsed_count else 1
 
 
 if __name__ == "__main__":

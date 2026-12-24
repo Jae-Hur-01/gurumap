@@ -38,6 +38,16 @@ def validate_holdings(path: pathlib.Path, warnings: list[str], errors: list[str]
         errors.append(f"{path.name}: missing or empty 'investors' map")
         return
     for eid, info in investors.items():
+        if info.get("verificationStatus") == "xml_parsed":
+            for key in ("cik", "accessionNumber", "reportDate", "filedDate", "sourceUrl", "informationTableUrl", "reportedFilerName"):
+                if not info.get(key):
+                    errors.append(f"{path.name}/{eid}: XML provenance missing {key}")
+            if not check_iso_date(info.get("reportDate", "")) or not check_iso_date(info.get("filedDate", "")):
+                errors.append(f"{path.name}/{eid}: invalid filing dates")
+            elif info["reportDate"] > info["filedDate"]:
+                errors.append(f"{path.name}/{eid}: report date after filing date")
+        else:
+            warnings.append(f"{path.name}/{eid}: unverified snapshot")
         holdings = info.get("holdings", [])
         if not isinstance(holdings, list):
             errors.append(f"{path.name}/{eid}: 'holdings' is not a list")

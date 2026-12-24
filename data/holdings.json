@@ -1,12 +1,10 @@
 {
   "updatedAt": "2026-12-23T14:16:00Z",
-  "source": "verified-seed + sec-edgar-13f-xml",
+  "source": "unverified seed snapshots; awaiting SEC XML validation",
   "investors": {
     "berkshire": {
       "name": "Berkshire Hathaway",
       "firm": "Institutional 13F · Legacy Buffett",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
       "aum": "$304.2B",
       "aumBillions": 304.2,
       "totalHoldings": 14,
@@ -16,121 +14,137 @@
           "company": "Apple Inc.",
           "sector": "Technology",
           "weight": 25.7,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "AXP",
           "company": "American Express Co.",
           "sector": "Financials",
           "weight": 15.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "GOOGL",
           "company": "Alphabet Inc.",
           "sector": "Communication Services",
           "weight": 12.3,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "KO",
           "company": "The Coca-Cola Co.",
           "sector": "Consumer Staples",
           "weight": 11.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "BAC",
           "company": "Bank of America Corp.",
           "sector": "Financials",
           "weight": 8.4,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CVX",
           "company": "Chevron Corp.",
           "sector": "Energy",
           "weight": 5.9,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "OXY",
           "company": "Occidental Petroleum",
           "sector": "Energy",
           "weight": 4.9,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "MCO",
           "company": "Moody's Corp.",
           "sector": "Financials",
           "weight": 3.8,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CB",
           "company": "Chubb Ltd.",
           "sector": "Financials",
           "weight": 3.8,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "KHC",
           "company": "Kraft Heinz Co.",
           "sector": "Consumer Staples",
           "weight": 2.5,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "DAL",
           "company": "Delta Air Lines",
           "sector": "Industrials",
           "weight": 1.8,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "DVA",
           "company": "DaVita Inc.",
           "sector": "Healthcare",
           "weight": 1.7,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "SIRI",
           "company": "Sirius XM Holdings",
           "sector": "Communication Services",
           "weight": 1.1,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "LEN",
           "company": "Lennar Corp.",
           "sector": "Consumer Discretionary",
           "weight": 0.7,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         }
       ],
-      "note": "Institutional 13F portfolio (separate from personal estates). Greg Abel CEO Jan 2026; Howard Buffett Chair Sep 2026; Warren Buffett passed away Dec 1, 2026."
+      "note": "Institutional 13F portfolio (separate from personal estates). Greg Abel CEO Jan 2026; Howard Buffett Chair Sep 2026; Warren Buffett passed away Dec 1, 2026.",
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": null
     },
     "pershing": {
       "name": "Bill Ackman",
       "firm": "Pershing Square",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
       "aum": "$30.8B",
       "aumBillions": 30.8,
       "totalHoldings": 10,
@@ -140,165 +154,114 @@
           "company": "Pershing Square Inc.",
           "sector": "Financials",
           "weight": 39.3,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "UBER",
           "company": "Uber Technologies Inc.",
           "sector": "Industrials",
           "weight": 13.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "AMZN",
           "company": "Amazon.com Inc.",
           "sector": "Consumer Discretionary",
           "weight": 11.9,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "MSFT",
           "company": "Microsoft Corp.",
           "sector": "Technology",
           "weight": 8.1,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "HHH",
           "company": "Howard Hughes Holdings",
           "sector": "Real Estate",
           "weight": 8,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "V",
           "company": "Visa Inc.",
           "sector": "Financials",
           "weight": 4,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "SPGI",
           "company": "S&P Global Inc.",
           "sector": "Financials",
           "weight": 3.9,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "ICE",
           "company": "Intercontinental Exchange",
           "sector": "Financials",
           "weight": 3.9,
-          "change": 0,
-          "isNew": true
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "ALC",
           "company": "Alcon AG",
           "sector": "Healthcare",
           "weight": 3.7,
-          "change": 0,
-          "isNew": true
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "NFLX",
           "company": "Netflix Inc.",
           "sector": "Communication Services",
           "weight": 3.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         }
-      ]
+      ],
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": null
     },
     "scion": {
       "name": "Michael Burry (Archived)",
       "firm": "Scion Asset Management · Historical",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
-      "aum": "$43.7M+",
-      "aumBillions": 0.04,
-      "totalHoldings": 8,
-      "holdings": [
-        {
-          "ticker": "UNH",
-          "company": "UnitedHealth Group",
-          "sector": "Healthcare",
-          "weight": 22,
-          "change": 0,
-          "isNew": false
-        },
-        {
-          "ticker": "REGN",
-          "company": "Regeneron Pharma",
-          "sector": "Healthcare",
-          "weight": 20,
-          "change": 0,
-          "isNew": false
-        },
-        {
-          "ticker": "LULU",
-          "company": "Lululemon Athletica",
-          "sector": "Consumer Discretionary",
-          "weight": 18,
-          "change": 0,
-          "isNew": false
-        },
-        {
-          "ticker": "META",
-          "company": "Meta Platforms Inc.",
-          "sector": "Communication Services",
-          "weight": 13,
-          "change": 0,
-          "isNew": false
-        },
-        {
-          "ticker": "EL",
-          "company": "Estee Lauder Cos.",
-          "sector": "Consumer Staples",
-          "weight": 10,
-          "change": 0,
-          "isNew": false
-        },
-        {
-          "ticker": "FLUT",
-          "company": "Flutter Entertainment",
-          "sector": "Consumer Discretionary",
-          "weight": 6.5,
-          "change": 0,
-          "isNew": true
-        },
-        {
-          "ticker": "DKNG",
-          "company": "DraftKings Inc.",
-          "sector": "Consumer Discretionary",
-          "weight": 5.5,
-          "change": 0,
-          "isNew": true
-        },
-        {
-          "ticker": "JD",
-          "company": "JD.com Inc.",
-          "sector": "Consumer Discretionary",
-          "weight": 5,
-          "change": 0,
-          "isNew": true
-        }
-      ],
+      "aum": "N/A",
+      "aumBillions": 0,
+      "totalHoldings": 0,
+      "holdings": [],
       "status": "archived",
-      "note": "Archived entity (not an active current SEC 13F filer). Retained as historical reference only."
+      "note": "No verified historical holdings loaded; awaiting EDGAR XML.",
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": null
     },
     "ark": {
       "name": "Cathie Wood",
       "firm": "ARK Invest",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
       "aum": "$16B",
       "aumBillions": 16,
       "totalHoldings": 10,
@@ -308,88 +271,100 @@
           "company": "Tesla Inc.",
           "sector": "Consumer Discretionary",
           "weight": 21.7,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "SPCX",
           "company": "SpaceX",
           "sector": "Industrials",
           "weight": 16.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "SHOP",
           "company": "Shopify Inc.",
           "sector": "Technology",
           "weight": 9,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "PLTR",
           "company": "Palantir Technologies",
           "sector": "Technology",
           "weight": 8.8,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "AMZN",
           "company": "Amazon.com Inc.",
           "sector": "Consumer Discretionary",
           "weight": 7.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "APGE",
           "company": "Apogee Therapeutics",
           "sector": "Healthcare",
           "weight": 7.2,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "TXG",
           "company": "10x Genomics Inc.",
           "sector": "Healthcare",
           "weight": 7.2,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "TEM",
           "company": "Tempus AI Inc.",
           "sector": "Healthcare",
           "weight": 8.8,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "GOOGL",
           "company": "Alphabet Inc.",
           "sector": "Communication Services",
           "weight": 6.2,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CRSP",
           "company": "CRISPR Therapeutics",
           "sector": "Healthcare",
           "weight": 6.9,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         }
-      ]
+      ],
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": null
     },
     "duquesne": {
       "name": "Stanley Druckenmiller",
       "firm": "Duquesne Family Office",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
       "aum": "$4.47B",
       "aumBillions": 4.47,
       "totalHoldings": 10,
@@ -399,88 +374,100 @@
           "company": "Natera Inc.",
           "sector": "Healthcare",
           "weight": 40,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "FOXA",
           "company": "FOXA",
           "sector": "Other",
           "weight": 9,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "AMZN",
           "company": "Amazon.com Inc.",
           "sector": "Consumer Discretionary",
           "weight": 8.5,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "U",
           "company": "Unity Software Inc.",
           "sector": "Technology",
           "weight": 8.2,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "STX",
           "company": "Seagate Technology",
           "sector": "Technology",
           "weight": 8.1,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "INSM",
           "company": "Insmed Inc.",
           "sector": "Healthcare",
           "weight": 7.5,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "YPF",
           "company": "YPF S.A.",
           "sector": "Energy",
           "weight": 5.4,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "SE",
           "company": "Sea Limited",
           "sector": "Consumer Discretionary",
           "weight": 4.9,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CDW",
           "company": "CDW Corp.",
           "sector": "Technology",
           "weight": 4.3,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "EWZ",
           "company": "iShares MSCI Brazil ETF",
           "sector": "Index ETF",
           "weight": 4.1,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         }
-      ]
+      ],
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": null
     },
     "appaloosa": {
       "name": "David Tepper",
       "firm": "Appaloosa Management",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
       "aum": "$7.56B",
       "aumBillions": 7.56,
       "totalHoldings": 8,
@@ -490,72 +477,82 @@
           "company": "Micron Technology",
           "sector": "Technology",
           "weight": 17.9,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "AMZN",
           "company": "Amazon.com Inc.",
           "sector": "Consumer Discretionary",
           "weight": 16.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "TSM",
           "company": "Taiwan Semiconductor",
           "sector": "Technology",
           "weight": 14.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "SPCX",
           "company": "SpaceX",
           "sector": "Industrials",
           "weight": 13.2,
-          "change": 0,
-          "isNew": true
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "UBER",
           "company": "Uber Technologies Inc.",
           "sector": "Industrials",
           "weight": 11.9,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "GOOGL",
           "company": "Alphabet Inc.",
           "sector": "Communication Services",
           "weight": 10.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "META",
           "company": "Meta Platforms Inc.",
           "sector": "Communication Services",
           "weight": 8.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "AMD",
           "company": "Advanced Micro Devices",
           "sector": "Technology",
           "weight": 6.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         }
-      ]
+      ],
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": null
     },
     "himalaya": {
       "name": "Li Lu",
       "firm": "Himalaya Capital",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
       "aum": "$3.78B",
       "aumBillions": 3.78,
       "totalHoldings": 8,
@@ -565,72 +562,82 @@
           "company": "PDD Holdings Inc.",
           "sector": "Consumer Discretionary",
           "weight": 24.2,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "GOOGL",
           "company": "Alphabet Inc.",
           "sector": "Communication Services",
           "weight": 23.1,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "GOOG",
           "company": "Alphabet Inc. (C)",
           "sector": "Communication Services",
           "weight": 22.1,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "BRK.B",
           "company": "Berkshire Hathaway B",
           "sector": "Financials",
           "weight": 14.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "EWBC",
           "company": "East West Bancorp",
           "sector": "Financials",
           "weight": 9.1,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "TME",
           "company": "Tencent Music Ent.",
           "sector": "Communication Services",
           "weight": 3.1,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CROX",
           "company": "Crocs Inc.",
           "sector": "Consumer Discretionary",
           "weight": 2.8,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "AAPL",
           "company": "Apple Inc.",
           "sector": "Technology",
           "weight": 1,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         }
-      ]
+      ],
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": null
     },
     "icahn": {
       "name": "Carl Icahn",
       "firm": "Icahn Enterprises",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
       "aum": "$9.43B",
       "aumBillions": 9.43,
       "totalHoldings": 7,
@@ -640,64 +647,73 @@
           "company": "Icahn Enterprises",
           "sector": "Financials",
           "weight": 47.2,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CVI",
           "company": "CVR Energy Inc.",
           "sector": "Energy",
           "weight": 38.5,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "UAN",
           "company": "CVR Partners LP",
           "sector": "Energy",
           "weight": 5.5,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CTRI",
           "company": "Centuri Holdings",
           "sector": "Industrials",
           "weight": 3,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "IFF",
           "company": "Intl. Flavors & Fragrances",
           "sector": "Materials",
           "weight": 2.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CZR",
           "company": "CZR",
           "sector": "Other",
           "weight": 1.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "SD",
           "company": "SD",
           "sector": "Other",
           "weight": 1.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         }
-      ]
+      ],
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": null
     },
     "oaktree": {
       "name": "Howard Marks",
       "firm": "Oaktree Capital",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
       "aum": "$5.31B",
       "aumBillions": 5.31,
       "totalHoldings": 8,
@@ -707,72 +723,82 @@
           "company": "Expand Energy Corp.",
           "sector": "Energy",
           "weight": 33.7,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "GTX",
           "company": "Garrett Motion Inc.",
           "sector": "Consumer Discretionary",
           "weight": 13.9,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "INDV",
           "company": "Indivior Pharma",
           "sector": "Healthcare",
           "weight": 12.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "TDS",
           "company": "Telephone & Data Sys.",
           "sector": "Communication Services",
           "weight": 11.5,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "IOND",
           "company": "Ionic Digital Inc.",
           "sector": "Technology",
           "weight": 10.2,
-          "change": 0,
-          "isNew": true
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "VNOM",
           "company": "Viper Energy Inc.",
           "sector": "Energy",
           "weight": 8,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CORZ",
           "company": "Core Scientific Inc.",
           "sector": "Technology",
           "weight": 6.4,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "FCX",
           "company": "Freeport-McMoRan",
           "sector": "Materials",
           "weight": 3.7,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         }
-      ]
+      ],
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": null
     },
     "baupost": {
       "name": "Seth Klarman",
       "firm": "Baupost Group",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
       "aum": "$5.05B",
       "aumBillions": 5.05,
       "totalHoldings": 11,
@@ -782,96 +808,109 @@
           "company": "Amazon.com Inc.",
           "sector": "Consumer Discretionary",
           "weight": 23,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "ELV",
           "company": "Elevance Health",
           "sector": "Healthcare",
           "weight": 12.2,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "QSR",
           "company": "Restaurant Brands Intl.",
           "sector": "Consumer Discretionary",
           "weight": 11.8,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "GPC",
           "company": "Genuine Parts Co.",
           "sector": "Consumer Discretionary",
           "weight": 9.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "FERG",
           "company": "Ferguson Enterprises",
           "sector": "Industrials",
           "weight": 8.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "GOOG",
           "company": "Alphabet Inc. (C)",
           "sector": "Communication Services",
           "weight": 8,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "WCC",
           "company": "WESCO International",
           "sector": "Industrials",
           "weight": 6.3,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "V",
           "company": "Visa Inc.",
           "sector": "Financials",
           "weight": 6.2,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "UNP",
           "company": "Union Pacific Corp.",
           "sector": "Industrials",
           "weight": 5.3,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "AON",
           "company": "Aon plc",
           "sector": "Financials",
           "weight": 4.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CME",
           "company": "CME Group Inc.",
           "sector": "Financials",
           "weight": 4.5,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         }
-      ]
+      ],
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": null
     },
     "tigerglobal": {
       "name": "Chase Coleman",
       "firm": "Tiger Global",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
       "aum": "$20.17B",
       "aumBillions": 20.17,
       "totalHoldings": 10,
@@ -881,88 +920,100 @@
           "company": "NVIDIA Corp.",
           "sector": "Technology",
           "weight": 20.4,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "AMZN",
           "company": "Amazon.com Inc.",
           "sector": "Consumer Discretionary",
           "weight": 17.2,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "META",
           "company": "Meta Platforms Inc.",
           "sector": "Communication Services",
           "weight": 12.1,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "TSM",
           "company": "Taiwan Semiconductor",
           "sector": "Technology",
           "weight": 10.6,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "MSFT",
           "company": "Microsoft Corp.",
           "sector": "Technology",
           "weight": 8.7,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "GOOGL",
           "company": "Alphabet Inc.",
           "sector": "Communication Services",
           "weight": 8.5,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CPAY",
           "company": "Corpay Inc.",
           "sector": "Financials",
           "weight": 6.1,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CBRS",
           "company": "Cerebras Systems",
           "sector": "Technology",
           "weight": 5.8,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "LRCX",
           "company": "Lam Research Corp.",
           "sector": "Technology",
           "weight": 5.4,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "SE",
           "company": "Sea Limited",
           "sector": "Consumer Discretionary",
           "weight": 5.1,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         }
-      ]
+      ],
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": null
     },
     "thirdpoint": {
       "name": "Dan Loeb",
       "firm": "Third Point",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
       "aum": "$4.59B",
       "aumBillions": 4.59,
       "totalHoldings": 8,
@@ -972,75 +1023,82 @@
           "company": "Meta Platforms Inc.",
           "sector": "Communication Services",
           "weight": 18.9,
-          "change": 0,
-          "isNew": true
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "UNM",
           "company": "Unum Group",
           "sector": "Financials",
           "weight": 16.9,
-          "change": 0,
-          "isNew": true
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "NVDA",
           "company": "NVIDIA Corp.",
           "sector": "Technology",
           "weight": 15.6,
-          "change": 0,
-          "isNew": true
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "MSFT",
           "company": "Microsoft Corp.",
           "sector": "Technology",
           "weight": 12.8,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "TSM",
           "company": "Taiwan Semiconductor",
           "sector": "Technology",
           "weight": 11.9,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "GOOGL",
           "company": "Alphabet Inc.",
           "sector": "Communication Services",
           "weight": 9.2,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "CORZ",
           "company": "Core Scientific Inc.",
           "sector": "Technology",
           "weight": 7.7,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "V",
           "company": "Visa Inc.",
           "sector": "Financials",
           "weight": 7,
-          "change": 0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         }
-      ]
+      ],
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": null
     },
     "thiel": {
       "name": "Peter Thiel",
       "firm": "Thiel Macro LLC",
-      "quarter": "Q3 2026",
-      "filedDate": "2026-11-16",
-      "reportDate": "2026-09-30",
-      "accessionNumber": "0001315863-26-000787",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1562087/000131586326000787/0001315863-26-000787-index.htm",
       "status": "active",
       "stale": false,
       "aum": "$460.2M",
@@ -1052,42 +1110,51 @@
           "company": "iShares Semiconductor ETF",
           "sector": "Index ETF",
           "weight": 35.0,
-          "change": 100.0,
-          "isNew": true
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "AMZN",
           "company": "Amazon.com Inc.",
           "sector": "Consumer Discretionary",
           "weight": 26.8,
-          "change": 0.0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "VIST",
           "company": "Vista Energy SAB de CV",
           "sector": "Energy",
           "weight": 26.8,
-          "change": 58.6,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "VST",
           "company": "Vistra Corp.",
           "sector": "Utilities",
           "weight": 11.2,
-          "change": 0.0,
-          "isNew": false
+          "change": null,
+          "isNew": false,
+          "qChange": null
         },
         {
           "ticker": "MSFT",
           "company": "Microsoft Corp.",
           "sector": "Technology",
           "weight": 0.2,
-          "change": 100.0,
-          "isNew": true
+          "change": null,
+          "isNew": false,
+          "qChange": null
         }
-      ]
+      ],
+      "verificationStatus": "unverified",
+      "claimedQuarter": "Q3 2026",
+      "claimedFiledDate": "2026-11-16",
+      "claimedSourceUrl": "https://www.sec.gov/Archives/edgar/data/1562087/000131586326000787/0001315863-26-000787-index.htm"
     }
   }
 }
