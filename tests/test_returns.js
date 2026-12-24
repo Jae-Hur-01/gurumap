@@ -119,3 +119,10 @@ parsed = csv.parseSmartPortfolioCSV('ticker,shares,avgCost,currentPrice\nAAPL,4,
 assert.strictEqual(parsed.rows[0].currentPrice,200);
 assert.strictEqual(parsed.rows[0].avgCost,100);
 console.log('Brokerage CSV snapshot tests passed');
+
+assert.ok(!html.includes("fetch('./data/returns.json'"));
+assert.ok(!html.includes('data-tab="rankings"'));
+assert.ok(!html.includes('id="btn-sync-prices"'));
+assert.ok(!require('fs').existsSync(require('path').join(__dirname,'../data/returns.json')));
+assert.ok(!require('fs').existsSync(require('path').join(__dirname,'../.github/workflows/update_returns.yml')));
+console.log('Paused market feed checks passed');
