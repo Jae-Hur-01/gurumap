@@ -72,3 +72,16 @@ loc.ALL_ENTITIES.push(6);loc.SUPERINVESTORS.push(6);
 assert.strictEqual(loc.t('welcome.ctaExplore'),'6개 대상 둘러보기');
 assert.ok(loc.t('header.subtitle').includes('슈퍼투자자 3'));
 console.log('Localization parity and dynamic count tests passed');
+
+const fresh = {};
+vm.createContext(fresh);
+vm.runInContext(html.slice(html.indexOf('    function freshnessStatus('),html.indexOf('    function renderFeedFreshness(')),fresh);
+const now = Date.parse('2026-12-28T12:00:00Z');
+assert.strictEqual(fresh.freshnessStatus('2026-12-24',5,now),'ok');
+assert.strictEqual(fresh.freshnessStatus('2026-12-22',5,now),'old');
+assert.strictEqual(fresh.freshnessStatus('2026-12-21T12:00:00Z',9,now),'ok');
+assert.strictEqual(fresh.freshnessStatus('2026-12-18T12:00:00Z',9,now),'old');
+assert.strictEqual(fresh.freshnessStatus('2026-12-25T12:00:00Z',3,now),'ok');
+assert.strictEqual(fresh.freshnessStatus('2026-12-25T11:59:59Z',3,now),'old');
+for (const invalid of [null,'','invalid','2027-01-01']) assert.strictEqual(fresh.freshnessStatus(invalid,5,now),'unknown');
+console.log('Feed freshness tests passed');
