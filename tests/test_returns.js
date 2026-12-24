@@ -85,3 +85,15 @@ assert.strictEqual(fresh.freshnessStatus('2026-12-25T12:00:00Z',3,now),'ok');
 assert.strictEqual(fresh.freshnessStatus('2026-12-25T11:59:59Z',3,now),'old');
 for (const invalid of [null,'','invalid','2027-01-01']) assert.strictEqual(fresh.freshnessStatus(invalid,5,now),'unknown');
 console.log('Feed freshness tests passed');
+
+const security = {URL};
+vm.createContext(security);
+vm.runInContext(html.slice(html.indexOf('    function safeHttpsUrl('),html.indexOf('    // ==================== I18N')) + html.slice(html.indexOf('    function escapeHtml('),html.indexOf('    function getSectorColor(')),security);
+assert.strictEqual(security.safeHttpsUrl('https://www.sec.gov/Archives/test.htm'),'https://www.sec.gov/Archives/test.htm');
+for (const url of ['javascript:alert(1)','data:text/html,test','http://example.com','//example.com','https://user:pass@example.com','https://example.com\n/test','https://','https://example.com/a b',null]) assert.strictEqual(security.safeHttpsUrl(url),null);
+assert.strictEqual(security.escapeHtml('<img src=x onerror="alert(1)">'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
+assert.strictEqual(security.escapeHtml("'&"), '&#39;&amp;');
+assert.ok(security.getSignalExternalLink({url:'javascript:alert(1)',ticker:'AAPL'},{}).url.startsWith('https://www.sec.gov/'));
+assert.ok(!html.includes('href="${ext.url}"'));
+assert.ok(!html.includes('>${inv.aum}</span>'));
+console.log('External link and HTML escaping tests passed');
