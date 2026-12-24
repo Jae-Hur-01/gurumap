@@ -93,6 +93,20 @@ class DataTests(unittest.TestCase):
         self.assertEqual(data["a"]["sectorCoveragePct"],90)
         self.assertEqual(cache["NVR"]["sector"],"Consumer Discretionary")
         self.assertEqual(cache["BAD"]["sector"],"Other")
+    def test_signal_source_integrity(self):
+        import fetch_signals
+        official="https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/index.htm"
+        for url,tier,category,expected in [
+            (official,"13F-HR","filing","filing"),
+            (official,"News","filing","media"),
+            ("https://www.fool.com/article","News","filing","media"),
+            ("https://sec-api.io/article","13F-HR","filing","media"),
+            ("https://www.sec.gov.evil.example/Archives/edgar/data/1067983/000119312526503585/index.htm","13F-HR","filing","media"),
+            ("https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033725.pdf","Congressional PTR","filing","filing")]:
+            result=fetch_signals._normalize_signal_tags(dict(url=url,tier=tier,category=category,deltaWeight=10))
+            self.assertEqual(result["category"],expected)
+            self.assertEqual(result["deltaWeight"],0)
+        self.assertEqual(fetch_signals.merge_signals([{"id":"s7"},{"id":"s9"}],[]),[])
     def test_coverage(self):
         e={'x':[{'ticker':'AAPL','weight':60},{'ticker':'OTHER','weight':40}]}
         r=fetch_returns.compute_entity_returns(e,{'AAPL':{'1Y':10}})['x']
