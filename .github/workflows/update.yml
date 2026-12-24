@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install translation dependency
+        run: pip install --upgrade pip && pip install deep-translator
+
       - name: Fetch latest SEC EDGAR signals
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)' }}
