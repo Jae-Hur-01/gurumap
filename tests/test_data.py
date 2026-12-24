@@ -224,3 +224,11 @@ class InvestorNewsTests(unittest.TestCase):
         self.assertEqual(rows[0]["source"],"CNBC")
         self.assertEqual(rows[0]["category"],"media")
         self.assertEqual(rows[0]["deltaWeight"],0)
+
+    def test_investor_and_entertainment_separate_caps(self):
+        import fetch_signals as f
+        rows = [{"id":str(i),"investorId":"investor"+str(i),"headline":"Investment "+str(i),"tier":"News","dateISO":"2026-12-24"} for i in range(70)]
+        rows += [{"id":"trump"+str(i),"investorId":"trump","headline":"Market "+str(i),"tier":"News","dateISO":"2026-12-24"} for i in range(10)]
+        result = f.merge_signals([],rows)
+        self.assertEqual(sum(x["investorId"]=="trump" for x in result),5)
+        self.assertEqual(sum(x["investorId"]!="trump" for x in result),50)
