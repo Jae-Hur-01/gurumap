@@ -264,7 +264,7 @@
         <div id="investor-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 max-h-[228px] overflow-y-auto custom-scrollbar pr-1"></div>
         <div id="explorer-empty-filter" class="hidden py-6 text-center text-xs text-slate-500 dark:text-slate-400">
           No managers match your search or style filter.
-          <button id="btn-reset-explorer-filter" class="ml-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline">Reset filters</button>
+          <button id="btn-reset-explorer-filter" data-i18n="common.resetFilters" class="ml-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline">Reset filters</button>
         </div>
       </div>
 
@@ -333,7 +333,7 @@
             <p id="explorer-table-subtitle" class="text-xs text-slate-500 dark:text-slate-400">—</p>
           </div>
           <div class="flex items-center gap-2">
-            <label for="explorer-sort" class="text-xs text-slate-500 dark:text-slate-400">Sort:</label>
+            <label for="explorer-sort" data-i18n="exp.sortColon" class="text-xs text-slate-500 dark:text-slate-400">Sort:</label>
             <select id="explorer-sort" class="text-xs font-medium bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30">
               <option value="weight-desc">Weight (High → Low)</option>
               <option value="qchange-desc">Quarterly Change</option>
@@ -345,11 +345,11 @@
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-50/70 dark:bg-slate-800/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800">
-                <th class="px-5 py-3">Holding</th>
-                <th class="px-4 py-3">Sector</th>
-                <th class="px-4 py-3 text-right">Weight %</th>
-                <th class="px-4 py-3 text-right">Qtr Change</th>
-                <th class="px-4 py-3 text-center">In My Portfolio</th>
+                <th data-i18n="exp.thHolding" class="px-5 py-3">Holding</th>
+                <th data-i18n="exp.thSector" class="px-4 py-3">Sector</th>
+                <th data-i18n="exp.thWeight" class="px-4 py-3 text-right">Weight %</th>
+                <th data-i18n="exp.thQtr" class="px-4 py-3 text-right">Qtr Change</th>
+                <th data-i18n="exp.thInMine" class="px-4 py-3 text-center">In My Portfolio</th>
               </tr>
             </thead>
             <tbody id="explorer-holdings-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/70 text-sm"></tbody>
@@ -454,9 +454,9 @@
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <span data-i18n="port.unwrapTitle" class="text-xs font-bold text-slate-900 dark:text-white">Unwrap ETFs (Look-through)</span>
-                <span id="etf-active-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">ACTIVE</span>
+                <span id="etf-active-badge" data-i18n="port.activeBadge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">ACTIVE</span>
               </div>
-              <p id="etf-helper-text" class="text-[11px] text-slate-500 dark:text-slate-400">Expand VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX &amp; ARKK into underlying stocks for true sector &amp; similarity math.</p>
+              <p id="etf-helper-text" data-i18n="port.etfHelper" class="text-[11px] text-slate-500 dark:text-slate-400">Expand VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX &amp; ARKK into underlying stocks for true sector &amp; similarity math.</p>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -477,7 +477,7 @@
               <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-500"></i>
               <span data-i18n="port.effExpTitle">Effective Underlying Exposure (Top 12)</span>
             </span>
-            <span class="text-[10px] text-slate-400 dark:text-slate-500">Using illustrative ETF top-holding weights · Direct editable rows unchanged</span>
+            <span data-i18n="port.etfNote" class="text-[10px] text-slate-400 dark:text-slate-500">Using illustrative ETF top-holding weights · Direct editable rows unchanged</span>
           </div>
           <div id="etf-effective-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2"></div>
         </div>
@@ -488,7 +488,7 @@
         <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 data-i18n="port.myPositions" class="text-base font-bold text-slate-900 dark:text-white">My Positions</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Add, edit, delete positions or paste CSV rows. Similarity updates live across all 28 entities.</p>
+            <p data-i18n="port.myPositionsSub" class="text-xs text-slate-500 dark:text-slate-400">Add, edit, delete positions or import CSV files. Similarity updates live across all 28 entities.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-open-csv" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
@@ -612,17 +612,17 @@
             </div>
             <!-- Category Filter -->
             <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
-              <button data-sig-cat="all" class="sig-cat-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">All</button>
-              <button data-sig-cat="superinvestor" class="sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Superinvestors</button>
-              <button data-sig-cat="megafund" class="sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Mega Funds</button>
-              <button data-sig-cat="congress" class="sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Congress</button>
+              <button data-sig-cat="all" data-i18n="common.all" class="sig-cat-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">All</button>
+              <button data-sig-cat="superinvestor" data-i18n="ret.catSuper" class="sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Superinvestors</button>
+              <button data-sig-cat="megafund" data-i18n="ret.catMega" class="sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Mega Funds</button>
+              <button data-sig-cat="congress" data-i18n="ret.catCongress" class="sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Congress</button>
             </div>
             <!-- Action Filter -->
             <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
-              <button data-sig-action="all" class="sig-action-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">All Moves</button>
-              <button data-sig-action="buy" class="sig-action-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Buys</button>
-              <button data-sig-action="sell" class="sig-action-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Sells</button>
-              <button data-sig-action="rumor" class="sig-action-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Rumors</button>
+              <button data-sig-action="all" data-i18n="sig.allMoves" class="sig-action-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">All Moves</button>
+              <button data-sig-action="buy" data-i18n="sig.buys" class="sig-action-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Buys</button>
+              <button data-sig-action="sell" data-i18n="sig.sells" class="sig-action-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Sells</button>
+              <button data-sig-action="rumor" data-i18n="sig.rumors" class="sig-action-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Rumors</button>
             </div>
           </div>
           <span id="signals-result-count" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">Showing 18 signals</span>
@@ -633,7 +633,7 @@
       <div id="signals-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       <div id="signals-empty-state" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 py-10 text-center text-xs text-slate-500 dark:text-slate-400">
         No signals match the selected filters.
-        <button id="btn-reset-signals-filter" class="ml-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline">Reset filters</button>
+        <button id="btn-reset-signals-filter" data-i18n="common.resetFilters" class="ml-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline">Reset filters</button>
       </div>
     </section>
 
@@ -698,7 +698,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span data-i18n="match.includeSignals" class="text-xs font-bold text-slate-900 dark:text-white">Include recent post-13F signals (experimental)</span>
-              <span id="signals-active-pill" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">ADJUSTED</span>
+              <span id="signals-active-pill" data-i18n="match.adjusted" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">ADJUSTED</span>
             </div>
             <p class="text-[11px] text-slate-500 dark:text-slate-400">Applies estimated deltas from recent filings without overwriting official 13F baseline holdings.</p>
           </div>
@@ -708,7 +708,7 @@
             <input id="toggle-include-news" type="checkbox" class="accent-amber-600 rounded" />
             <span data-i18n="match.includeNews">Include unconfirmed news (0.5x weight)</span>
           </label>
-          <span class="text-[10px] text-slate-400 dark:text-slate-500">Unverified news never replaces 13F data.</span>
+          <span data-i18n="match.newsNote" class="text-[10px] text-slate-400 dark:text-slate-500">Unverified news never replaces 13F data.</span>
           <button id="btn-open-share-card" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-sm shadow-blue-500/20 transition-all whitespace-nowrap">
             <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
             <span data-i18n="match.shareCard">Share Card</span>
@@ -722,7 +722,7 @@
           <i data-lucide="sliders-horizontal" class="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0"></i>
           <div>
             <h4 data-i18n="match.formulaBlend" class="text-xs font-bold text-slate-900 dark:text-white">Similarity Formula Blend</h4>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Weight between exact ticker overlap and sector-weight cosine similarity.<span id="matcher-etf-note" class="hidden ml-1.5 font-semibold text-indigo-600 dark:text-indigo-400">· ETF look-through active</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Weight between exact ticker overlap and sector-weight cosine similarity.<span id="matcher-etf-note" data-i18n="match.etfActiveNote" class="hidden ml-1.5 font-semibold text-indigo-600 dark:text-indigo-400">· ETF look-through active</span></p>
           </div>
         </div>
         <div class="flex items-center gap-3 min-w-[250px] sm:min-w-[290px]">
@@ -732,10 +732,10 @@
         </div>
         <!-- 3-Way Category Filter -->
         <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 self-start lg:self-auto">
-          <button data-match-scope="superinvestor" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap">Superinvestors</button>
-          <button data-match-scope="megafund" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Mega Funds</button>
-          <button data-match-scope="congress" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Congress</button>
-          <button data-match-scope="all" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">All (28)</button>
+          <button data-match-scope="superinvestor" data-i18n="ret.catSuper" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap">Superinvestors</button>
+          <button data-match-scope="megafund" data-i18n="ret.catMega" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Mega Funds</button>
+          <button data-match-scope="congress" data-i18n="ret.catCongress" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Congress</button>
+          <button data-match-scope="all" data-i18n="match.scopeAll" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">All (28)</button>
         </div>
       </div>
 
@@ -744,7 +744,7 @@
         <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div>
             <h3 id="matcher-list-title" data-i18n="match.rankedTitle" class="text-sm font-bold text-slate-900 dark:text-white">Superinvestors Ranked</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Click any row to compare side-by-side below</p>
+            <p data-i18n="match.clickRowHint" class="text-[11px] text-slate-500 dark:text-slate-400">Click any row to compare side-by-side below</p>
           </div>
           <div class="relative w-full sm:w-64">
             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -809,8 +809,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <!-- Sector Allocation Grouped Bar -->
           <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5">
-            <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Sector Weight Comparison (%)</h4>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">Grouped bar comparison used to compute sector cosine similarity.</p>
+            <h4 data-i18n="match.sectorCompTitle" class="text-sm font-bold text-slate-900 dark:text-white mb-1">Sector Weight Comparison (%)</h4>
+            <p data-i18n="match.sectorCompSub" class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">Grouped bar comparison used to compute sector cosine similarity.</p>
             <div class="relative h-72">
               <canvas id="sector-compare-bar"></canvas>
             </div>
@@ -819,8 +819,8 @@
           <!-- Side-by-side Mini Donuts -->
           <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 flex flex-col justify-between">
             <div>
-              <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Top Holdings Shape</h4>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">Portfolio concentration side-by-side (Top 5 + Rest).</p>
+              <h4 data-i18n="match.topShapeTitle" class="text-sm font-bold text-slate-900 dark:text-white mb-1">Top Holdings Shape</h4>
+              <p data-i18n="match.topShapeSub" class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">Portfolio concentration side-by-side (Top 5 + Rest).</p>
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
@@ -998,11 +998,11 @@
         <input type="hidden" id="form-edit-index" value="-1" />
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="form-ticker" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Ticker *</label>
+            <label for="form-ticker" data-i18n="pos.ticker" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Ticker *</label>
             <input id="form-ticker" type="text" required placeholder="e.g. AAPL" maxlength="10" class="w-full uppercase px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
           </div>
           <div>
-            <label for="form-sector" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Sector</label>
+            <label for="form-sector" data-i18n="pos.sector" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Sector</label>
             <select id="form-sector" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40">
               <option value="Technology">Technology</option>
               <option value="Financials">Financials</option>
@@ -1020,27 +1020,27 @@
           </div>
         </div>
         <div>
-          <label for="form-company" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Company Name (optional)</label>
+          <label for="form-company" data-i18n="pos.company" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Company Name (optional)</label>
           <input id="form-company" type="text" placeholder="Auto-filled for known tickers" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
         </div>
         <div class="grid grid-cols-3 gap-3">
           <div>
-            <label for="form-shares" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Shares *</label>
+            <label for="form-shares" data-i18n="pos.shares" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Shares *</label>
             <input id="form-shares" type="number" step="any" min="0.0001" required placeholder="10" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
           </div>
           <div>
-            <label for="form-avg-cost" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Avg Cost ($) *</label>
+            <label for="form-avg-cost" data-i18n="pos.avgCost" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Avg Cost ($) *</label>
             <input id="form-avg-cost" type="number" step="any" min="0.01" required placeholder="150.00" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
           </div>
           <div>
-            <label for="form-curr-price" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Current ($) *</label>
+            <label for="form-curr-price" data-i18n="pos.currPrice" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Current ($) *</label>
             <input id="form-curr-price" type="number" step="any" min="0.01" required placeholder="185.00" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
           </div>
         </div>
         <div id="form-error-msg" class="hidden text-xs text-rose-600 dark:text-rose-400 font-medium"></div>
         <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" id="btn-cancel-position" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm">Save Position</button>
+          <button type="button" id="btn-cancel-position" data-i18n="csv.cancel" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+          <button type="submit" data-i18n="pos.save" class="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm">Save Position</button>
         </div>
       </form>
     </div>
@@ -1111,8 +1111,8 @@
         </div>
       </div>
       <div class="flex items-center justify-end gap-2">
-        <button id="btn-confirm-cancel" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
-        <button id="btn-confirm-ok" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Remove</button>
+        <button id="btn-confirm-cancel" data-i18n="csv.cancel" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+        <button id="btn-confirm-ok" data-i18n="pos.remove" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Remove</button>
       </div>
     </div>
   </div>
@@ -1961,6 +1961,51 @@
         'status.archived': 'Archived · Final 13F',
         'status.brookfield': 'Via Brookfield 13F',
         'status.stale': 'Check CIK / Stale',
+        'common.all': 'All',
+        'common.resetFilters': 'Reset filters',
+        'exp.sortColon': 'Sort:',
+        'exp.thHolding': 'Holding',
+        'exp.thSector': 'Sector',
+        'exp.thWeight': 'Weight %',
+        'exp.thQtr': 'Qtr Change',
+        'exp.thInMine': 'In My Portfolio',
+        'port.activeBadge': 'ACTIVE',
+        'port.etfHelper': 'Expand VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX & ARKK into underlying stocks for true sector & similarity math.',
+        'port.etfNote': 'Using illustrative ETF top-holding weights · Direct editable rows unchanged',
+        'port.myPositionsSub': 'Add, edit, delete positions or import CSV files. Similarity updates live across all 28 entities.',
+        'sig.allMoves': 'All Moves',
+        'sig.buys': 'Buys',
+        'sig.sells': 'Sells',
+        'sig.rumors': 'Rumors',
+        'sig.count': 'Showing {shown} of {total} signals',
+        'sig.inspectPie': 'Inspect on Pie Map',
+        'sig.showOrig': 'Original EN',
+        'sig.showKo': 'Show KO',
+        'sig.catGuru': 'Guru',
+        'sig.catMega': 'Mega',
+        'sig.catCongress': 'Congress',
+        'sig.actNewBuy': 'New Buy',
+        'sig.actAdded': 'Added',
+        'sig.actTrimmed': 'Trimmed',
+        'sig.actSold': 'Sold',
+        'sig.actRumor': 'Rumor/Watch',
+        'match.adjusted': 'ADJUSTED',
+        'match.newsNote': 'Unverified news never replaces 13F data.',
+        'match.etfActiveNote': '· ETF look-through active',
+        'match.scopeAll': 'All (28)',
+        'match.clickRowHint': 'Click any row to compare side-by-side below',
+        'match.sectorCompTitle': 'Sector Weight Comparison (%)',
+        'match.sectorCompSub': 'Grouped bar comparison used to compute sector cosine similarity.',
+        'match.topShapeTitle': 'Top Holdings Shape',
+        'match.topShapeSub': 'Portfolio concentration side-by-side (Top 5 + Rest).',
+        'pos.ticker': 'Ticker *',
+        'pos.sector': 'Sector',
+        'pos.company': 'Company Name (optional)',
+        'pos.shares': 'Shares *',
+        'pos.avgCost': 'Avg Cost ($) *',
+        'pos.currPrice': 'Current ($) *',
+        'pos.save': 'Save Position',
+        'pos.remove': 'Remove',
       },
       ko: {
         'header.subtitle': '슈퍼투자자 13 · 메가 펀드 10 · 미 의회 5',
@@ -2109,6 +2154,51 @@
         'status.archived': '아카이브 · 최종 13F',
         'status.brookfield': 'Brookfield 통합 공시',
         'status.stale': 'CIK 점검 필요',
+        'common.all': '전체',
+        'common.resetFilters': '필터 초기화',
+        'exp.sortColon': '정렬:',
+        'exp.thHolding': '종목',
+        'exp.thSector': '섹터',
+        'exp.thWeight': '비중 %',
+        'exp.thQtr': '분기 변동',
+        'exp.thInMine': '내 포폴 보유',
+        'port.activeBadge': '활성',
+        'port.etfHelper': 'VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX, ARKK를 기초자산으로 분해해 실제 섹터 및 유사도를 계산합니다.',
+        'port.etfNote': 'ETF 상위 보유 비중 추정치 사용 · 직접 입력한 종목 행은 그대로 유지됨',
+        'port.myPositionsSub': '종목을 추가·수정·삭제하거나 CSV 파일을 가져오세요. 28개 투자자와의 유사도가 실시간 갱신됩니다.',
+        'sig.allMoves': '전체 동향',
+        'sig.buys': '매수',
+        'sig.sells': '매도',
+        'sig.rumors': '루머',
+        'sig.count': '전체 {total}건 중 {shown}건 표시',
+        'sig.inspectPie': '파이맵에서 보기',
+        'sig.showOrig': '원문 보기',
+        'sig.showKo': '번역 보기',
+        'sig.catGuru': '거장',
+        'sig.catMega': '메가',
+        'sig.catCongress': '의회',
+        'sig.actNewBuy': '신규 편입',
+        'sig.actAdded': '비중 확대',
+        'sig.actTrimmed': '비중 축소',
+        'sig.actSold': '전량 매도',
+        'sig.actRumor': '관찰·루머',
+        'match.adjusted': '반영됨',
+        'match.newsNote': '미확인 뉴스는 13F 기본 데이터를 덮어쓰지 않습니다.',
+        'match.etfActiveNote': '· ETF 분해 적용 중',
+        'match.scopeAll': '전체 (28)',
+        'match.clickRowHint': '행을 클릭하면 아래에서 나란히 비교할 수 있어요',
+        'match.sectorCompTitle': '섹터 비중 비교 (%)',
+        'match.sectorCompSub': '섹터 코사인 유사도 계산에 사용되는 그룹 막대 비교입니다.',
+        'match.topShapeTitle': '상위 보유 종목 구성',
+        'match.topShapeSub': '상위 5개 종목 및 기타 비중을 나란히 비교합니다.',
+        'pos.ticker': '티커 *',
+        'pos.sector': '섹터',
+        'pos.company': '기업명 (선택)',
+        'pos.shares': '수량 *',
+        'pos.avgCost': '평단가 ($) *',
+        'pos.currPrice': '현재가 ($) *',
+        'pos.save': '저장하기',
+        'pos.remove': '삭제',
       }
     };
 
@@ -3733,7 +3823,7 @@
         return true;
       }).sort((a, b) => getSignalTimestamp(b) - getSignalTimestamp(a));
 
-      document.getElementById('signals-result-count').textContent = `Showing ${filtered.length} of ${POST_13F_SIGNALS.length} signals`;
+      document.getElementById('signals-result-count').textContent = t('sig.count', { shown: filtered.length, total: POST_13F_SIGNALS.length });
       const grid = document.getElementById('signals-feed-grid');
       const empty = document.getElementById('signals-empty-state');
 
@@ -3758,7 +3848,7 @@
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(inv.name)}</span>
-                      <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${inv.category === 'congress' ? 'Congress' : inv.category === 'megafund' ? 'Mega' : 'Guru'}</span>
+                      <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${escapeHtml(inv.category === 'congress' ? t('sig.catCongress') : inv.category === 'megafund' ? t('sig.catMega') : t('sig.catGuru'))}</span>
                     </div>
                     <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(inv.firm)} · ${escapeHtml(s.relativeDate)}</div>
                   </div>
@@ -3768,11 +3858,31 @@
 
               <div class="flex flex-wrap items-center gap-2 mb-2">
                 <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs font-extrabold">${escapeHtml(s.ticker)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${actionCls}">${escapeHtml(s.action)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${actionCls}">${escapeHtml(
+                  s.action === 'New Buy' ? t('sig.actNewBuy')
+                  : s.action === 'Added' ? t('sig.actAdded')
+                  : s.action === 'Trimmed' ? t('sig.actTrimmed')
+                  : s.action === 'Sold' ? t('sig.actSold')
+                  : s.action === 'Rumor/Watch' ? t('sig.actRumor')
+                  : s.action
+                )}</span>
                 <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${escapeHtml(s.impactNote)}</span>
               </div>
 
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${escapeHtml(s.headline)}</p>
+              ${(() => {
+                const koText = s.title_ko || s.headline_ko || '';
+                const enText = s.headline || s.title || '';
+                if (state.lang === 'ko' && koText) {
+                  return `
+                    <div class="mb-3 space-y-1.5">
+                      <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">${escapeHtml(koText)}</p>
+                      <button type="button" class="sig-orig-toggle text-[10px] font-semibold text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">${escapeHtml(t('sig.showOrig'))}</button>
+                      <p class="sig-orig-text hidden text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed border-l-2 border-slate-200 dark:border-slate-700 pl-2">${escapeHtml(enText)}</p>
+                    </div>
+                  `;
+                }
+                return `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${escapeHtml(enText)}</p>`;
+              })()}
 
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-2.5 border-t border-slate-100 dark:border-slate-800">
                 <div class="flex items-center gap-2 min-w-0">
@@ -3780,7 +3890,7 @@
                   <a href="${ext.url}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(ext.title)}" class="signal-ext-link shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-semibold transition-colors whitespace-nowrap ${ext.isSample ? 'bg-amber-50/90 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50' : 'bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/40 text-blue-600 dark:text-blue-400'}">${ext.isSample ? '<span class="px-1 rounded bg-amber-200/70 dark:bg-amber-900/70 text-[9px] font-bold uppercase tracking-wide">Sample</span>' : ''}${ext.label} ↗</a>
                 </div>
                 <span class="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform shrink-0">
-                  Inspect on Pie Map <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                  ${escapeHtml(t('sig.inspectPie'))} <i data-lucide="arrow-right" class="w-3 h-3"></i>
                 </span>
               </div>
             </div>
@@ -3789,6 +3899,16 @@
 
         grid.querySelectorAll('.signal-ext-link').forEach(link => {
           link.addEventListener('click', (e) => e.stopPropagation());
+        });
+        grid.querySelectorAll('.sig-orig-toggle').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const origEl = btn.nextElementSibling;
+            if (!origEl) return;
+            const showing = !origEl.classList.contains('hidden');
+            origEl.classList.toggle('hidden', showing);
+            btn.textContent = showing ? t('sig.showOrig') : t('sig.showKo');
+          });
         });
         grid.querySelectorAll('.signal-card').forEach(card => {
           const openCard = () => {
