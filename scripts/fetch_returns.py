@@ -29,6 +29,7 @@ except ImportError as exc:
 
 ROOT = Path(__file__).resolve().parent.parent
 HOLDINGS_PATH = ROOT / "data" / "holdings.json"
+MEDIA_HOLDINGS_PATH = ROOT / "data" / "media_holdings.json"
 INDEX_HTML_PATH = ROOT / "index.html"
 OUTPUT_PATH = ROOT / "data" / "returns.json"
 
@@ -130,6 +131,34 @@ def load_entities_and_tickers() -> Tuple[Dict[str, List[dict]], List[str]]:
                         cleaned.append({"ticker": t, "weight": w})
                 if cleaned:
                     entities[inv_id] = cleaned
+
+    # Load Media & Fun baskets from data/media_holdings.json (trump, jim_cramer, jeon_ingu)
+    if MEDIA_HOLDINGS_PATH.exists():
+        try:
+            with MEDIA_HOLDINGS_PATH.open("r", encoding="utf-8") as f:
+                media_raw = json.load(f)
+            media_entities = media_raw.get("entities", {}) if isinstance(media_raw, dict) else {}
+            if isinstance(media_entities, dict):
+                for m_id, m_data in media_entities.items():
+                    if not isinstance(m_data, dict):
+                        continue
+                    m_holdings = m_data.get("holdings", [])
+                    cleaned = []
+                    for h in m_holdings:
+                        if isinstance(h, dict):
+                            t = str(h.get("ticker", "")).strip().upper()
+                            w = float(h.get("weight", 0) or 0)
+                        elif isinstance(h, (list, tuple)) and len(h) >= 2:
+                            t = str(h[0]).strip().upper()
+                            w = float(h[1] or 0)
+                        else:
+                            continue
+                        if t and w > 0:
+                            cleaned.append({"ticker": t, "weight": w})
+                    if cleaned:
+                        entities[m_id] = cleaned
+        except Exception as exc:
+            print(f"WARNING: Could not read {MEDIA_HOLDINGS_PATH}: {exc}", file=sys.stderr)
 
     ticker_set = set()
     for t in SUPPORTED_ETFS + DEFAULT_MY_PORTFOLIO + BONUS_RETAIL_TICKERS:
