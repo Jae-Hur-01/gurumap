@@ -578,7 +578,7 @@ def sector_from_sic(sic: str) -> str:
     if not re.fullmatch(r"\d{4}", str(sic)):
         return "Other"
     n = int(sic)
-    if n in {2833,2834,2835,2836,3841,3842,3843,3844,3845,3851,5047,5122,5912} or 8000 <= n < 8100:
+    if n in {6324,2833,2834,2835,2836,3841,3842,3843,3844,3845,3851,5047,5122,5912} or 8000 <= n < 8100:
         return "Healthcare"
     if n in {7370,7371,7372,7373,7374,7375,7376,7377,7378,7379,3570,3571,3572,3575,3576,3577,3578,3579,3670,3672,3674,3675,3676,3677,3678,3679,5065}:
         return "Technology"
@@ -660,7 +660,13 @@ def enrich_sectors(investors: dict, cache: dict, user_agent: str) -> None:
             h["sector"] = entry["sector"]
             h["sectorSource"] = "SEC SIC (GuruMap mapping)"
             h["sectorSic"] = entry["sic"]
+    # Explicit issuer exceptions to broad SIC categories; align with UI taxonomy.
+    overrides = {"MOH":"Healthcare","HUM":"Healthcare","SPCX":"Industrials","TEM":"Healthcare","RBLX":"Communication Services","BIDU":"Communication Services","CTRI":"Industrials","LNG":"Energy","CORZ":"Technology","VRT":"Industrials","TTWO":"Communication Services"}
     for inv in investors.values():
+        for h in inv.get("holdings", []):
+            if h.get("ticker") in overrides:
+                h["sector"] = overrides[h["ticker"]]
+                h["sectorSource"] = "GuruMap issuer override"
         if inv.get("verificationStatus") == "xml_parsed":
             inv["sectorCoveragePct"] = round(sum(h["weight"] for h in inv.get("holdings", []) if h.get("sector") not in {None, "", "Other"}), 4)
 
