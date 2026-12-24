@@ -1652,8 +1652,8 @@
       { id: 'ark', category: 'superinvestor', name: 'Cathie Wood', firm: 'ARK Invest', style: 'Growth', accent: '#7c3aed', aum: '$16B',
         summary: 'Q3 2026 13F: Disruptive innovation focus led by TSLA, SpaceX (SPCX), SHOP, PLTR, AMZN, APGE & TXG.',
         holdings: makeHoldings([['TSLA',9.4,22.2],['SPCX',7.2,50.7],['SHOP',3.9,-24.3],['PLTR',3.8,-18.8],['AMZN',3.3,6.7],['APGE',3.1,-11.2],['TXG',3.1,-37.3],['TEM',3.8,4.0],['GOOGL',2.7,60.0],['CRSP',3.0,0]]) },
-      { id: 'duquesne', category: 'superinvestor', name: 'Stanley Druckenmiller', firm: 'Duquesne Family Office', style: 'Macro', accent: '#0284c7', aum: '$4.47B',
-        summary: 'Q3 2026 13F ($4.47B): Opportunistic macro led by Natera (NTRA), FOXA, AMZN, Unity (U) & Seagate (STX).',
+      { id: 'duquesne', category: 'superinvestor', name: 'Stanley Druckenmiller', firm: 'Duquesne Family Office', style: 'Macro', accent: '#0284c7', aum: 'N/A',
+        summary: 'Unverified fallback snapshot; see SEC filing data.',
         holdings: makeHoldings([['NTRA',27.2,-0.8],['FOXA',6.1,38.2],['AMZN',5.8,42.7],['U',5.6,435.5],['STX',5.5,180.2],['INSM',5.1,-23.3],['YPF',3.7,12.8],['SE',3.3,44.8],['CDW',2.9,-22.6],['EWZ',2.8,-1.7]]) },
       { id: 'appaloosa', category: 'superinvestor', name: 'David Tepper', firm: 'Appaloosa Management', style: 'Macro', accent: '#2563eb', aum: '$7.56B',
         summary: 'Q3 2026 13F ($7.56B, 24 holdings): Top 5 (~56%) in MU, AMZN, TSM, SPCX & UBER.',
@@ -1907,18 +1907,10 @@
         headline: 'Third Point opened a new $475M Meta Platforms (META) stake and exited all 20M WBD & 1.75M AMZN shares in Q3 2026.',
         source: '24/7 Wall St. · SEC 13F', relativeDate: 'Dec 22, 2026', impactNote: 'New $475M stake',
         url: 'https://247wallst.com/investing/2026/12/22/billionaire-daniel-loebs-third-point-sold-all-20-million-warner-bros-discovery-shares-and-opened-a-475-million-meta-stake/', linkLabel: 'Read article' },
-      { id: 's7', investorId: 'duquesne', ticker: 'NTRA', action: 'Added', tier: '13F-HR', deltaWeight: 0,
-        headline: 'Duquesne Q3 2026 13F ($4.47B): Natera leads; Seagate (STX) surged to top 3 alongside AMZN and Unity (U).',
-        source: 'Seeking Alpha · Q3 13F', relativeDate: 'Dec 11, 2026', impactNote: 'STX +180% shares',
-        url: 'https://seekingalpha.com/article/4977280-tracking-stanley-druckenmillers-duquesne-family-office-portfolio-q3-2026-update', linkLabel: '13F Analysis' },
       { id: 's8', investorId: 'icahn', ticker: 'IEP', action: 'Trimmed', tier: '13F-HR', deltaWeight: 0,
         headline: 'Icahn Q3 2026 13F-HR ($9.43B, filed Nov 13): IEP 47.2%, CVI 38.5%, UAN 5.5%; exited JBLU and AEP.',
         source: 'SEC-API.io · 13F-HR', relativeDate: 'Dec 11, 2026', impactNote: 'Official 13F-HR',
         url: 'https://sec-api.io/insights/what-does-carl-icahn-hold-13f-portfolio-at-q3-2026-9-43bn-icahn-enterprises-units-47-2-sec-filing-analysis', linkLabel: 'Filing report' },
-      { id: 's9', investorId: 'baupost', ticker: 'AMZN', action: 'Added', tier: '13F-HR', deltaWeight: 0,
-        headline: 'Baupost Q3 2026 13F-HR ($5.05B, 21 holdings): AMZN 18.5%, Elevance Health (ELV) 9.8%, QSR 9.5%.',
-        source: 'SEC-API.io · 13F-HR', relativeDate: 'Dec 11, 2026', impactNote: 'Official 13F-HR',
-        url: 'https://sec-api.io/insights/what-does-the-baupost-group-hold-13f-portfolio-at-q3-2026-5-05bn-amazon-com-at-18-5-sec-filing-analysis', linkLabel: 'Filing report' },
       { id: 's10', investorId: 'appaloosa', ticker: 'MU', action: 'Added', tier: '13F-HR', deltaWeight: 0,
         headline: 'Appaloosa Q3 2026 13F ($7.56B, 24 holdings): top 5 (~56%) are MU, AMZN, TSM, SPCX, and UBER.',
         source: 'Seeking Alpha · Q3 13F', relativeDate: 'Nov 27, 2026', impactNote: 'Top 5 = ~56%',
@@ -2723,17 +2715,16 @@
     }
 
     function inferSignalTier(s, inv) {
-      const raw = String((s && s.tier) || '');
-      const src = String((s && s.source) || '').toLowerCase();
-      const hl = String((s && (s.headline || s.title)) || '').toLowerCase();
-      const invId = String((s && (s.entity_id || s.investorId)) || '').toLowerCase();
-      if (raw === 'Congressional PTR' || src.includes('ptr') || ((inv && inv.category === 'congress') && raw === 'Form 4')) return 'Congressional PTR';
-      if (raw === '13F-HR' || (raw === '13D/13G' && (src.includes('13f') || hl.includes('13f')))) return '13F-HR';
-      if (raw === 'Schedule 13D' || (raw === '13D/13G' && (src.includes('13d') || hl.includes('13d')))) return 'Schedule 13D';
-      if (raw === 'Schedule 13G' || (raw === '13D/13G' && (src.includes('13g') || hl.includes('13g')))) return 'Schedule 13G';
-      if (raw === 'Form 4') return 'Form 4';
-      if (raw === 'News' || invId === 'trump' || invId === 'jim_cramer' || invId === 'jeon_ingu' || src.includes('google news')) return 'News';
-      return raw || 'News';
+      const raw = String(s?.tier || '');
+      if (raw === 'News' || s?.category === 'media' || inv?.category === 'media') return 'News';
+      try {
+        const u = new URL(s.url);
+        if (u.protocol !== 'https:') return 'News';
+        if (['www.sec.gov','sec.gov'].includes(u.hostname) && /^\/Archives\/edgar\/data\/\d+\/\d{18}\//i.test(u.pathname) &&
+            ['13F-HR','Schedule 13D','Schedule 13G','13D/13G','Form 4'].includes(raw)) return raw;
+        if (u.hostname === 'disclosures-clerk.house.gov' && /^\/public_disc\/ptr-pdfs\/\d{4}\/\d+\.pdf$/i.test(u.pathname) && raw === 'Congressional PTR') return raw;
+      } catch (_) {}
+      return 'News';
     }
 
     function getTierBadgeHTML(tier, compact = false) {
@@ -2800,7 +2791,8 @@
           const isOfficial = ['13F-HR', 'Schedule 13D', 'Schedule 13G', '13D/13G', 'Form 4', 'Congressional PTR'].includes(resolvedSigTier);
           if (isOfficial && !includeOfficial) return;
           if (!isOfficial && !includeNews) return;
-          if (!s.deltaWeight) return;
+          // No independently verified post-baseline weight deltas are currently available.
+          if (s.verificationStatus !== 'verified_post_baseline_delta' || !s.deltaWeight || !s.dateISO || !investor.filedDate || s.dateISO <= investor.filedDate) return;
           const mult = isOfficial ? 1.0 : 0.5;
           const adj = s.deltaWeight * mult;
           weightMap[s.ticker] = Math.max(0, (weightMap[s.ticker] || 0) + adj);
@@ -4126,19 +4118,7 @@
     }
 
     function getSignalCategory(s, inv) {
-      if (s.category === 'media' || s.category === 'filing') return s.category;
-      const entId = String(s.entity_id || s.investorId || '').toLowerCase();
-      const src = String(s.source || '').toLowerCase();
-      if (
-        ['trump', 'jim_cramer', 'jeon_ingu'].includes(entId) ||
-        (inv && inv.category === 'media') ||
-        String(s.action || '').toUpperCase() === 'MEDIA' ||
-        src.includes('google news')
-      ) {
-        return 'media';
-      }
-      if (getSignalMediaEntity(s, inv)) return 'media';
-      return 'filing';
+      return inferSignalTier(s, inv) === 'News' ? 'media' : 'filing';
     }
 
     function renderSignalsTab() {
@@ -4194,8 +4174,8 @@
           if (sigGroup !== 'media') return false;
           if (state.signalsFilterMediaEntity !== 'all' && getSignalMediaEntity(s, inv) !== state.signalsFilterMediaEntity) return false;
         }
-        if (state.signalsFilterTier === 'official' && s.tier === 'News') return false;
-        if (state.signalsFilterTier === 'news' && s.tier !== 'News') return false;
+        if (state.signalsFilterTier === 'official' && sigGroup !== 'filing') return false;
+        if (state.signalsFilterTier === 'news' && sigGroup !== 'media') return false;
         if (state.signalsFilterCategory !== 'all' && inv.category !== state.signalsFilterCategory) return false;
         if (state.signalsFilterAction === 'buy' && !['New Buy', 'Added'].includes(s.action)) return false;
         if (state.signalsFilterAction === 'sell' && !['Trimmed', 'Sold'].includes(s.action)) return false;
