@@ -51,12 +51,12 @@ SUPERINVESTOR_CIKS = [
 ]
 
 TARGET_FORMS = {
-    "13F-HR": ("13D/13G", "Added", "Quarterly 13F-HR"),
-    "13F-HR/A": ("13D/13G", "Added", "Amended 13F-HR/A"),
-    "SC 13D": ("13D/13G", "New Buy", "Activist 13D (>5%)"),
-    "SC 13D/A": ("13D/13G", "Added", "Amended 13D/A"),
-    "SC 13G": ("13D/13G", "New Buy", "Passive 13G (>5%)"),
-    "SC 13G/A": ("13D/13G", "Added", "Amended 13G/A"),
+    "13F-HR": ("13F-HR", "Added", "Quarterly 13F-HR"),
+    "13F-HR/A": ("13F-HR", "Added", "Amended 13F-HR/A"),
+    "SC 13D": ("Schedule 13D", "New Buy", "Activist 13D (>5%)"),
+    "SC 13D/A": ("Schedule 13D", "Added", "Amended 13D/A"),
+    "SC 13G": ("Schedule 13G", "New Buy", "Passive 13G (>5%)"),
+    "SC 13G/A": ("Schedule 13G", "Added", "Amended 13G/A"),
     "4": ("Form 4", "Added", "Insider Form 4"),
 }
 
@@ -417,18 +417,38 @@ def fetch_jeon_ingu_news(cutoff_date: dt.date, user_agent: str, max_items: int =
 MAX_MEDIA_SIGNALS = 12
 
 
+CONGRESS_IDS = {"pelosi", "tuberville", "khanna", "crenshaw", "gottheimer"}
+
+
 def _normalize_signal_tags(item: dict) -> dict:
-    """Ensure every signal has clean category ('media' | 'filing') and entity_id for media items."""
+    """Ensure every signal has clean category ('media' | 'filing') and accurate filing tier."""
     inv_id = str(item.get("entity_id") or item.get("investorId") or "").strip()
     action = str(item.get("action") or "").upper()
-    source = str(item.get("source") or "").lower()
+    source = str(item.get("source") or "")
+    source_l = source.lower()
+    headline_l = str(item.get("headline") or item.get("title") or "").lower()
+    tier = str(item.get("tier") or "")
+
     if item.get("category") not in ("media", "filing"):
-        if inv_id in ("trump", "jim_cramer", "jeon_ingu") or action == "MEDIA" or "google news" in source:
+        if inv_id in ("trump", "jim_cramer", "jeon_ingu") or action == "MEDIA" or "google news" in source_l:
             item["category"] = "media"
         else:
             item["category"] = "filing"
     if item["category"] == "media" and not item.get("entity_id") and inv_id in ("trump", "jim_cramer", "jeon_ingu"):
         item["entity_id"] = inv_id
+
+    # Repair legacy misclassified tiers
+    if item["category"] == "media":
+        item["tier"] = "News"
+    elif "ptr" in source_l or (inv_id in CONGRESS_IDS and tier == "Form 4"):
+        item["tier"] = "Congressional PTR"
+    elif tier == "13D/13G":
+        if "13f" in source_l or "13f" in headline_l:
+            item["tier"] = "13F-HR"
+        elif "13d" in source_l or "13d" in headline_l:
+            item["tier"] = "Schedule 13D"
+        elif "13g" in source_l or "13g" in headline_l:
+            item["tier"] = "Schedule 13G"
     return item
 
 

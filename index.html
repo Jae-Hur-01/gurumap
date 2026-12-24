@@ -120,7 +120,7 @@
           <div class="leading-tight">
             <div class="flex items-center gap-1.5 sm:gap-2">
               <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">GuruMap</span>
-              <span id="header-quarter-badge" class="inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/60">Q3 2026 · Live</span>
+              <span id="header-quarter-badge" class="inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/60">Q3 2026 · 13F</span>
             </div>
             <p data-i18n="header.subtitle" class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">13 Superinvestors · 10 Mega · 5 Congress · 3 Fun</p>
           </div>
@@ -273,7 +273,7 @@
             <span data-i18n="explore.sortLabel" class="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400">Sort</span>
             <select id="explorer-card-sort" aria-label="Sort investors" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 cursor-pointer transition-colors">
               <option value="featured" data-i18n="explore.sortFeatured">Featured</option>
-              <option value="aum" data-i18n="explore.sortAum">Largest AUM</option>
+              <option value="aum" data-i18n="explore.sortAum">13F Reported Value</option>
               <option value="match" data-i18n="explore.sortMatch">Best Match %</option>
               <option value="latest" data-i18n="explore.sortLatest">Latest Filing</option>
             </select>
@@ -687,6 +687,9 @@
     <!-- ==================== TAB: INVESTOR SIMILARITY MATCHER ==================== -->
     <section id="tab-matcher" class="tab-panel hidden space-y-5">
       <!-- Dual Top Match Hero Cards: Superinvestor + Mega Fund Benchmark -->
+            <div id="match-formula-note" class="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3.5 py-2 leading-relaxed">
+        <strong>Match Score Formula (Heuristic):</strong> Blend × (0.55 × min-weight overlap + 0.45 × Jaccard ticker overlap) + (1 − Blend) × Sector cosine similarity. Intended for educational comparison only — not investment advice.
+      </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Closest Superinvestor -->
         <button id="hero-card-super" type="button" class="text-left rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-slate-900 text-white p-5 sm:p-6 shadow-md relative overflow-hidden hover:brightness-105 transition-all">
@@ -1625,8 +1628,8 @@
 
     // ==================== 35 SUPERINVESTORS ====================
     const SUPERINVESTORS = [
-      { id: 'berkshire', category: 'superinvestor', name: 'Warren Buffett', firm: 'Berkshire Hathaway', style: 'Value', accent: '#0f766e', aum: '$304.2B',
-        summary: 'Q3 2026 13F ($304.2B): Greg Abel CEO since Jan 2026, Buffett Chairman. Concentrated in AAPL, AXP, GOOGL, KO, BAC, CVX & OXY.',
+      { id: 'berkshire', category: 'superinvestor', name: 'Warren Buffett', firm: 'Berkshire Hathaway · Institutional 13F', style: 'Value', accent: '#0f766e', aum: '$304.2B',
+        summary: 'Institutional Q3 2026 13F ($304.2B reported US long equities — separate from personal estates). Greg Abel CEO since Jan 2026; Howard Buffett Chairman since Sep 2026. Warren Buffett passed away Dec 1, 2026.',
         holdings: makeHoldings([['AAPL',25.0,0],['AXP',15.2,0],['GOOGL',12.0,0],['KO',11.3,0],['BAC',8.2,-5.7],['CVX',5.7,0],['OXY',4.8,0],['MCO',3.7,0],['CB',3.7,0],['KHC',2.4,0],['DAL',1.8,12.4],['DVA',1.7,-0.6],['SIRI',1.1,0],['LEN',0.7,98.6]]) },
       { id: 'pershing', category: 'superinvestor', name: 'Bill Ackman', firm: 'Pershing Square', style: 'Activist', accent: '#1d4ed8', aum: '$30.8B',
         summary: 'Q3 2026 13F: High-conviction positions led by UBER, AMZN, HHH, MSFT, new ICE & ALC stakes; exited HTZ.',
@@ -2008,7 +2011,7 @@
         'explore.badgeCaption': 'Badge shows live similarity % vs. My Portfolio',
         'explore.sortLabel': 'Sort',
         'explore.sortFeatured': 'Featured',
-        'explore.sortAum': 'Largest AUM',
+        'explore.sortAum': '13F Reported Value',
         'explore.sortMatch': 'Best Match %',
         'explore.sortLatest': 'Latest Filing',
         'explore.donut': 'Donut Chart',
@@ -2220,7 +2223,7 @@
         'explore.badgeCaption': '배지는 내 포트폴리오와의 실시간 일치율(%)입니다',
         'explore.sortLabel': '정렬',
         'explore.sortFeatured': '인기순',
-        'explore.sortAum': 'AUM순',
+        'explore.sortAum': '13F 공시 평가액순',
         'explore.sortMatch': '일치율순',
         'explore.sortLatest': '최신 공시순',
         'explore.donut': '도넛 차트',
@@ -2704,14 +2707,41 @@
       return sortSignalsNewestFirst(POST_13F_SIGNALS.filter(s => s.investorId === investorId && s.ticker === ticker));
     }
 
+    function inferSignalTier(s, inv) {
+      const raw = String((s && s.tier) || '');
+      const src = String((s && s.source) || '').toLowerCase();
+      const hl = String((s && (s.headline || s.title)) || '').toLowerCase();
+      const invId = String((s && (s.entity_id || s.investorId)) || '').toLowerCase();
+      if (raw === 'Congressional PTR' || src.includes('ptr') || ((inv && inv.category === 'congress') && raw === 'Form 4')) return 'Congressional PTR';
+      if (raw === '13F-HR' || (raw === '13D/13G' && (src.includes('13f') || hl.includes('13f')))) return '13F-HR';
+      if (raw === 'Schedule 13D' || (raw === '13D/13G' && (src.includes('13d') || hl.includes('13d')))) return 'Schedule 13D';
+      if (raw === 'Schedule 13G' || (raw === '13D/13G' && (src.includes('13g') || hl.includes('13g')))) return 'Schedule 13G';
+      if (raw === 'Form 4') return 'Form 4';
+      if (raw === 'News' || invId === 'trump' || invId === 'jim_cramer' || invId === 'jeon_ingu' || src.includes('google news')) return 'News';
+      return raw || 'News';
+    }
+
     function getTierBadgeHTML(tier, compact = false) {
+      const pad = compact ? 'px-1.5 py-0.2 text-[9px]' : 'px-2 py-0.5 text-[10px]';
+      if (tier === '13F-HR') {
+        return `<span class="inline-flex items-center gap-1 ${pad} rounded-full font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 whitespace-nowrap">${compact ? '13F' : '13F-HR'}</span>`;
+      }
+      if (tier === 'Schedule 13D') {
+        return `<span class="inline-flex items-center gap-1 ${pad} rounded-full font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 whitespace-nowrap">${compact ? '13D' : 'Schedule 13D'}</span>`;
+      }
+      if (tier === 'Schedule 13G') {
+        return `<span class="inline-flex items-center gap-1 ${pad} rounded-full font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300 border border-teal-200/70 dark:border-teal-800/60 whitespace-nowrap">${compact ? '13G' : 'Schedule 13G'}</span>`;
+      }
       if (tier === '13D/13G') {
-        return `<span class="inline-flex items-center gap-1 ${compact ? 'px-1.5 py-0.2 text-[9px]' : 'px-2 py-0.5 text-[10px]'} rounded-full font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 whitespace-nowrap">${compact ? '13D' : '13D/13G Filing'}</span>`;
+        return `<span class="inline-flex items-center gap-1 ${pad} rounded-full font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 whitespace-nowrap">${compact ? '13D/G' : '13D/13G'}</span>`;
+      }
+      if (tier === 'Congressional PTR') {
+        return `<span class="inline-flex items-center gap-1 ${pad} rounded-full font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300 border border-purple-200/70 dark:border-purple-800/60 whitespace-nowrap">${compact ? 'PTR' : 'Congressional PTR'}</span>`;
       }
       if (tier === 'Form 4') {
-        return `<span class="inline-flex items-center gap-1 ${compact ? 'px-1.5 py-0.2 text-[9px]' : 'px-2 py-0.5 text-[10px]'} rounded-full font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60 whitespace-nowrap">${compact ? 'F4' : 'Form 4 / Insider'}</span>`;
+        return `<span class="inline-flex items-center gap-1 ${pad} rounded-full font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60 whitespace-nowrap">${compact ? 'F4' : 'Form 4 / Insider'}</span>`;
       }
-      return `<span class="inline-flex items-center gap-1 ${compact ? 'px-1.5 py-0.2 text-[9px]' : 'px-2 py-0.5 text-[10px]'} rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 whitespace-nowrap">${compact ? 'News' : 'News / Unconfirmed'}</span>`;
+      return `<span class="inline-flex items-center gap-1 ${pad} rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 whitespace-nowrap">${compact ? 'News' : 'Media News'}</span>`;
     }
 
     function getInlineSignalPillHTML(investorId, ticker) {
@@ -3248,7 +3278,12 @@
       const invSim = scoreById[investor.id];
 
       document.getElementById('explorer-investor-name').textContent = investor.name;
-      document.getElementById('explorer-investor-firm').textContent = investor.category === 'media' ? `${investor.firm} · ${investor.filingNote}` : `${investor.firm} · ${investor.aum} illustrative US long equities`;
+      document.getElementById('explorer-investor-firm').textContent =
+        investor.category === 'media'
+          ? `${investor.firm} · ${investor.filingNote}`
+          : investor.category === 'congress'
+            ? `${investor.firm} · ${state.lang === 'ko' ? 'PTR 거래 범위 공시 · 실보유 비중 아님' : 'PTR Transaction Ranges · Not Exact Holdings'}`
+            : `${investor.firm} · ${investor.aum} ${state.lang === 'ko' ? '13F 공시 평가액 (상위 보유 종목)' : '13F Value (Top Holdings)'}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}`;
       document.getElementById('explorer-investor-style').textContent = investor.style;
       document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'media' ? t('badge.funNot13f') : investor.category === 'congress' ? 'Congress · STOCK Act' : investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
       const srcLinkEl = document.getElementById('explorer-source-link');
@@ -3528,7 +3563,7 @@
               callbacks: {
                 label: c => {
                   const h = sorted[c.dataIndex];
-                  const q = h.isNew ? 'NEW' : h.qChange > 0 ? `+${h.qChange}% Q/Q` : h.qChange < 0 ? `${h.qChange}% Q/Q` : 'Hold';
+                  const q = h.isNew ? 'NEW' : (h.qChange === null || h.qChange === undefined) ? 'N/A' : h.qChange > 0 ? `+${h.qChange}% Q/Q` : h.qChange < 0 ? `${h.qChange}% Q/Q` : 'Hold';
                   return ` ${h.company}: ${h.weight.toFixed(1)}% (${q})`;
                 }
               }
@@ -3593,7 +3628,7 @@
                 holding.isNew || holding.qChange > 0 ? 'text-emerald-600 dark:text-emerald-400'
                   : holding.qChange < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-600 dark:text-slate-300'
               }">
-                ${holding.isNew ? 'New Position' : holding.qChange > 0 ? `Added ${holding.qChange.toFixed(1)}%` : holding.qChange < 0 ? `Trimmed ${Math.abs(holding.qChange).toFixed(1)}%` : 'Unchanged'}
+                ${holding.isNew ? 'New Position' : (holding.qChange === null || holding.qChange === undefined) ? 'N/A' : holding.qChange > 0 ? `Added ${holding.qChange.toFixed(1)}%` : holding.qChange < 0 ? `Trimmed ${Math.abs(holding.qChange).toFixed(1)}%` : 'Unchanged'}
               </div>
             </div>
           </div>
@@ -4140,7 +4175,7 @@
                 </div>
                 ${isMediaCard
                   ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 whitespace-nowrap">${escapeHtml(t('sig.mediaBadge'))}</span>`
-                  : getTierBadgeHTML(s.tier)}
+                  : getTierBadgeHTML(inferSignalTier(s, inv))}
               </div>
 
               <div class="flex flex-wrap items-center gap-2 mb-2">
@@ -5367,7 +5402,7 @@
     function renderRankingsTab() {
       const { allResults, myStats, effective } = computeSimilarityScores();
       const period = state.returnsPeriod || '1Y';
-      const cat = state.returnsCategory || 'all';
+      const cat = state.returnsCategory || 'superinvestor';
       const pLabel = t('ret.p' + period);
 
       // Update period buttons
@@ -5386,15 +5421,26 @@
           : 'ret-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
       });
 
-      // Update source badge
+      // Update source badge (check priced coverage across displayed entities too)
       const srcBadge = document.getElementById('returns-source-badge');
       const rd = state.returnsData;
       if (srcBadge) {
-        if (rd && rd.isEstimate === false && rd.asOfDate) {
+        const poolCheck = (cat === 'all' ? allResults : allResults.filter(r => r.investor.category === cat));
+        const hasPartialCoverage = poolCheck.some(r => {
+          const c = computeEntityPeriodReturn(r.investor, r.invSectorMap, period);
+          return c.coveragePct !== null && c.coveragePct < 99.5;
+        });
+        const isHypotheticalScope = cat === 'congress' || cat === 'media';
+        if (rd && rd.isEstimate === false && rd.asOfDate && !hasPartialCoverage && !isHypotheticalScope) {
           srcBadge.textContent = t('ret.srcLive', { date: rd.asOfDate });
           srcBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60';
+        } else if (rd && rd.isEstimate === false && rd.asOfDate) {
+          srcBadge.textContent = state.lang === 'ko'
+            ? (isHypotheticalScope ? `가상 바스켓 · ${rd.asOfDate}` : `혼합 / 추정 · ${rd.asOfDate}`)
+            : (isHypotheticalScope ? `Hypothetical Basket · ${rd.asOfDate}` : `Mixed / Estimated · ${rd.asOfDate}`);
+          srcBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60';
         } else {
-          srcBadge.textContent = t('ret.srcEst');
+          srcBadge.textContent = state.lang === 'ko' ? '혼합 / 추정 (Starter)' : 'Mixed / Estimated (Starter)';
           srcBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60';
         }
       }
@@ -5413,7 +5459,7 @@
           id: r.investor.id,
           type: 'manager',
           name: r.investor.name,
-          subtitle: `${r.investor.firm} · ${r.overall.toFixed(0)}% match`,
+          subtitle: `${r.investor.firm} · ${r.overall.toFixed(0)}% match${(r.investor.category === 'congress' || r.investor.category === 'media') ? (state.lang === 'ko' ? ' · 가상 바스켓' : ' · Hypothetical Basket') : ''}`,
           initials: r.investor.initials,
           accent: r.investor.accent,
           category: r.investor.category,
@@ -6910,7 +6956,9 @@
             company: String(h.company || h.ticker || ''),
             sector: String(h.sector || 'Other'),
             weight: Number(h.weight) || 0,
-            change: Number(h.change) || 0,
+            qChange: (h.qChange !== undefined && h.qChange !== null && Number.isFinite(Number(h.qChange)))
+              ? Number(h.qChange)
+              : (h.change !== undefined && h.change !== null && Number.isFinite(Number(h.change)) ? Number(h.change) : null),
             isNew: Boolean(h.isNew)
           })).filter(h => h.ticker && h.weight > 0);
           if (remote.aum) inv.aum = String(remote.aum);
