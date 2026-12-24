@@ -255,3 +255,14 @@ class TranslationReliabilityTests(unittest.TestCase):
             self.assertIsNone(f.translate_to_ko("First"))
             self.assertIsNone(f.translate_to_ko("Second"))
             self.assertEqual(translator.translate.call_count,3)
+
+
+class NewsEventTests(unittest.TestCase):
+    def test_similar_titles_and_distinct_trades(self):
+        import fetch_signals as f
+        a = {"investorId":"scion","headline":"Michael Burry buys Broadcom shares as Nvidia dominance fades - Reuters","source":"Reuters","dateISO":"2026-12-24"}
+        b = dict(a,headline="Michael Burry bought Broadcom shares as Nvidia dominance fades - Other",source="Other")
+        self.assertEqual(f.deduplicate_news([b,a]),[a])
+        self.assertFalse(f.same_news_event(a,dict(b,headline="Michael Burry sells Broadcom shares as Nvidia dominance fades - Other")))
+        self.assertFalse(f.same_news_event(a,dict(b,headline="Michael Burry buys UK housebuilder shares - Other")))
+        self.assertFalse(f.same_news_event(a,dict(b,dateISO="2026-12-01")))
