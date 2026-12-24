@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Privacy Policy · 개인정보처리방침 — GuruMap</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --subtle: #94a3b8;
+        --accent: #60a5fa;
+        --accent-soft: rgba(37, 99, 235, 0.16);
+        --accent-border: rgba(96, 165, 250, 0.35);
+        --warn-bg: rgba(245, 158, 11, 0.12);
+        --warn-border: rgba(245, 158, 11, 0.35);
+        --warn-text: #fcd34d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: block;
+    }
+    .back-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+    .back-link:hover { opacity: 0.9; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--subtle);
+      margin-bottom: 20px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    h2 {
+      margin: 24px 0 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    p, li {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 6px 0 12px;
+    }
+    .notice {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.88rem;
+    }
+    .notice strong { color: inherit; }
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 32px 0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    a { color: var(--accent); }
+    .footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--subtle);
+    }
+    @media (max-width: 520px) {
+      .card { padding: 22px 18px; }
+      h1 { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./">
+        <img src="./icons/icon-192.png" alt="GuruMap icon" />
+        <span>GuruMap</span>
+      </a>
+      <a class="back-link" href="./">← Back to App · 앱으로 돌아가기</a>
+    </div>
+
+    <main class="card">
+      <h1>Privacy Policy &amp; Disclaimer</h1>
+      <div class="meta">Effective date: December 23, 2026 · App: GuruMap — Superinvestor Portfolio Tracker</div>
+      <div class="pill-row">
+        <span class="pill">No Developer Servers</span>
+        <span class="pill">Local-Only Portfolio Storage</span>
+        <span class="pill">No Account Required</span>
+      </div>
+
+      <h2>1. No Personal Data Collection</h2>
+      <p>
+        GuruMap does not require registration, login, or personal information. Any portfolio holdings you add, edit, or import via CSV are processed strictly client-side in your browser and stored only in your device's <code>localStorage</code>. Your portfolio entries and uploaded CSV files are never transmitted to, stored on, or accessed by any server controlled by the developer.
+      </p>
+
+      <h2>2. Public Data Sources</h2>
+      <p>GuruMap displays publicly available financial and news information aggregated from:</p>
+      <ul>
+        <li><strong>SEC EDGAR</strong> (Form <code>13F-HR</code> institutional holdings filings)</li>
+        <li><strong>US House &amp; Senate Financial Disclosures</strong> (STOCK Act Periodic Transaction Reports / PTR)</li>
+        <li><strong>Public News Feeds</strong> (headline links and summaries)</li>
+        <li><strong>Yahoo Finance</strong> (<code>yfinance</code> historical market price and return data)</li>
+      </ul>
+
+      <h2>3. Hosting &amp; Third-Party Services</h2>
+      <p>
+        GuruMap is hosted as a static web application on <strong>GitHub Pages</strong>. Standard web server logs (such as IP address, browser type, and request timestamps) may be processed by GitHub in accordance with GitHub's privacy policy. Fonts, icons, and charting libraries loaded in the browser are served from standard public CDNs.
+      </p>
+
+      <h2>4. Data Deletion</h2>
+      <p>
+        Because your data lives solely on your device, you remain in full control. You can permanently delete all locally saved portfolio holdings at any time using the <strong>Clear all</strong> button inside the <strong>My Portfolio</strong> tab, or by clearing the app/browser storage and site data in your device settings.
+      </p>
+
+      <div class="notice">
+        <strong>No Financial Advice Disclaimer:</strong> GuruMap is provided for informational and educational purposes only. It does not constitute investment, financial, legal, or tax advice, and nothing in the app is a recommendation to buy or sell any security. Institutional filings (<code>13F-HR</code>) and congressional disclosures are reported with statutory lags and may be delayed, incomplete, or inaccurate. Always perform your own research before making investment decisions.
+      </div>
+
+      <h2>5. Contact</h2>
+      <p>
+        If you have questions about this Privacy Policy, contact the developer at:
+        <a href="mailto:dodearledrop@gmail.com">dodearledrop@gmail.com</a>
+      </p>
+
+      <div class="divider"></div>
+
+      <h1>개인정보처리방침 및 면책 조항</h1>
+      <div class="meta">시행일: 2026년 12월 23일 · 앱: GuruMap — Superinvestor Portfolio Tracker</div>
+      <div class="pill-row">
+        <span class="pill">개발자 서버 없음</span>
+        <span class="pill">기기 내 로컬 저장</span>
+        <span class="pill">회원가입 불필요</span>
+      </div>
+
+      <h2>1. 개인정보 미수집 및 로컬 처리</h2>
+      <p>
+        GuruMap은 회원가입, 로그인, 또는 개인정보 입력을 요구하지 않습니다. 사용자가 직접 입력·수정하거나 CSV 파일로 가져온 포트폴리오 데이터는 오직 브라우저 내부(클라이언트 측)에서만 처리되며 기기의 <code>localStorage</code>에만 저장됩니다. 입력된 보유 종목 및 CSV 파일은 개발자가 운영하는 서버로 전송·저장되거나 수집되지 않습니다.
+      </p>
+
+      <h2>2. 공개 데이터 출처</h2>
+      <p>GuruMap은 다음과 같은 공개 금융 및 뉴스 데이터를 기반으로 정보를 제공합니다.</p>
+      <ul>
+        <li><strong>SEC EDGAR</strong> (기관 투자자 <code>13F-HR</code> 공시)</li>
+        <li><strong>미국 하원·상원 재산공개</strong> (STOCK Act 거래 내역 보고서 / PTR)</li>
+        <li><strong>공개 뉴스 피드</strong> (뉴스 헤드라인 링크 및 요약)</li>
+        <li><strong>Yahoo Finance</strong> (<code>yfinance</code> 기반 주가 및 수익률 데이터)</li>
+      </ul>
+
+      <h2>3. 호스팅 및 제3자 서비스</h2>
+      <p>
+        GuruMap은 <strong>GitHub Pages</strong>를 통해 정적 웹 앱으로 호스팅됩니다. 접속 시 발생하는 기본적인 웹 서버 로그(IP 주소, 브라우저 정보, 요청 시간 등)는 GitHub의 개인정보처리방침에 따라 처리될 수 있습니다. 화면 구성을 위한 웹 폰트, 아이콘 및 차트 라이브러리는 일반 공개 CDN을 통해 불러옵니다.
+      </p>
+
+      <h2>4. 데이터 삭제 방법</h2>
+      <p>
+        모든 사용자 데이터는 기기 내부에만 저장되므로 언제든 직접 삭제할 수 있습니다. <strong>내 포트폴리오</strong> 탭의 <strong>전체 삭제</strong> 버튼을 누르거나, 브라우저/앱 설정에서 사이트 데이터 및 저장소를 삭제하면 즉시 완전히 제거됩니다.
+      </p>
+
+      <div class="notice">
+        <strong>투자 자문 아님(면책 조항):</strong> GuruMap은 정보 제공 및 교육 목적으로만 제공되며, 투자·재무·법률·세무 자문이 아닙니다. 앱 내의 어떠한 정보도 특정 종목의 매수 또는 매도를 권유하지 않습니다. <code>13F-HR</code> 공시와 미 의회 거래 보고서는 법정 시차를 두고 공개되므로 지연, 누락 또는 오차가 있을 수 있습니다. 투자 결정은 반드시 본인의 판단과 책임하에 이루어져야 합니다.
+      </div>
+
+      <h2>5. 문의</h2>
+      <p>
+        본 개인정보처리방침에 관한 문의는 아래 이메일로 연락해 주세요:
+        <a href="mailto:dodearledrop@gmail.com">dodearledrop@gmail.com</a>
+      </p>
+    </main>
+
+    <div class="footer">
+      © 2026 GuruMap · <a href="mailto:dodearledrop@gmail.com">dodearledrop@gmail.com</a>
+    </div>
+  </div>
+</body>
+</html>
