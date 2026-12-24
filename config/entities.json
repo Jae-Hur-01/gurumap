@@ -76,12 +76,12 @@
     },
     {
       "id": "oaktree",
-      "name": "Howard Marks",
-      "firm": "Oaktree Capital",
+      "name": "Brookfield Corp.",
+      "firm": "Combined 13F (includes Oaktree)",
       "cik": "0001001085",
       "status": "active",
       "filerLabel": "Brookfield Corp.",
-      "note": "Consolidated under Brookfield Corp after Jul 2026 acquisition; standalone Oaktree files 13F-NT",
+      "note": "Brookfield combination report; includes multiple managers. Not Howard Marks personal or standalone Oaktree holdings.",
       "verificationStatus": "unverified"
     },
     {

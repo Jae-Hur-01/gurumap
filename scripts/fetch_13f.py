@@ -40,7 +40,7 @@ SUPERINVESTOR_CIKS = [
     ("appaloosa", "David Tepper", "Appaloosa LP", "0001656456"),
     ("himalaya", "Li Lu", "Himalaya Capital", "0001709323"),
     ("icahn", "Carl Icahn", "Icahn Enterprises", "0000921669"),
-    ("oaktree", "Howard Marks", "Oaktree Capital", "0001001085"),
+    ("oaktree", "Brookfield Corp.", "Combined 13F (includes Oaktree)", "0001001085"),
     ("baupost", "Seth Klarman", "Baupost Group", "0001061768"),
     ("tigerglobal", "Chase Coleman", "Tiger Global", "0001167483"),
     ("thirdpoint", "Dan Loeb", "Third Point", "0001040273"),
