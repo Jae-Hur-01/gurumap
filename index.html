@@ -256,8 +256,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <span data-i18n="banner.whySeparate">Why separate Gurus &amp; Mega Funds?</span>
         </button>
         <div class="info-popover absolute right-0 top-7 w-72 p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] leading-relaxed shadow-xl border border-white/10 z-50">
-          <strong class="text-white block mb-1">Concentrated Conviction vs. Market Weights</strong>
-          Mega funds (BlackRock, Vanguard, NBIM) manage trillions and largely mirror broad market indexes. Superinvestors run concentrated, high-conviction bets that reveal distinct investment philosophies.
+          <strong class="text-white block mb-1" data-i18n="banner.focus">Concentrated Conviction vs. Market Weights</strong>
+          <span data-i18n="banner.focusBody">Mega funds (BlackRock, Vanguard, NBIM) manage trillions and largely mirror broad market indexes. Superinvestors run concentrated, high-conviction bets that reveal distinct investment philosophies.</span>
         </div>
       </div>
     </div>
@@ -2165,6 +2165,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'ret.yourHoldings': 'Your current holdings',
         'ret.yourHoldingsLt': 'Your holdings (Look-through)',
         'banner.disclaimer': '{q}: SEC XML status is shown per entity. Other baskets and PTR ranges are illustrative; source links alone do not verify holdings. Not investment advice.',
+        'banner.focus': 'Concentrated Conviction vs. Market Weights',
+        'banner.focusBody': 'Mega funds (BlackRock, Vanguard, NBIM) manage trillions and largely mirror broad market indexes. Superinvestors run concentrated, high-conviction bets that reveal distinct investment philosophies.',
         'banner.whySeparate': 'Why separate Gurus & Mega Funds?',
         'cat.super': 'Superinvestors (13)',
         'cat.mega': 'Mega Funds (10)',
@@ -2417,6 +2419,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'ret.yourHoldings': '현재 보유 종목 기준',
         'ret.yourHoldingsLt': 'ETF 분해 비중 기준',
         'banner.disclaimer': '{q}: 엔티티별 SEC XML 상태를 표시합니다. 기타 바스켓과 PTR 범위는 예시이며 링크만으로 검증되지 않습니다. 투자 자문 아님',
+        'banner.focus': '집중 투자와 시장 비중의 차이',
+        'banner.focusBody': '블랙록, 뱅가드, 노르웨이 국부펀드 같은 대형 운용사는 시장 전반에 폭넓게 투자합니다. 반면 소수 종목에 집중하는 투자자의 포트폴리오에는 개인의 투자 철학이 더 뚜렷하게 드러납니다.',
         'banner.whySeparate': '왜 거장과 메가 펀드를 분리했나요?',
         'cat.super': '슈퍼투자자 (13)',
         'cat.mega': '메가 펀드 (10)',
@@ -2607,6 +2611,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
     };
 
     const STYLE_KO = {
+      'Active Core':'핵심 종목 중심', 'Quality':'우량주', 'Quant/Multi':'퀀트·멀티전략',
+      'Dem · Core':'민주당 · 핵심 종목', 'Dem · Tech':'민주당 · 기술주',
+      'Rep · Active':'공화당 · 적극 투자', 'Rep · Core':'공화당 · 핵심 종목', 'Rep · Growth':'공화당 · 성장주',
+      'Media · Core':'미디어 · 핵심 종목', 'Policy · Media':'정책 · 미디어', 'Theme · Fun':'테마 · 재미용',
       'All': '전체', 'Value': '가치투자', 'Activist': '행동주의', 'Growth': '성장주',
       'Macro': '매크로', 'Tech': '테크', 'Quant': '퀀트', 'Index': '인덱스',
       'Sovereign': '국부펀드', 'Dem': '민주당', 'Rep': '공화당'
@@ -2636,7 +2644,18 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function tSector(sector) {
       if (state.lang !== 'ko') return sector;
-      return ({Technology:'기술',Financials:'금융','Consumer Staples':'필수소비재','Consumer Discretionary':'경기소비재','Communication Services':'커뮤니케이션',Energy:'에너지',Industrials:'산업재',Healthcare:'헬스케어','Health Care':'헬스케어','Real Estate':'부동산',Materials:'소재',Utilities:'유틸리티',Other:'기타',Cash:'현금'})[sector] || sector;
+      return ({Technology:'기술',Financials:'금융','Consumer Staples':'필수소비재','Consumer Discretionary':'경기소비재','Communication Services':'커뮤니케이션',Energy:'에너지',Industrials:'산업재',Healthcare:'헬스케어','Health Care':'헬스케어','Real Estate':'부동산',Materials:'소재',Utilities:'유틸리티','Index ETF':'지수 ETF',Other:'기타',Cash:'현금'})[sector] || sector;
+    }
+
+    const shortSector = s => state.lang === 'ko' ? tSector(s) : s
+        .replace('Consumer Discretionary', 'Cons. Disc.')
+        .replace('Communication Services', 'Comm. Svcs')
+        .replace('Consumer Staples', 'Cons. Staples');
+
+    function quarterLabelKo(h) {
+      if (h.isNew) return '신규 편입';
+      if (!Number.isFinite(h.qChange)) return '전 분기 대비 미확인';
+      return h.qChange ? `전 분기 대비 ${h.qChange > 0 ? '+' : ''}${h.qChange.toFixed(1)}%` : '전 분기와 동일';
     }
 
     function tStyle(style) {
@@ -2646,6 +2665,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function applyStaticI18n() {
       document.documentElement.lang = state.lang;
+      const feed = document.getElementById('signals-feed-updated');
+      if (feed?.dataset.dateLabel) feed.textContent = (state.lang === 'ko' ? '뉴스 갱신 · ' : 'Feed updated: ') + feed.dataset.dateLabel;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         el.textContent = t(el.getAttribute('data-i18n'));
       });
@@ -3545,7 +3566,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           : investor.category === 'congress'
             ? `${investor.firm} · ${state.lang === 'ko' ? 'PTR 거래 범위 공시 · 실보유 비중 아님' : 'PTR Transaction Ranges · Not Exact Holdings'}`
             : `${investor.firm} · ${investor.aum}${investor.valueUnitValidation?.status === "suspected_thousands" ? (state.lang === "ko" ? " (공시 단위 오류 의심)" : " (suspected filing unit discrepancy)") : ""} ${state.lang === 'ko' ? (investor.verificationStatus === 'xml_parsed' ? '공시 비옵션 평가액' : '미검증 평가액') : (investor.verificationStatus === 'xml_parsed' ? 'Reported non-option value' : 'Unverified value')}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}${investor.reportDate ? ` · ${state.lang === 'ko' ? '보유 기준일' : 'Holdings as of'} ${investor.reportDate}` : ''}`;
-      document.getElementById('explorer-investor-style').textContent = investor.style;
+      document.getElementById('explorer-investor-style').textContent = tStyle(investor.style);
       document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'media' ? t('badge.funNot13f') : investor.category === 'congress' ? (state.lang === 'ko' ? '미 의회 · STOCK Act' : 'Congress · STOCK Act') : investor.category === 'megafund' ? (state.lang === 'ko' ? '메가 펀드' : 'Mega Fund') : (state.lang === 'ko' ? '슈퍼투자자' : 'Superinvestor');
       const srcLinkEl = document.getElementById('explorer-source-link');
       if (srcLinkEl) {
@@ -3639,7 +3660,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         .attr('stroke-width', d => d.data.ticker === state.selectedHoldingTicker ? 3 : 1.5)
         .on('mouseenter', (event, d) => {
           const h = d.data;
-          const qText = h.isNew ? 'NEW Position' : h.qChange > 0 ? `+${h.qChange.toFixed(1)}% Q/Q` : h.qChange < 0 ? `${h.qChange.toFixed(1)}% Q/Q` : Number.isFinite(h.qChange) ? 'Unchanged Q/Q' : 'Q/Q N/A';
+          const qText = state.lang === 'ko' ? quarterLabelKo(h) : h.isNew ? 'NEW Position' : h.qChange > 0 ? `+${h.qChange.toFixed(1)}% Q/Q` : h.qChange < 0 ? `${h.qChange.toFixed(1)}% Q/Q` : Number.isFinite(h.qChange) ? 'Unchanged Q/Q' : 'Q/Q N/A';
           const qColor = h.isNew || h.qChange > 0 ? '#34d399' : h.qChange < 0 ? '#fb7185' : '#94a3b8';
           tooltip.innerHTML = `
             <div class="flex items-center justify-between gap-3 mb-1">
@@ -3740,7 +3761,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const top = all.filter(h => !unmapped(h) && h.ticker !== 'OTHER').slice(0, 10);
       const rest = all.filter(h => !top.includes(h));
       const sorted = [...top];
-      if (rest.length) sorted.push({ticker: 'Others', company: state.lang === 'ko' ? '기타 종목' : 'Other holdings', sector: 'Other', weight: rest.reduce((s,h) => s+h.weight,0), aggregate: true});
+      if (rest.length) sorted.push({ticker: state.lang === 'ko' ? '기타' : 'Others', company: state.lang === 'ko' ? '기타 종목' : 'Other holdings', sector: 'Other', weight: rest.reduce((s,h) => s+h.weight,0), aggregate: true});
       const totalW = sorted.reduce((acc, h) => acc + h.weight, 0) || 100;
 
       const sliceLabelPlugin = {
@@ -3848,7 +3869,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 label: c => {
                   const h = sorted[c.dataIndex];
                   if (h.aggregate) return ` ${h.company}: ${h.weight.toFixed(1)}%`;
-                  const q = h.isNew ? 'NEW' : (h.qChange === null || h.qChange === undefined) ? 'N/A' : h.qChange > 0 ? `+${h.qChange}% Q/Q` : h.qChange < 0 ? `${h.qChange}% Q/Q` : 'Hold';
+                  const q = state.lang === 'ko' ? quarterLabelKo(h) : h.isNew ? 'NEW' : (h.qChange === null || h.qChange === undefined) ? 'N/A' : h.qChange > 0 ? `+${h.qChange}% Q/Q` : h.qChange < 0 ? `${h.qChange}% Q/Q` : 'Hold';
                   return ` ${h.company}: ${h.weight.toFixed(1)}% (${q})`;
                 }
               }
@@ -3877,7 +3898,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             <div>
               <div class="flex items-center gap-2">
                 <h4 class="text-lg font-extrabold text-slate-900 dark:text-white">${escapeHtml(holding.ticker)}</h4>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#${rank} Holding</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${state.lang === 'ko' ? `보유 비중 ${rank}위` : `#${rank} Holding`}</span>
                 ${holding.isOptions ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">Options / LEAPS</span>` : ''}
                 ${holding.isSpouse ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">Spouse</span>` : ''}
                 ${holding.rangeLabel ? `<span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 tabular-nums">${escapeHtml(holding.rangeLabel)}</span>` : ''}
@@ -3913,7 +3934,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 holding.isNew || holding.qChange > 0 ? 'text-emerald-600 dark:text-emerald-400'
                   : holding.qChange < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-600 dark:text-slate-300'
               }">
-                ${holding.isNew ? t('holding.new') : (holding.qChange === null || holding.qChange === undefined) ? 'N/A' : holding.qChange > 0 ? `Added ${holding.qChange.toFixed(1)}%` : holding.qChange < 0 ? `Trimmed ${Math.abs(holding.qChange).toFixed(1)}%` : t('holding.unchanged')}
+                ${holding.isNew ? t('holding.new') : (holding.qChange === null || holding.qChange === undefined) ? 'N/A' : state.lang === 'ko' ? (holding.qChange === 0 ? t('holding.unchanged') : `${Math.abs(holding.qChange).toFixed(1)}% ${holding.qChange > 0 ? '증가' : '감소'}`) : holding.qChange > 0 ? `Added ${holding.qChange.toFixed(1)}%` : holding.qChange < 0 ? `Trimmed ${Math.abs(holding.qChange).toFixed(1)}%` : t('holding.unchanged')}
               </div>
             </div>
           </div>
@@ -3928,14 +3949,18 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 ${myHolding ? t('holding.inMine') : t('holding.notMine')}
               </span>
               ${myHolding
-                ? `<span class="text-xs font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">${myHolding.weight.toFixed(1)}% of mine</span>`
+                ? `<span class="text-xs font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">${myHolding.weight.toFixed(1)}%${state.lang === 'ko' ? ' (내 비중)' : ' of mine'}</span>`
                 : `<button id="quick-add-from-inspector" data-ticker="${escapeHtml(holding.ticker)}" data-company="${escapeHtml(holding.company)}" data-sector="${escapeHtml(holding.sector)}" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline">${t('holding.add')}</button>`
               }
             </div>
             <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
               ${myHolding
-                ? `You hold ${myHolding.shares} shares worth ${fmtCurrency(myHolding.value)} (${fmtPct(myHolding.gainPct, 1, true)} unrealized).`
-                : `${escapeHtml(investor.name)} allocates ${holding.weight.toFixed(1)}% here. Add it to compare directly.`}
+                ? state.lang === 'ko'
+                  ? `${myHolding.shares}주 보유 · 평가액 ${fmtCurrency(myHolding.value)} · 평가손익률 ${fmtPct(myHolding.gainPct, 1, true)}`
+                  : `You hold ${myHolding.shares} shares worth ${fmtCurrency(myHolding.value)} (${fmtPct(myHolding.gainPct, 1, true)} unrealized).`
+                : state.lang === 'ko'
+                  ? `${escapeHtml(investor.name)} 포트폴리오에서 이 종목의 비중은 ${holding.weight.toFixed(1)}%입니다. 내 포트폴리오에 추가해 비교해 보세요.`
+                  : `${escapeHtml(investor.name)} allocates ${holding.weight.toFixed(1)}% here. Add it to compare directly.`}
             </p>
           </div>
 
@@ -3946,7 +3971,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <div class="rounded-xl border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/50 dark:bg-amber-950/25 p-3 space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1">
-                    <i data-lucide="radio" class="w-3 h-3"></i> Post-13F Signal${hSigs.length > 1 ? 's' : ''}
+                    <i data-lucide="radio" class="w-3 h-3"></i> ${state.lang === 'ko' ? '13F 공시 이후 동향' : (hSigs.length > 1 ? 'Post-13F Signals' : 'Post-13F Signal')}
                   </span>
                   ${getTierBadgeHTML(hSigs[0].tier, true)}
                 </div>
@@ -3961,7 +3986,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                       </div>
                       <a href="${escapeHtml(ext.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(ext.title)}" class="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold whitespace-nowrap ${ext.isSample ? 'text-amber-700 dark:text-amber-300 hover:underline' : 'text-blue-600 dark:text-blue-400 hover:underline'}">${ext.isSample ? '<span class="px-1 py-0.2 rounded bg-amber-100/90 dark:bg-amber-900/50 text-[9px] font-bold uppercase tracking-wide">Sample</span>' : ''}${escapeHtml(ext.label)} ↗</a>
                     </div>
-                    <p class="text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(s.headline)}</p>
+                    <p class="text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(state.lang === 'ko' ? s.title_ko || s.headline_ko || s.headline : s.headline)}</p>
                   </div>
                 `;
                 }).join('')}
@@ -4284,7 +4309,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             return getSectorColor(meta ? meta[1] : 'Other');
           });
           if (restSum > 0.05) {
-            labels.push('Other');
+            labels.push(tSector('Other'));
             data.push(Number(restSum.toFixed(2)));
             colors.push('#94a3b8');
           }
@@ -4296,7 +4321,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         }
       } else {
         const entries = Object.entries(effData.sectorWeights).sort((a, b) => b[1] - a[1]);
-        labels = entries.map(e => e[0]);
+        labels = entries.map(e => tSector(e[0]));
         data = entries.map(e => Number(e[1].toFixed(2)));
         colors = entries.map(e => getSectorColor(e[0]));
       }
@@ -4344,7 +4369,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             },
             options: {
               responsive: true, maintainAspectRatio: false,
-              plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw.toFixed(1)}% (Look-through)` } } },
+              plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw.toFixed(1)}% (${state.lang === 'ko' ? 'ETF 분해' : 'Look-through'})` } } },
               scales: {
                 x: { grid: { display: false }, ticks: { color: isDarkMode() ? '#94a3b8' : '#475569', font: { size: 11, weight: '600' } } },
                 y: { beginAtZero: true, grid: { color: isDarkMode() ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.2)' }, ticks: { color: isDarkMode() ? '#94a3b8' : '#64748b', callback: v => `${v}%` } }
@@ -4812,11 +4837,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const effComp = getEffectivePortfolioExposure(myStats);
       const allSectors = [...new Set([...Object.keys(effComp.sectorWeights), ...Object.keys(compared.invSectorMap)])]
         .sort((a, b) => ((effComp.sectorWeights[b] || 0) + (compared.invSectorMap[b] || 0)) - ((effComp.sectorWeights[a] || 0) + (compared.invSectorMap[a] || 0)));
-
-      const shortSector = s => s
-        .replace('Consumer Discretionary', 'Cons. Disc.')
-        .replace('Communication Services', 'Comm. Svcs')
-        .replace('Consumer Staples', 'Cons. Staples');
 
       const ctxBar = document.getElementById('sector-compare-bar').getContext('2d');
       if (sectorCompareBarChart) { sectorCompareBarChart.destroy(); sectorCompareBarChart = null; }
@@ -7281,8 +7301,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
             const dt = new Date(data.updatedAt);
             const label = Number.isNaN(dt.getTime())
               ? String(data.updatedAt).slice(0, 10)
-              : dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-            updEl.textContent = `Feed updated: ${label}`;
+              : dt.toISOString().slice(0, 10);
+            updEl.dataset.dateLabel = label;
+            updEl.textContent = (state.lang === 'ko' ? '뉴스 갱신 · ' : 'Feed updated: ') + label;
             updEl.classList.remove('hidden');
           }
           changed = true;
