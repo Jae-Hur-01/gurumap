@@ -1370,7 +1370,68 @@ body:not(.feed-pending) #feed-startup { display:none; }
       'Other': '#64748b'
     };
 
+    // Exact issue IDs only. Never substitute common stock for debt or preferred shares.
+    // iShares fund identifiers (BlackRock), issuer filings and 13F security classes.
+    const ISSUE_TICKERS = Object.freeze({
+      '11271J107': 'BN', '16411Q101': 'CQP', 'G16258108': 'BEP',
+      '116794207': 'BRKRP', '02079K404': 'GOOGM', '71531T105': 'PSUS',
+      '464287523': 'SOXX', '464286400': 'EWZ', '464286772': 'EWY',
+      '46137V357': 'RSP', '71535D106': 'PSNL', '77543R102': 'ROKU',
+      '29273V100': 'ET', '55336V100': 'MPLX'
+    });
+
+    function resolveFilingHolding(h) {
+      const raw = String(h.ticker || '').trim().toUpperCase();
+      const id = String(h.cusip || raw.replace(/^CUSIP:/, '')).trim().toUpperCase();
+      const missing = !raw || raw === 'UNMAPPED' || raw === 'CUSIP:' + id;
+      const ticker = missing && Object.hasOwn(ISSUE_TICKERS, id) ? ISSUE_TICKERS[id] : raw;
+      const meta = Object.hasOwn(TICKER_META, ticker) ? TICKER_META[ticker] : null;
+      const sector = !h.sector || h.sector === 'Other' ? meta?.[1] || 'Other' : h.sector;
+      return { ...h, ticker, sector, company: ticker !== raw && meta ? meta[0] : h.company };
+    }
+
     const TICKER_META = {
+      'EWY': ["iShares MSCI South Korea ETF", 'Index ETF'],
+      'RSP': ["Invesco S&P 500 Equal Weight ETF", 'Index ETF'],
+      'CQP': ["Cheniere Energy Partners", 'Energy'],
+      'MPLX': ["MPLX LP", 'Energy'],
+      'PSUS': ["Pershing Square USA", 'Financials'],
+      'BRKRP': ["Bruker Series A preferred", 'Healthcare'],
+      'PSNL': ["Personalis", 'Healthcare'],
+      'ILMN': ["Illumina Inc", 'Healthcare'],
+      'ABSI': ["Absci Corp", 'Healthcare'],
+      'PACB': ["Pacific Biosciences of Califor", 'Healthcare'],
+      'BEP': ["Brookfield Renewable Partners", 'Utilities'],
+      'TER': ["Teradyne Inc", 'Technology'],
+      'KEYS': ["KEYSIGHT TECHNOLOGIES INC", 'Technology'],
+      'TRMB': ["Trimble Inc", 'Technology'],
+      'SNX': ["Td Synnex Corporation", 'Technology'],
+      'DAKT': ["Daktronics Inc", 'Technology'],
+      'RKLB': ["Rocket Lab Corp", 'Industrials'],
+      'KTOS': ["Kratos Defense & Security Solu", 'Industrials'],
+      'ACHR': ["Archer Aviation Inc", 'Industrials'],
+      'BWXT': ["BWX Technologies Inc", 'Industrials'],
+      'LHX': ["L3Harris Technologies Inc", 'Industrials'],
+      'AVAV': ["AeroVironment Inc", 'Industrials'],
+      'HONA': ["HONEYWELL AEROSPACE INC", 'Industrials'],
+      'SITE': ["SITEONE LANDSCAPE SUPPLY INC", 'Industrials'],
+      'APG': ["API GROUP CORP", 'Industrials'],
+      'MOD': ["MODINE MFG CO", 'Industrials'],
+      'EXP': ["EAGLE MATLS INC", 'Materials'],
+      'AXTA': ["AXALTA COATING SYS LTD", 'Materials'],
+      'CRH': ["CRH PLC", 'Materials'],
+      'SHW': ["SHERWIN WILLIAMS CO", 'Materials'],
+      'SGI': ["SOMNIGROUP INTERNATIONAL INC", 'Consumer Discretionary'],
+      'CPNG': ["COUPANG INC", 'Consumer Discretionary'],
+      'SKY': ["Champion Homes Inc", 'Consumer Discretionary'],
+      'CVCO': ["Cavco Inds Inc Del", 'Consumer Discretionary'],
+      'MNRO': ["Monro, Inc.", 'Consumer Discretionary'],
+      'CASY': ["CASEYS GEN STORES INC", 'Consumer Staples'],
+      'PFGC': ["PERFORMANCE FOOD GROUP CO", 'Consumer Staples'],
+      'LLYVK': ["LIBERTY LIVE HOLDINGS INC", 'Communication Services'],
+      'NYT': ["NEW YORK TIMES CO MTN BE", 'Communication Services'],
+      'LYV': ["LIVE NATION ENTERTAINMENT IN", 'Communication Services'],
+      'GOOGM': ["Alphabet Series A depositary shares", 'Communication Services'],
       'DJT': ['Trump Media & Tech.', 'Communication Services'],
       'VIG': ['Vanguard Div. Apprec. ETF', 'ETF'],
       'AAPL': ['Apple Inc.', 'Technology'],
@@ -7245,10 +7306,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
             inv.summaryKo += ' Brookfield 복수 운용사 통합 공시이며 Howard Marks 개인 또는 Oaktree 단독 보유 종목이 아닙니다.';
           }
           if (remote.firm) inv.firm = remote.firm;
-          inv.holdings = remote.holdings.map(h => ({
-            ticker: String(h.ticker || '').toUpperCase(),
+          inv.holdings = remote.holdings.map(resolveFilingHolding).map(h => ({
+            ticker: h.ticker,
             company: String(h.company || h.ticker || ''),
-            sector: String((!h.sector || h.sector === 'Other') && Object.prototype.hasOwnProperty.call(TICKER_META, String(h.ticker || '').toUpperCase()) ? TICKER_META[String(h.ticker || '').toUpperCase()][1] : h.sector || 'Other'),
+            sector: h.sector,
             weight: Number(h.weight) || 0,
             qChange: (h.qChange !== undefined && h.qChange !== null && Number.isFinite(Number(h.qChange)))
               ? Number(h.qChange)
