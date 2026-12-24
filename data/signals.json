@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:59:03Z",
+  "updatedAt": "2026-12-24T10:00:25Z",
   "source": "verified-seed + github-actions",
   "signals": [
     {
@@ -272,6 +272,24 @@
       "verificationStatus": "source_linked_not_independently_verified"
     },
     {
+      "id": "jeon_ingu-news-2026-12-07-46869951",
+      "investorId": "jeon_ingu",
+      "entity_id": "jeon_ingu",
+      "category": "media",
+      "ticker": "KR-MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "\"올해는 글렀다\" 물 탈 돈도 없는 개미들…이렇게 하라는데 - 한국경제",
+      "source": "Google News KR · 전인구",
+      "relativeDate": "Dec 7, 2026",
+      "dateISO": "2026-12-07",
+      "impactNote": "Media commentary / US stock discussion (not 13F)",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBoUWJUR3lNOUZhWTljTHVXTVRoNXJiUFZwNEVocGRCcFNteWlTQ0xtS1U3eDV3bGg3WGJ0VE5jdnR6dHAtbkM2X2xEaHdDTGpDZjg3SGxsR2pNQQ?oc=5",
+      "linkLabel": "Read article",
+      "title_ko": "\"올해는 글렀다\" 물 탈 돈도 없는 개미들…이렇게 하라는데 - 한국경제"
+    },
+    {
       "id": "edgar-icahn-000153949726003145",
       "investorId": "icahn",
       "ticker": "FORM4",
@@ -325,6 +343,24 @@
       "linkLabel": "Read article",
       "title_ko": "삼성전자·하이닉스 급락에도 매수 기회?…지금 주목할 투자 신호 - 뉴시스",
       "verificationStatus": "source_linked_not_independently_verified"
+    },
+    {
+      "id": "jeon_ingu-news-2026-11-29-36862824",
+      "investorId": "jeon_ingu",
+      "entity_id": "jeon_ingu",
+      "category": "media",
+      "ticker": "KR-MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "삼성전자·하이닉스 급락에도 매수 기회?…지금 주목할 투자 신호 - 뉴시스",
+      "source": "Google News KR · 전인구",
+      "relativeDate": "Nov 29, 2026",
+      "dateISO": "2026-11-29",
+      "impactNote": "Media commentary / US stock discussion (not 13F)",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9lVmNRU3BiY3JhVmZuSmFmbW1GYk92N0J5N1Y5Qk03Rld5N0xBaUZEY3pqUVp6RUxyOGF5S1EtdFZVRzJ6TzhQUElsb01aNGNMSDR0OXpEWUJxSGdYS1ZWQdIBeEFVX3lxTE9UR2VCZE1BSXJDTFpXZkMtRHFWYkFGdm5BVkJzcjJjOFh6bGxyeV9mMGZqNkpnWkNHNkFySjZSMGdTbHZ6SkMtVGhhUF80ZXNLVTY2Mjc4OXl5OWJfbUFXZzQzYVRYU2JkOTRJWnZqUjB6YjB3eWFUWQ?oc=5",
+      "linkLabel": "Read article",
+      "title_ko": "삼성전자·하이닉스 급락에도 매수 기회?…지금 주목할 투자 신호 - 뉴시스"
     },
     {
       "id": "s10",
@@ -668,40 +704,6 @@
       "impactNote": "Quarterly 13F-HR",
       "category": "filing",
       "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926096910/xslForm13F_X02/primary_doc.xml",
-      "linkLabel": "SEC Filing",
-      "verificationStatus": "source_linked_not_independently_verified"
-    },
-    {
-      "id": "edgar-duquesne-000153641126000006",
-      "investorId": "duquesne",
-      "ticker": "13F",
-      "action": "Added",
-      "tier": "13F-HR",
-      "deltaWeight": 0,
-      "headline": "Duquesne Family Office filed SEC Form 13F-HR (period ended 2026-06-30) with EDGAR.",
-      "source": "SEC EDGAR · Form 13F-HR",
-      "relativeDate": "Aug 14, 2026",
-      "dateISO": "2026-08-14",
-      "impactNote": "Quarterly 13F-HR",
-      "category": "filing",
-      "url": "https://www.sec.gov/Archives/edgar/data/1536411/000153641126000006/xslForm13F_X02/primary_doc.xml",
-      "linkLabel": "SEC Filing",
-      "verificationStatus": "source_linked_not_independently_verified"
-    },
-    {
-      "id": "edgar-appaloosa-000165645626000003",
-      "investorId": "appaloosa",
-      "ticker": "13F",
-      "action": "Added",
-      "tier": "13F-HR",
-      "deltaWeight": 0,
-      "headline": "Appaloosa LP filed SEC Form 13F-HR (period ended 2026-06-30) with EDGAR.",
-      "source": "SEC EDGAR · Form 13F-HR",
-      "relativeDate": "Aug 14, 2026",
-      "dateISO": "2026-08-14",
-      "impactNote": "Quarterly 13F-HR",
-      "category": "filing",
-      "url": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000003/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified"
     }
