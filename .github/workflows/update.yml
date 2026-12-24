@@ -27,6 +27,8 @@ jobs:
       - name: Install translation dependency
         run: pip install --upgrade pip && pip install argostranslate
 
+      - name: Use rule-based sentence splitting
+        run: echo "ARGOS_CHUNK_TYPE=MINISBD" >> "$GITHUB_ENV"
       - name: Install and test Korean translation model
         run: python scripts/setup_translation.py
 
