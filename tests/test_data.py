@@ -232,3 +232,26 @@ class InvestorNewsTests(unittest.TestCase):
         result = f.merge_signals([],rows)
         self.assertEqual(sum(x["investorId"]=="trump" for x in result),5)
         self.assertEqual(sum(x["investorId"]!="trump" for x in result),50)
+
+
+class TranslationReliabilityTests(unittest.TestCase):
+    def test_rate_limit_retry_and_cache(self):
+        import fetch_signals as f
+        from unittest.mock import patch, Mock
+        translator = Mock()
+        translator.translate.side_effect = [Exception("429 Too Many Requests"), "브로드컴 매수"]
+        with patch.multiple(f, GoogleTranslator=Mock(return_value=translator), _TRANSLATOR_INSTANCE=None, _TRANSLATION_BLOCKED=False, _TRANSLATION_ATTEMPTS=0, _TRANSLATION_CACHE={}), patch.object(f.time,"sleep") as sleep:
+            self.assertEqual(f.translate_to_ko("Buys Broadcom"), "브로드컴 매수")
+            self.assertEqual(f.translate_to_ko("Buys Broadcom"), "브로드컴 매수")
+            self.assertEqual(translator.translate.call_count,2)
+            self.assertEqual(sleep.call_args_list[1].args[0],30)
+
+    def test_persistent_rate_limit_stops_requests(self):
+        import fetch_signals as f
+        from unittest.mock import patch, Mock
+        translator = Mock()
+        translator.translate.side_effect = Exception("Too Many Requests")
+        with patch.multiple(f, GoogleTranslator=Mock(return_value=translator), _TRANSLATOR_INSTANCE=None, _TRANSLATION_BLOCKED=False, _TRANSLATION_ATTEMPTS=0, _TRANSLATION_CACHE={}), patch.object(f.time,"sleep"):
+            self.assertIsNone(f.translate_to_ko("First"))
+            self.assertIsNone(f.translate_to_ko("Second"))
+            self.assertEqual(translator.translate.call_count,3)
