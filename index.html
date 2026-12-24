@@ -2834,7 +2834,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (holding.qChange < 0) {
         return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300 tabular-nums">${holding.qChange.toFixed(1)}%</span>`;
       }
-      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">Hold</span>`;
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">${Number.isFinite(holding.qChange) ? (state.lang === "ko" ? "변동 없음" : "Unchanged") : "N/A"}</span>`;
     }
 
     function showToast(message, type = 'success') {
@@ -3088,6 +3088,16 @@ body:not(.feed-pending) #feed-startup { display:none; }
       });
       if (normA === 0 || normB === 0) return 0;
       return dot / (Math.sqrt(normA) * Math.sqrt(normB));
+    }
+
+    function formatMatchShared(result) {
+      const ko = state.lang === 'ko';
+      const count = result.sharedTickers.length;
+      const shown = result.sharedTickers.slice(0, 5).join(', ');
+      const extra = count > 5 ? (ko ? ' 외 ' + (count - 5) + '개' : ' +' + (count - 5) + ' more') : '';
+      const sector = result.sectorCosinePct.toFixed(0) + '%';
+      if (!count) return ko ? '공유 종목 0개 · 섹터 유사도 ' + sector + ' (섹터 기반 점수)' : '0 shared stocks · Sector similarity ' + sector + ' (sector-only score)';
+      return ko ? '공유 ' + count + '개: ' + shown + extra + ' · 섹터 유사도 ' + sector : count + ' shared: ' + shown + extra + ' · Sector similarity ' + sector;
     }
 
     function computeSimilarityScores() {
@@ -3555,7 +3565,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         .attr('stroke-width', d => d.data.ticker === state.selectedHoldingTicker ? 3 : 1.5)
         .on('mouseenter', (event, d) => {
           const h = d.data;
-          const qText = h.isNew ? 'NEW Position' : h.qChange > 0 ? `+${h.qChange.toFixed(1)}% Q/Q` : h.qChange < 0 ? `${h.qChange.toFixed(1)}% Q/Q` : 'Unchanged Q/Q';
+          const qText = h.isNew ? 'NEW Position' : h.qChange > 0 ? `+${h.qChange.toFixed(1)}% Q/Q` : h.qChange < 0 ? `${h.qChange.toFixed(1)}% Q/Q` : Number.isFinite(h.qChange) ? 'Unchanged Q/Q' : 'Q/Q N/A';
           const qColor = h.isNew || h.qChange > 0 ? '#34d399' : h.qChange < 0 ? '#fb7185' : '#94a3b8';
           tooltip.innerHTML = `
             <div class="flex items-center justify-between gap-3 mb-1">
@@ -3904,8 +3914,18 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function renderExplorerTable(investor, myStats) {
       const holdings = [...investor.holdings];
+      const qOption = document.querySelector('option[value="qchange-desc"]');
+      const hasQuarter = holdings.some(h => Number.isFinite(h.qChange));
+      if (qOption) {
+        qOption.disabled = !hasQuarter;
+        qOption.textContent = state.lang === 'ko' ? (hasQuarter ? '분기 변화' : '분기 변화 (N/A)') : (hasQuarter ? 'Quarterly Change' : 'Quarterly Change (N/A)');
+        if (!hasQuarter && state.explorerSort === 'qchange-desc') {
+          state.explorerSort = 'weight-desc';
+          qOption.parentElement.value = 'weight-desc';
+        }
+      }
       if (state.explorerSort === 'weight-desc') holdings.sort((a, b) => b.weight - a.weight);
-      else if (state.explorerSort === 'qchange-desc') holdings.sort((a, b) => b.qChange - a.qChange);
+      else if (state.explorerSort === 'qchange-desc') holdings.sort((a, b) => (Number.isFinite(b.qChange) ? b.qChange : -Infinity) - (Number.isFinite(a.qChange) ? a.qChange : -Infinity));
       else if (state.explorerSort === 'ticker-asc') holdings.sort((a, b) => a.ticker.localeCompare(b.ticker));
 
       const available = holdings.filter(h => h.ticker !== 'OTHER');
@@ -4501,7 +4521,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         document.getElementById('hero-super-score').textContent = `${topSuper.overall.toFixed(1)}%`;
         document.getElementById('hero-super-firm').textContent = `${topSuper.investor.firm} · ${tStyle(topSuper.investor.style)}${sd ? ' · ' + (topSuper.deltaVsBaseline > 0 ? '+' : '') + topSuper.deltaVsBaseline.toFixed(1) + '% vs 13F' : ''}`;
         document.getElementById('hero-super-shared').textContent = myStats.items.length > 0
-          ? `${topSuper.sharedTickers.length} shared: ${topSuper.sharedTickers.slice(0, 5).join(', ') || 'None'} · Sector ${topSuper.sectorCosinePct.toFixed(0)}%`
+          ? formatMatchShared(topSuper)
           : 'Add stocks to compute match';
       }
       if (topMega) {
@@ -4514,7 +4534,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         document.getElementById('hero-mega-score').textContent = `${topMega.overall.toFixed(1)}%`;
         document.getElementById('hero-mega-firm').textContent = `${topMega.investor.firm} · ${tStyle(topMega.investor.style)}${md}`;
         document.getElementById('hero-mega-shared').textContent = myStats.items.length > 0
-          ? `${topMega.sharedTickers.length} shared: ${topMega.sharedTickers.slice(0, 5).join(', ') || 'None'} · Sector ${topMega.sectorCosinePct.toFixed(0)}%`
+          ? formatMatchShared(topMega)
           : 'Add stocks to compute match';
       }
 
