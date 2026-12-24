@@ -130,3 +130,77 @@ class FilingEventTests(unittest.TestCase):
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["id"], "filing")
         self.assertEqual(result[0]["action"], "Filed")
+
+
+class SyncFailureTests(unittest.TestCase):
+    def run_sync(self, outcomes, archived=False):
+        from unittest.mock import patch
+        from tempfile import TemporaryDirectory
+        import json
+        from contextlib import ExitStack
+        entities = [
+            {"id": "a", "name": "A", "firm": "A", "cik": "0000000001"},
+            {"id": "b", "name": "B", "firm": "B", "cik": "0000000002",
+             "status": "archived" if archived else "active"},
+        ]
+        parsed = {"holdings": [{"ticker": "AAPL", "weight": 100}], "totalHoldings": 1, "aum": "$1B"}
+        latest = ("0000000001-26-000001", "2026-11-16", "2026-09-30")
+        original = '{"investors":{"a":{"old":true},"b":{"old":true}}}'
+        with TemporaryDirectory() as directory, ExitStack() as stack:
+            path = Path(directory) / "holdings.json"
+            path.write_text(original)
+            def mock_get(url, *args):
+                if "submissions" in url:
+                    outcome = outcomes[0 if "0000000001" in url else 1]
+                    if outcome == "network":
+                        raise OSError("offline")
+                    return {"outcome": outcome}
+                return {}
+            current = {"outcome": ""}
+            def mock_latest(sub):
+                current["outcome"] = sub["outcome"]
+                return None if current["outcome"] == "missing_filing" else latest
+            mocks = {
+                "HOLDINGS_PATH": path,
+                "load_existing": lambda: json.loads(path.read_text()),
+                "load_superinvestors": lambda: entities,
+                "get_user_agent": lambda: "test",
+                "http_get_json": mock_get,
+                "check_13f_health": lambda *a, **kw: (False, ""),
+                "find_latest_13f": mock_latest,
+                "pick_infotable_xml": lambda *a: None if current["outcome"] == "missing_xml" else "table.xml",
+                "http_get_bytes": lambda *a: b"<xml/>",
+                "parse_infotable_xml": lambda *a: None if current["outcome"] == "empty" else parsed,
+                "validate_value_units": lambda *a: None,
+                "enrich_cusips": lambda *a: None,
+                "enrich_sectors": lambda *a: None,
+            }
+            for key, value in mocks.items():
+                stack.enter_context(patch.object(fetch_13f, key, value))
+            stack.enter_context(patch.object(fetch_13f.time, "sleep"))
+            result = fetch_13f.main()
+            return result, path.read_text(), original
+
+    def test_partial_failure_preserves_snapshot(self):
+        for failure in ("network", "missing_filing", "missing_xml", "empty"):
+            with self.subTest(failure=failure):
+                result, contents, original = self.run_sync(["ok", failure])
+                self.assertEqual(result, 1)
+                self.assertEqual(contents, original)
+
+    def test_total_failure_preserves_snapshot(self):
+        result, contents, original = self.run_sync(["network", "network"])
+        self.assertEqual(result, 1)
+        self.assertEqual(contents, original)
+
+    def test_archived_failure_does_not_block_active(self):
+        import json
+        result, contents, original = self.run_sync(["ok", "network"], archived=True)
+        self.assertEqual(result, 0)
+        self.assertEqual(json.loads(contents)["investors"]["b"], {"old": True})
+        self.assertEqual(json.loads(contents)["investors"]["a"]["verificationStatus"], "xml_parsed")
+
+    def test_success_publishes(self):
+        result, contents, original = self.run_sync(["ok", "ok"])
+        self.assertEqual(result, 0)
+        self.assertNotEqual(contents, original)
