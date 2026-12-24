@@ -97,3 +97,25 @@ assert.ok(security.getSignalExternalLink({url:'javascript:alert(1)',ticker:'AAPL
 assert.ok(!html.includes('href="${ext.url}"'));
 assert.ok(!html.includes('>${inv.aum}</span>'));
 console.log('External link and HTML escaping tests passed');
+
+const csv = {TICKER_META:{},state:{returnsData:{isEstimate:false,tickers:{AAPL:{price:999}}}}};
+vm.createContext(csv);
+vm.runInContext(html.slice(html.indexOf('      function detectDelimiter('),html.indexOf('      function previewCsvDetection(')),csv);
+let parsed = csv.parseSmartPortfolioCSV('Symbol,Quantity,Average Cost,Last Price\nAAPL,2.123456,100.1234,200.5678');
+assert.strictEqual(parsed.mode,'positions');
+assert.strictEqual(parsed.rows[0].shares,2.123456);
+assert.strictEqual(parsed.rows[0].currentPrice,200.5678);
+assert.strictEqual(parsed.rows[0].priceSource,'csv_snapshot');
+parsed = csv.parseSmartPortfolioCSV('Symbol,Quantity,Cost Basis,Market Value\nAAPL,4,400,800');
+assert.strictEqual(parsed.rows[0].currentPrice,200);
+assert.strictEqual(parsed.rows[0].avgCost,100);
+parsed = csv.parseSmartPortfolioCSV('Symbol,Quantity,Average Cost\nAAPL,4,100');
+assert.strictEqual(parsed.rows.length,0);
+assert.strictEqual(parsed.meta.incomplete[0],'AAPL');
+parsed = csv.parseSmartPortfolioCSV('Symbol,Quantity,Last Price\nAAPL,4,200');
+assert.strictEqual(parsed.rows.length,0);
+assert.strictEqual(parsed.meta.incomplete[0],'AAPL');
+parsed = csv.parseSmartPortfolioCSV('ticker,shares,avgCost,currentPrice\nAAPL,4,100,200');
+assert.strictEqual(parsed.rows[0].currentPrice,200);
+assert.strictEqual(parsed.rows[0].avgCost,100);
+console.log('Brokerage CSV snapshot tests passed');

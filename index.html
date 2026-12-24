@@ -1155,11 +1155,11 @@
 
         <div class="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-300">
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="radio" name="csv-mode" value="append" checked class="accent-blue-600" />
+            <input type="radio" name="csv-mode" value="append" class="accent-blue-600" />
             <span data-i18n="csv.modeAppend">Append / Merge</span>
           </label>
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="radio" name="csv-mode" value="replace" class="accent-blue-600" />
+            <input type="radio" name="csv-mode" value="replace" checked class="accent-blue-600" />
             <span data-i18n="csv.modeReplace">Replace Portfolio</span>
           </label>
         </div>
@@ -3995,7 +3995,7 @@
               </td>
               <td class="px-4 py-3 text-right tabular-nums text-slate-700 dark:text-slate-200 font-medium">${item.shares.toLocaleString('en-US', { maximumFractionDigits: 4 })}</td>
               <td class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${fmtCurrency(item.avgCost)}</td>
-              <td class="px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}</td>
+              <td class="px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}${item.priceSource === "csv_snapshot" ? `<div class="text-[10px] font-normal text-slate-500">${state.lang === "ko" ? "CSV 가격" : "CSV price"}${item.importedAt ? " · " + escapeHtml(String(item.importedAt).slice(0,10)) : ""}</div>` : ""}</td>
               <td class="px-4 py-3 text-right tabular-nums font-bold text-slate-900 dark:text-white">${fmtCurrency(item.value)}</td>
               <td class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${item.weight.toFixed(1)}%</td>
               <td class="px-4 py-3 text-right">
@@ -6221,6 +6221,10 @@
         return -1;
       }
 
+      function findExactPriceHeader(headers, aliases) {
+        return headers.findIndex(h => aliases.includes(h) || aliases.some(a => h === a + ' usd' || h === a + ' ' + String.fromCharCode(36)));
+      }
+
       function getLivePrice(ticker) {
         try {
           if (typeof state !== 'undefined' && state && state.returnsData && state.returnsData.isEstimate === false && state.returnsData.tickers && state.returnsData.tickers[ticker]) {
@@ -6422,14 +6426,15 @@
           const idxTicker = findHeaderIndex(nh, ['symbol', 'ticker', 'instrument']);
           const idxShares = findHeaderIndex(nh, ['quantity', 'qty', 'shares', 'total shares']);
           if (idxTicker >= 0 && idxShares >= 0) {
-            const idxAvgCost = findHeaderIndex(nh, ['average cost basis', 'cost basis per share', 'average cost', 'avg cost', 'avg price', 'average price', 'cost/share']);
+            const idxAvgCost = findHeaderIndex(nh, ['average cost basis', 'cost basis per share', 'average cost', 'avg cost', 'avgcost', 'avg price', 'average price', 'cost/share', 'cost per share']);
             const idxTotalCost = findHeaderIndex(nh, ['cost basis total', 'total cost', 'cost basis']);
-            const idxCurrPrice = findHeaderIndex(nh, ['last price', 'current price', 'mark price', 'price', 'last']);
+            const idxCurrPrice = findExactPriceHeader(nh, ['last price', 'current price', 'currentprice', 'mark price', 'price', 'last']);
             const idxMarketVal = findHeaderIndex(nh, ['current value', 'market value', 'equity', 'total value', 'value']);
 
             const hasCostOrPrice = idxAvgCost >= 0 || idxTotalCost >= 0 || idxCurrPrice >= 0 || idxMarketVal >= 0;
             if (hasCostOrPrice) {
               const rows = [];
+              const incomplete = [];
               for (let i = r + 1; i < table.length; i++) {
                 const cols = table[i];
                 if (cols.length < 2) continue;
@@ -6449,11 +6454,9 @@
                 if ((!Number.isFinite(avgCost) || avgCost <= 0) && Number.isFinite(totalCost) && totalCost > 0) {
                   avgCost = totalCost / shares;
                 }
-                if ((!Number.isFinite(currentPrice) || currentPrice <= 0) && Number.isFinite(avgCost) && avgCost > 0) {
-                  currentPrice = avgCost;
-                }
-                if ((!Number.isFinite(avgCost) || avgCost <= 0) && Number.isFinite(currentPrice) && currentPrice > 0) {
-                  avgCost = currentPrice;
+                if (!(Number.isFinite(currentPrice) && currentPrice > 0 && Number.isFinite(avgCost) && avgCost > 0)) {
+                  incomplete.push(ticker);
+                  continue;
                 }
 
                 if (Number.isFinite(avgCost) && avgCost > 0 && Number.isFinite(currentPrice) && currentPrice > 0) {
@@ -6462,13 +6465,12 @@
                     ticker,
                     company: meta ? meta[0] : ticker,
                     sector: meta ? meta[1] : 'Other',
-                    shares: Number(shares.toFixed(4)),
-                    avgCost: Number(avgCost.toFixed(2)),
-                    currentPrice: Number(currentPrice.toFixed(2))
+                    shares, avgCost, currentPrice,
+                    priceSource: 'csv_snapshot'
                   });
                 }
               }
-              return { mode: 'positions', rows, meta: null };
+              return { mode: 'positions', rows, meta: { incomplete } };
             }
           }
         }
@@ -6579,6 +6581,11 @@
           return;
         }
         const res = parseSmartPortfolioCSV(raw);
+        if (res.mode === 'positions' && res.meta?.incomplete?.length) {
+          errEl.textContent = (state.lang === 'ko' ? '가격 또는 매입 단가 누락: ' : 'Missing price or cost basis: ') + res.meta.incomplete.join(', ');
+          errEl.classList.remove('hidden');
+          return;
+        }
         if (res.rows.length === 0) {
           if (res.mode === 'robinhood_activity' && res.meta && res.meta.totalRows > 0) {
             const codes = res.meta.transCodes.length > 0 ? res.meta.transCodes.slice(0, 5).join(', ') : 'none';
@@ -6590,6 +6597,10 @@
           return;
         }
         const mode = document.querySelector('input[name="csv-mode"]:checked').value;
+        if (mode === 'append' && res.mode === 'positions' && res.rows.some(row => state.portfolio.some(p => p.ticker === row.ticker))) {
+          if (!window.confirm(state.lang === 'ko' ? '중복 종목의 수량이 합산됩니다. 동일 계좌의 최신 파일이라면 전체 교체를 선택하세요. 계속할까요?' : 'Overlapping positions will be added together. For a new snapshot of the same account, choose Replace instead. Continue?')) return;
+        }
+        if (res.mode === 'positions') res.rows = res.rows.map(row => ({...row, importedAt: new Date().toISOString()}));
         if (mode === 'replace') {
           state.portfolio = res.rows;
         } else {
@@ -6599,7 +6610,7 @@
               const ex = state.portfolio[idx];
               const totalShares = ex.shares + row.shares;
               const newAvg = (ex.shares * ex.avgCost + row.shares * row.avgCost) / totalShares;
-              state.portfolio[idx] = { ...ex, shares: Number(totalShares.toFixed(4)), avgCost: Number(newAvg.toFixed(2)), currentPrice: getLivePrice(row.ticker) || ex.currentPrice || row.currentPrice };
+              state.portfolio[idx] = { ...ex, shares: Number(totalShares.toFixed(4)), avgCost: Number(newAvg.toFixed(2)), currentPrice: res.mode === 'positions' ? row.currentPrice : (getLivePrice(row.ticker) || ex.currentPrice || row.currentPrice), priceSource: row.priceSource, importedAt: row.importedAt };
             } else {
               state.portfolio.push(row);
             }
@@ -6633,7 +6644,7 @@
             const lp = getLivePrice(pos.ticker);
             if (lp > 0) {
               updated++;
-              return { ...pos, currentPrice: Number(lp.toFixed(2)) };
+              return { ...pos, currentPrice: Number(lp.toFixed(2)), priceSource: 'market_feed', importedAt: undefined };
             }
             return pos;
           });
