@@ -513,11 +513,34 @@ def deduplicate_news(rows: list[dict]) -> list[dict]:
     return kept
 
 
+def investor_news_matches(item: dict, ent: dict) -> bool:
+    """Require explicit headline evidence, not merely an RSS search match."""
+    title = news_title(item)
+    aliases = {
+        "berkshire": ["Warren Buffett", "Berkshire Hathaway"],
+        "scion": ["Burry"],
+        "thirdpoint": ["Daniel Loeb"],
+        "duquesne": ["Druckenmiller", "Duquesne"],
+        "oaktree": ["Brookfield"],
+        "appaloosa": ["Appaloosa"],
+        "baupost": ["Baupost"],
+        "ark": ["Cathie Wood", "ARK Invest"],
+    }
+    names = [ent.get("name", "")] + aliases.get(ent["id"], [])
+    if ent["id"] != "oaktree":
+        names.append(ent.get("firm", ""))
+    for name in names:
+        normalized = news_title({"headline": name})
+        if normalized and re.search(r"(?<!\w)" + re.escape(normalized) + r"(?!\w)", title):
+            return True
+    return False
+
+
 def fetch_investor_news(ent: dict, cutoff_date: dt.date, user_agent: str) -> list[dict]:
     rows = _fetch_media_rss_news(investor_news_url(ent), ent["id"], "MEDIA",
         "Google News RSS", "Reported investment news; not an independently verified trade",
         cutoff_date, user_agent, max_items=30)
-    return deduplicate_news(rows)[:MAX_NEWS_PER_ENTITY]
+    return deduplicate_news([row for row in rows if investor_news_matches(row, ent)])[:MAX_NEWS_PER_ENTITY]
 
 
 def fetch_trump_market_news(cutoff_date: dt.date, user_agent: str, max_items: int = 3) -> list[dict]:
@@ -631,7 +654,12 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
 
     # Cap media items so official SEC filings are never drowned out
     filings = [x for x in merged if x.get("category") != "media"]
-    media = deduplicate_news([x for x in merged if x.get("category") == "media"])
+    registry = {ent["id"]: ent for ent in load_superinvestors()}
+    media = deduplicate_news([
+        x for x in merged if x.get("category") == "media"
+        and (x.get("investorId") not in registry
+             or investor_news_matches(x, registry[x["investorId"]]))
+    ])
     capped_media = []
     group_counts = {True: 0, False: 0}
     per_entity = {}
