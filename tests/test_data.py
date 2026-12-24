@@ -24,6 +24,12 @@ class DataTests(unittest.TestCase):
         self.assertAlmostEqual(sum(h['weight'] for h in r['holdings']), 100, places=5)
         self.assertNotIn('OTHER', [h['ticker'] for h in r['holdings']])
         self.assertEqual(r['reportedValueMultiplier'], 1)
+    def test_figi_mapping(self):
+        a = {"exchCode":"US", "marketSector":"Equity", "securityType":"Common Stock", "ticker":"BRK/B"}
+        self.assertEqual(fetch_13f.select_figi_ticker({"data":[a,a]}), "BRK.B")
+        self.assertIsNone(fetch_13f.select_figi_ticker({"data":[a,dict(a,ticker="BRK/A")]}))
+        self.assertIsNone(fetch_13f.select_figi_ticker({"data":[dict(a,exchCode="LN")]}))
+        self.assertIsNone(fetch_13f.select_figi_ticker({"warning":"No identifier found"}))
     def test_coverage(self):
         e={'x':[{'ticker':'AAPL','weight':60},{'ticker':'OTHER','weight':40}]}
         r=fetch_returns.compute_entity_returns(e,{'AAPL':{'1Y':10}})['x']
