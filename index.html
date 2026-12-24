@@ -1005,7 +1005,7 @@
             <canvas id="return-battle-chart"></canvas>
           </div>
           <p id="ret-meta-note" class="text-[10px] text-slate-400 dark:text-slate-500 leading-relaxed">
-            Observed period endpoints only; no invented intermediate prices. Current-basket hypothetical returns, not manager performance.
+            Hypothetical historical return using current weights and available prices, renormalized over priced holdings. Not actual manager performance; look-ahead bias. Below 80% priced: excluded; 80–90%: caution.
           </p>
         </div>
       </div>
@@ -1984,7 +1984,7 @@
         'nav.match': 'Similarity Match',
         'nav.matchShort': 'Match',
         'nav.intro': 'Intro',
-        'ret.title': 'Returns Leaderboard',
+        'ret.title': 'Hypothetical Basket Returns',
         'ret.disclosure': 'Est. · Current holdings backtest — weights reflect current disclosed holdings held across the trailing window rather than historical trade timing.',
         'ret.p3M': '3M',
         'ret.p6M': '6M',
@@ -2196,7 +2196,7 @@
         'nav.match': '유사도 매칭',
         'nav.matchShort': '매칭',
         'nav.intro': '소개',
-        'ret.title': '수익률 리더보드',
+        'ret.title': '가상 포트폴리오 수익률',
         'ret.disclosure': '추정치 · 현재 보유 종목 기준 백테스트 — 과거 매매 시점이 아닌 현재 공시 비중을 기간 동안 유지한 가정입니다.',
         'ret.p3M': '3개월',
         'ret.p6M': '6개월',
@@ -2212,7 +2212,7 @@
         'ret.benchmark': '벤치마크',
         'ret.chartTitle': '기간 수익률 비교',
         'ret.chartSub': '내 포트폴리오 vs 선택 투자자 & SPY',
-        'ret.chartHint': '실제 기간 수익률만 표시합니다. 현재 비중 가상 비교이며 운용 실적이 아닙니다.',
+        'ret.chartHint': '현재 비중을 과거 주가에 적용한 가상 수익률입니다. 가격 확보 종목만 재정규화하며 실제 운용 실적이 아닙니다(미래 정보 편향). 가격 반영 80% 미만 순위 제외, 80~90% 주의.',
         'ret.colReturn': '{p} 수익률',
         'ret.colScope': '순위 · {scope} + SPY',
         'ret.youRanked': '전체 {total}개 중 #{rank}위 · 상위 {pct}%',
@@ -5363,7 +5363,7 @@
           const c = computeEntityPeriodReturn(r.investor, r.invSectorMap, period);
           return c.coveragePct !== null && c.coveragePct < 99.5;
         });
-        const isHypotheticalScope = cat === 'congress' || cat === 'media' || cat === 'all' || cat === 'megafund';
+        const isHypotheticalScope = true;
         if (rd && rd.isEstimate === false && rd.asOfDate && !hasPartialCoverage && !isHypotheticalScope) {
           srcBadge.textContent = t('ret.srcLive', { date: rd.asOfDate });
           srcBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60';
@@ -5429,10 +5429,11 @@
         coveragePct: mineCalc.coveragePct
       };
 
-      const rankableEntries = entries.filter(e => e.ret !== null && e.coveragePct > 0);
-      const excludedEntries = entries.filter(e => e.ret === null || (typeof e.coveragePct === 'number' && e.coveragePct <= 0));
+      const eligible = e => Number.isFinite(e.ret) && e.coveragePct >= 80;
+      const rankableEntries = entries.filter(eligible);
+      const excludedEntries = entries.filter(e => !eligible(e));
       const rankPool = [...rankableEntries];
-      if (mineEntry.ret !== null) rankPool.push(mineEntry);
+      if (eligible(mineEntry)) rankPool.push(mineEntry);
       const ranked = rankPool.sort((a, b) => b.ret - a.ret);
       const myRank = ranked.findIndex(e => e.type === 'mine') + 1;
       const totalCount = ranked.length;
@@ -5440,7 +5441,7 @@
 
       document.getElementById('battle-rank-pill').textContent = (myStats.items.length > 0 && myRank > 0)
         ? t('ret.youRanked', { rank: myRank, total: totalCount, pct: topPct })
-        : (myStats.items.length > 0 ? (state.lang === 'ko' ? '수익률 데이터 없음 (N/A)' : 'No Price Data (N/A)') : t('ret.addToRank'));
+        : (myStats.items.length > 0 ? (state.lang === 'ko' ? '가격 반영 부족 또는 데이터 없음 (N/A)' : 'Insufficient price coverage or no data (N/A)') : t('ret.addToRank'));
 
       const scopeLabel = cat === 'superinvestor'
         ? t('ret.catSuper')
@@ -5482,13 +5483,13 @@
         ? 'px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm whitespace-nowrap'
         : 'px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
 
-      let targetEntry = entries.find(e => e.id === state.battleSelectedId);
+      let targetEntry = rankableEntries.find(e => e.id === state.battleSelectedId);
       if (!targetEntry) {
         if (isTopMode) {
           targetEntry = [...rankableEntries].sort((a, b) => b.ret - a.ret)[0];
         } else {
           const topMatchId = scopedPool[0] ? scopedPool[0].investor.id : null;
-          targetEntry = entries.find(e => e.id === topMatchId) || entries[0];
+          targetEntry = rankableEntries.find(e => e.id === topMatchId) || rankableEntries[0];
         }
       }
 
@@ -5515,7 +5516,7 @@
                 : 'bg-rose-500 dark:bg-rose-400';
 
           const covTag = ((e.type === 'manager' || e.type === 'mine') && typeof e.coveragePct === 'number')
-            ? `<span class="text-[9px] text-slate-400 tabular-nums">· ${escapeHtml(t('ret.coverage', { pct: e.coveragePct.toFixed(0) }))}</span>`
+            ? `<span class="text-[9px] text-slate-400 tabular-nums">· ${escapeHtml(t('ret.coverage', { pct: e.coveragePct.toFixed(1) }))}${e.coveragePct < 90 ? ' ⚠' : ''}</span>`
             : '';
 
           if (isMine) {
@@ -5595,7 +5596,7 @@
               </div>
             </button>
           `;
-        }).join('');
+        }).join('') + [...excludedEntries, ...(!eligible(mineEntry) && myStats.items.length ? [mineEntry] : [])].map(e => `<div class="px-4 py-2 text-xs text-slate-500 flex justify-between gap-2"><span>${escapeHtml(e.name)} · ${escapeHtml(t('ret.coverage', {pct:e.coveragePct.toFixed(1)}))}</span><span>${state.lang === 'ko' ? '순위 제외' : 'Unranked'} · N/A</span></div>`).join('');
 
         lbEl.querySelectorAll('.lb-manager-row').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -5608,8 +5609,8 @@
       if (!targetEntry) targetEntry = { name: "N/A", ret: null, accent: "#64748b", category: "none" };
 
       // Update KPI summary cards
-      document.getElementById('battle-mine-return').textContent = fmtRet(mineEnd);
-      document.getElementById('battle-mine-sub').textContent = myStats.items.length > 0 ? `#${myRank} / ${totalCount}` : '—';
+      document.getElementById('battle-mine-return').textContent = fmtRet(eligible(mineEntry) ? mineEnd : null);
+      document.getElementById('battle-mine-sub').textContent = myRank > 0 ? `#${myRank} / ${totalCount}` : '—';
       document.getElementById('battle-target-label').textContent = targetEntry.category === 'media'
         ? (state.lang === 'ko' ? '미디어·재미' : 'Media & Fun')
         : targetEntry.category === 'megafund'
@@ -5626,7 +5627,7 @@
 
       // Only observed trailing endpoints are available; show bars, not invented paths.
       const labels = [pLabel];
-      const mySeries = [mineEnd];
+      const mySeries = [eligible(mineEntry) ? mineEnd : null];
       const targetSeries = [targetEntry.ret];
       const spySeries = [spyEnd];
 
