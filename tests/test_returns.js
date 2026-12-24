@@ -126,3 +126,13 @@ assert.ok(!html.includes('id="btn-sync-prices"'));
 assert.ok(!require('fs').existsSync(require('path').join(__dirname,'../data/returns.json')));
 assert.ok(!require('fs').existsSync(require('path').join(__dirname,'../.github/workflows/update_returns.yml')));
 console.log('Paused market feed checks passed');
+
+const statsContext = {state:{portfolio:csv.parseSmartPortfolioCSV('ticker,shares,avgCost,currentPrice\nAAPL,20,150,250\nINTC,100,30,45\nNVDA,50,120,180'.replace(/\\\n/g,'\n')).rows}};
+vm.createContext(statsContext);
+vm.runInContext(html.slice(html.indexOf('    function getPortfolioStats('),html.indexOf('    function getInvestorSectorWeights(')),statsContext);
+const snapshotStats = statsContext.getPortfolioStats();
+assert.strictEqual(snapshotStats.totalValue,18500);
+assert.strictEqual(snapshotStats.totalCost,12000);
+assert.strictEqual(snapshotStats.totalGainDollar,6500);
+assert.ok(Math.abs(snapshotStats.items.reduce((sum,x)=>sum+x.weight,0)-100)<1e-9);
+console.log('CSV-only portfolio valuation passed');
