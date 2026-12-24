@@ -4766,13 +4766,22 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     // ==================== MODALS ====================
+    function positionTickerMeta(ticker) {
+      if (Object.prototype.hasOwnProperty.call(TICKER_META, ticker)) return TICKER_META[ticker];
+      for (const entity of [...SUPERINVESTORS, ...MEGAFUNDS, ...CONGRESS, ...MEDIA_FUN]) {
+        const holding = (entity.holdings || []).find(h => h.ticker === ticker);
+        if (holding) return [holding.company || ticker, holding.sector || 'Other'];
+      }
+      return null;
+    }
+
     function openPositionModal(data = null, editIndex = -1) {
       const modal = document.getElementById('position-modal');
       document.getElementById('modal-position-title').textContent = editIndex >= 0 ? `Edit ${data.ticker}` : 'Add Position';
       document.getElementById('form-edit-index').value = String(editIndex);
       document.getElementById('form-ticker').value = data ? data.ticker : '';
       document.getElementById('form-company').value = data ? (data.company || '') : '';
-      document.getElementById('form-sector').value = data ? (data.sector || 'Technology') : 'Technology';
+      document.getElementById('form-sector').value = data ? (data.sector || 'Other') : 'Other';
       document.getElementById('form-shares').value = data ? data.shares : '';
       document.getElementById('form-avg-cost').value = data ? data.avgCost : '';
       document.getElementById('form-curr-price').value = data ? data.currentPrice : '';
@@ -6070,13 +6079,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       document.getElementById('form-ticker').addEventListener('input', (e) => {
         const t = e.target.value.toUpperCase().trim();
-        const meta = TICKER_META[t];
-        if (meta) {
-          if (!document.getElementById('form-company').value.trim()) {
-            document.getElementById('form-company').value = meta[0];
-          }
-          document.getElementById('form-sector').value = meta[1];
-        }
+        const meta = positionTickerMeta(t);
+        document.getElementById('form-company').value = meta ? meta[0] : '';
+        document.getElementById('form-sector').value = meta ? meta[1] : 'Other';
+        const existing = state.portfolio.find(p => p.ticker === t);
+        document.getElementById('form-curr-price').value = existing ? existing.currentPrice : '';
+        const err = document.getElementById('form-error-msg');
+        err.textContent = state.lang === 'ko' ? '내부 종목 목록에 없는 티커입니다. 종목 정보를 확인해 주세요.' : 'Ticker not found in local reference data. Verify the symbol.';
+        err.classList.toggle('hidden', !!meta || !t);
       });
 
       document.getElementById('position-form').addEventListener('submit', (e) => {
@@ -6084,7 +6094,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const errEl = document.getElementById('form-error-msg');
         const editIdx = Number(document.getElementById('form-edit-index').value);
         const ticker = document.getElementById('form-ticker').value.toUpperCase().trim();
-        const meta = TICKER_META[ticker];
+        const meta = positionTickerMeta(ticker);
         const company = document.getElementById('form-company').value.trim() || (meta ? meta[0] : ticker);
         const sector = document.getElementById('form-sector').value || (meta ? meta[1] : 'Other');
         const shares = Number(document.getElementById('form-shares').value);
@@ -6097,7 +6107,18 @@ body:not(.feed-pending) #feed-startup { display:none; }
           return;
         }
 
-        const record = { ticker, company, sector, shares, avgCost, currentPrice };
+        if (!/^[A-Z][A-Z0-9.\-]{0,9}$/.test(ticker) || ![shares, avgCost, currentPrice].every(Number.isFinite)) {
+          errEl.textContent = state.lang === 'ko' ? '티커 또는 숫자 형식이 올바르지 않습니다.' : 'Invalid ticker or numeric value.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!meta && !window.confirm(state.lang === 'ko' ? '내부 목록에서 확인되지 않은 티커입니다. 직접 확인한 종목을 저장할까요?' : 'This ticker is not verified by the local reference list. Save this manually verified position?')) return;
+        if (editIdx >= 0 && state.portfolio.some((p,i) => i !== editIdx && p.ticker === ticker)) {
+          errEl.textContent = state.lang === 'ko' ? '이미 보유 중인 티커입니다. 종목 추가 기능을 이용하세요.' : 'Ticker already exists. Use Add Position to merge.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const record = { ticker, company, sector, shares, avgCost, currentPrice, priceSource: 'manual', importedAt: new Date().toISOString() };
         if (editIdx >= 0 && state.portfolio[editIdx]) {
           state.portfolio[editIdx] = record;
           showToast(`Updated ${ticker}`);
@@ -6107,8 +6128,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
             const ex = state.portfolio[existingIdx];
             const totalShares = ex.shares + shares;
             const newAvg = (ex.shares * ex.avgCost + shares * avgCost) / totalShares;
-            state.portfolio[existingIdx] = { ...ex, shares: Number(totalShares.toFixed(4)), avgCost: Number(newAvg.toFixed(2)), currentPrice };
-            showToast(`Merged into existing ${ticker} position`);
+            state.portfolio[existingIdx] = { ...ex, shares: Number(totalShares.toFixed(4)), avgCost: Number(newAvg.toFixed(2)) };
+            showToast(state.lang === 'ko' ? `${ticker} 수량 및 평균단가 합산 (기존 현재가 유지)` : `Merged ${ticker}; existing price retained`);
           } else {
             state.portfolio.push(record);
             showToast(`Added ${ticker} to portfolio`);
