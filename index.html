@@ -4328,7 +4328,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
     let signalsPageLimit = 20;
     let signalsPageFilter = '';
     function groupDuplicateNews(rows) {
-      const output = [], keys = new Map();
+      const output = [], keys = new Map(), topics = new Map();
+      function topicKey(row, title) {
+        if (row.investorId === 'berkshire' && /\bdelta air lines\b/.test(title) && /\bstake\b/.test(title)) return 'berkshire-delta-stake';
+        if (row.investorId === 'pershing' && /\b(?:artificial intelligence|ai)\b/.test(title) && /\bstocks?\b/.test(title)) return 'pershing-ai-stocks';
+        return '';
+      }
       for (const row of rows) {
         if (getSignalCategory(row, getEntityById(row.investorId)) !== 'media') { output.push(row); continue; }
         let headline = String(row.headline || row.title || '').trim();
@@ -4337,12 +4342,17 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const title = headline.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
         const url = String(row.url || '').split(/[?#]/)[0];
         const aliases = [...(title ? ['title:' + title] : []), ...(url ? ['url:' + url] : [])];
-        const existing = aliases.map(k => keys.get(k)).find(Boolean);
+        const topic = topicKey(row, title);
+        const time = getSignalTimestamp(row);
+        const related = topic && Number.isFinite(time) ? (topics.get(topic) || []).find(p => Math.abs(getSignalTimestamp(p) - time) <= 5 * 86400000) : null;
+        const existing = aliases.map(k => keys.get(k)).find(Boolean) || related;
         if (existing) {
           if (!existing.relatedIds.includes(row.investorId)) existing.relatedIds.push(row.investorId);
+          if (related && !existing.relatedArticles.some(a => a.url === row.url) && existing.url !== row.url) existing.relatedArticles.push(row);
           for (const k of aliases) keys.set(k, existing);
         } else {
-          const copy = {...row, relatedIds:[row.investorId]};
+          const copy = {...row, relatedIds:[row.investorId], relatedArticles:[]};
+          if (topic) topics.set(topic, [...(topics.get(topic) || []), copy]);
           output.push(copy);
           for (const k of aliases) keys.set(k, copy);
         }
@@ -4494,6 +4504,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 return `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${escapeHtml(enText)}</p>`;
               })()}
 
+              ${s.relatedArticles?.length ? `<details class="mb-3 text-[11px] text-slate-500 dark:text-slate-400"><summary class="cursor-pointer font-semibold">${state.lang === 'ko' ? '관련 기사' : 'Related articles'} (${s.relatedArticles.length})</summary><div class="mt-2 space-y-2">${s.relatedArticles.map(a => { const link = getSignalExternalLink(a, getEntityById(a.investorId)); return `<a class="signal-ext-link block text-blue-600 dark:text-blue-400" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml((state.lang === 'ko' && a.title_ko) || a.headline || a.title || '')} · ${escapeHtml(a.source || '')} ↗</a>`; }).join('')}</div></details>` : ''}
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-2.5 border-t border-slate-100 dark:border-slate-800">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="text-slate-400 dark:text-slate-500 truncate">${escapeHtml(s.source)}</span>
