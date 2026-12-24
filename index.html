@@ -768,7 +768,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     <section id="tab-matcher" class="tab-panel hidden space-y-5">
       <!-- Dual Top Match Hero Cards: Superinvestor + Mega Fund Benchmark -->
             <div id="match-formula-note" class="min-w-0 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3.5 py-2 leading-relaxed">
-        <details class="compact-details"><summary class="compact-details-summary text-xs text-slate-500 dark:text-slate-400" data-i18n="compact.formula">Match formula</summary><div class="compact-details-content"><span data-i18n="match.formula">Match Score Formula (Heuristic): Blend × (0.55 × min-weight overlap + 0.45 × Jaccard ticker overlap) + (1 − Blend) × Sector cosine similarity. Intended for educational comparison only — not investment advice.</span></div></details>
+        <details class="compact-details"><summary class="compact-details-summary text-xs text-slate-500 dark:text-slate-400" data-i18n="compact.formula">Match formula</summary><div class="compact-details-content"><span data-i18n="match.formula">Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.</span></div></details>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Closest Superinvestor -->
@@ -2040,7 +2040,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.blendHelp': "Weight between exact ticker overlap and sector-weight cosine similarity.",
         'welcome.disclaimer': "Verified public reports where linked · Not investment advice.",
         'match.search': "Filter ranking list...",
-        'match.formula': "Match Score Formula (Heuristic): Blend × (0.55 × min-weight overlap + 0.45 × Jaccard ticker overlap) + (1 − Blend) × Sector cosine similarity. Intended for educational comparison only — not investment advice.",
+        'match.formula': "Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.",
         'explore.superDesc': "Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.",
         'explore.megaDesc': "Large asset managers, sovereign funds & quant shops — often mirror broad market weights rather than single-idea bets.",
         'explore.congressDesc': "STOCK Act PTR disclosures (NOT 13F): range-only midpoint estimates, up to 45-day lag, spouse filings & Options/LEAPS tags.",
@@ -2290,7 +2290,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.blendHelp': "종목 중복과 섹터 비중 코사인 유사도의 반영 비율입니다.",
         'welcome.disclaimer': "출처 링크는 독립 검증을 의미하지 않습니다 · 투자 자문 아님",
         'match.search': "순위 목록 검색...",
-        'match.formula': "유사도 산식(휴리스틱): 혼합비율 × (0.55 × 최소 비중 중복 + 0.45 × 자카드 종목 중복) + (1 − 혼합비율) × 섹터 코사인 유사도. 교육용 비교이며 투자 자문이 아닙니다.",
+        'match.formula': "유사도 = 100 × [혼합비율 × 종목 점수 + (1 − 혼합비율) × 섹터 코사인 유사도]. 종목 점수 = min(1, 0.55 × 정규화된 최소 비중 중복 + 0.45 × 1.45 × 자카드 종목 중복). 기본 비율: 종목 50% / 섹터 50% (아래에서 조절 가능). 교육용 비교이며 투자 자문이 아닙니다.",
         'explore.superDesc': "집중 투자 성향을 비교할 수 있도록 대형 인덱스 중심 운용사와 구분했습니다.",
         'explore.megaDesc': "대형 자산운용사, 국부펀드 및 퀀트 운용사입니다.",
         'explore.congressDesc': "STOCK Act 거래 공시(13F 아님): 금액 범위의 중간값 추정, 최대 45일 시차, 배우자 및 옵션 표시.",
@@ -4345,10 +4345,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return output;
     }
 
+    function uniqueSignalCount() {
+      return groupDuplicateNews([...POST_13F_SIGNALS].sort((a, b) => getSignalTimestamp(b) - getSignalTimestamp(a))).length;
+    }
+
     function renderSignalsTab() {
-      document.getElementById('nav-signals-count').textContent = POST_13F_SIGNALS.length;
+      document.getElementById('nav-signals-count').textContent = uniqueSignalCount();
       const mobSigBadge = document.getElementById('mob-nav-signals-count');
-      if (mobSigBadge) mobSigBadge.textContent = POST_13F_SIGNALS.length;
+      if (mobSigBadge) mobSigBadge.textContent = uniqueSignalCount();
 
       // Update primary group filter buttons
       document.querySelectorAll('.sig-group-btn').forEach(btn => {
@@ -5994,13 +5998,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const totalEntCount = SUPERINVESTORS.length + MEGAFUNDS.length + CONGRESS.length + MEDIA_FUN.length;
       document.getElementById('nav-explore-count').textContent = totalEntCount;
       document.getElementById('nav-portfolio-count').textContent = state.portfolio.length;
-      document.getElementById('nav-signals-count').textContent = POST_13F_SIGNALS.length;
+      document.getElementById('nav-signals-count').textContent = uniqueSignalCount();
       const mobExp = document.getElementById('mob-nav-explore-count');
       const mobPort = document.getElementById('mob-nav-portfolio-count');
       const mobSig = document.getElementById('mob-nav-signals-count');
       if (mobExp) mobExp.textContent = totalEntCount;
       if (mobPort) mobPort.textContent = state.portfolio.length;
-      if (mobSig) mobSig.textContent = POST_13F_SIGNALS.length;
+      if (mobSig) mobSig.textContent = uniqueSignalCount();
       if (state.activeTab === 'explore') renderExplorer();
       else if (state.activeTab === 'portfolio') renderPortfolioTab();
       else if (state.activeTab === 'rankings') renderRankingsTab();
@@ -7184,9 +7188,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
         if (Array.isArray(valid)) {
           POST_13F_SIGNALS = sortSignalsNewestFirst(valid);
           const navBadge = document.getElementById('nav-signals-count');
-          if (navBadge) navBadge.textContent = POST_13F_SIGNALS.length;
+          if (navBadge) navBadge.textContent = uniqueSignalCount();
           const mobNavSig = document.getElementById('mob-nav-signals-count');
-          if (mobNavSig) mobNavSig.textContent = POST_13F_SIGNALS.length;
+          if (mobNavSig) mobNavSig.textContent = uniqueSignalCount();
           const updEl = document.getElementById('signals-feed-updated');
           if (updEl && data.updatedAt) {
             const dt = new Date(data.updatedAt);
