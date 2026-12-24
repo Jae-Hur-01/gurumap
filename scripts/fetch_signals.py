@@ -66,26 +66,41 @@ _TRANSLATOR_INSTANCE = None
 _TRANSLATION_CACHE: dict[str, str] = {}
 
 
+_TRANSLATION_BLOCKED = False
+_TRANSLATION_ATTEMPTS = 0
+MAX_TRANSLATION_ATTEMPTS = 100
+
+
 def translate_to_ko(text: str) -> str | None:
-    """Translate English text to Korean using deep-translator with caching & fallback."""
-    global _TRANSLATOR_INSTANCE
+    """Translate with pacing, bounded retries and a per-run circuit breaker."""
+    global _TRANSLATOR_INSTANCE, _TRANSLATION_BLOCKED, _TRANSLATION_ATTEMPTS
     cleaned = str(text or "").strip()
     if not cleaned:
         return None
     if cleaned in _TRANSLATION_CACHE:
         return _TRANSLATION_CACHE[cleaned]
-    if GoogleTranslator is None:
+    if GoogleTranslator is None or _TRANSLATION_BLOCKED or _TRANSLATION_ATTEMPTS >= MAX_TRANSLATION_ATTEMPTS:
         return None
-    try:
-        if _TRANSLATOR_INSTANCE is None:
-            _TRANSLATOR_INSTANCE = GoogleTranslator(source="auto", target="ko")
-        translated = _TRANSLATOR_INSTANCE.translate(cleaned)
-        if isinstance(translated, str) and translated.strip():
-            result = translated.strip()
-            _TRANSLATION_CACHE[cleaned] = result
-            return result
-    except Exception as exc:
-        print(f"[warn] Translation skipped ({exc})", file=sys.stderr)
+    for attempt in range(3):
+        if _TRANSLATION_ATTEMPTS >= MAX_TRANSLATION_ATTEMPTS:
+            return None
+        time.sleep(1.5 if attempt == 0 else 30 * attempt)
+        _TRANSLATION_ATTEMPTS += 1
+        try:
+            if _TRANSLATOR_INSTANCE is None:
+                _TRANSLATOR_INSTANCE = GoogleTranslator(source="auto", target="ko")
+            translated = _TRANSLATOR_INSTANCE.translate(cleaned)
+            if isinstance(translated, str) and re.search(r"[\uac00-\ud7a3]", translated):
+                result = translated.strip()
+                _TRANSLATION_CACHE[cleaned] = result
+                return result
+            return None
+        except Exception as exc:
+            print(f"[warn] Translation attempt {attempt + 1} failed: {exc}", file=sys.stderr)
+            if not ("too many requests" in str(exc).lower() or "429" in str(exc)):
+                return None
+    _TRANSLATION_BLOCKED = True
+    print("[warn] Translation rate limit persists; retry untranslated headlines next run.", file=sys.stderr)
     return None
 
 
@@ -107,7 +122,7 @@ def enrich_korean_translations(existing: list[dict], merged: list[dict]) -> int:
             prev_by_text[src_title] = item
 
     translated_count = 0
-    for item in merged:
+    for item in sorted(merged, key=lambda x: (x.get('tier') == 'News', parse_sort_key(x)) if isinstance(x, dict) else (False, ''), reverse=True):
         if not isinstance(item, dict):
             continue
         url = str(item.get("url") or "").strip()
@@ -141,6 +156,8 @@ def enrich_korean_translations(existing: list[dict], merged: list[dict]) -> int:
                 item["summary_ko"] = ko_sum
                 time.sleep(0.15)
 
+    missing = sum(1 for x in merged if isinstance(x, dict) and x.get("tier") == "News" and not x.get("title_ko"))
+    print(f"[translation] {translated_count} new translations; {missing} news headlines pending")
     return translated_count
 
 
