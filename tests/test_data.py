@@ -45,6 +45,31 @@ class DataTests(unittest.TestCase):
         self.assertEqual(data["peer1"]["valueUnitValidation"]["status"], "no_scale_anomaly_detected")
         self.assertEqual(data["old"]["valueUnitValidation"]["status"], "insufficient_peers")
         self.assertEqual(data["small"]["valueUnitValidation"]["status"], "insufficient_peers")
+    def test_sector_mapping(self):
+        from unittest.mock import patch
+        for sic, sector in {"3674":"Technology","2834":"Healthcare","6021":"Financials","6798":"Real Estate","4911":"Utilities","1311":"Energy","4813":"Communication Services","1000":"Materials","5411":"Consumer Staples","5812":"Consumer Discretionary","4213":"Industrials","6726":"Other","9999":"Other","":"Other"}.items():
+            self.assertEqual(fetch_13f.sector_from_sic(sic),sector)
+        holdings = [{"ticker":t,"sector":s,"weight":w} for t,s,w in [
+            ("TEST","Other",40),("MISMATCH","Other",10),("AMBIG","Other",10),
+            ("CUSIP:123456789","Other",10),("KNOWN","Energy",30)]]
+        data={"a":{"verificationStatus":"xml_parsed","holdings":holdings}}
+        registry={str(i):{"ticker":t,"cik_str":c} for i,(t,c) in enumerate([("TEST",1),("MISMATCH",2),("AMBIG",3),("AMBIG",4)])}
+        cache={}
+        with patch.object(fetch_13f,"http_get_json",side_effect=[registry,{"tickers":["MISMATCHED"],"sic":"3674"},{"tickers":["TEST"],"sic":"3674"}]) as get, patch.object(fetch_13f.time,"sleep"):
+            fetch_13f.enrich_sectors(data,cache,"test")
+            self.assertEqual(get.call_count,3)
+        self.assertEqual(holdings[0]["sector"],"Technology")
+        self.assertEqual(holdings[0]["sectorSic"],"3674")
+        self.assertEqual(holdings[1]["sector"],"Other")
+        self.assertEqual(holdings[2]["sector"],"Other")
+        self.assertEqual(holdings[3]["sector"],"Other")
+        self.assertEqual(holdings[4]["sector"],"Energy")
+        self.assertEqual(data["a"]["sectorCoveragePct"],70)
+        holdings[0]["sector"]="Other"
+        with patch.object(fetch_13f,"http_get_json") as get:
+            fetch_13f.enrich_sectors(data,cache,"test")
+            get.assert_not_called()
+        self.assertEqual(holdings[0]["sector"],"Technology")
     def test_coverage(self):
         e={'x':[{'ticker':'AAPL','weight':60},{'ticker':'OTHER','weight':40}]}
         r=fetch_returns.compute_entity_returns(e,{'AAPL':{'1Y':10}})['x']
