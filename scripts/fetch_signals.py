@@ -238,6 +238,13 @@ def enrich_korean_translations(existing: list[dict], merged: list[dict]) -> int:
                 time.sleep(0.15)
 
     translated_count += enrich_gemini_headlines(merged)
+    # Normalize known fund names in cached and newly translated headlines.
+    for item in merged:
+        original = str(item.get("headline") or item.get("title") or "")
+        if re.search(r"\bHimalaya Capital\b", original, re.I):
+            for field in ("title_ko", "summary_ko"):
+                if isinstance(item.get(field), str):
+                    item[field] = re.sub(r"(?:히말라야|힐말라야)\s*(?:캐피탈|캐피털|수도)(?:\s*매니지먼트)?", "Himalaya Capital", item[field])
     missing = sum(1 for x in merged if isinstance(x, dict) and x.get("tier") == "News" and not x.get("title_ko"))
     print(f"[translation] {translated_count} new translations; {missing} news headlines pending")
     return translated_count
