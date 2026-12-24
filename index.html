@@ -756,6 +756,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       <!-- Signals Feed Grid -->
       <div id="signals-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <button id="signals-load-more" type="button" hidden class="w-full mt-4 rounded-xl border border-slate-300 dark:border-slate-700 py-3 text-sm font-semibold"></button>
       <div id="signals-empty-state" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 py-10 text-center text-xs text-slate-500 dark:text-slate-400">
         No signals match the selected filters.
         <button id="btn-reset-signals-filter" data-i18n="common.resetFilters" class="ml-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline">Reset filters</button>
@@ -4308,6 +4309,31 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return inferSignalTier(s, inv) === 'News' ? 'media' : 'filing';
     }
 
+    let signalsPageLimit = 20;
+    let signalsPageFilter = '';
+    function groupDuplicateNews(rows) {
+      const output = [], keys = new Map();
+      for (const row of rows) {
+        if (getSignalCategory(row, getEntityById(row.investorId)) !== 'media') { output.push(row); continue; }
+        let headline = String(row.headline || row.title || '').trim();
+        const suffix = ' - ' + String(row.source || '');
+        if (row.source && headline.toLowerCase().endsWith(suffix.toLowerCase())) headline = headline.slice(0, -suffix.length);
+        const title = headline.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const url = String(row.url || '').split(/[?#]/)[0];
+        const aliases = [...(title ? ['title:' + title] : []), ...(url ? ['url:' + url] : [])];
+        const existing = aliases.map(k => keys.get(k)).find(Boolean);
+        if (existing) {
+          if (!existing.relatedIds.includes(row.investorId)) existing.relatedIds.push(row.investorId);
+          for (const k of aliases) keys.set(k, existing);
+        } else {
+          const copy = {...row, relatedIds:[row.investorId]};
+          output.push(copy);
+          for (const k of aliases) keys.set(k, copy);
+        }
+      }
+      return output;
+    }
+
     function renderSignalsTab() {
       document.getElementById('nav-signals-count').textContent = POST_13F_SIGNALS.length;
       const mobSigBadge = document.getElementById('mob-nav-signals-count');
@@ -4353,7 +4379,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           : 'sig-action-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
       });
 
-      const filtered = POST_13F_SIGNALS.filter(s => {
+      const filtered = groupDuplicateNews(POST_13F_SIGNALS.filter(s => {
         const inv = getEntityById(s.investorId);
         const sigGroup = getSignalCategory(s, inv);
         if (state.signalsFilterGroup === 'filing' && sigGroup !== 'filing') return false;
@@ -4370,9 +4396,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
         if (state.signalsFilterAction === 'sell' && !['Trimmed', 'Sold'].includes(s.action)) return false;
         if (state.signalsFilterAction === 'rumor' && s.action !== 'Rumor/Watch') return false;
         return true;
-      }).sort((a, b) => getSignalTimestamp(b) - getSignalTimestamp(a));
-
-      document.getElementById('signals-result-count').textContent = t('sig.count', { shown: filtered.length, total: POST_13F_SIGNALS.length });
+      }).sort((a, b) => getSignalTimestamp(b) - getSignalTimestamp(a)));
+      const filterKey = JSON.stringify([state.signalsFilterGroup,state.signalsFilterMediaEntity,state.signalsFilterTier,state.signalsFilterCategory,state.signalsFilterAction]);
+      if (filterKey !== signalsPageFilter) { signalsPageFilter = filterKey; signalsPageLimit = 20; }
+      const visible = filtered.slice(0, signalsPageLimit);
+      const more = document.getElementById('signals-load-more');
+      more.hidden = visible.length >= filtered.length;
+      more.textContent = (state.lang === 'ko' ? '더 보기' : 'Load more') + ' (' + visible.length + '/' + filtered.length + ')';
+      more.onclick = () => { signalsPageLimit += 20; renderSignalsTab(); };
+      document.getElementById('signals-result-count').textContent = t('sig.count', { shown: visible.length, total: filtered.length });
       const grid = document.getElementById('signals-feed-grid');
       const empty = document.getElementById('signals-empty-state');
 
@@ -4381,7 +4413,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         empty.classList.remove('hidden');
       } else {
         empty.classList.add('hidden');
-        grid.innerHTML = filtered.map(s => {
+        grid.innerHTML = visible.map(s => {
           const inv = getEntityById(s.investorId);
           const canInspect = inv.category !== 'media' && !['13F','FORM4','13D/G','MEDIA','POLICY','KR-MEDIA'].includes(s.ticker) && inv.holdings.some(h => h.ticker === s.ticker);
           const actionCls = s.action === 'Filed' ? 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' : ['New Buy', 'Added'].includes(s.action)
@@ -4398,10 +4430,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
                   <div class="w-9 h-9 rounded-xl text-white text-[11px] font-bold flex items-center justify-center shrink-0" style="background:${inv.accent}">${inv.initials}</div>
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(inv.name)}</span>
+                      <span class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml((s.relatedIds || [inv.id]).map(id => getEntityById(id)?.name || id).join(" · "))}</span>
                       <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${escapeHtml(inv.category === 'media' ? (state.lang === 'ko' ? '미디어' : 'Media') : inv.category === 'congress' ? t('sig.catCongress') : inv.category === 'megafund' ? t('sig.catMega') : t('sig.catGuru'))}</span>
                     </div>
                     <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(inv.firm)} · ${escapeHtml(s.relativeDate)}</div>
+                    ${!isMediaCard && /\/Archives\/edgar\/data\/\d+\/\d{18}\//i.test(s.url || "") ? `<div class="text-[10px] text-slate-500 break-all">SEC #${escapeHtml(s.url.match(/\/Archives\/edgar\/data\/\d+\/(\d{18})\//i)[1])}</div>` : ""}
                   </div>
                 </div>
                 ${isMediaCard
