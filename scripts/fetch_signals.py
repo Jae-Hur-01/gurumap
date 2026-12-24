@@ -439,7 +439,9 @@ def fetch_jeon_ingu_news(cutoff_date: dt.date, user_agent: str, max_items: int =
     )
 
 
-MAX_MEDIA_SIGNALS = 60
+MAX_INVESTOR_NEWS = 50
+MAX_MEDIA_SIGNALS = 15
+MEDIA_ENTITY_IDS = {'trump', 'jim_cramer', 'jeon_ingu'}
 MAX_NEWS_PER_ENTITY = 5
 
 
@@ -507,10 +509,14 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
     filings = [x for x in merged if x.get("category") != "media"]
     media = [x for x in merged if x.get("category") == "media"]
     capped_media = []
+    group_counts = {True: 0, False: 0}
     per_entity = {}
     seen_headlines = set()
     for item in sorted(media, key=lambda x: (parse_sort_key(x), news_priority(x)), reverse=True):
         eid = item.get("investorId")
+        is_media = eid in MEDIA_ENTITY_IDS
+        if group_counts[is_media] >= (MAX_MEDIA_SIGNALS if is_media else MAX_INVESTOR_NEWS):
+            continue
         headline = re.sub(r"[^a-z0-9가-힣]+", " ", str(item.get("headline", "")).rsplit(" - ", 1)[0].lower()).strip()
         key = (eid, headline)
         if key in seen_headlines or per_entity.get(eid, 0) >= MAX_NEWS_PER_ENTITY:
@@ -518,8 +524,7 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
         seen_headlines.add(key)
         per_entity[eid] = per_entity.get(eid, 0) + 1
         capped_media.append(item)
-        if len(capped_media) >= MAX_MEDIA_SIGNALS:
-            break
+        group_counts[is_media] += 1
     capped_filings = filings[: max(0, max_items - len(capped_media))]
     result = capped_filings + capped_media
     result.sort(key=parse_sort_key, reverse=True)
