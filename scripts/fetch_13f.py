@@ -572,6 +572,91 @@ def validate_value_units(investors: dict) -> None:
                                           "comparedPositions": len(ratios)}
 
 
+
+def sector_from_sic(sic: str) -> str:
+    """Conservative SIC-to-GuruMap approximation, not official GICS."""
+    if not re.fullmatch(r"\d{4}", str(sic)):
+        return "Other"
+    n = int(sic)
+    if n in {2833,2834,2835,2836,3841,3842,3843,3844,3845,3851,5047,5122,5912} or 8000 <= n < 8100:
+        return "Healthcare"
+    if n in {7370,7371,7372,7373,7374,7375,7376,7377,7378,7379,3570,3571,3572,3575,3576,3577,3578,3579,3670,3672,3674,3675,3676,3677,3678,3679,5065}:
+        return "Technology"
+    if 4800 <= n < 4900 or 7800 <= n < 7900 or n in {7311,7312,7319}:
+        return "Communication Services"
+    if 1300 <= n < 1400 or 2900 <= n < 3000:
+        return "Energy"
+    if 4910 <= n < 4950 or n == 4971:
+        return "Utilities"
+    if 6000 <= n < 6400 or 6500 > n >= 6400 or 6700 <= n < 6780 and n not in {6722,6726,6798}:
+        return "Financials"
+    if 6500 <= n < 6600 or n == 6798:
+        return "Real Estate"
+    if 1000 <= n < 1300 or 1400 <= n < 1500 or 2600 <= n < 2700 or 3300 <= n < 3400:
+        return "Materials"
+    if 2000 <= n < 2200 or 5400 <= n < 5500:
+        return "Consumer Staples"
+    if 2300 <= n < 2400 or 3710 <= n < 3720 or 5600 <= n < 5800 or 5800 <= n < 5900 or 7000 <= n < 7100:
+        return "Consumer Discretionary"
+    if 1500 <= n < 1800 or 4000 <= n < 4800 or 4950 <= n < 4970:
+        return "Industrials"
+    return "Other"
+
+
+def enrich_sectors(investors: dict, cache: dict, user_agent: str) -> None:
+    """Resolve exact ticker/CIK matches, cache results, retain unknowns."""
+    rows = [h for inv in investors.values() if inv.get("verificationStatus") == "xml_parsed"
+            for h in inv.get("holdings", []) if h.get("sector") == "Other"
+            and re.fullmatch(r"[A-Z][A-Z0-9.-]{0,14}", h.get("ticker", ""))
+            and h["ticker"] not in {"OTHER", "UNMAPPED", "CASH"}]
+    now = dt.datetime.now(dt.timezone.utc).date()
+    def fresh(t):
+        try:
+            return 0 <= (now - dt.date.fromisoformat(cache[t]["checked"])).days < (90 if cache[t]["sector"] != "Other" else 7)
+        except (KeyError, ValueError, TypeError):
+            return False
+    pending = sorted({h["ticker"] for h in rows if not fresh(h["ticker"])})
+    if pending:
+        try:
+            registry = http_get_json("https://www.sec.gov/files/company_tickers.json", user_agent)
+            lookup = defaultdict(set)
+            for item in registry.values():
+                lookup[str(item["ticker"]).upper().replace("-", ".")].add(str(int(item["cik_str"])).zfill(10))
+            time.sleep(REQUEST_DELAY_SEC)
+            profiles = {}
+            for ticker in pending:
+                ids = lookup.get(ticker.replace("-", "."), set())
+                if len(ids) != 1:
+                    cache[ticker] = {"sector": "Other", "checked": now.isoformat()}
+                    continue
+                cik = next(iter(ids))
+                try:
+                    if cik not in profiles:
+                        profiles[cik] = http_get_json(f"https://data.sec.gov/submissions/CIK{cik}.json", user_agent)
+                    profile = profiles[cik]
+                    sic = str(profile.get("sic", ""))
+                    confirmed = ticker.replace("-", ".") in {str(t).upper().replace("-", ".") for t in profile.get("tickers", [])}
+                    sector = sector_from_sic(sic) if confirmed else "Other"
+                    cache[ticker] = {"sector": sector, "sic": sic, "cik": cik, "checked": now.isoformat()}
+                except (OSError, ValueError) as exc:
+                    print(f"[warn] Sector lookup {ticker}: {exc}")
+                    if isinstance(exc, urllib.error.HTTPError) and exc.code in {403, 429}:
+                        break
+                finally:
+                    time.sleep(REQUEST_DELAY_SEC)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            print(f"[warn] SEC sector registry: {exc}")
+    for h in rows:
+        entry = cache.get(h["ticker"], {})
+        if entry.get("sector") and entry["sector"] != "Other":
+            h["sector"] = entry["sector"]
+            h["sectorSource"] = "SEC SIC (GuruMap mapping)"
+            h["sectorSic"] = entry["sic"]
+    for inv in investors.values():
+        if inv.get("verificationStatus") == "xml_parsed":
+            inv["sectorCoveragePct"] = round(sum(h["weight"] for h in inv.get("holdings", []) if h.get("sector") not in {None, "", "Other"}), 4)
+
+
 def main() -> int:
     doc = load_existing()
     investors_map: dict = doc.setdefault("investors", {})
@@ -661,6 +746,7 @@ def main() -> int:
     if updated_count > 0:
         validate_value_units(investors_map)
         enrich_cusips(investors_map, doc.setdefault("cusipMappingCache", {}))
+        enrich_sectors(investors_map, doc.setdefault("sectorCache", {}), user_agent)
         doc["source"] = "SEC XML parsed where marked; other snapshots unverified"
         doc["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         HOLDINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
