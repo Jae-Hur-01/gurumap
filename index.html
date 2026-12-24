@@ -154,8 +154,26 @@
   .compact-details > .compact-details-content { display:block !important; }
 }
 </style>
+<style>
+body.feed-pending > main, body.feed-pending > header, body.feed-pending > nav, body.feed-pending > div:not(#feed-startup) { display:none !important; }
+body:not(.feed-pending) #feed-startup { display:none; }
+@keyframes feed-pulse { 50% { opacity:.45; } }
+.feed-placeholder { animation:feed-pulse 1.4s ease-in-out infinite; }
+@media(prefers-reduced-motion:reduce){.feed-placeholder{animation:none;}}
+</style>
 </head>
-<body class="bg-[#f4f6fa] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 min-h-screen transition-colors duration-200">
+<body class="feed-pending bg-[#f4f6fa] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <section id="feed-startup" class="max-w-xl mx-auto px-4 py-8" aria-live="polite">
+    <h1 class="text-xl font-bold mb-3">GuruMap</h1>
+    <p id="feed-startup-message" class="text-sm mb-4">Loading data… / 데이터 불러오는 중…</p>
+    <div id="feed-startup-skeleton" aria-hidden="true" class="space-y-3">
+      <div class="feed-placeholder h-16 rounded-xl bg-slate-200 dark:bg-slate-800"></div>
+      <div class="feed-placeholder h-24 rounded-xl bg-slate-200 dark:bg-slate-800"></div>
+      <div class="feed-placeholder h-24 rounded-xl bg-slate-200 dark:bg-slate-800"></div>
+    </div>
+    <button id="feed-startup-retry" type="button" hidden class="rounded-xl bg-blue-600 text-white px-4 py-2">Retry / 다시 시도</button>
+  </section>
+
 
   <!-- Floating Tooltip for Treemap -->
   <div id="treemap-tooltip" class="tooltip-float fixed opacity-0 bg-slate-900/95 dark:bg-slate-800/95 text-white text-xs rounded-xl px-3.5 py-2.5 shadow-xl border border-white/10 max-w-[235px]"></div>
@@ -7017,16 +7035,24 @@
 
     async function loadLiveFeeds() {
       // Skip fetch when opened directly from disk (file://) to avoid browser console noise
-      if (window.location && window.location.protocol === 'file:') return;
+      if (window.location && window.location.protocol === 'file:') throw new Error('HTTP required');
       let changed = false;
 
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
       const [sigRes, holdRes, cfgRes, mediaRes] = await Promise.allSettled([
-        fetch('./data/signals.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
-        fetch('./data/holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
-        fetch('./config/entities.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
-        fetch('./data/media_holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))
+        fetch('./data/signals.json', { cache: 'no-store', signal: controller.signal }).then(r => (r.ok ? r.json() : null)),
+        fetch('./data/holdings.json', { cache: 'no-store', signal: controller.signal }).then(r => (r.ok ? r.json() : null)),
+        fetch('./config/entities.json', { cache: 'no-store', signal: controller.signal }).then(r => (r.ok ? r.json() : null)),
+        fetch('./data/media_holdings.json', { cache: 'no-store', signal: controller.signal }).then(r => (r.ok ? r.json() : null))
       ]);
 
+      clearTimeout(timeout);
+      const validFeeds = sigRes.status === 'fulfilled' && Array.isArray(sigRes.value?.signals)
+        && holdRes.status === 'fulfilled' && SUPERINVESTORS.every(inv => Array.isArray(holdRes.value?.investors?.[inv.id]?.holdings))
+        && cfgRes.status === 'fulfilled' && Array.isArray(cfgRes.value?.superinvestors)
+        && mediaRes.status === 'fulfilled' && MEDIA_FUN.every(inv => Array.isArray(mediaRes.value?.entities?.[inv.id]?.holdings) && mediaRes.value.entities[inv.id].holdings.some(h => h && h.ticker && Number(h.weight)>0));
+      if (!validFeeds) throw new Error('Incomplete data feeds');
       for (const [key, result] of [['holdings', holdRes], ['signals', sigRes], ['media', mediaRes]]) {
         feedFreshness[key] = result.status === 'fulfilled' && result.value ? result.value.updatedAt : null;
       }
@@ -7057,7 +7083,7 @@
       if (sigRes.status === 'fulfilled' && sigRes.value && Array.isArray(sigRes.value.signals)) {
         const data = sigRes.value;
         const valid = data.signals.filter(sig => sig && sig.investorId && getEntityById(sig.investorId));
-        if (valid.length > 0) {
+        if (Array.isArray(valid)) {
           POST_13F_SIGNALS = sortSignalsNewestFirst(valid);
           const navBadge = document.getElementById('nav-signals-count');
           if (navBadge) navBadge.textContent = POST_13F_SIGNALS.length;
@@ -7150,16 +7176,26 @@
         if (mediaUpdated > 0) changed = true;
       }
 
-      if (changed) renderAll();
+      return changed;
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      loadSavedState();
-      syncQuarterLabels(null);
-      bindEvents();
-      bindWelcomeEvents();
-      renderAll();
-      loadLiveFeeds();
+    window.addEventListener('DOMContentLoaded', async () => {
+      const retry = document.getElementById('feed-startup-retry');
+      retry.addEventListener('click', () => location.reload());
+      try {
+        loadSavedState();
+        syncQuarterLabels(null);
+        await loadLiveFeeds();
+        bindEvents();
+        bindWelcomeEvents();
+        renderAll();
+        document.body.classList.remove('feed-pending');
+      } catch (error) {
+        document.getElementById('feed-startup-message').textContent = 'Data unavailable. Please retry. / 데이터를 불러오지 못했습니다. 다시 시도해 주세요.';
+        document.getElementById('feed-startup-skeleton').hidden = true;
+        retry.hidden = false;
+        return;
+      }
       let hideWelcome = false;
       try {
         hideWelcome = localStorage.getItem(WELCOME_HIDE_KEY) === '1';
