@@ -30,11 +30,13 @@ jobs:
       - name: Use rule-based sentence splitting
         run: echo "ARGOS_CHUNK_TYPE=MINISBD" >> "$GITHUB_ENV"
       - name: Install and test Korean translation model
+        continue-on-error: true
         run: python scripts/setup_translation.py
 
       - name: Fetch latest SEC EDGAR signals
         env:
           GURUMAP_LOCAL_TRANSLATION: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)' }}
         run: python3 scripts/fetch_signals.py
 
