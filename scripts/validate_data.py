@@ -129,7 +129,8 @@ def main() -> int:
 
     validate_holdings(data_dir / "holdings.json", warnings, errors)
     validate_signals(data_dir / "signals.json", warnings, errors)
-    validate_returns(data_dir / "returns.json", warnings, errors)
+    if (data_dir / "returns.json").exists():
+        errors.append("Public returns.json must remain absent while market data is paused")
     validate_media(data_dir / "media_holdings.json", warnings, errors)
 
     print(f"=== GuruMap Data Validation ({data_dir}) ===")
