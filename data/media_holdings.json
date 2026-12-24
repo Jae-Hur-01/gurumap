@@ -1,0 +1,42 @@
+{
+  "updatedAt": "2026-12-23T00:00:00Z",
+  "asOfDate": "2026-12-23",
+  "isStarter": true,
+  "note": "Illustrative equal-weight public media mention baskets — NOT SEC 13F filings or verified personal holdings.",
+  "entities": {
+    "jim_cramer": {
+      "source": "Public news RSS mentions (not 13F)",
+      "articleCount": 0,
+      "mentionCount": 0,
+      "preservedPrevious": false,
+      "holdings": [
+        { "ticker": "NVDA", "weight": 10.0, "mentions": 0 },
+        { "ticker": "AMD", "weight": 10.0, "mentions": 0 },
+        { "ticker": "AMZN", "weight": 10.0, "mentions": 0 },
+        { "ticker": "GOOGL", "weight": 10.0, "mentions": 0 },
+        { "ticker": "META", "weight": 10.0, "mentions": 0 },
+        { "ticker": "MSFT", "weight": 10.0, "mentions": 0 },
+        { "ticker": "AAPL", "weight": 10.0, "mentions": 0 },
+        { "ticker": "AVGO", "weight": 10.0, "mentions": 0 },
+        { "ticker": "CRWD", "weight": 10.0, "mentions": 0 },
+        { "ticker": "LLY", "weight": 10.0, "mentions": 0 }
+      ],
+      "sampleHeadlines": []
+    },
+    "jeon_ingu": {
+      "source": "Public media mention themes (not personal holdings)",
+      "articleCount": 0,
+      "mentionCount": 0,
+      "preservedPrevious": false,
+      "holdings": [
+        { "ticker": "NVDA", "weight": 16.7, "mentions": 0 },
+        { "ticker": "MSFT", "weight": 16.7, "mentions": 0 },
+        { "ticker": "GOOGL", "weight": 16.7, "mentions": 0 },
+        { "ticker": "AAPL", "weight": 16.7, "mentions": 0 },
+        { "ticker": "AMZN", "weight": 16.6, "mentions": 0 },
+        { "ticker": "TSLA", "weight": 16.6, "mentions": 0 }
+      ],
+      "sampleHeadlines": []
+    }
+  }
+}
