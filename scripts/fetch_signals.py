@@ -16,6 +16,8 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 
 try:
     from deep_translator import GoogleTranslator
@@ -286,6 +288,57 @@ def extract_recent_signals(
     return out
 
 
+
+TRUMP_MARKET_RSS = (
+    "https://news.google.com/rss/search?"
+    "q=%22Donald+Trump%22+(stock+OR+market+OR+tariff+OR+trade+OR+DJT+OR+Nvidia)"
+    "&hl=en-US&gl=US&ceid=US:en"
+)
+
+
+def fetch_trump_market_news(cutoff_date: dt.date, user_agent: str, max_items: int = 3) -> list[dict]:
+    """Fetch recent neutral market/policy/trade headlines mentioning Donald Trump via Google News RSS."""
+    req = urllib.request.Request(TRUMP_MARKET_RSS, headers={"User-Agent": user_agent})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        xml_bytes = resp.read()
+    root = ET.fromstring(xml_bytes)
+    out: list[dict] = []
+    for item in root.findall(".//item"):
+        title = (item.findtext("title") or "").strip()
+        link = (item.findtext("link") or "").strip()
+        pub = (item.findtext("pubDate") or "").strip()
+        if not title or not link:
+            continue
+        fdate = dt.date.today().isoformat()
+        if pub:
+            try:
+                pdt = parsedate_to_datetime(pub)
+                if pdt.date() < cutoff_date:
+                    continue
+                fdate = pdt.date().isoformat()
+            except Exception:
+                pass
+        slug = re.sub(r"[^a-z0-9]+", "-", title.lower())[:36].strip("-") or "news"
+        out.append({
+            "id": f"trump-news-{fdate}-{slug}",
+            "investorId": "trump",
+            "ticker": "POLICY",
+            "action": "MEDIA",
+            "tier": "tier2",
+            "deltaWeight": 0,
+            "headline": title[:180],
+            "source": "Google News RSS · Media",
+            "relativeDate": format_display_date(fdate),
+            "dateISO": fdate,
+            "impactNote": "Market / policy / trade headline (not 13F)",
+            "url": link,
+            "linkLabel": "Read article",
+        })
+        if len(out) >= max_items:
+            break
+    return out
+
+
 def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MAX_SIGNALS) -> list[dict]:
     seen_ids: set[str] = set()
     seen_urls: set[str] = set()
@@ -333,6 +386,16 @@ def main() -> int:
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
             print(f"[warn] Skipped {name} ({cik10}): {exc}", file=sys.stderr)
         time.sleep(REQUEST_DELAY_SEC)
+
+    # Fetch recent Donald Trump market / policy / trade news RSS (neutral media feed)
+    try:
+        trump_items = fetch_trump_market_news(cutoff, user_agent, max_items=3)
+        if trump_items:
+            fetched.extend(trump_items)
+            successes += 1
+            print(f"[ok] Donald Trump market RSS: {len(trump_items)} headline(s)")
+    except (urllib.error.URLError, ET.ParseError, TimeoutError, OSError) as exc:
+        print(f"[warn] Skipped Donald Trump market RSS: {exc}", file=sys.stderr)
 
     if successes == 0 and existing_signals:
         translated = enrich_korean_translations(existing_signals, existing_signals)
