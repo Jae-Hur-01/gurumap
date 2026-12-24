@@ -3474,6 +3474,21 @@
       return cleaned.length > maxLen ? cleaned.slice(0, maxLen - 1).trim() + '…' : cleaned;
     }
 
+    function donutLabelFits(arc, x, y, width, height, padding = 4) {
+      const left = x - width / 2 - padding, right = x + width / 2 + padding;
+      const top = y - height / 2 - padding, bottom = y + height / 2 + padding;
+      const span = arc.endAngle - arc.startAngle;
+      if (![left,right,top,bottom,span,arc.innerRadius,arc.outerRadius].every(Number.isFinite) || span <= 0) return false;
+      const nearestX = Math.max(left, Math.min(arc.x, right));
+      const nearestY = Math.max(top, Math.min(arc.y, bottom));
+      if (Math.hypot(nearestX - arc.x, nearestY - arc.y) < arc.innerRadius) return false;
+      return [[left,top],[left,bottom],[right,top],[right,bottom]].every(([px,py]) => {
+        const dx = px - arc.x, dy = py - arc.y;
+        const angle = ((Math.atan2(dy,dx) - arc.startAngle) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI);
+        return Math.hypot(dx,dy) <= arc.outerRadius && (span >= 2*Math.PI - 1e-6 || angle <= span);
+      });
+    }
+
     function drawInvestorDonut(investor) {
       const ctx = document.getElementById('investor-donut-canvas').getContext('2d');
       if (investorDonutChart) { investorDonutChart.destroy(); investorDonutChart = null; }
@@ -3504,42 +3519,38 @@
             // Only draw inline labels on slices >= 5% to keep the donut crisp & uncluttered
             if (sharePct < 5) return;
 
-            const props = arc.getProps(['x', 'y', 'startAngle', 'endAngle', 'innerRadius', 'outerRadius'], true);
+            const props = arc.getProps(['x', 'y', 'startAngle', 'endAngle', 'innerRadius', 'outerRadius'], false);
             const midAngle = (props.startAngle + props.endAngle) / 2;
             const ringThick = props.outerRadius - props.innerRadius;
             const midRadius = props.innerRadius + ringThick * 0.52;
             const tx = props.x + Math.cos(midAngle) * midRadius;
             const ty = props.y + Math.sin(midAngle) * midRadius;
 
-            const arcSpan = props.endAngle - props.startAngle;
-            const showFull = arcSpan >= 0.62 && ringThick >= 46;
-            const showMedium = arcSpan >= 0.36 && ringThick >= 34;
-
-            // Subtle dark shadow for crisp white text legibility on any sector color
+            // Try progressively shorter labels; only draw when the entire text box fits.
+            const variants = [
+              [{text: shortCompanyName(h.company, 13), font: '700 10.5px Inter, system-ui, sans-serif', y: -7, height: 12},
+               {text: `${h.ticker} · ${h.weight.toFixed(1)}%`, font: '600 9.5px Inter, system-ui, sans-serif', y: 7, height: 11}],
+              [{text: h.ticker, font: '700 10px Inter, system-ui, sans-serif', y: -6, height: 12},
+               {text: `${h.weight.toFixed(1)}%`, font: '600 9px Inter, system-ui, sans-serif', y: 6, height: 11}],
+              [{text: h.ticker, font: '700 9px Inter, system-ui, sans-serif', y: 0, height: 11}]
+            ];
+            const chosen = variants.find(lines => lines.every(line => {
+              c.font = line.font;
+              const m = c.measureText(line.text);
+              const width = Math.max(m.width, 2 * Math.max(m.actualBoundingBoxLeft || 0, m.actualBoundingBoxRight || 0));
+              const height = Math.max(line.height, 2 * Math.max(m.actualBoundingBoxAscent || 0, m.actualBoundingBoxDescent || 0));
+              return donutLabelFits(props, tx, ty + line.y, width, height);
+            }));
+            if (!chosen) return;
             c.shadowColor = 'rgba(15, 23, 42, 0.55)';
-            c.shadowBlur = 4;
+            c.shadowBlur = 3;
             c.shadowOffsetX = 0;
             c.shadowOffsetY = 1;
             c.fillStyle = '#ffffff';
-
-            if (showFull) {
-              const labelName = shortCompanyName(h.company, 13);
-              c.font = '700 10.5px Inter, system-ui, sans-serif';
-              c.fillText(labelName, tx, ty - 7);
-              c.font = '600 9.5px Inter, system-ui, sans-serif';
-              c.fillStyle = 'rgba(255,255,255,0.92)';
-              c.fillText(`${h.ticker} · ${h.weight.toFixed(1)}%`, tx, ty + 7);
-            } else if (showMedium) {
-              const labelName = shortCompanyName(h.company, 10);
-              c.font = '700 9.5px Inter, system-ui, sans-serif';
-              c.fillText(labelName, tx, ty - 5);
-              c.font = '600 9px Inter, system-ui, sans-serif';
-              c.fillStyle = 'rgba(255,255,255,0.92)';
-              c.fillText(`${h.weight.toFixed(0)}%`, tx, ty + 6);
-            } else {
-              c.font = '700 9px Inter, system-ui, sans-serif';
-              c.fillText(shortCompanyName(h.company, 8), tx, ty);
-            }
+            chosen.forEach(line => {
+              c.font = line.font;
+              c.fillText(line.text, tx, ty + line.y);
+            });
           });
           c.restore();
         }
