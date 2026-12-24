@@ -1,130 +1,168 @@
 {
-  "updatedAt": "2026-12-23T14:16:00Z",
-  "source": "unverified seed snapshots; awaiting SEC XML validation",
+  "updatedAt": "2026-12-24T09:41:54Z",
+  "source": "SEC XML parsed where marked; other snapshots unverified",
   "investors": {
     "berkshire": {
       "name": "Berkshire Hathaway",
-      "firm": "Institutional 13F · Legacy Buffett",
+      "firm": "Berkshire Hathaway",
+      "quarter": "Q3 2026",
+      "filedDate": "2026-11-16",
+      "reportDate": "2026-09-30",
+      "accessionNumber": "0001193125-26-463399",
+      "cik": "0001067983",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+      "reportedFilerName": "BERKSHIRE HATHAWAY INC",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+      "status": "active",
+      "stale": false,
       "aum": "$304.2B",
       "aumBillions": 304.2,
-      "totalHoldings": 14,
+      "totalHoldings": 30,
+      "optionsExcluded": 0,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 304196581325.0,
       "holdings": [
         {
           "ticker": "AAPL",
           "company": "Apple Inc.",
           "sector": "Technology",
-          "weight": 25.7,
+          "weight": 24.95,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "037833100",
+          "valueUSD": 75901188420.0
         },
         {
           "ticker": "AXP",
           "company": "American Express Co.",
           "sector": "Financials",
-          "weight": 15.6,
+          "weight": 15.16,
           "change": null,
           "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "GOOGL",
-          "company": "Alphabet Inc.",
-          "sector": "Communication Services",
-          "weight": 12.3,
-          "change": null,
-          "isNew": false,
-          "qChange": null
+          "cusip": "025816109",
+          "valueUSD": 46104813870.0
         },
         {
           "ticker": "KO",
           "company": "The Coca-Cola Co.",
           "sector": "Consumer Staples",
-          "weight": 11.6,
+          "weight": 11.32,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "191216100",
+          "valueUSD": 34432000000.0
+        },
+        {
+          "ticker": "GOOGL",
+          "company": "Alphabet Inc.",
+          "sector": "Communication Services",
+          "weight": 8.91,
+          "change": null,
+          "isNew": false,
+          "cusip": "02079K305",
+          "valueUSD": 27110464741.0
         },
         {
           "ticker": "BAC",
           "company": "Bank of America Corp.",
           "sector": "Financials",
-          "weight": 8.4,
+          "weight": 8.16,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "060505104",
+          "valueUSD": 24812509222.0
         },
         {
           "ticker": "CVX",
           "company": "Chevron Corp.",
           "sector": "Energy",
-          "weight": 5.9,
+          "weight": 5.66,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "166764100",
+          "valueUSD": 17230393553.0
         },
         {
           "ticker": "OXY",
           "company": "Occidental Petroleum",
           "sector": "Energy",
-          "weight": 4.9,
+          "weight": 4.82,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "674599105",
+          "valueUSD": 14656559963.0
         },
         {
           "ticker": "MCO",
           "company": "Moody's Corp.",
           "sector": "Financials",
-          "weight": 3.8,
+          "weight": 3.68,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "615369105",
+          "valueUSD": 11203286284.0
         },
         {
           "ticker": "CB",
-          "company": "Chubb Ltd.",
+          "company": "Chubb Limited",
           "sector": "Financials",
-          "weight": 3.8,
+          "weight": 3.66,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "H1467J104",
+          "valueUSD": 11139546771.0
+        },
+        {
+          "ticker": "GOOG",
+          "company": "Alphabet Inc. Class C",
+          "sector": "Communication Services",
+          "weight": 3.05,
+          "change": null,
+          "isNew": false,
+          "cusip": "02079K107",
+          "valueUSD": 9264186660.0
         },
         {
           "ticker": "KHC",
           "company": "Kraft Heinz Co.",
           "sector": "Consumer Staples",
-          "weight": 2.5,
+          "weight": 2.43,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "500754106",
+          "valueUSD": 7398423065.0
         },
         {
           "ticker": "DAL",
           "company": "Delta Air Lines",
           "sector": "Industrials",
-          "weight": 1.8,
+          "weight": 1.77,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "247361702",
+          "valueUSD": 5378997000.0
         },
         {
           "ticker": "DVA",
           "company": "DaVita Inc.",
           "sector": "Healthcare",
-          "weight": 1.7,
+          "weight": 1.65,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "23918K108",
+          "valueUSD": 5019719296.0
         },
         {
-          "ticker": "SIRI",
-          "company": "Sirius XM Holdings",
-          "sector": "Communication Services",
-          "weight": 1.1,
+          "ticker": "CUSIP:829933100",
+          "company": "SIRIUSXM HOLDINGS INC",
+          "sector": "Other",
+          "weight": 1.06,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "829933100",
+          "valueUSD": 3230008188.0
         },
         {
           "ticker": "LEN",
@@ -133,465 +171,874 @@
           "weight": 0.7,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "526057104",
+          "valueUSD": 2124149633.0
+        },
+        {
+          "ticker": "OTHER",
+          "company": "Other (15 positions)",
+          "sector": "Other",
+          "weight": 3.02,
+          "change": null,
+          "isNew": false
         }
-      ],
-      "note": "Institutional 13F portfolio (separate from personal estates). Greg Abel CEO Jan 2026; Howard Buffett Chair Sep 2026; Warren Buffett passed away Dec 1, 2026.",
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": null
+      ]
     },
     "pershing": {
       "name": "Bill Ackman",
       "firm": "Pershing Square",
+      "quarter": "Q3 2026",
+      "filedDate": "2026-11-16",
+      "reportDate": "2026-09-30",
+      "accessionNumber": "0001172661-26-005427",
+      "cik": "0002026053",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/2026053/000117266126005427/infotable.xml",
+      "reportedFilerName": "PERSHING SQUARE INC.",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2026053/000117266126005427/0001172661-26-005427-index.htm",
+      "status": "active",
+      "stale": false,
+      "note": "Pershing Square Inc. (NYSE: PS) consolidated filer",
       "aum": "$30.8B",
       "aumBillions": 30.8,
-      "totalHoldings": 10,
+      "totalHoldings": 16,
+      "optionsExcluded": 0,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 30796550126.0,
       "holdings": [
         {
-          "ticker": "PS",
-          "company": "Pershing Square Inc.",
-          "sector": "Financials",
-          "weight": 39.3,
+          "ticker": "CUSIP:71531U102",
+          "company": "PERSHING SQUARE INC",
+          "sector": "Other",
+          "weight": 33.48,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "71531U102",
+          "valueUSD": 10309165762.0
         },
         {
           "ticker": "UBER",
-          "company": "Uber Technologies Inc.",
+          "company": "Uber Technologies",
           "sector": "Industrials",
-          "weight": 13.6,
+          "weight": 7.62,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "90353T100",
+          "valueUSD": 2347719794.0
         },
         {
           "ticker": "AMZN",
           "company": "Amazon.com Inc.",
           "sector": "Consumer Discretionary",
-          "weight": 11.9,
+          "weight": 6.88,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "023135106",
+          "valueUSD": 2119214838.0
         },
         {
           "ticker": "MSFT",
           "company": "Microsoft Corp.",
           "sector": "Technology",
-          "weight": 8.1,
+          "weight": 6.77,
           "change": null,
           "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "HHH",
-          "company": "Howard Hughes Holdings",
-          "sector": "Real Estate",
-          "weight": 8,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "V",
-          "company": "Visa Inc.",
-          "sector": "Financials",
-          "weight": 4,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "SPGI",
-          "company": "S&P Global Inc.",
-          "sector": "Financials",
-          "weight": 3.9,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "ICE",
-          "company": "Intercontinental Exchange",
-          "sector": "Financials",
-          "weight": 3.9,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "ALC",
-          "company": "Alcon AG",
-          "sector": "Healthcare",
-          "weight": 3.7,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "NFLX",
-          "company": "Netflix Inc.",
-          "sector": "Communication Services",
-          "weight": 3.6,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        }
-      ],
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": null
-    },
-    "scion": {
-      "name": "Michael Burry (Archived)",
-      "firm": "Scion Asset Management · Historical",
-      "aum": "N/A",
-      "aumBillions": 0,
-      "totalHoldings": 0,
-      "holdings": [],
-      "status": "archived",
-      "note": "No verified historical holdings loaded; awaiting EDGAR XML.",
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": null
-    },
-    "ark": {
-      "name": "Cathie Wood",
-      "firm": "ARK Invest",
-      "aum": "$16B",
-      "aumBillions": 16,
-      "totalHoldings": 10,
-      "holdings": [
-        {
-          "ticker": "TSLA",
-          "company": "Tesla Inc.",
-          "sector": "Consumer Discretionary",
-          "weight": 21.7,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "SPCX",
-          "company": "SpaceX",
-          "sector": "Industrials",
-          "weight": 16.6,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "SHOP",
-          "company": "Shopify Inc.",
-          "sector": "Technology",
-          "weight": 9,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "PLTR",
-          "company": "Palantir Technologies",
-          "sector": "Technology",
-          "weight": 8.8,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "AMZN",
-          "company": "Amazon.com Inc.",
-          "sector": "Consumer Discretionary",
-          "weight": 7.6,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "APGE",
-          "company": "Apogee Therapeutics",
-          "sector": "Healthcare",
-          "weight": 7.2,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "TXG",
-          "company": "10x Genomics Inc.",
-          "sector": "Healthcare",
-          "weight": 7.2,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "TEM",
-          "company": "Tempus AI Inc.",
-          "sector": "Healthcare",
-          "weight": 8.8,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "GOOGL",
-          "company": "Alphabet Inc.",
-          "sector": "Communication Services",
-          "weight": 6.2,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "CRSP",
-          "company": "CRISPR Therapeutics",
-          "sector": "Healthcare",
-          "weight": 6.9,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        }
-      ],
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": null
-    },
-    "duquesne": {
-      "name": "Stanley Druckenmiller",
-      "firm": "Duquesne Family Office",
-      "aum": "$4.47B",
-      "aumBillions": 4.47,
-      "totalHoldings": 10,
-      "holdings": [
-        {
-          "ticker": "NTRA",
-          "company": "Natera Inc.",
-          "sector": "Healthcare",
-          "weight": 40,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "FOXA",
-          "company": "FOXA",
-          "sector": "Other",
-          "weight": 9,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "AMZN",
-          "company": "Amazon.com Inc.",
-          "sector": "Consumer Discretionary",
-          "weight": 8.5,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "U",
-          "company": "Unity Software Inc.",
-          "sector": "Technology",
-          "weight": 8.2,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "STX",
-          "company": "Seagate Technology",
-          "sector": "Technology",
-          "weight": 8.1,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "INSM",
-          "company": "Insmed Inc.",
-          "sector": "Healthcare",
-          "weight": 7.5,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "YPF",
-          "company": "YPF S.A.",
-          "sector": "Energy",
-          "weight": 5.4,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "SE",
-          "company": "Sea Limited",
-          "sector": "Consumer Discretionary",
-          "weight": 4.9,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "CDW",
-          "company": "CDW Corp.",
-          "sector": "Technology",
-          "weight": 4.3,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "EWZ",
-          "company": "iShares MSCI Brazil ETF",
-          "sector": "Index ETF",
-          "weight": 4.1,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        }
-      ],
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": null
-    },
-    "appaloosa": {
-      "name": "David Tepper",
-      "firm": "Appaloosa Management",
-      "aum": "$7.56B",
-      "aumBillions": 7.56,
-      "totalHoldings": 8,
-      "holdings": [
-        {
-          "ticker": "MU",
-          "company": "Micron Technology",
-          "sector": "Technology",
-          "weight": 17.9,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "AMZN",
-          "company": "Amazon.com Inc.",
-          "sector": "Consumer Discretionary",
-          "weight": 16.6,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "TSM",
-          "company": "Taiwan Semiconductor",
-          "sector": "Technology",
-          "weight": 14.6,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "SPCX",
-          "company": "SpaceX",
-          "sector": "Industrials",
-          "weight": 13.2,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "UBER",
-          "company": "Uber Technologies Inc.",
-          "sector": "Industrials",
-          "weight": 11.9,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "GOOGL",
-          "company": "Alphabet Inc.",
-          "sector": "Communication Services",
-          "weight": 10.6,
-          "change": null,
-          "isNew": false,
-          "qChange": null
+          "cusip": "594918104",
+          "valueUSD": 2084825149.0
         },
         {
           "ticker": "META",
           "company": "Meta Platforms Inc.",
           "sector": "Communication Services",
-          "weight": 8.6,
+          "weight": 6.67,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "30303M102",
+          "valueUSD": 2054651769.0
         },
         {
-          "ticker": "AMD",
-          "company": "Advanced Micro Devices",
-          "sector": "Technology",
-          "weight": 6.6,
+          "ticker": "CUSIP:44267T102",
+          "company": "HOWARD HUGHES HOLDINGS INC",
+          "sector": "Other",
+          "weight": 6.66,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "44267T102",
+          "valueUSD": 2050468952.0
+        },
+        {
+          "ticker": "CUSIP:11271J107",
+          "company": "BROOKFIELD CORP",
+          "sector": "Other",
+          "weight": 6.08,
+          "change": null,
+          "isNew": false,
+          "cusip": "11271J107",
+          "valueUSD": 1871531870.0
+        },
+        {
+          "ticker": "QSR",
+          "company": "Restaurant Brands Intl.",
+          "sector": "Consumer Discretionary",
+          "weight": 5.08,
+          "change": null,
+          "isNew": false,
+          "cusip": "76131D103",
+          "valueUSD": 1564263175.0
+        },
+        {
+          "ticker": "NFLX",
+          "company": "Netflix Inc.",
+          "sector": "Communication Services",
+          "weight": 3.48,
+          "change": null,
+          "isNew": false,
+          "cusip": "64110L106",
+          "valueUSD": 1072418728.0
+        },
+        {
+          "ticker": "CUSIP:57636Q104",
+          "company": "MASTERCARD INCORPORATED",
+          "sector": "Other",
+          "weight": 3.38,
+          "change": null,
+          "isNew": false,
+          "cusip": "57636Q104",
+          "valueUSD": 1041406426.0
+        },
+        {
+          "ticker": "V",
+          "company": "Visa Inc.",
+          "sector": "Financials",
+          "weight": 3.35,
+          "change": null,
+          "isNew": false,
+          "cusip": "92826C839",
+          "valueUSD": 1031535818.0
+        },
+        {
+          "ticker": "SPGI",
+          "company": "S&P Global Inc.",
+          "sector": "Financials",
+          "weight": 3.32,
+          "change": null,
+          "isNew": false,
+          "cusip": "78409V104",
+          "valueUSD": 1022921853.0
+        },
+        {
+          "ticker": "ICE",
+          "company": "Intercontinental Exchange",
+          "sector": "Financials",
+          "weight": 3.28,
+          "change": null,
+          "isNew": false,
+          "cusip": "45866F104",
+          "valueUSD": 1008855725.0
+        },
+        {
+          "ticker": "ALC",
+          "company": "Alcon AG",
+          "sector": "Healthcare",
+          "weight": 3.1,
+          "change": null,
+          "isNew": false,
+          "cusip": "H01301128",
+          "valueUSD": 954175943.0
+        },
+        {
+          "ticker": "CUSIP:71531T105",
+          "company": "PERSHING SQUARE USA LTD",
+          "sector": "Other",
+          "weight": 0.48,
+          "change": null,
+          "isNew": false,
+          "cusip": "71531T105",
+          "valueUSD": 148400000.0
+        },
+        {
+          "ticker": "OTHER",
+          "company": "Other (1 positions)",
+          "sector": "Other",
+          "weight": 0.37,
+          "change": null,
+          "isNew": false
         }
-      ],
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": null
+      ]
+    },
+    "scion": {
+      "name": "Michael Burry",
+      "firm": "Scion Asset Management",
+      "quarter": "Q3 2025",
+      "filedDate": "2025-11-03",
+      "reportDate": "2025-09-30",
+      "accessionNumber": "0001649339-25-000007",
+      "cik": "0001649339",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/1649339/000164933925000007/infotable.xml",
+      "reportedFilerName": "Scion Asset Management, LLC",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1649339/000164933925000007/0001649339-25-000007-index.htm",
+      "status": "archived",
+      "stale": false,
+      "note": "SEC adviser registration terminated Nov 2025; final 13F-HR is Q3 2025 (filed Nov 3, 2025)",
+      "aum": "$68.1M",
+      "aumBillions": 0.068,
+      "totalHoldings": 4,
+      "optionsExcluded": 4,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 68138076.0,
+      "holdings": [
+        {
+          "ticker": "CUSIP:60855R100",
+          "company": "MOLINA HEALTHCARE INC",
+          "sector": "Other",
+          "weight": 35.11,
+          "change": null,
+          "isNew": false,
+          "cusip": "60855R100",
+          "valueUSD": 23920000.0
+        },
+        {
+          "ticker": "LULU",
+          "company": "Lululemon Athletica",
+          "sector": "Consumer Discretionary",
+          "weight": 26.11,
+          "change": null,
+          "isNew": false,
+          "cusip": "550021109",
+          "valueUSD": 17793000.0
+        },
+        {
+          "ticker": "CUSIP:78442P106",
+          "company": "SLM CORP",
+          "sector": "Other",
+          "weight": 19.5,
+          "change": null,
+          "isNew": false,
+          "cusip": "78442P106",
+          "valueUSD": 13287895.0
+        },
+        {
+          "ticker": "CUSIP:116794207",
+          "company": "BRUKER CORP",
+          "sector": "Other",
+          "weight": 19.28,
+          "change": null,
+          "isNew": false,
+          "cusip": "116794207",
+          "valueUSD": 13137181.0
+        }
+      ]
+    },
+    "ark": {
+      "name": "Cathie Wood",
+      "firm": "ARK Invest",
+      "quarter": "Q3 2026",
+      "filedDate": "2026-11-13",
+      "reportDate": "2026-09-30",
+      "accessionNumber": "0001104659-26-126785",
+      "cik": "0001697748",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/infotable.xml",
+      "reportedFilerName": "ARK Investment Management LLC",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.htm",
+      "status": "active",
+      "stale": false,
+      "aum": "$17.4B",
+      "aumBillions": 17.37,
+      "totalHoldings": 181,
+      "optionsExcluded": 1,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 17373614456.0,
+      "holdings": [
+        {
+          "ticker": "TSLA",
+          "company": "Tesla Inc.",
+          "sector": "Consumer Discretionary",
+          "weight": 6.89,
+          "change": null,
+          "isNew": false,
+          "cusip": "88160R101",
+          "valueUSD": 1196306136.0
+        },
+        {
+          "ticker": "CUSIP:84615Q103",
+          "company": "Space Exploration Technologies",
+          "sector": "Other",
+          "weight": 5.86,
+          "change": null,
+          "isNew": false,
+          "cusip": "84615Q103",
+          "valueUSD": 1017764417.0
+        },
+        {
+          "ticker": "CUSIP:88023B103",
+          "company": "Tempus AI Inc",
+          "sector": "Other",
+          "weight": 4.41,
+          "change": null,
+          "isNew": false,
+          "cusip": "88023B103",
+          "valueUSD": 766382941.0
+        },
+        {
+          "ticker": "CUSIP:90184D100",
+          "company": "Twist Bioscience Corp",
+          "sector": "Other",
+          "weight": 3.78,
+          "change": null,
+          "isNew": false,
+          "cusip": "90184D100",
+          "valueUSD": 656640575.0
+        },
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corp.",
+          "sector": "Technology",
+          "weight": 3.37,
+          "change": null,
+          "isNew": false,
+          "cusip": "67066G104",
+          "valueUSD": 584932116.0
+        },
+        {
+          "ticker": "CUSIP:88025U109",
+          "company": "10X Genomics Inc",
+          "sector": "Other",
+          "weight": 3.26,
+          "change": null,
+          "isNew": false,
+          "cusip": "88025U109",
+          "valueUSD": 566828112.0
+        },
+        {
+          "ticker": "CUSIP:172573107",
+          "company": "Circle Internet Group Inc",
+          "sector": "Other",
+          "weight": 3.24,
+          "change": null,
+          "isNew": false,
+          "cusip": "172573107",
+          "valueUSD": 563479299.0
+        },
+        {
+          "ticker": "CUSIP:H17182108",
+          "company": "CRISPR Therapeutics AG",
+          "sector": "Other",
+          "weight": 3.2,
+          "change": null,
+          "isNew": false,
+          "cusip": "H17182108",
+          "valueUSD": 556344632.0
+        },
+        {
+          "ticker": "CUSIP:19260Q107",
+          "company": "Coinbase Global Inc",
+          "sector": "Other",
+          "weight": 3.14,
+          "change": null,
+          "isNew": false,
+          "cusip": "19260Q107",
+          "valueUSD": 545771189.0
+        },
+        {
+          "ticker": "CUSIP:770700102",
+          "company": "Robinhood Markets Inc",
+          "sector": "Other",
+          "weight": 2.98,
+          "change": null,
+          "isNew": false,
+          "cusip": "770700102",
+          "valueUSD": 517972160.0
+        },
+        {
+          "ticker": "PLTR",
+          "company": "Palantir Technologies",
+          "sector": "Technology",
+          "weight": 2.81,
+          "change": null,
+          "isNew": false,
+          "cusip": "69608A108",
+          "valueUSD": 487773444.0
+        },
+        {
+          "ticker": "SHOP",
+          "company": "Shopify Inc.",
+          "sector": "Technology",
+          "weight": 2.68,
+          "change": null,
+          "isNew": false,
+          "cusip": "82509L107",
+          "valueUSD": 466477128.0
+        },
+        {
+          "ticker": "AMZN",
+          "company": "Amazon.com Inc.",
+          "sector": "Consumer Discretionary",
+          "weight": 2.43,
+          "change": null,
+          "isNew": false,
+          "cusip": "023135106",
+          "valueUSD": 422994246.0
+        },
+        {
+          "ticker": "CUSIP:007903107",
+          "company": "Advanced Micro Devices Inc",
+          "sector": "Other",
+          "weight": 2.38,
+          "change": null,
+          "isNew": false,
+          "cusip": "007903107",
+          "valueUSD": 413346374.0
+        },
+        {
+          "ticker": "CUSIP:21873S108",
+          "company": "CoreWeave Inc",
+          "sector": "Other",
+          "weight": 2.11,
+          "change": null,
+          "isNew": false,
+          "cusip": "21873S108",
+          "valueUSD": 366812897.0
+        },
+        {
+          "ticker": "OTHER",
+          "company": "Other (166 positions)",
+          "sector": "Other",
+          "weight": 47.46,
+          "change": null,
+          "isNew": false
+        }
+      ]
+    },
+    "duquesne": {
+      "name": "Stanley Druckenmiller",
+      "firm": "Duquesne Family Office",
+      "quarter": "Q3 2026",
+      "filedDate": "2026-11-16",
+      "reportDate": "2026-09-30",
+      "accessionNumber": "0001536411-26-000011",
+      "cik": "0001536411",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/1536411/000153641126000011/form13f_20260930.xml",
+      "reportedFilerName": "Duquesne Family Office LLC",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1536411/000153641126000011/0001536411-26-000011-index.htm",
+      "status": "active",
+      "stale": false,
+      "aum": "$4.1M",
+      "aumBillions": 0.004,
+      "totalHoldings": 60,
+      "optionsExcluded": 5,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 4148873.0,
+      "holdings": [
+        {
+          "ticker": "NTRA",
+          "company": "Natera Inc.",
+          "sector": "Healthcare",
+          "weight": 31.49,
+          "change": null,
+          "isNew": false,
+          "cusip": "632307104",
+          "valueUSD": 1306335.0
+        },
+        {
+          "ticker": "STX",
+          "company": "Seagate Technology",
+          "sector": "Technology",
+          "weight": 7.6,
+          "change": null,
+          "isNew": false,
+          "cusip": "G7997R103",
+          "valueUSD": 315247.0
+        },
+        {
+          "ticker": "AMZN",
+          "company": "Amazon.com Inc.",
+          "sector": "Consumer Discretionary",
+          "weight": 4.64,
+          "change": null,
+          "isNew": false,
+          "cusip": "023135106",
+          "valueUSD": 192493.0
+        },
+        {
+          "ticker": "CUSIP:35137L105",
+          "company": "Fox Corp",
+          "sector": "Other",
+          "weight": 4.6,
+          "change": null,
+          "isNew": false,
+          "cusip": "35137L105",
+          "valueUSD": 190835.0
+        },
+        {
+          "ticker": "CUSIP:984245100",
+          "company": "Ypf Sociedad Anonima",
+          "sector": "Other",
+          "weight": 4.28,
+          "change": null,
+          "isNew": false,
+          "cusip": "984245100",
+          "valueUSD": 177555.0
+        },
+        {
+          "ticker": "U",
+          "company": "Unity Software Inc.",
+          "sector": "Technology",
+          "weight": 3.9,
+          "change": null,
+          "isNew": false,
+          "cusip": "91332U101",
+          "valueUSD": 161935.0
+        },
+        {
+          "ticker": "SE",
+          "company": "Sea Ltd.",
+          "sector": "Communication Services",
+          "weight": 3.74,
+          "change": null,
+          "isNew": false,
+          "cusip": "81141R100",
+          "valueUSD": 155072.0
+        },
+        {
+          "ticker": "CUSIP:464286400",
+          "company": "Ishares Inc",
+          "sector": "Other",
+          "weight": 3.03,
+          "change": null,
+          "isNew": false,
+          "cusip": "464286400",
+          "valueUSD": 125814.0
+        },
+        {
+          "ticker": "INSM",
+          "company": "Insmed Inc.",
+          "sector": "Healthcare",
+          "weight": 3.01,
+          "change": null,
+          "isNew": false,
+          "cusip": "457669307",
+          "valueUSD": 124715.0
+        },
+        {
+          "ticker": "CUSIP:76155X100",
+          "company": "Revolution Medicines Inc",
+          "sector": "Other",
+          "weight": 2.16,
+          "change": null,
+          "isNew": false,
+          "cusip": "76155X100",
+          "valueUSD": 89552.0
+        },
+        {
+          "ticker": "CUSIP:G0896C103",
+          "company": "Bbb Foods Inc",
+          "sector": "Other",
+          "weight": 2.09,
+          "change": null,
+          "isNew": false,
+          "cusip": "G0896C103",
+          "valueUSD": 86720.0
+        },
+        {
+          "ticker": "CUSIP:861012102",
+          "company": "Stmicroelectronics N V",
+          "sector": "Other",
+          "weight": 2.08,
+          "change": null,
+          "isNew": false,
+          "cusip": "861012102",
+          "valueUSD": 86197.0
+        },
+        {
+          "ticker": "CUSIP:N62509109",
+          "company": "Newamsterdam Pharma Company",
+          "sector": "Other",
+          "weight": 1.97,
+          "change": null,
+          "isNew": false,
+          "cusip": "N62509109",
+          "valueUSD": 81646.0
+        },
+        {
+          "ticker": "CUSIP:12514G108",
+          "company": "Cdw Corp",
+          "sector": "Other",
+          "weight": 1.78,
+          "change": null,
+          "isNew": false,
+          "cusip": "12514G108",
+          "valueUSD": 73788.0
+        },
+        {
+          "ticker": "CUSIP:88023U101",
+          "company": "Somnigroup International Inc",
+          "sector": "Other",
+          "weight": 1.49,
+          "change": null,
+          "isNew": false,
+          "cusip": "88023U101",
+          "valueUSD": 61712.0
+        },
+        {
+          "ticker": "OTHER",
+          "company": "Other (45 positions)",
+          "sector": "Other",
+          "weight": 22.14,
+          "change": null,
+          "isNew": false
+        }
+      ]
+    },
+    "appaloosa": {
+      "name": "David Tepper",
+      "firm": "Appaloosa LP",
+      "quarter": "Q3 2026",
+      "filedDate": "2026-11-16",
+      "reportDate": "2026-09-30",
+      "accessionNumber": "0001656456-26-000004",
+      "cik": "0001656456",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000004/Form13FInfoTable.xml",
+      "reportedFilerName": "Appaloosa LP",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000004/0001656456-26-000004-index.htm",
+      "status": "active",
+      "stale": false,
+      "aum": "$7.56B",
+      "aumBillions": 7.56,
+      "totalHoldings": 24,
+      "optionsExcluded": 0,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 7559628593.0,
+      "holdings": [
+        {
+          "ticker": "MU",
+          "company": "Micron Technology",
+          "sector": "Technology",
+          "weight": 17.61,
+          "change": null,
+          "isNew": false,
+          "cusip": "595112103",
+          "valueUSD": 1331387500.0
+        },
+        {
+          "ticker": "AMZN",
+          "company": "Amazon.com Inc.",
+          "sector": "Consumer Discretionary",
+          "weight": 14.75,
+          "change": null,
+          "isNew": false,
+          "cusip": "023135106",
+          "valueUSD": 1114946250.0
+        },
+        {
+          "ticker": "TSM",
+          "company": "Taiwan Semiconductor",
+          "sector": "Technology",
+          "weight": 9.5,
+          "change": null,
+          "isNew": false,
+          "cusip": "874039100",
+          "valueUSD": 718499250.0
+        },
+        {
+          "ticker": "CUSIP:84615Q103",
+          "company": "SPACE EXPLORATION TECHN CORP",
+          "sector": "Other",
+          "weight": 7.36,
+          "change": null,
+          "isNew": false,
+          "cusip": "84615Q103",
+          "valueUSD": 556547062.0
+        },
+        {
+          "ticker": "UBER",
+          "company": "Uber Technologies",
+          "sector": "Industrials",
+          "weight": 6.63,
+          "change": null,
+          "isNew": false,
+          "cusip": "90353T100",
+          "valueUSD": 501150650.0
+        },
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corp.",
+          "sector": "Technology",
+          "weight": 6.04,
+          "change": null,
+          "isNew": false,
+          "cusip": "67066G104",
+          "valueUSD": 456760000.0
+        },
+        {
+          "ticker": "CUSIP:464286772",
+          "company": "ISHARES INC",
+          "sector": "Other",
+          "weight": 5.09,
+          "change": null,
+          "isNew": false,
+          "cusip": "464286772",
+          "valueUSD": 384961914.0
+        },
+        {
+          "ticker": "META",
+          "company": "Meta Platforms Inc.",
+          "sector": "Communication Services",
+          "weight": 5.04,
+          "change": null,
+          "isNew": false,
+          "cusip": "30303M102",
+          "valueUSD": 380719500.0
+        },
+        {
+          "ticker": "GOOG",
+          "company": "Alphabet Inc. Class C",
+          "sector": "Communication Services",
+          "weight": 4.51,
+          "change": null,
+          "isNew": false,
+          "cusip": "02079K107",
+          "valueUSD": 340740000.0
+        },
+        {
+          "ticker": "CUSIP:92840M102",
+          "company": "VISTRA CORP",
+          "sector": "Other",
+          "weight": 3.87,
+          "change": null,
+          "isNew": false,
+          "cusip": "92840M102",
+          "valueUSD": 292647881.0
+        },
+        {
+          "ticker": "LRCX",
+          "company": "Lam Research Corp.",
+          "sector": "Technology",
+          "weight": 2.72,
+          "change": null,
+          "isNew": false,
+          "cusip": "512807306",
+          "valueUSD": 205318750.0
+        },
+        {
+          "ticker": "CUSIP:01609W102",
+          "company": "ALIBABA GROUP HLDG LTD",
+          "sector": "Other",
+          "weight": 2.63,
+          "change": null,
+          "isNew": false,
+          "cusip": "01609W102",
+          "valueUSD": 198949000.0
+        },
+        {
+          "ticker": "CUSIP:68389X105",
+          "company": "ORACLE CORP",
+          "sector": "Other",
+          "weight": 2.28,
+          "change": null,
+          "isNew": false,
+          "cusip": "68389X105",
+          "valueUSD": 172164864.0
+        },
+        {
+          "ticker": "CUSIP:097023105",
+          "company": "BOEING CO",
+          "sector": "Other",
+          "weight": 1.87,
+          "change": null,
+          "isNew": false,
+          "cusip": "097023105",
+          "valueUSD": 141398000.0
+        },
+        {
+          "ticker": "CUSIP:629377508",
+          "company": "NRG ENERGY INC",
+          "sector": "Other",
+          "weight": 1.8,
+          "change": null,
+          "isNew": false,
+          "cusip": "629377508",
+          "valueUSD": 136301250.0
+        },
+        {
+          "ticker": "OTHER",
+          "company": "Other (9 positions)",
+          "sector": "Other",
+          "weight": 8.3,
+          "change": null,
+          "isNew": false
+        }
+      ]
     },
     "himalaya": {
       "name": "Li Lu",
       "firm": "Himalaya Capital",
+      "quarter": "Q3 2026",
+      "filedDate": "2026-11-16",
+      "reportDate": "2026-09-30",
+      "accessionNumber": "0002043585-26-000030",
+      "cik": "0001709323",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/1709323/000204358526000030/13fhciq326.xml",
+      "reportedFilerName": "Himalaya Capital Management LLC",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1709323/000204358526000030/0002043585-26-000030-index.htm",
+      "status": "active",
+      "stale": false,
       "aum": "$3.78B",
       "aumBillions": 3.78,
       "totalHoldings": 8,
+      "optionsExcluded": 0,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 3781431260.0,
       "holdings": [
         {
           "ticker": "PDD",
           "company": "PDD Holdings Inc.",
           "sector": "Consumer Discretionary",
-          "weight": 24.2,
+          "weight": 24.24,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "722304102",
+          "valueUSD": 916661615.0
         },
         {
           "ticker": "GOOGL",
           "company": "Alphabet Inc.",
           "sector": "Communication Services",
-          "weight": 23.1,
+          "weight": 23.14,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "02079K305",
+          "valueUSD": 875098664.0
         },
         {
           "ticker": "GOOG",
-          "company": "Alphabet Inc. (C)",
+          "company": "Alphabet Inc. Class C",
           "sector": "Communication Services",
-          "weight": 22.1,
+          "weight": 22.09,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "02079K107",
+          "valueUSD": 835255962.0
         },
         {
           "ticker": "BRK.B",
-          "company": "Berkshire Hathaway B",
+          "company": "Berkshire Hathaway",
           "sector": "Financials",
-          "weight": 14.6,
+          "weight": 14.59,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "084670702",
+          "valueUSD": 551886948.0
         },
         {
           "ticker": "EWBC",
@@ -600,519 +1047,927 @@
           "weight": 9.1,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "27579R104",
+          "valueUSD": 344073179.0
         },
         {
           "ticker": "TME",
           "company": "Tencent Music Ent.",
           "sector": "Communication Services",
-          "weight": 3.1,
+          "weight": 3.11,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "88034P109",
+          "valueUSD": 117558000.0
         },
         {
           "ticker": "CROX",
           "company": "Crocs Inc.",
           "sector": "Consumer Discretionary",
-          "weight": 2.8,
+          "weight": 2.75,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "227046109",
+          "valueUSD": 104064880.0
         },
         {
           "ticker": "AAPL",
           "company": "Apple Inc.",
           "sector": "Technology",
-          "weight": 1,
+          "weight": 0.97,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "037833100",
+          "valueUSD": 36832012.0
         }
-      ],
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": null
+      ]
     },
     "icahn": {
       "name": "Carl Icahn",
       "firm": "Icahn Enterprises",
+      "quarter": "Q3 2026",
+      "filedDate": "2026-11-13",
+      "reportDate": "2026-09-30",
+      "accessionNumber": "0001539497-26-002964",
+      "cik": "0000921669",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/921669/000153949726002964/infotable.xml",
+      "reportedFilerName": "ICAHN CARL C",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/921669/000153949726002964/0001539497-26-002964-index.htm",
+      "status": "active",
+      "stale": false,
       "aum": "$9.43B",
       "aumBillions": 9.43,
-      "totalHoldings": 7,
+      "totalHoldings": 10,
+      "optionsExcluded": 0,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 9428081917.0,
       "holdings": [
         {
           "ticker": "IEP",
           "company": "Icahn Enterprises",
           "sector": "Financials",
-          "weight": 47.2,
+          "weight": 47.18,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "451100101",
+          "valueUSD": 4447740626.0
         },
         {
           "ticker": "CVI",
           "company": "CVR Energy Inc.",
           "sector": "Energy",
-          "weight": 38.5,
+          "weight": 38.51,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "12662P108",
+          "valueUSD": 3630583606.0
         },
         {
           "ticker": "UAN",
           "company": "CVR Partners LP",
           "sector": "Energy",
-          "weight": 5.5,
+          "weight": 5.47,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "126633205",
+          "valueUSD": 515453836.0
         },
         {
-          "ticker": "CTRI",
-          "company": "Centuri Holdings",
-          "sector": "Industrials",
-          "weight": 3,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "IFF",
-          "company": "Intl. Flavors & Fragrances",
-          "sector": "Materials",
-          "weight": 2.6,
-          "change": null,
-          "isNew": false,
-          "qChange": null
-        },
-        {
-          "ticker": "CZR",
-          "company": "CZR",
+          "ticker": "CUSIP:155923105",
+          "company": "Centuri Holdings, Inc.",
           "sector": "Other",
-          "weight": 1.6,
+          "weight": 3.05,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "155923105",
+          "valueUSD": 287294322.0
         },
         {
-          "ticker": "SD",
-          "company": "SD",
+          "ticker": "CUSIP:459506101",
+          "company": "International Flavors and Fragrances Inc.",
           "sector": "Other",
-          "weight": 1.6,
+          "weight": 2.65,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "459506101",
+          "valueUSD": 249916413.0
+        },
+        {
+          "ticker": "CUSIP:12769G100",
+          "company": "Caesars Entertainment, Inc.",
+          "sector": "Other",
+          "weight": 0.77,
+          "change": null,
+          "isNew": false,
+          "cusip": "12769G100",
+          "valueUSD": 72349232.0
+        },
+        {
+          "ticker": "CUSIP:610236101",
+          "company": "Monro, Inc.",
+          "sector": "Other",
+          "weight": 0.75,
+          "change": null,
+          "isNew": false,
+          "cusip": "610236101",
+          "valueUSD": 71049236.0
+        },
+        {
+          "ticker": "CUSIP:80007P869",
+          "company": "SandRidge Energy, Inc.",
+          "sector": "Other",
+          "weight": 0.73,
+          "change": null,
+          "isNew": false,
+          "cusip": "80007P869",
+          "valueUSD": 68561946.0
+        },
+        {
+          "ticker": "CUSIP:278768106",
+          "company": "EchoStar Corporation",
+          "sector": "Other",
+          "weight": 0.47,
+          "change": null,
+          "isNew": false,
+          "cusip": "278768106",
+          "valueUSD": 44705000.0
+        },
+        {
+          "ticker": "CUSIP:071705107",
+          "company": "Bausch Plus Lomb Corp.",
+          "sector": "Other",
+          "weight": 0.43,
+          "change": null,
+          "isNew": false,
+          "cusip": "071705107",
+          "valueUSD": 40427700.0
         }
-      ],
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": null
+      ]
     },
     "oaktree": {
       "name": "Howard Marks",
       "firm": "Oaktree Capital",
-      "aum": "$5.31B",
-      "aumBillions": 5.31,
-      "totalHoldings": 8,
+      "quarter": "Q3 2026",
+      "filedDate": "2026-11-17",
+      "reportDate": "2026-09-30",
+      "accessionNumber": "0001193125-26-464328",
+      "cik": "0001001085",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/1001085/000119312526464328/61004.xml",
+      "reportedFilerName": "BROOKFIELD Corp /ON/",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001085/000119312526464328/0001193125-26-464328-index.htm",
+      "status": "active",
+      "stale": false,
+      "filerLabel": "Brookfield Corp.",
+      "note": "Consolidated under Brookfield Corp after Jul 2026 acquisition; standalone Oaktree files 13F-NT",
+      "aum": "$80.5B",
+      "aumBillions": 80.45,
+      "totalHoldings": 281,
+      "optionsExcluded": 8,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 80452736421.0,
       "holdings": [
         {
-          "ticker": "EXE",
-          "company": "Expand Energy Corp.",
-          "sector": "Energy",
-          "weight": 33.7,
+          "ticker": "CUSIP:113004105",
+          "company": "BROOKFIELD ASSET MANAGEMENT LTD",
+          "sector": "Other",
+          "weight": 66.11,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "113004105",
+          "valueUSD": 53184882644.0
         },
         {
-          "ticker": "GTX",
-          "company": "Garrett Motion Inc.",
-          "sector": "Consumer Discretionary",
-          "weight": 13.9,
+          "ticker": "CUSIP:16411Q101",
+          "company": "CHENIERE ENERGY PARTNERS L P",
+          "sector": "Other",
+          "weight": 7.69,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "16411Q101",
+          "valueUSD": 6184616083.0
         },
         {
-          "ticker": "INDV",
-          "company": "Indivior Pharma",
-          "sector": "Healthcare",
-          "weight": 12.6,
+          "ticker": "CUSIP:113006100",
+          "company": "BROOKFIELD BUSINESS CORP",
+          "sector": "Other",
+          "weight": 4.53,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "113006100",
+          "valueUSD": 3641534669.0
         },
         {
-          "ticker": "TDS",
-          "company": "Telephone & Data Sys.",
-          "sector": "Communication Services",
-          "weight": 11.5,
+          "ticker": "CUSIP:84615Q103",
+          "company": "SPACE EXPLORATION TECHN CORP",
+          "sector": "Other",
+          "weight": 3.06,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "84615Q103",
+          "valueUSD": 2462276576.0
         },
         {
-          "ticker": "IOND",
-          "company": "Ionic Digital Inc.",
-          "sector": "Technology",
-          "weight": 10.2,
+          "ticker": "CUSIP:G16258108",
+          "company": "BROOKFIELD RENEWABLE ENERGY",
+          "sector": "Other",
+          "weight": 2.84,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "G16258108",
+          "valueUSD": 2287976701.0
         },
         {
-          "ticker": "VNOM",
-          "company": "Viper Energy Inc.",
-          "sector": "Energy",
-          "weight": 8,
+          "ticker": "CUSIP:11271J107",
+          "company": "BROOKFIELD CORP",
+          "sector": "Other",
+          "weight": 2.12,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "11271J107",
+          "valueUSD": 1707217770.0
         },
         {
-          "ticker": "CORZ",
-          "company": "Core Scientific Inc.",
-          "sector": "Technology",
-          "weight": 6.4,
+          "ticker": "CUSIP:22946R101",
+          "company": "CSQUARE INC",
+          "sector": "Other",
+          "weight": 2.1,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "22946R101",
+          "valueUSD": 1689889367.0
         },
         {
-          "ticker": "FCX",
-          "company": "Freeport-McMoRan",
-          "sector": "Materials",
-          "weight": 3.7,
+          "ticker": "CUSIP:165167735",
+          "company": "EXPAND ENERGY CORP",
+          "sector": "Other",
+          "weight": 0.55,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "165167735",
+          "valueUSD": 440419440.0
+        },
+        {
+          "ticker": "CUSIP:778920AB4",
+          "company": "SHARONAI HOLDINGS INC",
+          "sector": "Other",
+          "weight": 0.49,
+          "change": null,
+          "isNew": false,
+          "cusip": "778920AB4",
+          "valueUSD": 392586144.0
+        },
+        {
+          "ticker": "CUSIP:89346D107",
+          "company": "TRANSALTA CORP",
+          "sector": "Other",
+          "weight": 0.45,
+          "change": null,
+          "isNew": false,
+          "cusip": "89346D107",
+          "valueUSD": 362014684.0
+        },
+        {
+          "ticker": "CUSIP:87612G101",
+          "company": "Targa Resources Corp",
+          "sector": "Other",
+          "weight": 0.45,
+          "change": null,
+          "isNew": false,
+          "cusip": "87612G101",
+          "valueUSD": 359229124.0
+        },
+        {
+          "ticker": "CUSIP:969457100",
+          "company": "Williams Cos Inc/The",
+          "sector": "Other",
+          "weight": 0.43,
+          "change": null,
+          "isNew": false,
+          "cusip": "969457100",
+          "valueUSD": 347050246.0
+        },
+        {
+          "ticker": "CUSIP:G0378L100",
+          "company": "ANGLOGOLD ASHANTI PLC",
+          "sector": "Other",
+          "weight": 0.38,
+          "change": null,
+          "isNew": false,
+          "cusip": "G0378L100",
+          "valueUSD": 303921485.0
+        },
+        {
+          "ticker": "CUSIP:11285B108",
+          "company": "BROOKFIELD RENEWABLE CORP",
+          "sector": "Other",
+          "weight": 0.35,
+          "change": null,
+          "isNew": false,
+          "cusip": "11285B108",
+          "valueUSD": 284856969.0
+        },
+        {
+          "ticker": "CUSIP:16411R208",
+          "company": "Cheniere Energy Inc",
+          "sector": "Other",
+          "weight": 0.32,
+          "change": null,
+          "isNew": false,
+          "cusip": "16411R208",
+          "valueUSD": 253989529.0
+        },
+        {
+          "ticker": "OTHER",
+          "company": "Other (266 positions)",
+          "sector": "Other",
+          "weight": 8.13,
+          "change": null,
+          "isNew": false
         }
-      ],
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": null
+      ]
     },
     "baupost": {
       "name": "Seth Klarman",
       "firm": "Baupost Group",
-      "aum": "$5.05B",
-      "aumBillions": 5.05,
-      "totalHoldings": 11,
+      "quarter": "Q3 2026",
+      "filedDate": "2026-11-13",
+      "reportDate": "2026-09-30",
+      "accessionNumber": "0001061768-26-000015",
+      "cik": "0001061768",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/1061768/000106176826000015/baupost13fq32026.xml",
+      "reportedFilerName": "BAUPOST GROUP LLC/MA",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1061768/000106176826000015/0001061768-26-000015-index.htm",
+      "status": "active",
+      "stale": false,
+      "aum": "$5.0M",
+      "aumBillions": 0.005,
+      "totalHoldings": 21,
+      "optionsExcluded": 0,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 5045853.0,
       "holdings": [
         {
           "ticker": "AMZN",
           "company": "Amazon.com Inc.",
           "sector": "Consumer Discretionary",
-          "weight": 23,
+          "weight": 18.49,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "023135106",
+          "valueUSD": 932781.0
         },
         {
           "ticker": "ELV",
           "company": "Elevance Health",
           "sector": "Healthcare",
-          "weight": 12.2,
+          "weight": 9.83,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "036752103",
+          "valueUSD": 495805.0
         },
         {
           "ticker": "QSR",
           "company": "Restaurant Brands Intl.",
           "sector": "Consumer Discretionary",
-          "weight": 11.8,
+          "weight": 9.51,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "76131D103",
+          "valueUSD": 480104.0
         },
         {
           "ticker": "GPC",
           "company": "Genuine Parts Co.",
           "sector": "Consumer Discretionary",
-          "weight": 9.6,
+          "weight": 7.72,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "372460105",
+          "valueUSD": 389540.0
         },
         {
           "ticker": "FERG",
           "company": "Ferguson Enterprises",
           "sector": "Industrials",
-          "weight": 8.6,
+          "weight": 6.93,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "31488V107",
+          "valueUSD": 349868.0
         },
         {
           "ticker": "GOOG",
-          "company": "Alphabet Inc. (C)",
+          "company": "Alphabet Inc. Class C",
           "sector": "Communication Services",
-          "weight": 8,
+          "weight": 6.41,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "02079K107",
+          "valueUSD": 323679.0
         },
         {
           "ticker": "WCC",
           "company": "WESCO International",
           "sector": "Industrials",
-          "weight": 6.3,
+          "weight": 5.12,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "95082P105",
+          "valueUSD": 258374.0
         },
         {
           "ticker": "V",
           "company": "Visa Inc.",
           "sector": "Financials",
-          "weight": 6.2,
+          "weight": 4.99,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "92826C839",
+          "valueUSD": 252018.0
         },
         {
           "ticker": "UNP",
           "company": "Union Pacific Corp.",
           "sector": "Industrials",
-          "weight": 5.3,
+          "weight": 4.29,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "907818108",
+          "valueUSD": 216451.0
         },
         {
           "ticker": "AON",
           "company": "Aon plc",
           "sector": "Financials",
-          "weight": 4.6,
+          "weight": 3.7,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "G0403H108",
+          "valueUSD": 186759.0
         },
         {
           "ticker": "CME",
           "company": "CME Group Inc.",
           "sector": "Financials",
-          "weight": 4.5,
+          "weight": 3.56,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "12572Q105",
+          "valueUSD": 179570.0
+        },
+        {
+          "ticker": "CUSIP:43849R105",
+          "company": "HONEYWELL AEROSPACE INC",
+          "sector": "Other",
+          "weight": 3.48,
+          "change": null,
+          "isNew": false,
+          "cusip": "43849R105",
+          "valueUSD": 175426.0
+        },
+        {
+          "ticker": "CUSIP:G4412G101",
+          "company": "HERBALIFE LTD",
+          "sector": "Other",
+          "weight": 2.47,
+          "change": null,
+          "isNew": false,
+          "cusip": "G4412G101",
+          "valueUSD": 124452.0
+        },
+        {
+          "ticker": "CUSIP:36165L108",
+          "company": "GDS HLDGS LTD",
+          "sector": "Other",
+          "weight": 2.33,
+          "change": null,
+          "isNew": false,
+          "cusip": "36165L108",
+          "valueUSD": 117731.0
+        },
+        {
+          "ticker": "CUSIP:82982L103",
+          "company": "SITEONE LANDSCAPE SUPPLY INC",
+          "sector": "Other",
+          "weight": 2.23,
+          "change": null,
+          "isNew": false,
+          "cusip": "82982L103",
+          "valueUSD": 112436.0
+        },
+        {
+          "ticker": "OTHER",
+          "company": "Other (6 positions)",
+          "sector": "Other",
+          "weight": 8.94,
+          "change": null,
+          "isNew": false
         }
-      ],
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": null
+      ]
     },
     "tigerglobal": {
       "name": "Chase Coleman",
       "firm": "Tiger Global",
-      "aum": "$20.17B",
+      "quarter": "Q3 2026",
+      "filedDate": "2026-11-16",
+      "reportDate": "2026-09-30",
+      "accessionNumber": "0000919574-26-008062",
+      "cik": "0001167483",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/1167483/000091957426008062/infotable.xml",
+      "reportedFilerName": "TIGER GLOBAL MANAGEMENT LLC",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1167483/000091957426008062/0000919574-26-008062-index.htm",
+      "status": "active",
+      "stale": false,
+      "aum": "$20.2B",
       "aumBillions": 20.17,
-      "totalHoldings": 10,
+      "totalHoldings": 45,
+      "optionsExcluded": 0,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 20173101170.0,
       "holdings": [
         {
           "ticker": "NVDA",
           "company": "NVIDIA Corp.",
           "sector": "Technology",
-          "weight": 20.4,
+          "weight": 13.59,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "67066G104",
+          "valueUSD": 2740560000.0
         },
         {
           "ticker": "AMZN",
           "company": "Amazon.com Inc.",
           "sector": "Consumer Discretionary",
-          "weight": 17.2,
+          "weight": 11.46,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "023135106",
+          "valueUSD": 2311877799.0
         },
         {
           "ticker": "META",
           "company": "Meta Platforms Inc.",
           "sector": "Communication Services",
-          "weight": 12.1,
+          "weight": 8.08,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "30303M102",
+          "valueUSD": 1630449026.0
         },
         {
           "ticker": "TSM",
           "company": "Taiwan Semiconductor",
           "sector": "Technology",
-          "weight": 10.6,
+          "weight": 7.09,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "874039100",
+          "valueUSD": 1429664790.0
         },
         {
           "ticker": "MSFT",
           "company": "Microsoft Corp.",
           "sector": "Technology",
-          "weight": 8.7,
+          "weight": 5.76,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "594918104",
+          "valueUSD": 1162699678.0
         },
         {
           "ticker": "GOOGL",
           "company": "Alphabet Inc.",
           "sector": "Communication Services",
-          "weight": 8.5,
+          "weight": 5.71,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "02079K305",
+          "valueUSD": 1152398929.0
         },
         {
-          "ticker": "CPAY",
-          "company": "Corpay Inc.",
-          "sector": "Financials",
-          "weight": 6.1,
+          "ticker": "CUSIP:219948106",
+          "company": "CORPAY INC",
+          "sector": "Other",
+          "weight": 4.14,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "219948106",
+          "valueUSD": 835442202.0
         },
         {
-          "ticker": "CBRS",
-          "company": "Cerebras Systems",
-          "sector": "Technology",
-          "weight": 5.8,
+          "ticker": "CUSIP:15675D103",
+          "company": "CEREBRAS SYSTEMS INC",
+          "sector": "Other",
+          "weight": 3.92,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "15675D103",
+          "valueUSD": 789893545.0
         },
         {
           "ticker": "LRCX",
           "company": "Lam Research Corp.",
           "sector": "Technology",
-          "weight": 5.4,
+          "weight": 3.57,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "512807306",
+          "valueUSD": 720533795.0
         },
         {
           "ticker": "SE",
-          "company": "Sea Limited",
-          "sector": "Consumer Discretionary",
-          "weight": 5.1,
+          "company": "Sea Ltd.",
+          "sector": "Communication Services",
+          "weight": 3.43,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "81141R100",
+          "valueUSD": 691997494.0
+        },
+        {
+          "ticker": "CUSIP:458140100",
+          "company": "INTEL CORP",
+          "sector": "Other",
+          "weight": 3.3,
+          "change": null,
+          "isNew": false,
+          "cusip": "458140100",
+          "valueUSD": 666599365.0
+        },
+        {
+          "ticker": "CUSIP:11135F101",
+          "company": "BROADCOM INC",
+          "sector": "Other",
+          "weight": 3.05,
+          "change": null,
+          "isNew": false,
+          "cusip": "11135F101",
+          "valueUSD": 616009034.0
+        },
+        {
+          "ticker": "CUSIP:038222105",
+          "company": "APPLIED MATLS INC",
+          "sector": "Other",
+          "weight": 3.05,
+          "change": null,
+          "isNew": false,
+          "cusip": "038222105",
+          "valueUSD": 614353522.0
+        },
+        {
+          "ticker": "CUSIP:36828A101",
+          "company": "GE VERNOVA INC",
+          "sector": "Other",
+          "weight": 2.73,
+          "change": null,
+          "isNew": false,
+          "cusip": "36828A101",
+          "valueUSD": 550613154.0
+        },
+        {
+          "ticker": "CUSIP:22266T109",
+          "company": "COUPANG INC",
+          "sector": "Other",
+          "weight": 2.42,
+          "change": null,
+          "isNew": false,
+          "cusip": "22266T109",
+          "valueUSD": 487414810.0
+        },
+        {
+          "ticker": "OTHER",
+          "company": "Other (30 positions)",
+          "sector": "Other",
+          "weight": 18.7,
+          "change": null,
+          "isNew": false
         }
-      ],
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": null
+      ]
     },
     "thirdpoint": {
       "name": "Dan Loeb",
       "firm": "Third Point",
-      "aum": "$4.59B",
-      "aumBillions": 4.59,
-      "totalHoldings": 8,
+      "quarter": "Q3 2026",
+      "filedDate": "2026-11-16",
+      "reportDate": "2026-09-30",
+      "accessionNumber": "0001040273-26-000004",
+      "cik": "0001040273",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/1040273/000104027326000004/infotable.xml",
+      "reportedFilerName": "Third Point LLC",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1040273/000104027326000004/0001040273-26-000004-index.htm",
+      "status": "active",
+      "stale": false,
+      "aum": "$4.54B",
+      "aumBillions": 4.54,
+      "totalHoldings": 38,
+      "optionsExcluded": 1,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 4542594933.0,
       "holdings": [
         {
           "ticker": "META",
           "company": "Meta Platforms Inc.",
           "sector": "Communication Services",
-          "weight": 18.9,
+          "weight": 10.46,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "30303M102",
+          "valueUSD": 474992900.0
         },
         {
           "ticker": "UNM",
           "company": "Unum Group",
           "sector": "Financials",
-          "weight": 16.9,
+          "weight": 9.66,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "91529Y106",
+          "valueUSD": 438650000.0
         },
         {
           "ticker": "NVDA",
           "company": "NVIDIA Corp.",
           "sector": "Technology",
-          "weight": 15.6,
+          "weight": 7.54,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "67066G104",
+          "valueUSD": 342570000.0
+        },
+        {
+          "ticker": "CUSIP:G25508105",
+          "company": "CRH PLC",
+          "sector": "Other",
+          "weight": 5.18,
+          "change": null,
+          "isNew": false,
+          "cusip": "G25508105",
+          "valueUSD": 235152000.0
+        },
+        {
+          "ticker": "CUSIP:852234103",
+          "company": "BLOCK INC",
+          "sector": "Other",
+          "weight": 5.15,
+          "change": null,
+          "isNew": false,
+          "cusip": "852234103",
+          "valueUSD": 233825400.0
         },
         {
           "ticker": "MSFT",
           "company": "Microsoft Corp.",
           "sector": "Technology",
-          "weight": 12.8,
+          "weight": 5.08,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "594918104",
+          "valueUSD": 230805000.0
+        },
+        {
+          "ticker": "CUSIP:Y2573F102",
+          "company": "FLEX LTD",
+          "sector": "Other",
+          "weight": 4.84,
+          "change": null,
+          "isNew": false,
+          "cusip": "Y2573F102",
+          "valueUSD": 219980000.0
+        },
+        {
+          "ticker": "CUSIP:14040H105",
+          "company": "CAPITAL ONE FINL CORP",
+          "sector": "Other",
+          "weight": 4.72,
+          "change": null,
+          "isNew": false,
+          "cusip": "14040H105",
+          "valueUSD": 214307700.0
+        },
+        {
+          "ticker": "CUSIP:49338L103",
+          "company": "KEYSIGHT TECHNOLOGIES INC",
+          "sector": "Other",
+          "weight": 4.57,
+          "change": null,
+          "isNew": false,
+          "cusip": "49338L103",
+          "valueUSD": 207502800.0
+        },
+        {
+          "ticker": "CUSIP:538034109",
+          "company": "LIVE NATION ENTERTAINMENT IN",
+          "sector": "Other",
+          "weight": 4.45,
+          "change": null,
+          "isNew": false,
+          "cusip": "538034109",
+          "valueUSD": 202313500.0
+        },
+        {
+          "ticker": "CUSIP:00187Y100",
+          "company": "API GROUP CORP",
+          "sector": "Other",
+          "weight": 4.19,
+          "change": null,
+          "isNew": false,
+          "cusip": "00187Y100",
+          "valueUSD": 190491000.0
         },
         {
           "ticker": "TSM",
           "company": "Taiwan Semiconductor",
           "sector": "Technology",
-          "weight": 11.9,
+          "weight": 4.02,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "874039100",
+          "valueUSD": 182476000.0
         },
         {
-          "ticker": "GOOGL",
-          "company": "Alphabet Inc.",
-          "sector": "Communication Services",
-          "weight": 9.2,
+          "ticker": "CUSIP:84615Q103",
+          "company": "SPACE EXPLORATION TECHN CORP",
+          "sector": "Other",
+          "weight": 3.26,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "84615Q103",
+          "valueUSD": 147905407.0
         },
         {
-          "ticker": "CORZ",
-          "company": "Core Scientific Inc.",
-          "sector": "Technology",
-          "weight": 7.7,
+          "ticker": "CUSIP:879433829",
+          "company": "TELEPHONE & DATA SYS INC",
+          "sector": "Other",
+          "weight": 3.21,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "879433829",
+          "valueUSD": 145856000.0
         },
         {
-          "ticker": "V",
-          "company": "Visa Inc.",
-          "sector": "Financials",
-          "weight": 7,
+          "ticker": "CUSIP:531229755",
+          "company": "LIBERTY MEDIA CORP DEL",
+          "sector": "Other",
+          "weight": 2.97,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "531229755",
+          "valueUSD": 134904000.0
+        },
+        {
+          "ticker": "OTHER",
+          "company": "Other (23 positions)",
+          "sector": "Other",
+          "weight": 20.7,
+          "change": null,
+          "isNew": false
         }
-      ],
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": null
+      ]
     },
     "thiel": {
       "name": "Peter Thiel",
       "firm": "Thiel Macro LLC",
+      "quarter": "Q3 2026",
+      "filedDate": "2026-11-16",
+      "reportDate": "2026-09-30",
+      "accessionNumber": "0001315863-26-000787",
+      "cik": "0001562087",
+      "filingType": "13F-HR",
+      "verificationStatus": "xml_parsed",
+      "informationTableUrl": "https://www.sec.gov/Archives/edgar/data/1562087/000131586326000787/thiel3q2026.inftbl.xml",
+      "reportedFilerName": "Thiel Macro LLC",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1562087/000131586326000787/0001315863-26-000787-index.htm",
       "status": "active",
       "stale": false,
+      "note": "Concentrated macro & tech portfolio (Q3 2026 13F-HR filed Nov 16, 2026)",
       "aum": "$460.2M",
       "aumBillions": 0.46,
       "totalHoldings": 5,
+      "optionsExcluded": 0,
+      "weightBasis": "reported non-option value",
+      "longValueUSD": 460194159.0,
       "holdings": [
         {
-          "ticker": "SOXX",
-          "company": "iShares Semiconductor ETF",
-          "sector": "Index ETF",
-          "weight": 35.0,
+          "ticker": "CUSIP:464287523",
+          "company": "ISHARES TR",
+          "sector": "Other",
+          "weight": 34.98,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "464287523",
+          "valueUSD": 160963788.0
         },
         {
           "ticker": "AMZN",
@@ -1121,40 +1976,40 @@
           "weight": 26.8,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "023135106",
+          "valueUSD": 123329250.0
         },
         {
-          "ticker": "VIST",
-          "company": "Vista Energy SAB de CV",
-          "sector": "Energy",
-          "weight": 26.8,
+          "ticker": "CUSIP:92837L109",
+          "company": "VISTA ENERGY S.A.B. DE C.V.",
+          "sector": "Other",
+          "weight": 26.79,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "92837L109",
+          "valueUSD": 123304667.0
         },
         {
-          "ticker": "VST",
-          "company": "Vistra Corp.",
-          "sector": "Utilities",
-          "weight": 11.2,
+          "ticker": "CUSIP:92840M102",
+          "company": "VISTRA CORP",
+          "sector": "Other",
+          "weight": 11.21,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "92840M102",
+          "valueUSD": 51570654.0
         },
         {
           "ticker": "MSFT",
           "company": "Microsoft Corp.",
           "sector": "Technology",
-          "weight": 0.2,
+          "weight": 0.22,
           "change": null,
           "isNew": false,
-          "qChange": null
+          "cusip": "594918104",
+          "valueUSD": 1025800.0
         }
-      ],
-      "verificationStatus": "unverified",
-      "claimedQuarter": "Q3 2026",
-      "claimedFiledDate": "2026-11-16",
-      "claimedSourceUrl": "https://www.sec.gov/Archives/edgar/data/1562087/000131586326000787/0001315863-26-000787-index.htm"
+      ]
     }
   }
 }
