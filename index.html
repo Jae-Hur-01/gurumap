@@ -122,7 +122,7 @@
               <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">GuruMap</span>
               <span id="header-quarter-badge" class="inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/60">Q3 2026 · Live</span>
             </div>
-            <p data-i18n="header.subtitle" class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">13 Superinvestors · 10 Mega · 5 Congress · 2 Fun</p>
+            <p data-i18n="header.subtitle" class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">13 Superinvestors · 10 Mega · 5 Congress · 3 Fun</p>
           </div>
         </div>
 
@@ -131,7 +131,7 @@
           <button data-tab="explore" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap" role="tab" aria-selected="true">
             <i data-lucide="compass" class="w-4 h-4 shrink-0"></i>
             <span data-i18n="nav.explore">Explore</span>
-            <span id="nav-explore-count" class="inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 tabular-nums">30</span>
+            <span id="nav-explore-count" class="inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 tabular-nums">31</span>
           </button>
           <button data-tab="portfolio" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
             <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
@@ -224,7 +224,7 @@
             Congress (5)
           </button>
           <button id="exp-cat-media" data-i18n="cat.media" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
-            Media &amp; Fun (2)
+            Media &amp; Fun (3)
           </button>
         </div>
       </div>
@@ -760,7 +760,7 @@
           <button data-match-scope="megafund" data-i18n="ret.catMega" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Mega Funds</button>
           <button data-match-scope="congress" data-i18n="ret.catCongress" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Congress</button>
           <button data-match-scope="media" data-i18n="ret.catMedia" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Media</button>
-          <button data-match-scope="all" data-i18n="match.scopeAll" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">All (30)</button>
+          <button data-match-scope="all" data-i18n="match.scopeAll" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">All (31)</button>
         </div>
       </div>
 
@@ -982,7 +982,7 @@
       <button type="button" data-tab="explore" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-blue-600 dark:text-blue-400" role="tab" aria-selected="true">
         <span class="relative inline-flex items-center justify-center">
           <i data-lucide="compass" class="w-5 h-5"></i>
-          <span id="mob-nav-explore-count" class="absolute -top-1.5 -right-3.5 px-1 min-w-[16px] h-3.5 rounded-full text-[9px] font-bold leading-none flex items-center justify-center bg-blue-600 text-white tabular-nums">30</span>
+          <span id="mob-nav-explore-count" class="absolute -top-1.5 -right-3.5 px-1 min-w-[16px] h-3.5 rounded-full text-[9px] font-bold leading-none flex items-center justify-center bg-blue-600 text-white tabular-nums">31</span>
         </span>
         <span data-i18n="nav.explore" class="truncate max-w-full px-0.5">Explore</span>
       </button>
@@ -1260,6 +1260,8 @@
     };
 
     const TICKER_META = {
+      'DJT': ['Trump Media & Tech.', 'Communication Services'],
+      'VIG': ['Vanguard Div. Apprec. ETF', 'ETF'],
       'AAPL': ['Apple Inc.', 'Technology'],
       'NVDA': ['NVIDIA Corp.', 'Technology'],
       'MSFT': ['Microsoft Corp.', 'Technology'],
@@ -1733,6 +1735,32 @@
     // ==================== 2 MEDIA & FUN ILLUSTRATIVE BASKETS (NOT 13F) ====================
     const MEDIA_FUN = [
       {
+        id: 'trump',
+        category: 'media',
+        name: 'Donald Trump',
+        firm: 'US President · Public Media Summary',
+        style: 'Policy · Media',
+        accent: '#1d4ed8',
+        aum: 'Equal-Wt',
+        filingNote: 'Media summary (NOT raw OGE filing or 13F)',
+        badgeEn: 'Media Summary · Not 13F/Congress Filing',
+        badgeKo: '언론 공개 요약 · 공시 원문 아님',
+        summary: 'Neutral summary of major US equities publicly reported in major news coverage (illustrative equal weights — NOT raw OGE filings, exact share counts, or investment advice).',
+        summaryKo: '주요 언론에 공개 보도된 대표 미국 상장 종목 요약 (임의 균등 비중 — OGE 공시 원문, 정확한 보유 수량 또는 투자 자문이 아닙니다).',
+        holdings: makeHoldings([
+          ['DJT',10.0,0,false],
+          ['NVDA',10.0,0,false],
+          ['AAPL',10.0,0,false],
+          ['MSFT',10.0,0,false],
+          ['GOOGL',10.0,0,false],
+          ['AMZN',10.0,0,false],
+          ['INTC',10.0,0,false],
+          ['TSLA',10.0,0,false],
+          ['VOO',10.0,0,false],
+          ['VIG',10.0,0,false]
+        ])
+      },
+      {
         id: 'jim_cramer',
         category: 'media',
         name: 'Jim Cramer',
@@ -1898,7 +1926,7 @@
     const LANG_STORAGE_KEY = 'gurumap_lang_v1';
     const I18N = {
       en: {
-        'header.subtitle': '13 Superinvestors · 10 Mega · 5 Congress · 2 Fun',
+        'header.subtitle': '13 Superinvestors · 10 Mega · 5 Congress · 3 Fun',
         'footer.privacy': 'Privacy Policy',
         'nav.explore': 'Explore',
         'nav.portfolio': 'My Portfolio',
@@ -1942,7 +1970,7 @@
         'cat.super': 'Superinvestors (13)',
         'cat.mega': 'Mega Funds (10)',
         'cat.congress': 'Congress (5)',
-        'cat.media': 'Media & Fun (2)',
+        'cat.media': 'Media & Fun (3)',
         'ret.catMedia': 'Media',
         'source.media': 'CNBC Investing Club ↗',
         'badge.funNot13f': 'Just for Fun · Not 13F',
@@ -2086,7 +2114,7 @@
         'match.adjusted': 'ADJUSTED',
         'match.newsNote': 'Unverified news never replaces 13F data.',
         'match.etfActiveNote': '· ETF look-through active',
-        'match.scopeAll': 'All (30)',
+        'match.scopeAll': 'All (31)',
         'match.clickRowHint': 'Click any row to compare side-by-side below',
         'match.sectorCompTitle': 'Sector Weight Comparison (%)',
         'match.sectorCompSub': 'Grouped bar comparison used to compute sector cosine similarity.',
@@ -2102,7 +2130,7 @@
         'pos.remove': 'Remove',
       },
       ko: {
-        'header.subtitle': '슈퍼투자자 13 · 메가 펀드 10 · 미 의회 5 · 미디어 2',
+        'header.subtitle': '슈퍼투자자 13 · 메가 펀드 10 · 미 의회 5 · 미디어 3',
         'footer.privacy': '개인정보처리방침',
         'nav.explore': '탐색',
         'nav.portfolio': '내 포트폴리오',
@@ -2146,7 +2174,7 @@
         'cat.super': '슈퍼투자자 (13)',
         'cat.mega': '메가 펀드 (10)',
         'cat.congress': '미 의회 (5)',
-        'cat.media': '미디어·재미 (2)',
+        'cat.media': '미디어·재미 (3)',
         'ret.catMedia': '미디어',
         'source.media': 'CNBC Investing Club ↗',
         'badge.funNot13f': '재미용 · 공시 아님',
@@ -2290,7 +2318,7 @@
         'match.adjusted': '반영됨',
         'match.newsNote': '미확인 뉴스는 13F 기본 데이터를 덮어쓰지 않습니다.',
         'match.etfActiveNote': '· ETF 분해 적용 중',
-        'match.scopeAll': '전체 (30)',
+        'match.scopeAll': '전체 (31)',
         'match.clickRowHint': '행을 클릭하면 아래에서 나란히 비교할 수 있어요',
         'match.sectorCompTitle': '섹터 비중 비교 (%)',
         'match.sectorCompSub': '섹터 코사인 유사도 계산에 사용되는 그룹 막대 비교입니다.',
@@ -4005,7 +4033,7 @@
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(inv.name)}</span>
-                      <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${escapeHtml(inv.category === 'congress' ? t('sig.catCongress') : inv.category === 'megafund' ? t('sig.catMega') : t('sig.catGuru'))}</span>
+                      <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${escapeHtml(inv.category === 'media' ? (state.lang === 'ko' ? '미디어' : 'Media') : inv.category === 'congress' ? t('sig.catCongress') : inv.category === 'megafund' ? t('sig.catMega') : t('sig.catGuru'))}</span>
                     </div>
                     <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(inv.firm)} · ${escapeHtml(s.relativeDate)}</div>
                   </div>
@@ -4630,6 +4658,35 @@
       if (portraits[id]) return portraits[id].trim();
 
       // Original stylized SVG caricatures for Media & Fun (NOT 13F)
+      if (id === 'trump') {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="g-trump" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1d4ed8"/>
+              <stop offset="100%" stop-color="#1e3a8a"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#g-trump)"/>
+          <circle cx="96" cy="24" r="28" fill="#dbeafe" opacity="0.14"/>
+          <path d="M22 120 C24 92 40 83 60 83 C80 83 96 92 98 120 Z" fill="#0f172a"/>
+          <path d="M48 84 L60 105 L72 84 Z" fill="#f8fafc"/>
+          <path d="M56 86 L64 86 L63 118 L57 118 Z" fill="#dc2626"/>
+          <rect x="74" y="96" width="8" height="5" rx="1" fill="#e2e8f0"/>
+          <rect x="74" y="96" width="3.5" height="2.6" fill="#2563eb"/>
+          <line x1="77.5" y1="97.3" x2="82" y2="97.3" stroke="#dc2626" stroke-width="1"/>
+          <line x1="74" y1="99.6" x2="82" y2="99.6" stroke="#dc2626" stroke-width="1"/>
+          <ellipse cx="60" cy="53" rx="22" ry="24" fill="#f4c29d"/>
+          <ellipse cx="38" cy="54" rx="3.8" ry="5.5" fill="#e8b28c"/>
+          <ellipse cx="82" cy="54" rx="3.8" ry="5.5" fill="#e8b28c"/>
+          <path d="M36 47 C34 26 50 18 68 20 C80 21 86 28 84 44 C78 34 65 32 50 36 C43 38 39 42 36 47 Z" fill="#eab308"/>
+          <path d="M39 36 C49 23 70 22 80 31 C68 27 52 29 39 36 Z" fill="#facc15" opacity="0.8"/>
+          <path d="M44 45 Q50 43 56 45" fill="none" stroke="#a16207" stroke-width="2" stroke-linecap="round"/>
+          <path d="M64 45 Q70 43 76 45" fill="none" stroke="#a16207" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="50.5" cy="51" r="2.1" fill="#0f172a"/>
+          <circle cx="69.5" cy="51" r="2.1" fill="#0f172a"/>
+          <path d="M52 64 Q60 67 68 64" fill="none" stroke="#9a5c46" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      }
       if (id === 'jim_cramer') {
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
           <defs>
