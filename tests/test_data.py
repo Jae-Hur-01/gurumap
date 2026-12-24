@@ -30,6 +30,21 @@ class DataTests(unittest.TestCase):
         self.assertIsNone(fetch_13f.select_figi_ticker({"data":[a,dict(a,ticker="BRK/A")]}))
         self.assertIsNone(fetch_13f.select_figi_ticker({"data":[dict(a,exchCode="LN")]}))
         self.assertIsNone(fetch_13f.select_figi_ticker({"warning":"No identifier found"}))
+    def test_value_unit_validation(self):
+        def filing(scale, date="2026-09-30", count=6):
+            return {"verificationStatus": "xml_parsed", "reportedValueMultiplier": 1,
+                    "reportDate": date, "holdings": [
+                        {"cusip": f"{i:09d}", "valueUSD": 100 * scale,
+                         "reportedSharesOrPrincipal": 1000, "weight": 100 / count}
+                        for i in range(count)]}
+        data = {"suspect": filing(1), "peer1": filing(1000), "peer2": filing(1000),
+                "old": filing(1, "2026-06-30"), "small": filing(1, count=3)}
+        fetch_13f.validate_value_units(data)
+        self.assertEqual(data["suspect"]["valueUnitValidation"]["status"], "suspected_thousands")
+        self.assertEqual(data["suspect"]["holdings"][0]["valueUSD"], 100)
+        self.assertEqual(data["peer1"]["valueUnitValidation"]["status"], "no_scale_anomaly_detected")
+        self.assertEqual(data["old"]["valueUnitValidation"]["status"], "insufficient_peers")
+        self.assertEqual(data["small"]["valueUnitValidation"]["status"], "insufficient_peers")
     def test_coverage(self):
         e={'x':[{'ticker':'AAPL','weight':60},{'ticker':'OTHER','weight':40}]}
         r=fetch_returns.compute_entity_returns(e,{'AAPL':{'1Y':10}})['x']
