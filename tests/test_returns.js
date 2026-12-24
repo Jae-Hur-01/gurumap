@@ -11,4 +11,36 @@ inv.holdings=[{ticker:'AAPL',weight:100}];assert.equal(ctx.computeEntityPeriodRe
 inv.verificationStatus='unverified';assert.equal(ctx.computeEntityPeriodReturn(inv,{},'1Y').ret,null);
 assert.equal(ctx.getSpyReturnForPeriod('3M'),null);
 ctx.state.returnsData.isEstimate=true;assert.equal(ctx.getSpyReturnForPeriod('1Y'),null);
-console.log('Return logic tests passed');
+// Exercise the exact predicates used by the leaderboard.
+for (const [coveragePct, eligible, caution] of [
+  [0,false,false],[79.9,false,false],[79.999,false,false],
+  [80,true,true],[80.1,true,true],[89.9,true,true],
+  [89.999,true,true],[90,true,false],[90.1,true,false],[100,true,false]
+]) {
+  const e={ret:10,coveragePct};
+  assert.strictEqual(ctx.isReturnRankEligible(e),eligible, 'eligibility at '+coveragePct);
+  assert.strictEqual(ctx.isReturnCoverageCaution(e),caution, 'caution at '+coveragePct);
+}
+for (const ret of [null,undefined,NaN,Infinity,-Infinity,'10']) {
+  assert.strictEqual(ctx.isReturnRankEligible({ret,coveragePct:100}),false);
+}
+for (const coveragePct of [null,undefined,NaN,Infinity,'90']) {
+  assert.strictEqual(ctx.isReturnRankEligible({ret:10,coveragePct}),false);
+}
+for (const ret of [0,-10,10]) {
+  assert.strictEqual(ctx.isReturnRankEligible({ret,coveragePct:80}),true);
+}
+ctx.state.returnsData.isEstimate=false;
+inv.verificationStatus='xml_parsed';
+for (const coveragePct of [79.9,80,89.9,90,100]) {
+  inv.holdings=[{ticker:'AAPL',weight:coveragePct},{ticker:'OTHER',weight:100-coveragePct}];
+  const calc=ctx.computeEntityPeriodReturn(inv,{},'1Y');
+  assert.strictEqual(calc.coveragePct,coveragePct);
+  assert.strictEqual(ctx.isReturnRankEligible(calc),coveragePct>=80);
+  assert.strictEqual(ctx.isReturnCoverageCaution(calc),coveragePct>=80 && coveragePct<90);
+  assert.strictEqual(ctx.isReturnRankEligible(ctx.computeEntityPeriodReturn(inv,{},'3M')),false);
+  const mine=ctx.computePortfolioPeriodReturn({totalValue:100,items:[{ticker:'AAPL',value:coveragePct},{ticker:'UNKNOWN',value:100-coveragePct}]},{},'1Y');
+  assert.strictEqual(mine.coveragePct,coveragePct);
+  assert.strictEqual(ctx.isReturnRankEligible(mine),coveragePct>=80);
+}
+console.log('Return logic and coverage boundary tests passed');
