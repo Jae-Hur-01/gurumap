@@ -1,0 +1,20 @@
+name: Test local Korean translation
+on:
+  pull_request:
+    paths:
+      - 'scripts/setup_translation.py'
+      - 'scripts/fetch_signals.py'
+      - '.github/workflows/test_translation.yml'
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install argostranslate
+      - run: python scripts/setup_translation.py
+      - run: |
+          GURUMAP_LOCAL_TRANSLATION=1 python -c "import sys; sys.path.insert(0,'scripts'); import fetch_signals as f; assert f.translate_to_ko('Michael Burry buys Broadcom shares.')"
