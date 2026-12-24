@@ -789,7 +789,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             </div>
             <div class="text-right shrink-0">
               <div id="hero-super-score" class="text-3xl sm:text-4xl font-extrabold tabular-nums">—%</div>
-              <div class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold mt-0.5">Match</div>
+              <div class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold mt-0.5"> <span data-i18n="nav.matchShort">Match</span></div>
             </div>
           </div>
         </button>
@@ -812,7 +812,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             </div>
             <div class="text-right shrink-0">
               <div id="hero-mega-score" class="text-3xl sm:text-4xl font-extrabold tabular-nums">—%</div>
-              <div class="text-[10px] uppercase tracking-wider text-teal-200 font-semibold mt-0.5">Match</div>
+              <div class="text-[10px] uppercase tracking-wider text-teal-200 font-semibold mt-0.5"> <span data-i18n="nav.matchShort">Match</span></div>
             </div>
           </div>
         </button>
@@ -856,9 +856,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
           </div>
         </div>
         <div class="flex items-center gap-3 min-w-[250px] sm:min-w-[290px]">
-          <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap tabular-nums">Ticker <span id="blend-ticker-pct">50%</span></span>
+          <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap tabular-nums"><span data-i18n="pos.ticker">Ticker</span> <span id="blend-ticker-pct">50%</span></span>
           <input id="blend-slider" type="range" min="0" max="100" step="10" value="50" class="flex-1 h-1.5 rounded-lg cursor-pointer" />
-          <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap tabular-nums">Sector <span id="blend-sector-pct">50%</span></span>
+          <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap tabular-nums"><span data-i18n="pos.sector">Sector</span> <span id="blend-sector-pct">50%</span></span>
         </div>
         <!-- 3-Way Category Filter -->
         <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 self-start lg:self-auto">
@@ -1280,9 +1280,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
             <i data-lucide="sparkles" class="w-3 h-3"></i> <span data-i18n="welcome.chip1">Match across entities</span>
           </span>
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
-            <i data-lucide="trophy" class="w-3 h-3"></i> <span data-i18n="welcome.chip2">1Y Return Rank</span>
-          </span>
+
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 border border-violet-200/60 dark:border-violet-800/60">
             <i data-lucide="share-2" class="w-3 h-3"></i> <span data-i18n="welcome.chip3">Shareable Card</span>
           </span>
@@ -3360,7 +3358,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           active
             ? 'bg-slate-900 text-white border-slate-900 dark:bg-blue-600 dark:border-blue-600'
             : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
-        }">${escapeHtml(st)}</button>`;
+        }">${escapeHtml(st === "All" ? t("common.all") : tStyle(st))}</button>`;
       }).join('');
       pillsEl.querySelectorAll('.exp-style-pill').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3919,6 +3917,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function renderExplorerTable(investor, myStats) {
       const holdings = [...investor.holdings];
+      document.querySelector('option[value="weight-desc"]').textContent = state.lang === 'ko' ? '비중 (높은 순)' : 'Weight (High → Low)';
+      document.querySelector('option[value="ticker-asc"]').textContent = state.lang === 'ko' ? '티커 (A → Z)' : 'Ticker (A → Z)';
       const qOption = document.querySelector('option[value="qchange-desc"]');
       const hasQuarter = holdings.some(h => Number.isFinite(h.qChange));
       if (qOption) {
@@ -3977,7 +3977,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             <td class="px-4 py-3 text-right">${getQuarterBadgeHTML(h)}</td>
             <td class="px-4 py-3 text-center">
               ${inMine
-                ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Owned</span>`
+                ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">${state.lang === "ko" ? "보유 중" : "Owned"}</span>`
                 : `<span class="text-slate-300 dark:text-slate-600 text-xs">—</span>`
               }
             </td>
@@ -4135,11 +4135,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
             const idx = Number(btn.dataset.delIdx);
             const item = state.portfolio[idx];
             if (!item) return;
-            openConfirmModal(`Delete ${item.ticker}?`, `Remove ${item.shares} shares of ${item.ticker} from your portfolio?`, () => {
+            openConfirmModal(state.lang === "ko" ? `${item.ticker} 삭제?` : `Delete ${item.ticker}?`, state.lang === "ko" ? `포트폴리오에서 ${item.ticker} ${item.shares}주를 삭제할까요?` : `Remove ${item.shares} shares of ${item.ticker} from your portfolio?`, () => {
               state.portfolio.splice(idx, 1);
               savePortfolio();
               renderAll();
-              showToast(`Removed ${item.ticker}`, 'info');
+              showToast(state.lang === 'ko' ? `${item.ticker} 삭제 완료` : `Removed ${item.ticker}`, 'info');
             });
           });
         });
@@ -4454,8 +4454,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
               </div>
 
               <div class="flex flex-wrap items-center gap-2 mb-2">
-                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs font-extrabold">${escapeHtml(s.ticker)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${actionCls}">${escapeHtml(
+                ${isMediaCard && s.ticker === "MEDIA" ? "" : `<span class="px-2 py-0.5 rounded-md bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs font-extrabold">${escapeHtml(s.ticker)}</span>`}
+                ${isMediaCard && s.action === "MEDIA" ? "" : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${actionCls}">${escapeHtml(
                   s.action === 'New Buy' ? t('sig.actNewBuy')
                   : s.action === 'Filed' ? t('sig.actFiled')
                   : s.action === 'Added' ? t('sig.actAdded')
@@ -4463,7 +4463,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                   : s.action === 'Sold' ? t('sig.actSold')
                   : s.action === 'Rumor/Watch' ? t('sig.actRumor')
                   : s.action
-                )}</span>
+                )}</span>`}
                 <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${escapeHtml(s.impactNote)}</span>
               </div>
 
@@ -4650,17 +4650,17 @@ body:not(.feed-pending) #feed-startup { display:none; }
                         : isCongress ? 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300'
                         : isMega ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'
                         : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
-                    }">${isMedia ? (state.lang === 'ko' ? '재미용' : 'Fun · Not 13F') : isCongress ? 'Congress · PTR' : isMega ? 'Mega' : r.investor.style}</span>
-                    ${isCompared ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">COMPARING</span>` : ''}
+                    }">${isMedia ? (state.lang === 'ko' ? '재미용' : 'Fun · Not 13F') : isCongress ? (state.lang === 'ko' ? '미 의회 · PTR' : 'Congress · PTR') : isMega ? (state.lang === 'ko' ? '메가 펀드' : 'Mega') : tStyle(r.investor.style)}</span>
+                    ${isCompared ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">${state.lang === "ko" ? "비교 중" : "COMPARING"}</span>` : ''}
                   </div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(r.investor.firm)} · ${r.sharedTickers.length} shared${state.includeSignalsInMatch && r.appliedSignalsCount > 0 ? ` · <span class="text-blue-600 dark:text-blue-400 font-semibold">Adj. (${r.appliedSignalsCount} sig)</span>` : ''}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(r.investor.firm)} · ${state.lang === "ko" ? "공유 종목 " + r.sharedTickers.length + "개" : r.sharedTickers.length + " shared"}${state.includeSignalsInMatch && r.appliedSignalsCount > 0 ? ` · <span class="text-blue-600 dark:text-blue-400 font-semibold">Adj. (${r.appliedSignalsCount} sig)</span>` : ''}</div>
                 </div>
               </div>
 
               <div class="flex items-center gap-4 sm:min-w-[290px]">
                 <div class="hidden md:flex flex-col items-end text-[10px] tabular-nums text-slate-500 dark:text-slate-400 shrink-0">
-                  <span>Ticker: <strong class="text-slate-700 dark:text-slate-200">${r.tickerOverlapPct.toFixed(0)}%</strong></span>
-                  <span>Sector: <strong class="text-slate-700 dark:text-slate-200">${r.sectorCosinePct.toFixed(0)}%</strong></span>
+                  <span>${state.lang === "ko" ? "종목" : "Ticker"}: <strong class="text-slate-700 dark:text-slate-200">${r.tickerOverlapPct.toFixed(0)}%</strong></span>
+                  <span>${state.lang === "ko" ? "섹터" : "Sector"}: <strong class="text-slate-700 dark:text-slate-200">${r.sectorCosinePct.toFixed(0)}%</strong></span>
                 </div>
                 <div class="flex-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden min-w-[80px]">
                   <div class="h-full rounded-full transition-all duration-300" style="width:${Math.min(100, r.overall)}%; background:${r.investor.accent}"></div>
@@ -6174,7 +6174,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const currentPrice = Number(document.getElementById('form-curr-price').value);
 
         if (!ticker || !(shares > 0) || !(avgCost > 0) || !(currentPrice > 0)) {
-          errEl.textContent = 'Please enter a valid ticker and positive numbers for shares and prices.';
+          errEl.textContent = state.lang === 'ko' ? '올바른 티커와 양수인 수량 및 가격을 입력하세요.' : 'Please enter a valid ticker and positive numbers for shares and prices.';
           errEl.classList.remove('hidden');
           return;
         }
@@ -6197,7 +6197,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const record = { ticker, company, sector, shares, avgCost, currentPrice, priceSource: 'manual', importedAt: new Date().toISOString() };
         if (editIdx >= 0 && state.portfolio[editIdx]) {
           state.portfolio[editIdx] = record;
-          showToast(`Updated ${ticker}`);
+          showToast(state.lang === 'ko' ? `${ticker} 수정 완료` : `Updated ${ticker}`);
         } else {
           const existingIdx = state.portfolio.findIndex(p => p.ticker === ticker);
           if (existingIdx >= 0) {
@@ -6209,7 +6209,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             showToast(state.lang === 'ko' ? `${ticker} 수량 및 평균단가 합산 (기존 현재가 유지)` : `Merged ${ticker}; existing price retained`);
           } else {
             state.portfolio.push(record);
-            showToast(`Added ${ticker} to portfolio`);
+            showToast(state.lang === 'ko' ? `${ticker} 추가 완료` : `Added ${ticker} to portfolio`);
           }
         }
         savePortfolio();
@@ -6237,11 +6237,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
 
       document.getElementById('btn-reset-portfolio').addEventListener('click', () => {
-        openConfirmModal('Reset to Starter Portfolio?', 'Replace your holdings with the default 8 starter US stocks?', () => {
+        openConfirmModal(state.lang === 'ko' ? '샘플 포트폴리오로 초기화?' : 'Reset to Starter Portfolio?', state.lang === 'ko' ? '현재 보유 종목을 기본 샘플 8개로 교체할까요?' : 'Replace your holdings with the default 8 starter US stocks?', () => {
           state.portfolio = DEFAULT_PORTFOLIO.map(p => ({ ...p, priceSource: 'sample', isSample: true }));
           savePortfolio();
           renderAll();
-          showToast('Starter portfolio restored', 'info');
+          showToast(state.lang === 'ko' ? '샘플 포트폴리오 복원 완료' : 'Starter portfolio restored', 'info');
         });
       });
 
