@@ -554,8 +554,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <div id="etf-quick-add-chips" class="flex items-center gap-1.5">
-              <button type="button" data-quick-etf="VOO" class="btn-quick-etf px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:text-slate-200 dark:hover:text-indigo-300 border border-slate-200/70 dark:border-slate-700 transition-colors">+ Add VOO</button>
-              <button type="button" data-quick-etf="QQQ" class="btn-quick-etf px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:text-slate-200 dark:hover:text-indigo-300 border border-slate-200/70 dark:border-slate-700 transition-colors">+ Add QQQ</button>
+              <button type="button" data-quick-etf="VOO" class="btn-quick-etf px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:text-slate-200 dark:hover:text-indigo-300 border border-slate-200/70 dark:border-slate-700 transition-colors">+ VOO</button>
+              <button type="button" data-quick-etf="QQQ" class="btn-quick-etf px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:text-slate-200 dark:hover:text-indigo-300 border border-slate-200/70 dark:border-slate-700 transition-colors">+ QQQ</button>
             </div>
             <button id="btn-toggle-etf-preview" type="button" class="hidden inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline ml-1">
               <span id="etf-preview-toggle-label">Show Effective Exposure</span>
@@ -595,7 +595,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             </button>
             <button id="btn-reset-portfolio" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
               <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-              <span data-i18n="port.resetSample">Reset Sample</span>
+              <span data-i18n="port.resetSample">Preview demo</span>
             </button>
             <button id="btn-open-add" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-500/20 transition-colors">
               <i data-lucide="plus" class="w-4 h-4"></i>
@@ -767,6 +767,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     <!-- ==================== TAB: INVESTOR SIMILARITY MATCHER ==================== -->
     <section id="tab-matcher" class="tab-panel hidden space-y-5">
+      <div id="match-demo" hidden class="rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-200 text-xs px-3 py-2">
+        <span id="match-demo-text"></span>
+        <button id="match-demo-exit" type="button" class="ml-2 underline font-semibold"></button>
+      </div>
       <!-- Dual Top Match Hero Cards: Superinvestor + Mega Fund Benchmark -->
             <div id="match-formula-note" class="min-w-0 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3.5 py-2 leading-relaxed">
         <details class="compact-details"><summary class="compact-details-summary text-xs text-slate-500 dark:text-slate-400" data-i18n="compact.formula">Match formula</summary><div class="compact-details-content"><span data-i18n="match.formula">Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.</span></div></details>
@@ -1153,6 +1157,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <option value="Real Estate">Real Estate</option>
               <option value="Materials">Materials</option>
               <option value="Utilities">Utilities</option>
+              <option value="Index ETF">Index ETF</option>
               <option value="Other">Other</option>
             </select>
           </div>
@@ -2212,7 +2217,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'port.syncNone': 'No matching live prices found in returns.json yet.',
         'port.clearConfirm': 'Clear all holdings from your portfolio? You can restore the default sample anytime.',
         'port.clearedToast': 'All holdings cleared',
-        'port.resetSample': 'Reset Sample',
+        'port.resetSample': 'Preview demo',
         'port.emptyTitle': 'Your portfolio is empty',
         'port.emptyDesc': 'Add a position, paste CSV rows, or reload the starter sample.',
         'port.emptyAdd': 'Add First Position',
@@ -2466,7 +2471,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'port.syncNone': 'returns.json에 일치하는 최신 종가 데이터가 아직 없어요.',
         'port.clearConfirm': '보유 종목을 모두 삭제할까? 기본 샘플로 다시 복원할 수도 있어.',
         'port.clearedToast': '보유 종목을 모두 삭제했어',
-        'port.resetSample': '샘플 초기화',
+        'port.resetSample': '데모 보기',
         'port.emptyTitle': '보유 종목이 비어 있어요',
         'port.emptyDesc': '종목을 추가하거나 CSV를 붙여넣거나 기본 샘플을 복원해 보세요.',
         'port.emptyAdd': '첫 종목 추가',
@@ -2745,6 +2750,22 @@ body:not(.feed-pending) #feed-startup { display:none; }
     let returnBattleChart = null;
 
     // ==================== STORAGE & HELPERS ====================
+    function demoPositions() {
+      return DEFAULT_PORTFOLIO.map(p => ({ ...p, priceSource: 'sample', isSample: true }));
+    }
+
+    function isDemoPosition(p) {
+      return p.isSample === true || p.priceSource === 'sample';
+    }
+
+    function personalPositions(rows) {
+      return rows.filter(p => !isDemoPosition(p));
+    }
+
+    function matchPositions() {
+      return state.activeTab === 'matcher' && state.matchPreview ? state.matchPreview : state.portfolio;
+    }
+
     function loadSavedState() {
       try {
         const savedTheme = localStorage.getItem(THEME_KEY);
@@ -2763,14 +2784,22 @@ body:not(.feed-pending) #feed-startup { display:none; }
               const sample = DEFAULT_PORTFOLIO.find(p => p.ticker === item.ticker && p.shares === item.shares && p.avgCost === item.avgCost && p.currentPrice === item.currentPrice);
               return !item.priceSource && sample ? {...item, priceSource:'sample', isSample:true} : item;
             });
+            // Legacy portfolios could mix starter rows with personal entries.
+            // Leave the saved copy intact until the next intentional edit.
+            const personal = personalPositions(state.portfolio);
+            if (personal.length && personal.length < state.portfolio.length) {
+              state.portfolio = personal;
+              state.excludedDemo = true;
+            }
             return;
           }
         }
       } catch (e) {}
-      state.portfolio = DEFAULT_PORTFOLIO.map(p => ({ ...p, priceSource: 'sample', isSample: true }));
+      state.portfolio = demoPositions();
     }
 
     function savePortfolio() {
+      state.excludedDemo = false;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.portfolio)); } catch (e) {}
     }
 
@@ -3068,9 +3097,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     // ==================== PORTFOLIO & SIMILARITY CALCULATIONS ====================
-    function getPortfolioStats() {
+    function getPortfolioStats(positions = state.portfolio) {
       let totalValue = 0, totalCost = 0;
-      const items = state.portfolio.map((p, idx) => {
+      const items = positions.map((p, idx) => {
         const shares = Math.max(0, Number(p.shares) || 0);
         const avgCost = Math.max(0, Number(p.avgCost) || 0);
         const currentPrice = Math.max(0, Number(p.currentPrice) || 0);
@@ -3196,7 +3225,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function computeSimilarityScores() {
-      const myStats = getPortfolioStats();
+      const myStats = getPortfolioStats(matchPositions());
       const effective = getEffectivePortfolioExposure(myStats);
       const myTickerMap = effective.tickerWeights;
       const mySectorMap = effective.sectorWeights;
@@ -3272,7 +3301,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return ['All', ...new Set(pool.map(e => e.style))];
     }
 
-    function switchTab(tabId) {
+    function switchTab(tabId, preview = null) {
+      state.matchPreview = tabId === 'matcher' && Array.isArray(preview) ? preview : null;
       if (tabId === 'rankings') tabId = 'explore';
       if (tabId === 'superinvestors') {
         state.explorerCategory = 'superinvestor';
@@ -4005,7 +4035,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             ticker: quickAdd.dataset.ticker,
             company: quickAdd.dataset.company,
             sector: quickAdd.dataset.sector,
-            shares: 10, avgCost: 100, currentPrice: 105
+            shares: '', avgCost: '', currentPrice: ''
           }, -1);
         });
       }
@@ -4261,7 +4291,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('etf-helper-text').textContent = state.unwrapETFs
         ? (eff.unwrappedEtfs.length > 0
             ? `Unwrapped ${eff.unwrappedEtfs.map(e => `${e.ticker} (${e.weight.toFixed(1)}% → ${e.count} stocks)`).join(', ')} into underlying stocks (illustrative top-holding weights).`
-            : 'No supported ETFs in your portfolio yet — try "+ Add VOO" or "+ Add QQQ".')
+            : 'No supported ETFs in your portfolio yet — try "+ VOO" or "+ QQQ".')
         : 'Expand VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX & ARKK into underlying stocks for true sector & similarity math.';
 
       const previewPanel = document.getElementById('etf-lookthrough-panel');
@@ -4283,7 +4313,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         }).join('');
       }
 
-      // Only show + Add VOO / + Add QQQ quick-add chips when the user holds 0 supported ETFs
+      // Only show + VOO / + QQQ quick-add chips when the user holds 0 supported ETFs
       const quickAddWrap = document.getElementById('etf-quick-add-chips');
       if (quickAddWrap) quickAddWrap.classList.toggle('hidden', heldEtfTickers.length > 0);
 
@@ -4676,6 +4706,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     // ==================== RENDER: SIMILARITY MATCHER TAB ====================
     function renderMatcherTab() {
+      const demo = matchPositions().some(isDemoPosition);
+      document.getElementById('match-demo').hidden = !demo;
+      document.getElementById('match-demo-text').textContent = state.lang === 'ko' ? '예시 종목으로 계산한 데모 결과입니다.' : 'Demo match based on example holdings.';
+      document.getElementById('match-demo-exit').textContent = state.lang === 'ko' ? '내 포트폴리오 보기' : 'View my portfolio';
       const formula = document.querySelector('#match-formula-note details');
       if (formula && !window.matchMedia('(max-width:767px), (max-height:700px) and (max-width:1023px)').matches) formula.open = true;
       const { allResults, superResults, megaResults, congressResults, mediaResults, myStats } = computeSimilarityScores();
@@ -4973,6 +5007,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function openPositionModal(data = null, editIndex = -1) {
+      if (data && isDemoPosition(data)) {
+        data = { ticker: data.ticker, company: data.company, sector: data.sector, shares: '', avgCost: '', currentPrice: '' };
+        editIndex = -1;
+      }
       const modal = document.getElementById('position-modal');
       document.getElementById('modal-position-title').textContent = editIndex >= 0 ? (state.lang === 'ko' ? `${data.ticker} 편집` : `Edit ${data.ticker}`) : (state.lang === 'ko' ? '종목 추가' : 'Add Position');
       document.getElementById('form-edit-index').value = String(editIndex);
@@ -5500,7 +5538,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.font = '700 13px Inter, system-ui, sans-serif';
-      ctx.fillText('GuruMap DNA', 87, 69);
+      ctx.fillText(myStats.items.some(isDemoPosition) ? 'GuruMap DNA · DEMO' : 'GuruMap DNA', 87, 69);
 
       // Left column: Persona Archetype Title
       ctx.fillStyle = '#93c5fd';
@@ -6119,9 +6157,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function renderAll() {
       const notice = document.getElementById('sample-portfolio-notice');
-      const hasSample = state.portfolio.some(p => p.isSample || p.priceSource === 'sample');
-      notice.hidden = !hasSample;
-      notice.textContent = state.lang === 'ko' ? '예시 종목이 포함되어 있어요. 내 보유 종목을 추가해 맞춤 분석을 받아보세요.' : 'Your portfolio includes demo holdings. Add your own to personalize your match.';
+      notice.hidden = !state.portfolio.some(isDemoPosition) && !state.excludedDemo;
+      notice.textContent = state.excludedDemo
+        ? (state.lang === 'ko' ? '기존 예시 종목은 제외했습니다. 보유 수량을 확인해 주세요.' : 'Previous demo holdings excluded. Please check your share counts.')
+        : (state.lang === 'ko' ? '예시 포트폴리오입니다. 내 종목을 저장하거나 CSV를 가져오면 예시 종목은 제외됩니다.' : 'Demo portfolio. Saving a position or importing a CSV replaces these examples.');
       renderFeedFreshness();
       syncQuarterLabels();
       applyStaticI18n();
@@ -6288,7 +6327,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const meta = positionTickerMeta(t);
         document.getElementById('form-company').value = meta ? meta[0] : '';
         document.getElementById('form-sector').value = meta ? meta[1] : 'Other';
-        const existing = state.portfolio.find(p => p.ticker === t);
+        const existing = personalPositions(state.portfolio).find(p => p.ticker === t);
         document.getElementById('form-curr-price').value = existing ? existing.currentPrice : '';
         const err = document.getElementById('form-error-msg');
         err.textContent = state.lang === 'ko' ? '내부 종목 목록에 없는 티커입니다. 종목 정보를 확인해 주세요.' : 'Ticker not found in local reference data. Verify the symbol.';
@@ -6329,6 +6368,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           return;
         }
         const record = { ticker, company, sector, shares, avgCost, currentPrice, priceSource: 'manual', importedAt: new Date().toISOString() };
+        if (editIdx < 0) state.portfolio = personalPositions(state.portfolio);
         if (editIdx >= 0 && state.portfolio[editIdx]) {
           state.portfolio[editIdx] = record;
           showToast(state.lang === 'ko' ? `${ticker} 수정 완료` : `Updated ${ticker}`);
@@ -6363,7 +6403,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const emptyRestoreBtn = document.getElementById('empty-restore-btn');
       if (emptyRestoreBtn) {
         emptyRestoreBtn.addEventListener('click', () => {
-          state.portfolio = DEFAULT_PORTFOLIO.map(p => ({ ...p, priceSource: 'sample', isSample: true }));
+          state.portfolio = demoPositions();
           savePortfolio();
           renderAll();
           showToast(state.lang === 'ko' ? '기본 샘플 포트폴리오를 복원했어' : 'Starter portfolio restored', 'info');
@@ -6371,25 +6411,23 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
 
       document.getElementById('btn-reset-portfolio').addEventListener('click', () => {
-        openConfirmModal(state.lang === 'ko' ? '샘플 포트폴리오로 초기화?' : 'Reset to Starter Portfolio?', state.lang === 'ko' ? '현재 보유 종목을 기본 샘플 8개로 교체할까요?' : 'Replace your holdings with the default 8 starter US stocks?', () => {
-          state.portfolio = DEFAULT_PORTFOLIO.map(p => ({ ...p, priceSource: 'sample', isSample: true }));
-          savePortfolio();
-          renderAll();
-          showToast(state.lang === 'ko' ? '샘플 포트폴리오 복원 완료' : 'Starter portfolio restored', 'info');
-        }, state.lang === 'ko' ? '초기화' : 'Reset');
+        switchTab('matcher', demoPositions());
       });
 
       document.getElementById('btn-open-csv').addEventListener('click', openCsvModal);
       document.getElementById('btn-close-csv-modal').addEventListener('click', closeCsvModal);
       document.getElementById('btn-cancel-csv').addEventListener('click', closeCsvModal);
-      document.getElementById('btn-fill-csv-sample').addEventListener('click', () => {
-        document.getElementById('csv-textarea').value = [
+      let exampleInserted = false;
+      const csvExample = [
           'ticker, shares, avgCost, currentPrice',
           'NVDA, 10, 118.00, 138.40',
           'TSLA, 12, 235.50, 325.20',
           'BRK.B, 8, 412.00, 461.80',
           'PLTR, 40, 29.50, 62.40'
         ].join('\n');
+      document.getElementById('btn-fill-csv-sample').addEventListener('click', () => {
+        exampleInserted = true;
+        document.getElementById('csv-textarea').value = csvExample;
       });
 
       // ---- Smart Client-Side CSV / TSV / Brokerage Parser ----
@@ -6903,14 +6941,32 @@ body:not(.feed-pending) #feed-startup { display:none; }
           errEl.classList.remove('hidden');
           return;
         }
+        // The built-in example is a preview, never a write to the user's positions.
+        const exampleRows = csvExample.split('\n').slice(1).map(line => line.replace(/\s/g, ''));
+        const lines = raw.split(/\r?\n/).map(line => line.replace(/\s/g, ''));
+        const unchanged = exampleInserted ? exampleRows.filter(line => lines.includes(line)).length : 0;
+        if (unchanged && (unchanged !== exampleRows.length || res.rows.length !== exampleRows.length)) {
+          errEl.textContent = state.lang === 'ko' ? '예시 행이 남아 있습니다. 예시 행을 지운 후 내 종목만 가져오세요.' : 'Remove the remaining example rows before importing personal holdings.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (unchanged === exampleRows.length) {
+          closeCsvModal();
+          document.getElementById('csv-textarea').value = '';
+          exampleInserted = false;
+          switchTab('matcher', res.rows.map(row => ({ ...row, isSample: true, priceSource: 'sample' })));
+          return;
+        }
+        exampleInserted = false;
         const mode = document.querySelector('input[name="csv-mode"]:checked').value;
-        if (mode === 'append' && res.mode === 'positions' && res.rows.some(row => state.portfolio.some(p => p.ticker === row.ticker))) {
+        if (mode === 'append' && res.mode === 'positions' && res.rows.some(row => personalPositions(state.portfolio).some(p => p.ticker === row.ticker))) {
           if (!window.confirm(state.lang === 'ko' ? '중복 종목의 수량이 합산됩니다. 동일 계좌의 최신 파일이라면 전체 교체를 선택하세요. 계속할까요?' : 'Overlapping positions will be added together. For a new snapshot of the same account, choose Replace instead. Continue?')) return;
         }
-        if (res.mode === 'positions') res.rows = res.rows.map(row => ({...row, importedAt: new Date().toISOString()}));
+        res.rows = res.rows.map(row => ({...row, priceSource: 'csv_snapshot', importedAt: new Date().toISOString()}));
         if (mode === 'replace') {
           state.portfolio = res.rows;
         } else {
+          state.portfolio = personalPositions(state.portfolio);
           res.rows.forEach(row => {
             const idx = state.portfolio.findIndex(p => p.ticker === row.ticker);
             if (idx >= 0) {
@@ -7112,27 +7168,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
           const ticker = btn.dataset.quickEtf;
           const etf = ETF_LOOKTHROUGH[ticker];
           if (!etf) return;
-          const existingIdx = state.portfolio.findIndex(p => p.ticker === ticker);
-          if (existingIdx >= 0) {
+          if (personalPositions(state.portfolio).some(p => p.ticker === ticker)) {
             state.unwrapETFs = true;
             state.showEtfPreview = true;
             renderAll();
-            showToast(`${ticker} is already in your portfolio — unwrapped view ON!`, 'info');
+            showToast(state.lang === 'ko' ? `${ticker} 보유 중 · ETF 분해 보기` : `${ticker} already held · look-through enabled`, 'info');
             return;
           }
-          state.portfolio.push({
-            ticker,
-            company: `${etf.label} ETF`,
-            sector: 'Index ETF',
-            shares: 10,
-            avgCost: Number((etf.price * 0.92).toFixed(2)),
-            currentPrice: etf.price
-          });
-          state.unwrapETFs = true;
-          state.showEtfPreview = true;
-          savePortfolio();
-          renderAll();
-          showToast(`Added 10 shares of ${ticker} & unwrapped!`);
+          openPositionModal({ticker, company: etf.label, sector: 'Index ETF', shares: '', avgCost: '', currentPrice: ''});
         });
       });
 
@@ -7195,6 +7238,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function bindWelcomeEvents() {
+      document.getElementById('match-demo-exit').addEventListener('click', () => switchTab('portfolio'));
       const btnOpen = document.getElementById('btn-open-welcome');
       const btnClose = document.getElementById('welcome-modal-close');
       const modal = document.getElementById('welcome-modal');
@@ -7212,7 +7256,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (ctaMatch) {
         ctaMatch.addEventListener('click', () => {
           closeWelcomeModal();
-          switchTab('matcher');
+          switchTab('matcher', demoPositions());
         });
       }
       if (ctaPortfolio) {
