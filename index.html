@@ -195,6 +195,7 @@
 
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-12">
+    <div id="data-freshness" class="mb-4 text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1" aria-live="polite"></div>
 
     <!-- ==================== EXPLORER VIEW (SHARED FOR SUPERINVESTORS & MEGA FUNDS) ==================== -->
     <section id="tab-explorer" class="tab-panel space-y-5">
@@ -3377,7 +3378,7 @@
           ? `${investor.firm} · ${investor.filingNote}`
           : investor.category === 'congress'
             ? `${investor.firm} · ${state.lang === 'ko' ? 'PTR 거래 범위 공시 · 실보유 비중 아님' : 'PTR Transaction Ranges · Not Exact Holdings'}`
-            : `${investor.firm} · ${investor.aum}${investor.valueUnitValidation?.status === "suspected_thousands" ? (state.lang === "ko" ? " (공시 단위 오류 의심)" : " (suspected filing unit discrepancy)") : ""} ${state.lang === 'ko' ? (investor.verificationStatus === 'xml_parsed' ? '공시 비옵션 평가액' : '미검증 평가액') : (investor.verificationStatus === 'xml_parsed' ? 'Reported non-option value' : 'Unverified value')}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}`;
+            : `${investor.firm} · ${investor.aum}${investor.valueUnitValidation?.status === "suspected_thousands" ? (state.lang === "ko" ? " (공시 단위 오류 의심)" : " (suspected filing unit discrepancy)") : ""} ${state.lang === 'ko' ? (investor.verificationStatus === 'xml_parsed' ? '공시 비옵션 평가액' : '미검증 평가액') : (investor.verificationStatus === 'xml_parsed' ? 'Reported non-option value' : 'Unverified value')}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}${investor.reportDate ? ` · ${state.lang === 'ko' ? '보유 기준일' : 'Holdings as of'} ${investor.reportDate}` : ''}`;
       document.getElementById('explorer-investor-style').textContent = investor.style;
       document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'media' ? t('badge.funNot13f') : investor.category === 'congress' ? 'Congress · STOCK Act' : investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
       const srcLinkEl = document.getElementById('explorer-source-link');
@@ -5795,7 +5796,36 @@
       modal.classList.remove('flex');
     }
 
+    const feedFreshness = {};
+    function freshnessStatus(value, maxDays, now = Date.now()) {
+      const timestamp = Date.parse(value || '');
+      if (!Number.isFinite(timestamp) || timestamp > now + 300000) return 'unknown';
+      return now - timestamp > maxDays * 86400000 ? 'old' : 'ok';
+    }
+    function renderFeedFreshness() {
+      const el = document.getElementById('data-freshness');
+      if (!el) return;
+      const ko = state.lang === 'ko';
+      const feeds = [
+        [ko ? '13F 수집' : '13F sync', feedFreshness.holdings, 9],
+        [ko ? '뉴스 수집' : 'News sync', feedFreshness.signals, 3],
+        [ko ? '미디어 수집' : 'Media sync', feedFreshness.media, 9],
+        [ko ? '가격 기준일' : 'Price as of', feedFreshness.priceDate, 5],
+        [ko ? '가격 수집' : 'Price sync', feedFreshness.returns, 5]
+      ];
+      el.replaceChildren();
+      for (const [label, value, limit] of feeds) {
+        const status = freshnessStatus(value, limit);
+        const span = document.createElement('span');
+        span.className = status === 'ok' ? '' : 'text-amber-700 dark:text-amber-300 font-semibold';
+        const date = status === 'unknown' ? (ko ? '미확인' : 'Unavailable') : String(value).slice(0,10);
+        span.textContent = label + ': ' + date + (status === 'old' ? (ko ? ' · 오래된 데이터' : ' · May be stale') : '');
+        el.appendChild(span);
+      }
+    }
+
     function renderAll() {
+      renderFeedFreshness();
       syncQuarterLabels();
       applyStaticI18n();
       const totalEntCount = SUPERINVESTORS.length + MEGAFUNDS.length + CONGRESS.length + MEDIA_FUN.length;
@@ -6915,6 +6945,12 @@
         fetch('./data/media_holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))
       ]);
 
+      for (const [key, result] of [['holdings', holdRes], ['signals', sigRes], ['media', mediaRes], ['returns', retRes]]) {
+        feedFreshness[key] = result.status === 'fulfilled' && result.value ? result.value.updatedAt : null;
+      }
+      feedFreshness.priceDate = retRes.status === 'fulfilled' && retRes.value ? retRes.value.asOfDate : null;
+      renderFeedFreshness();
+
       if (cfgRes.status === 'fulfilled' && cfgRes.value && Array.isArray(cfgRes.value.superinvestors)) {
         cfgRes.value.superinvestors.forEach(e => {
           if (!e || !e.id) return;
@@ -6968,7 +7004,7 @@
           inv.verificationStatus = remote.verificationStatus || 'unverified';
           inv.summary = inv.verificationStatus === 'xml_parsed' ? 'SEC XML parsed; long-only weights. Ticker mapping may be incomplete.' : 'Unverified snapshot; not an independently confirmed SEC portfolio.';
           inv.summaryKo = inv.verificationStatus === 'xml_parsed' ? 'SEC XML 파싱 데이터. 롱 포지션 기준이며 티커 매핑은 일부 미확인일 수 있습니다.' : '미검증 스냅샷이며 SEC 확인 완료 포트폴리오가 아닙니다.';
-          inv.filedDate = remote.filedDate || ''; inv.quarter = remote.quarter || '';
+          inv.filedDate = remote.filedDate || ''; inv.quarter = remote.quarter || ''; inv.reportDate = remote.reportDate || '';
           inv.sourceUrl = remote.sourceUrl || '';
           if (remote.name) inv.name = remote.name;
           if (inv.id === 'oaktree') {
