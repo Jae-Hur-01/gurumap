@@ -1664,9 +1664,9 @@
       { id: 'icahn', category: 'superinvestor', name: 'Carl Icahn', firm: 'Icahn Enterprises', style: 'Activist', accent: '#dc2626', aum: '$9.43B',
         summary: 'Q3 2026 13F-HR ($9.43B, filed Nov 13): IEP depositary units (47.2%), CVI (38.5%), UAN (5.5%), CTRI & IFF; exited JBLU & AEP.',
         holdings: makeHoldings([['IEP',47.2,0],['CVI',38.5,0],['UAN',5.5,0],['CTRI',3.0,0],['IFF',2.6,0],['CZR',1.6,0],['SD',1.6,0]]) },
-      { id: 'oaktree', category: 'superinvestor', name: 'Howard Marks', firm: 'Oaktree Capital', style: 'Value', accent: '#047857', aum: '$5.31B',
-        summary: 'Q3 2026 13F ($5.31B): Distressed-value & credit-minded equities spanning EXE, GTX, INDV, TDS, IOND & VNOM.',
-        holdings: makeHoldings([['EXE',12.6,0],['GTX',5.2,0],['INDV',4.7,-12.3],['TDS',4.3,29.6],['IOND',3.8,100,true],['VNOM',3.0,0],['CORZ',2.4,0],['FCX',1.4,0]]) },
+      { id: 'oaktree', category: 'superinvestor', name: 'Brookfield Corp.', firm: 'Combined 13F (includes Oaktree)', style: 'Value', accent: '#047857', aum: 'N/A',
+        summary: 'Brookfield combination report; awaiting verified holdings.',
+        holdings: [] },
       { id: 'baupost', category: 'superinvestor', name: 'Seth Klarman', firm: 'Baupost Group', style: 'Value', accent: '#334155', aum: '$5.05B',
         summary: 'Q3 2026 13F-HR ($5.05B, 21 holdings): AMZN (18.5%), ELV (9.8%), QSR (9.5%), GPC, FERG, GOOG & WCC.',
         holdings: makeHoldings([['AMZN',18.5,0],['ELV',9.8,0],['QSR',9.5,0],['GPC',7.7,0],['FERG',6.9,0],['GOOG',6.4,0],['WCC',5.1,0],['V',5.0,0],['UNP',4.3,0],['AON',3.7,0],['CME',3.6,0]]) },
@@ -2566,7 +2566,7 @@
       appaloosa:   { url: sec13fUrl('0001656456'), labelKey: 'source.sec13f', title: 'Appaloosa LP (CIK 0001656456)' },
       himalaya:    { url: sec13fUrl('0001709323'), labelKey: 'source.sec13f', title: 'Himalaya Capital Management (CIK 0001709323)' },
       icahn:       { url: sec13fUrl('0000921669'), labelKey: 'source.sec13f', title: 'Icahn Enterprises / Carl Icahn (CIK 0000921669)' },
-      oaktree:     { url: sec13fUrl('0001001085'), labelKey: 'source.sec13f', title: 'Brookfield Corp. — Oaktree consolidated 13F-HR/A (CIK 0001001085)' },
+      oaktree:     { url: sec13fUrl('0001001085'), labelKey: 'source.sec13f', title: 'Brookfield Corp. — combination 13F-HR (CIK 0001001085)' },
       baupost:     { url: sec13fUrl('0001061768'), labelKey: 'source.sec13f', title: 'Baupost Group LLC (CIK 0001061768)' },
       tigerglobal: { url: sec13fUrl('0001167483'), labelKey: 'source.sec13f', title: 'Tiger Global Management (CIK 0001167483)' },
       thirdpoint:  { url: sec13fUrl('0001040273'), labelKey: 'source.sec13f', title: 'Third Point LLC (CIK 0001040273)' },
@@ -2595,7 +2595,7 @@
     // Embedded fallback status/notes synced with config/entities.json
     const ENTITY_META_REGISTRY = {
       scion: { status: 'archived', note: 'SEC adviser registration terminated Nov 2025; final 13F-HR is Q3 2025 (filed Nov 3, 2025)' },
-      oaktree: { status: 'active', filerLabel: 'Brookfield Corp.', note: 'Consolidated under Brookfield Corp after Jul 2026 acquisition; standalone Oaktree files 13F-NT' },
+      oaktree: { status: 'active', filerLabel: 'Brookfield Corp.', note: 'Brookfield combination report; includes multiple managers. Not Howard Marks personal or standalone Oaktree holdings.' },
       pershing: { status: 'active', note: 'Pershing Square Inc. (NYSE: PS) consolidated filer' },
     };
 
@@ -4844,7 +4844,7 @@
             <circle cx="69" cy="49" r="2.3" fill="#0f172a"/>
             <line x1="52" y1="62" x2="68" y2="62" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
           </svg>`,
-        oaktree: `
+        brookfieldUnusedPortrait: `
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
             <rect width="120" height="120" fill="#dcfce7"/>
             <circle cx="24" cy="96" r="30" fill="#0f766e" opacity="0.16"/>
@@ -6896,6 +6896,10 @@
           inv.filedDate = remote.filedDate || ''; inv.quarter = remote.quarter || '';
           inv.sourceUrl = remote.sourceUrl || '';
           if (remote.name) inv.name = remote.name;
+          if (inv.id === 'oaktree') {
+            inv.summary += ' Brookfield combination report, not Howard Marks personal or standalone Oaktree holdings.';
+            inv.summaryKo += ' Brookfield 복수 운용사 통합 공시이며 Howard Marks 개인 또는 Oaktree 단독 보유 종목이 아닙니다.';
+          }
           if (remote.firm) inv.firm = remote.firm;
           inv.holdings = remote.holdings.map(h => ({
             ticker: String(h.ticker || '').toUpperCase(),
