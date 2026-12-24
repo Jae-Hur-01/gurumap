@@ -2,7 +2,7 @@ name: Update Live Signals
 
 on:
   schedule:
-    - cron: '0 13 * * *'
+    - cron: '17 */2 * * *'
   workflow_dispatch:
 
 concurrency:

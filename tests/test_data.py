@@ -204,3 +204,31 @@ class SyncFailureTests(unittest.TestCase):
         result, contents, original = self.run_sync(["ok", "ok"])
         self.assertEqual(result, 0)
         self.assertNotEqual(contents, original)
+
+
+class InvestorNewsTests(unittest.TestCase):
+    def test_burry_query_and_news_priority(self):
+        import fetch_signals as f
+        from urllib.parse import parse_qs, urlsplit
+        q = parse_qs(urlsplit(f.investor_news_url({"id":"scion","name":"Scion"})).query)["q"][0]
+        self.assertIn('"Michael Burry"', q)
+        self.assertIn("when:7d", q)
+        self.assertGreater(f.news_priority({"headline":"Burry buys Broadcom","source":"CNBC"}), f.news_priority({"headline":"Burry discusses markets","source":"Other"}))
+
+    def test_news_dedup_and_filing_separation(self):
+        import fetch_signals as f
+        a = {"id":"a","investorId":"scion","headline":"Burry buys Broadcom - CNBC","source":"CNBC","tier":"News","dateISO":"2026-12-24","url":"https://example.com/a"}
+        b = dict(a,id="b",headline="Burry buys Broadcom - Other",source="Other",url="https://example.com/b")
+        rows = f.merge_signals([], [b,a])
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["source"],"CNBC")
+        self.assertEqual(rows[0]["category"],"media")
+        self.assertEqual(rows[0]["deltaWeight"],0)
+
+    def test_investor_and_entertainment_separate_caps(self):
+        import fetch_signals as f
+        rows = [{"id":str(i),"investorId":"investor"+str(i),"headline":"Investment "+str(i),"tier":"News","dateISO":"2026-12-24"} for i in range(70)]
+        rows += [{"id":"trump"+str(i),"investorId":"trump","headline":"Market "+str(i),"tier":"News","dateISO":"2026-12-24"} for i in range(10)]
+        result = f.merge_signals([],rows)
+        self.assertEqual(sum(x["investorId"]=="trump" for x in result),5)
+        self.assertEqual(sum(x["investorId"]!="trump" for x in result),50)
