@@ -607,20 +607,29 @@
                 <span id="signals-feed-updated" class="hidden text-[10px] text-slate-400 dark:text-slate-500 whitespace-nowrap"></span>
               </div>
               <p data-i18n="sig.subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 max-w-2xl">
-                Tracks verified post-13F news, official 13D/13G &amp; Form 4 filings, and Congress disclosures between quarterly reports. Media items are unconfirmed and never overwrite baseline 13F data.
+                Tracks official 13F-HR, Schedule 13D, Schedule 13G, Form 4, and Congressional PTR disclosures separately from Media News. Media items never overwrite baseline 13F data.
               </p>
             </div>
           </div>
           <!-- Trust Tier Mini Legend -->
           <div class="flex flex-wrap items-center gap-2 shrink-0 text-[10px] font-semibold">
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
+              <i data-lucide="file-text" class="w-3 h-3"></i> 13F-HR
+            </span>
             <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
-              <i data-lucide="shield-check" class="w-3 h-3"></i> 13D/13G
+              <i data-lucide="shield-check" class="w-3 h-3"></i> Schedule 13D
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60">
+              <i data-lucide="shield" class="w-3 h-3"></i> Schedule 13G
             </span>
             <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
               <i data-lucide="file-check-2" class="w-3 h-3"></i> Form 4
             </span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-purple-50 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/60">
+              <i data-lucide="landmark" class="w-3 h-3"></i> PTR
+            </span>
             <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">
-              <i data-lucide="newspaper" class="w-3 h-3"></i> News
+              <i data-lucide="newspaper" class="w-3 h-3"></i> Media News
             </span>
           </div>
         </div>
@@ -1864,15 +1873,15 @@
 
     // ==================== VERIFIED RECENT 13F / PTR / NEWS SIGNALS ====================
     let POST_13F_SIGNALS = [
-      { id: 's1', investorId: 'berkshire', ticker: 'AAPL', action: 'Added', tier: '13D/13G', deltaWeight: 0,
+      { id: 's1', investorId: 'berkshire', ticker: 'AAPL', action: 'Added', tier: '13F-HR', deltaWeight: 0,
         headline: 'Berkshire Q3 2026 13F ($304.2B, 30 stocks): AAPL 25.0%, AXP 15.2%, GOOGL/GOOG 12.0%, KO 11.3%, BAC 8.2% (-5.7%).',
         source: 'Gotrade · Q3 2026 13F', relativeDate: 'Nov 18, 2026', impactNote: 'Top 5 = ~72%',
         url: 'https://www.heygotrade.com/en/news/warren-buffett-portfolio/', linkLabel: '13F Summary' },
-      { id: 's2', investorId: 'berkshire', ticker: 'LEN', action: 'Added', tier: '13D/13G', deltaWeight: 0.7,
+      { id: 's2', investorId: 'berkshire', ticker: 'LEN', action: 'Added', tier: '13F-HR', deltaWeight: 0.7,
         headline: 'Q3 2026 13F shows Lennar shares nearly doubled (+98.6%), Delta Air Lines up +12.4%, while COF trimmed -61.7%.',
         source: 'Gotrade · Q3 2026 13F', relativeDate: 'Nov 18, 2026', impactNote: 'LEN +98.6% shares',
         url: 'https://www.heygotrade.com/en/news/warren-buffett-portfolio/', linkLabel: '13F Summary' },
-      { id: 's3', investorId: 'pershing', ticker: 'HTZ', action: 'Sold', tier: '13D/13G', deltaWeight: -0.2,
+      { id: 's3', investorId: 'pershing', ticker: 'HTZ', action: 'Sold', tier: '13F-HR', deltaWeight: -0.2,
         headline: 'Pershing Square fully exited its nearly 15M-share Hertz Global (HTZ) common stock position during Q3 2026.',
         source: '24/7 Wall St. · SEC 13F', relativeDate: 'Dec 22, 2026', impactNote: 'Full exit (~15M sh)',
         url: 'https://247wallst.com/investing/2026/12/22/billionaire-bill-ackman-just-walked-away-from-nearly-15-million-shares-of-this-once-promising-turnaround-stock/', linkLabel: 'Read article' },
@@ -1880,31 +1889,31 @@
         headline: 'Ackman called the early-December pullback overblown; UBER (~11.4%) and AMZN (~10%) lead Pershing Square.',
         source: 'The Motley Fool', relativeDate: 'Dec 21, 2026', impactNote: 'Commentary · Top 3 bets',
         url: 'https://www.fool.com/investing/2026/12/21/bill-ackman-just-called-stocks-stupid-cheap-here-are-the-billionaire-s-3-biggest-bets/', linkLabel: 'Read article' },
-      { id: 'edgar-thiel-0001315863-26-000787', investorId: 'thiel', ticker: 'SOXX', action: 'New Buy', tier: '13D/13G', deltaWeight: 35.0,
+      { id: 'edgar-thiel-0001315863-26-000787', investorId: 'thiel', ticker: 'SOXX', action: 'New Buy', tier: '13F-HR', deltaWeight: 35.0,
         headline: 'Thiel Macro Q3 2026 13F ($460.2M, 5 holdings): new $161.0M SOXX stake (35.0%), added VIST +58.6%, exited AEP/DTE/FE/CMS.',
         source: 'SEC EDGAR · 13F-HR', relativeDate: 'Nov 16, 2026', impactNote: 'New 35.0% stake ($161M)',
         url: 'https://www.sec.gov/Archives/edgar/data/1562087/000131586326000787/0001315863-26-000787-index.htm', linkLabel: 'SEC 13F-HR' },
-      { id: 's5', investorId: 'pershing', ticker: 'ICE', action: 'New Buy', tier: '13D/13G', deltaWeight: 3.3,
+      { id: 's5', investorId: 'pershing', ticker: 'ICE', action: 'New Buy', tier: '13F-HR', deltaWeight: 3.3,
         headline: 'Q3 2026 13F reveals new stakes in Intercontinental Exchange (ICE, 3.28%) and Alcon (ALC, 3.10%), plus NFLX +18%.',
         source: 'Seeking Alpha · Q3 13F', relativeDate: 'Nov 26, 2026', impactNote: 'New 3.28% stake',
         url: 'https://seekingalpha.com/article/4972335-tracking-bill-ackmans-pershing-square-13f-portfolio-q3-2026-update', linkLabel: '13F Analysis' },
-      { id: 's6', investorId: 'thirdpoint', ticker: 'META', action: 'New Buy', tier: '13D/13G', deltaWeight: 10.3,
+      { id: 's6', investorId: 'thirdpoint', ticker: 'META', action: 'New Buy', tier: '13F-HR', deltaWeight: 10.3,
         headline: 'Third Point opened a new $475M Meta Platforms (META) stake and exited all 20M WBD & 1.75M AMZN shares in Q3 2026.',
         source: '24/7 Wall St. · SEC 13F', relativeDate: 'Dec 22, 2026', impactNote: 'New $475M stake',
         url: 'https://247wallst.com/investing/2026/12/22/billionaire-daniel-loebs-third-point-sold-all-20-million-warner-bros-discovery-shares-and-opened-a-475-million-meta-stake/', linkLabel: 'Read article' },
-      { id: 's7', investorId: 'duquesne', ticker: 'NTRA', action: 'Added', tier: '13D/13G', deltaWeight: 0,
+      { id: 's7', investorId: 'duquesne', ticker: 'NTRA', action: 'Added', tier: '13F-HR', deltaWeight: 0,
         headline: 'Duquesne Q3 2026 13F ($4.47B): Natera leads; Seagate (STX) surged to top 3 alongside AMZN and Unity (U).',
         source: 'Seeking Alpha · Q3 13F', relativeDate: 'Dec 11, 2026', impactNote: 'STX +180% shares',
         url: 'https://seekingalpha.com/article/4977280-tracking-stanley-druckenmillers-duquesne-family-office-portfolio-q3-2026-update', linkLabel: '13F Analysis' },
-      { id: 's8', investorId: 'icahn', ticker: 'IEP', action: 'Trimmed', tier: '13D/13G', deltaWeight: 0,
+      { id: 's8', investorId: 'icahn', ticker: 'IEP', action: 'Trimmed', tier: '13F-HR', deltaWeight: 0,
         headline: 'Icahn Q3 2026 13F-HR ($9.43B, filed Nov 13): IEP 47.2%, CVI 38.5%, UAN 5.5%; exited JBLU and AEP.',
         source: 'SEC-API.io · 13F-HR', relativeDate: 'Dec 11, 2026', impactNote: 'Official 13F-HR',
         url: 'https://sec-api.io/insights/what-does-carl-icahn-hold-13f-portfolio-at-q3-2026-9-43bn-icahn-enterprises-units-47-2-sec-filing-analysis', linkLabel: 'Filing report' },
-      { id: 's9', investorId: 'baupost', ticker: 'AMZN', action: 'Added', tier: '13D/13G', deltaWeight: 0,
+      { id: 's9', investorId: 'baupost', ticker: 'AMZN', action: 'Added', tier: '13F-HR', deltaWeight: 0,
         headline: 'Baupost Q3 2026 13F-HR ($5.05B, 21 holdings): AMZN 18.5%, Elevance Health (ELV) 9.8%, QSR 9.5%.',
         source: 'SEC-API.io · 13F-HR', relativeDate: 'Dec 11, 2026', impactNote: 'Official 13F-HR',
         url: 'https://sec-api.io/insights/what-does-the-baupost-group-hold-13f-portfolio-at-q3-2026-5-05bn-amazon-com-at-18-5-sec-filing-analysis', linkLabel: 'Filing report' },
-      { id: 's10', investorId: 'appaloosa', ticker: 'MU', action: 'Added', tier: '13D/13G', deltaWeight: 0,
+      { id: 's10', investorId: 'appaloosa', ticker: 'MU', action: 'Added', tier: '13F-HR', deltaWeight: 0,
         headline: 'Appaloosa Q3 2026 13F ($7.56B, 24 holdings): top 5 (~56%) are MU, AMZN, TSM, SPCX, and UBER.',
         source: 'Seeking Alpha · Q3 13F', relativeDate: 'Nov 27, 2026', impactNote: 'Top 5 = ~56%',
         url: 'https://seekingalpha.com/article/4972673-tracking-david-teppers-appaloosa-management-portfolio-q3-2026-update', linkLabel: '13F Analysis' },
@@ -1912,7 +1921,7 @@
         headline: 'Michael Burry disclosed purchases of Flutter (FLUT), DraftKings (DKNG) & JD.com (JD) on Substack in July 2026.',
         source: 'WealthierToday · Substack', relativeDate: 'Jul 14, 2026', impactNote: 'Reported buys',
         url: 'https://www.wealthiertoday.com/news/here-s-every-stock-the-big-short-s-michael-burry-has-bought-in-2026/', linkLabel: 'Read article' },
-      { id: 's12', investorId: 'pelosi', ticker: 'GOOGL', action: 'Added', tier: 'Form 4', deltaWeight: 0,
+      { id: 's12', investorId: 'pelosi', ticker: 'GOOGL', action: 'Added', tier: 'Congressional PTR', deltaWeight: 0,
         headline: 'Official House PTR (Jan 23, 2026): exercised 50 call options each (5,000 sh) on GOOGL, AMZN, NVDA, VST & TEM.',
         source: 'U.S. House Clerk PTR PDF', relativeDate: 'Jan 23, 2026', impactNote: 'Official PTR · Spouse',
         url: 'https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033725.pdf', linkLabel: 'Official PDF' },
@@ -1920,7 +1929,7 @@
         headline: 'Breakdown of Pelosi Jan 2026 option exercises: GOOGL ($500K–$1M), AMZN ($500K–$1M), NVDA ($250K–$500K).',
         source: 'Nasdaq / Motley Fool', relativeDate: 'Feb 1, 2026', impactNote: 'Options / LEAPS',
         url: 'https://www.nasdaq.com/articles/here-are-congresswoman-nancy-pelosis-initial-stock-moves-2026-they-include-nvidia-alphabet', linkLabel: 'Read article' },
-      { id: 's14', investorId: 'crenshaw', ticker: 'GOOGL', action: 'Trimmed', tier: 'Form 4', deltaWeight: 0,
+      { id: 's14', investorId: 'crenshaw', ticker: 'GOOGL', action: 'Trimmed', tier: 'Congressional PTR', deltaWeight: 0,
         headline: 'STOCK Act disclosure records June 1, 2026 transactions ($1K–$15K ranges) across GOOGL, META, AAPL & AMZN.',
         source: 'CongressStock PTR Log', relativeDate: 'Jun 1, 2026', impactNote: '$1K–$15K range',
         url: 'https://www.congressstock.com/politicians/daniel-crenshaw', linkLabel: 'PTR Log' }
@@ -2086,7 +2095,7 @@
         'th.guruOverlap': 'Guru Overlap',
         'th.actions': 'Actions',
         'sig.title': 'News & Activity',
-        'sig.subtitle': 'Tracks verified post-13F news, official 13D/13G & Form 4 filings, and Congress disclosures between quarterly reports. Media items are unconfirmed and never overwrite baseline 13F data.',
+        'sig.subtitle': 'Tracks official 13F-HR, Schedule 13D, Schedule 13G, Form 4, and Congressional PTR disclosures separately from Media News. Media items never overwrite baseline 13F data.',
         'sig.verified': 'VERIFIED LINKS',
         'sig.groupAll': 'All',
         'sig.groupFilings': 'SEC Filings',
@@ -2298,7 +2307,7 @@
         'th.guruOverlap': '거장 중복',
         'th.actions': '관리',
         'sig.title': '뉴스 · 동향',
-        'sig.subtitle': '분기 13F 공시 사이의 검증된 뉴스, 공식 13D/13G·Form 4 공시, 미 의회 거래 동향을 추적합니다. 미디어 보도는 미확인 참고용이며 기본 13F 데이터를 덮어쓰지 않습니다.',
+        'sig.subtitle': '공식 13F-HR, Schedule 13D, Schedule 13G, Form 4, 미 의회 PTR 공시를 미디어 뉴스와 구분해 추적합니다. 미디어 보도는 기본 13F 데이터를 덮어쓰지 않습니다.',
         'sig.verified': '공식 출처 링크',
         'sig.groupAll': '전체',
         'sig.groupFilings': '공식 공시',
@@ -2432,7 +2441,7 @@
         }
       }
       const disc = document.getElementById('banner-disclaimer-text');
-      const curQ = (document.getElementById('header-quarter-badge')?.textContent || 'Q3 2026').replace(/\s*·\s*Live$/i, '').trim();
+      const curQ = (document.getElementById('header-quarter-badge')?.textContent || 'Q3 2026').replace(/\s*·\s*(Live|13F)$/i, '').trim();
       if (disc) {
         disc.innerHTML = t('banner.disclaimer', { q: `<span id="banner-quarter-text">${escapeHtml(curQ)}</span>` });
       }
@@ -2450,7 +2459,7 @@
       lang: detectInitialLang(),
       activeTab: 'explore', // 'explore' | 'portfolio' | 'rankings' | 'signals' | 'matcher'
       returnsPeriod: '1Y', // '3M' | '6M' | '1Y' | '2Y'
-      returnsCategory: 'all', // 'all' | 'superinvestor' | 'megafund' | 'congress'
+      returnsCategory: 'superinvestor', // 'all' | 'superinvestor' | 'megafund' | 'congress' | 'media'
       returnsData: null,
       explorerCategory: 'superinvestor',
       explorerSearch: '',
@@ -2749,12 +2758,24 @@
       if (sigs.length === 0) return '';
       const s = sigs[0];
       const arrow = s.action === 'New Buy' || s.action === 'Added' ? '↑' : (s.action === 'Trimmed' || s.action === 'Sold' ? '↓' : '?');
-      const shortTier = s.tier === '13D/13G' ? '13D' : (s.tier === 'Form 4' ? 'F4' : 'News');
-      const cls = s.tier === '13D/13G'
-        ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-300 dark:border-emerald-800/60'
-        : s.tier === 'Form 4'
-          ? 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-800/60'
-          : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-800/60';
+      const resolvedTier = inferSignalTier(s, getEntityById(investorId));
+      const shortTier = resolvedTier === '13F-HR' ? '13F'
+        : resolvedTier === 'Schedule 13D' ? '13D'
+        : resolvedTier === 'Schedule 13G' ? '13G'
+        : resolvedTier === 'Congressional PTR' ? 'PTR'
+        : resolvedTier === 'Form 4' ? 'F4'
+        : 'News';
+      const cls = resolvedTier === '13F-HR'
+        ? 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-900/40 dark:text-indigo-300 dark:border-indigo-800/60'
+        : resolvedTier === 'Schedule 13D'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-300 dark:border-emerald-800/60'
+          : resolvedTier === 'Schedule 13G'
+            ? 'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-900/40 dark:text-teal-300 dark:border-teal-800/60'
+            : resolvedTier === 'Congressional PTR'
+              ? 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/40 dark:text-purple-300 dark:border-purple-800/60'
+              : resolvedTier === 'Form 4'
+                ? 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-800/60'
+                : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-800/60';
       return `<span class="inline-flex items-center px-1.5 py-0.2 rounded-full text-[9px] font-bold border ${cls} ml-1.5 whitespace-nowrap" title="${escapeHtml(s.headline)}">${shortTier} ${arrow}</span>`;
     }
 
@@ -2769,7 +2790,8 @@
       const appliedReasons = [];
       if (includeOfficial || includeNews) {
         getSignalsForInvestor(investor.id).forEach(s => {
-          const isOfficial = s.tier === '13D/13G' || s.tier === 'Form 4';
+          const resolvedSigTier = inferSignalTier(s, investor);
+          const isOfficial = ['13F-HR', 'Schedule 13D', 'Schedule 13G', '13D/13G', 'Form 4', 'Congressional PTR'].includes(resolvedSigTier);
           if (isOfficial && !includeOfficial) return;
           if (!isOfficial && !includeNews) return;
           if (!s.deltaWeight) return;
@@ -2781,7 +2803,7 @@
             sectorMap[s.ticker] = meta ? meta[1] : 'Other';
           }
           appliedCount++;
-          appliedReasons.push(`${s.tier === '13D/13G' ? '13D' : s.tier} ${s.ticker}`);
+          appliedReasons.push(`${resolvedSigTier} ${s.ticker}`);
         });
       }
       // Normalize weights to 100
@@ -6884,7 +6906,7 @@
       if (!resolved) return;
       const badgeEl = document.getElementById('header-quarter-badge');
       const bannerEl = document.getElementById('banner-quarter-text');
-      if (badgeEl) badgeEl.textContent = `${resolved} · Live`;
+      if (badgeEl) badgeEl.textContent = `${resolved} · 13F`;
       if (bannerEl) bannerEl.textContent = resolved;
     }
 
