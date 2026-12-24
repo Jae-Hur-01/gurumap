@@ -44,3 +44,17 @@ for (const coveragePct of [79.9,80,89.9,90,100]) {
   assert.strictEqual(ctx.isReturnRankEligible(mine),coveragePct>=80);
 }
 console.log('Return logic and coverage boundary tests passed');
+
+// Exercise the exact geometry predicate used by the investor donut.
+vm.runInContext(html.slice(html.indexOf('    function donutLabelFits('),html.indexOf('    function drawInvestorDonut(')),ctx);
+const arc={x:0,y:0,innerRadius:50,outerRadius:100,startAngle:-Math.PI/4,endAngle:Math.PI/4};
+assert.strictEqual(ctx.donutLabelFits(arc,75,0,20,12),true);
+assert.strictEqual(ctx.donutLabelFits(arc,75,0,60,12),false);
+assert.strictEqual(ctx.donutLabelFits(arc,55,0,20,12),false);
+assert.strictEqual(ctx.donutLabelFits(arc,95,0,20,12),false);
+assert.strictEqual(ctx.donutLabelFits({...arc,startAngle:-0.16,endAngle:0.16},75,0,20,20),false);
+assert.strictEqual(ctx.donutLabelFits({...arc,startAngle:2*Math.PI-0.5,endAngle:2*Math.PI+0.5},75,0,20,12),true);
+assert.strictEqual(ctx.donutLabelFits({...arc,startAngle:0,endAngle:2*Math.PI},75,0,20,12),true);
+assert.strictEqual(ctx.donutLabelFits({...arc,endAngle:arc.startAngle},75,0,20,12),false);
+assert.strictEqual(ctx.donutLabelFits(arc,NaN,0,20,12),false);
+console.log('Donut label geometry tests passed');
