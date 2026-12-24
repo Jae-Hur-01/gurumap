@@ -5741,20 +5741,46 @@
               if (tc) transCounts[tc] = (transCounts[tc] || 0) + 1;
             }
 
-            // Sort chronologically ascending if date column exists
+            // Deterministic date parser (explicit MM/DD/YYYY + YYYY-MM-DD, fallback Date.parse)
+            const parseActivityDate = (rawDate) => {
+              const s = String(rawDate || '').replace(/["']/g, '').trim();
+              if (!s) return 0;
+              let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+              if (m) {
+                const yr = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+                return Date.UTC(yr, Number(m[1]) - 1, Number(m[2]));
+              }
+              m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+              if (m) {
+                return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+              }
+              const parsed = Date.parse(s);
+              return Number.isFinite(parsed) ? parsed : 0;
+            };
+
+            const getTransRank = (cols) => {
+              const tc = String(cols[idxTrans] || '').replace(/["']/g, '').trim().toUpperCase();
+              if (tc === 'BUY' || tc === 'BOT') return 0;
+              if (tc === 'SELL' || tc === 'SLD') return 1;
+              return 2;
+            };
+
+            // Sort chronologically ascending; on same date, process BUY/BOT before SELL/SLD
             if (idxDate >= 0) {
               dataRows.sort((a, b) => {
-                const ta = Date.parse(a[idxDate] || '') || 0;
-                const tb = Date.parse(b[idxDate] || '') || 0;
-                return ta - tb;
+                const ta = parseActivityDate(a[idxDate]);
+                const tb = parseActivityDate(b[idxDate]);
+                if (ta !== tb) return ta - tb;
+                return getTransRank(a) - getTransRank(b);
               });
             }
 
             const agg = {};
             const cdivSnapshots = {};
+            const DUST_EPS = 0.001;
 
             for (const cols of dataRows) {
-              const tc = String(cols[idxTrans] || '').trim().toUpperCase();
+              const tc = String(cols[idxTrans] || '').replace(/["']/g, '').trim().toUpperCase();
               const ticker = isValidEquityTicker(cols[idxInst]);
               if (!ticker) continue;
 
@@ -5765,7 +5791,7 @@
                 if (m) {
                   const sh = sanitizeNumber(m[1]);
                   if (Number.isFinite(sh) && sh > 0) {
-                    const dt = idxDate >= 0 ? (Date.parse(cols[idxDate] || '') || 0) : 0;
+                    const dt = idxDate >= 0 ? parseActivityDate(cols[idxDate]) : 0;
                     const prev = cdivSnapshots[ticker];
                     if (!prev || dt >= prev.dateTs) {
                       cdivSnapshots[ticker] = { shares: sh, dateTs: dt };
@@ -5775,6 +5801,7 @@
                 continue;
               }
 
+              // Stock trades only (explicitly exclude option codes BTO/STC/STO/BTC)
               const isBuy = tc === 'BUY' || tc === 'BOT';
               const isSell = tc === 'SELL' || tc === 'SLD';
               if (!isBuy && !isSell) continue;
@@ -5801,7 +5828,7 @@
                 const avg = rec.shares > 0 ? rec.costTotal / rec.shares : 0;
                 rec.shares -= qty;
                 if (Number.isFinite(unitPrice) && unitPrice > 0) rec.lastPrice = unitPrice;
-                if (rec.shares <= 1e-6) {
+                if (rec.shares < DUST_EPS) {
                   rec.shares = 0;
                   rec.costTotal = 0;
                 } else {
@@ -5812,7 +5839,7 @@
 
             const rows = [];
             Object.entries(agg).forEach(([ticker, rec]) => {
-              if (rec.shares <= 1e-5) return;
+              if (rec.shares < DUST_EPS) return;
               const avgCost = rec.costTotal > 0 ? rec.costTotal / rec.shares : rec.lastPrice;
               const currentPrice = rec.lastPrice > 0 ? rec.lastPrice : avgCost;
               if (avgCost > 0 && currentPrice > 0) {
