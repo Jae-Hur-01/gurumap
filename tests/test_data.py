@@ -70,6 +70,29 @@ class DataTests(unittest.TestCase):
             fetch_13f.enrich_sectors(data,cache,"test")
             get.assert_not_called()
         self.assertEqual(holdings[0]["sector"],"Technology")
+    def test_homebuilding_and_cached_sector_migration(self):
+        from unittest.mock import patch
+        import datetime as dt
+        for sic in ("1520","1521","1522","1530","1531"):
+            self.assertEqual(fetch_13f.sector_from_sic(sic),"Consumer Discretionary")
+        for sic in ("1540","1541","1542","1600","1623","1731"):
+            self.assertEqual(fetch_13f.sector_from_sic(sic),"Industrials")
+        today=dt.datetime.now(dt.timezone.utc).date().isoformat()
+        cache={"NVR":{"sic":"1531","sector":"Industrials","checked":today},
+               "LEN.B":{"sic":"1520","sector":"Industrials","checked":today},
+               "BAD":{"sic":"1531","sector":"Other","checked":today,"tickerConfirmed":False}}
+        holdings=[{"ticker":"NVR","sector":"Industrials","sectorSource":"SEC SIC (GuruMap mapping)","sectorSic":"1531","weight":40},
+                  {"ticker":"LEN.B","sector":"Other","weight":30},
+                  {"ticker":"LEN","sector":"Consumer Discretionary","weight":20},
+                  {"ticker":"BAD","sector":"Other","weight":10}]
+        data={"a":{"verificationStatus":"xml_parsed","holdings":holdings}}
+        with patch.object(fetch_13f,"http_get_json") as get:
+            fetch_13f.enrich_sectors(data,cache,"test")
+            get.assert_not_called()
+        self.assertEqual([h["sector"] for h in holdings],["Consumer Discretionary"]*3+["Other"])
+        self.assertEqual(data["a"]["sectorCoveragePct"],90)
+        self.assertEqual(cache["NVR"]["sector"],"Consumer Discretionary")
+        self.assertEqual(cache["BAD"]["sector"],"Other")
     def test_coverage(self):
         e={'x':[{'ticker':'AAPL','weight':60},{'ticker':'OTHER','weight':40}]}
         r=fetch_returns.compute_entity_returns(e,{'AAPL':{'1Y':10}})['x']

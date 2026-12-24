@@ -598,6 +598,8 @@ def sector_from_sic(sic: str) -> str:
         return "Consumer Staples"
     if 2300 <= n < 2400 or 3710 <= n < 3720 or 5600 <= n < 5800 or 5800 <= n < 5900 or 7000 <= n < 7100:
         return "Consumer Discretionary"
+    if n in {1520, 1521, 1522, 1530, 1531}:
+        return "Consumer Discretionary"
     if 1500 <= n < 1800 or 4000 <= n < 4800 or 4950 <= n < 4970:
         return "Industrials"
     return "Other"
@@ -605,8 +607,12 @@ def sector_from_sic(sic: str) -> str:
 
 def enrich_sectors(investors: dict, cache: dict, user_agent: str) -> None:
     """Resolve exact ticker/CIK matches, cache results, retain unknowns."""
+    # Recompute cached classifications from raw SIC without another API call.
+    for entry in cache.values():
+        if entry.get("sic") and entry.get("tickerConfirmed", entry.get("sector") != "Other"):
+            entry["sector"] = sector_from_sic(entry["sic"])
     rows = [h for inv in investors.values() if inv.get("verificationStatus") == "xml_parsed"
-            for h in inv.get("holdings", []) if h.get("sector") == "Other"
+            for h in inv.get("holdings", []) if (h.get("sector") == "Other" or h.get("sectorSource") == "SEC SIC (GuruMap mapping)")
             and re.fullmatch(r"[A-Z][A-Z0-9.-]{0,14}", h.get("ticker", ""))
             and h["ticker"] not in {"OTHER", "UNMAPPED", "CASH"}]
     now = dt.datetime.now(dt.timezone.utc).date()
@@ -637,7 +643,7 @@ def enrich_sectors(investors: dict, cache: dict, user_agent: str) -> None:
                     sic = str(profile.get("sic", ""))
                     confirmed = ticker.replace("-", ".") in {str(t).upper().replace("-", ".") for t in profile.get("tickers", [])}
                     sector = sector_from_sic(sic) if confirmed else "Other"
-                    cache[ticker] = {"sector": sector, "sic": sic, "cik": cik, "checked": now.isoformat()}
+                    cache[ticker] = {"sector": sector, "sic": sic, "cik": cik, "tickerConfirmed": confirmed, "checked": now.isoformat()}
                 except (OSError, ValueError) as exc:
                     print(f"[warn] Sector lookup {ticker}: {exc}")
                     if isinstance(exc, urllib.error.HTTPError) and exc.code in {403, 429}:
@@ -648,6 +654,8 @@ def enrich_sectors(investors: dict, cache: dict, user_agent: str) -> None:
             print(f"[warn] SEC sector registry: {exc}")
     for h in rows:
         entry = cache.get(h["ticker"], {})
+        if h.get("sectorSource") == "SEC SIC (GuruMap mapping)" and h.get("sectorSic"):
+            h["sector"] = sector_from_sic(h["sectorSic"])
         if entry.get("sector") and entry["sector"] != "Other":
             h["sector"] = entry["sector"]
             h["sectorSource"] = "SEC SIC (GuruMap mapping)"
