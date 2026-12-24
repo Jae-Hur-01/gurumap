@@ -266,3 +266,25 @@ class NewsEventTests(unittest.TestCase):
         self.assertFalse(f.same_news_event(a,dict(b,headline="Michael Burry sells Broadcom shares as Nvidia dominance fades - Other")))
         self.assertFalse(f.same_news_event(a,dict(b,headline="Michael Burry buys UK housebuilder shares - Other")))
         self.assertFalse(f.same_news_event(a,dict(b,dateISO="2026-12-01")))
+
+
+class NewsAttributionTests(unittest.TestCase):
+    def test_wrong_investor_removed_from_cached_news(self):
+        import fetch_signals as f
+        a = dict(id="a", investorId="tigerglobal", headline="Billionaire Chase Coleman Bought 602,700 Shares - Reuters", source="Reuters", tier="News", dateISO="2026-12-24")
+        b = dict(a, id="b", investorId="baupost")
+        c = dict(a, id="c", investorId="baupost", headline="Baupost Group buys shares - Reuters")
+        d = dict(a, id="d", investorId="scion", headline="Burry buys Broadcom - Reuters")
+        self.assertEqual({x["id"] for x in f.merge_signals([b], [a,c,d])}, {"a","c","d"})
+
+    def test_filter_before_quota(self):
+        import fetch_signals as f
+        from unittest.mock import patch
+        import datetime as dt
+        ent = next(x for x in f.load_superinvestors() if x["id"] == "baupost")
+        with patch.object(f, "_fetch_media_rss_news", return_value=[
+            {"headline":"Chase Coleman buys shares"},
+            {"headline":"Seth Klarman buys shares"},
+            {"headline":"Baupost Group buys shares"},
+        ]):
+            self.assertEqual(len(f.fetch_investor_news(ent, dt.date.today(), "test")), 2)
