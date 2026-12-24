@@ -240,8 +240,11 @@
       <!-- Media & Fun Disclaimer Banner (Media tab only) -->
       <div id="media-fun-banner" class="hidden rounded-2xl border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/75 dark:bg-amber-950/30 px-4 py-3 text-[11px] text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
         <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
-        <div class="leading-relaxed" data-i18n="media.banner">
-          <strong>Just for Fun · NOT SEC 13F Filings:</strong> These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—completely separated from the 28 official filings. Not financial advice or verified personal holdings.
+        <div class="flex-1 space-y-1">
+          <div class="leading-relaxed" data-i18n="media.banner">
+            <strong>Just for Fun · NOT SEC 13F Filings:</strong> These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—completely separated from the 28 official filings. Not financial advice or verified personal holdings.
+          </div>
+          <div id="media-sync-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100/90 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 border border-amber-300/70 dark:border-amber-700/60 tabular-nums"></div>
         </div>
       </div>
 
@@ -2992,6 +2995,19 @@
       document.getElementById('congress-stock-act-banner').classList.toggle('hidden', !isCongress);
       const mediaBannerEl = document.getElementById('media-fun-banner');
       if (mediaBannerEl) mediaBannerEl.classList.toggle('hidden', !isMedia);
+      const mediaSyncBadge = document.getElementById('media-sync-badge');
+      if (mediaSyncBadge) {
+        const meta = state.mediaHoldingsMeta;
+        if (isMedia && meta && meta.asOfDate) {
+          const label = state.lang === 'ko'
+            ? `자동 갱신 ${meta.asOfDate}${meta.isStarter ? ' (기본)' : ''}`
+            : `Auto-synced ${meta.asOfDate}${meta.isStarter ? ' (starter)' : ''}`;
+          mediaSyncBadge.textContent = label;
+          mediaSyncBadge.classList.remove('hidden');
+        } else {
+          mediaSyncBadge.classList.add('hidden');
+        }
+      }
 
       document.getElementById('explorer-category-title').textContent = isMedia
         ? (state.lang === 'ko' ? '미디어 · 재미 (공시 아님)' : 'Media & Fun (Not 13F)')
@@ -6608,11 +6624,12 @@
       if (window.location && window.location.protocol === 'file:') return;
       let changed = false;
 
-      const [sigRes, holdRes, cfgRes, retRes] = await Promise.allSettled([
+      const [sigRes, holdRes, cfgRes, retRes, mediaRes] = await Promise.allSettled([
         fetch('./data/signals.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
         fetch('./data/holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
         fetch('./config/entities.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
-        fetch('./data/returns.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))
+        fetch('./data/returns.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
+        fetch('./data/media_holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))
       ]);
 
       if (cfgRes.status === 'fulfilled' && cfgRes.value && Array.isArray(cfgRes.value.superinvestors)) {
@@ -6694,6 +6711,27 @@
       if (retRes.status === 'fulfilled' && retRes.value && typeof retRes.value === 'object' && (retRes.value.tickers || retRes.value.entities)) {
         state.returnsData = retRes.value;
         changed = true;
+      }
+
+      if (mediaRes.status === 'fulfilled' && mediaRes.value && typeof mediaRes.value === 'object' && mediaRes.value.entities) {
+        state.mediaHoldingsMeta = mediaRes.value;
+        let mediaUpdated = 0;
+        Object.entries(mediaRes.value.entities).forEach(([entId, payload]) => {
+          const target = MEDIA_FUN.find(e => e.id === entId);
+          if (!target || !payload || !Array.isArray(payload.holdings) || payload.holdings.length === 0) return;
+          const rows = payload.holdings
+            .filter(h => h && h.ticker && Number(h.weight) > 0)
+            .map(h => [String(h.ticker).trim().toUpperCase(), Number(h.weight), 0, false]);
+          if (rows.length > 0) {
+            target.holdings = makeHoldings(rows);
+            if (payload.source) target.filingNote = payload.source;
+            target.mediaMentions = Number(payload.mentionCount) || 0;
+            target.mediaArticles = Number(payload.articleCount) || 0;
+            target.mediaAsOf = mediaRes.value.asOfDate || '';
+            mediaUpdated++;
+          }
+        });
+        if (mediaUpdated > 0) changed = true;
       }
 
       if (changed) renderAll();
