@@ -220,7 +220,7 @@ def parse_infotable_xml(
     xml_bytes: bytes,
     filed_date: str,
     existing_holdings: list[dict] | None = None,
-    top_n: int = TOP_HOLDINGS_LIMIT,
+    top_n: int | None = None,
 ) -> dict | None:
     """
     Parse SEC 13F Information Table XML bytes.
@@ -304,7 +304,7 @@ def parse_infotable_xml(
     used_weight = 0.0
 
     for cusip_key, info in rows[:top_n]:
-        weight = round((info["value"] / total_usd) * 100.0, 2)
+        weight = round((info["value"] / total_usd) * 100.0, 8)
         if weight <= 0:
             continue
         tk, company, sector = resolve_ticker(cusip_key, info["name"], existing_by_name)
@@ -320,12 +320,13 @@ def parse_infotable_xml(
                 "isNew": False,
                 "cusip": cusip_key if len(cusip_key) == 9 else "",
                 "valueUSD": info["value"],
+                "reportedSharesOrPrincipal": info["shares"],
             }
         )
         used_weight += weight
 
     remainder = round(100.0 - used_weight, 2)
-    if remainder > 0.05 and len(rows) > top_n:
+    if top_n is not None and remainder > 0.05 and len(rows) > top_n:
         holdings_out.append(
             {
                 "ticker": "OTHER",
@@ -342,6 +343,8 @@ def parse_infotable_xml(
         "aum": aum_str,
         "aumBillions": aum_billions,
         "totalHoldings": len(rows),
+        "allHoldingsStored": top_n is None,
+        "reportedValueMultiplier": multiplier,
         "optionsExcluded": options_count,
         "weightBasis": "reported non-option value",
         "longValueUSD": total_usd,

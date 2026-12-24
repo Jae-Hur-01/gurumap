@@ -3736,11 +3736,30 @@
       else if (state.explorerSort === 'qchange-desc') holdings.sort((a, b) => b.qChange - a.qChange);
       else if (state.explorerSort === 'ticker-asc') holdings.sort((a, b) => a.ticker.localeCompare(b.ticker));
 
-      document.getElementById('explorer-table-subtitle').textContent = `${investor.firm} · ${holdings.length} rows · ${investor.category === "superinvestor" ? (investor.verificationStatus === "xml_parsed" ? "SEC XML parsed · long-only weights" : "Unverified snapshot") : "Illustrative basket"}`;
+      const available = holdings.filter(h => h.ticker !== 'OTHER');
+      const total = Math.max(available.length, Number(investor.totalHoldings) || 0);
+      const expanded = state.expandedHoldingsInvestor === investor.id;
+      const visible = expanded ? available : available.slice(0, 16);
+      const ko = state.lang === 'ko';
+      const subtitle = document.getElementById('explorer-table-subtitle');
+      subtitle.textContent = `${investor.firm} · ${ko ? `전체 ${total}개 중 ${visible.length}개 표시` : `Showing ${visible.length} of ${total} holdings`} · ${investor.category === "superinvestor" ? (investor.verificationStatus === "xml_parsed" ? "SEC XML parsed · long-only weights" : "Unverified snapshot") : "Illustrative basket"}`;
+      if (available.length < total) subtitle.textContent += ko ? ' · 일부 종목 미수집' : ' · Partial snapshot';
+      if (available.length > 16) {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'ml-2 font-semibold text-blue-600 dark:text-blue-400 hover:underline';
+        toggle.textContent = expanded ? (ko ? '접기' : 'Show Less') : (ko ? '모두 보기' : 'Show All');
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.onclick = () => {
+          state.expandedHoldingsInvestor = expanded ? null : investor.id;
+          renderExplorerTable(investor, myStats);
+        };
+        subtitle.appendChild(toggle);
+      }
       const mySet = new Set(myStats.items.map(i => i.ticker));
 
       const tbody = document.getElementById('explorer-holdings-tbody');
-      tbody.innerHTML = holdings.map(h => {
+      tbody.innerHTML = visible.map(h => {
         const isSelected = h.ticker === state.selectedHoldingTicker;
         const inMine = mySet.has(h.ticker);
         return `
