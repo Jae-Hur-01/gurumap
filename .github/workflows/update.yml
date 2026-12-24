@@ -25,10 +25,14 @@ jobs:
           python-version: '3.12'
 
       - name: Install translation dependency
-        run: pip install --upgrade pip && pip install deep-translator
+        run: pip install --upgrade pip && pip install argostranslate
+
+      - name: Install and test Korean translation model
+        run: python scripts/setup_translation.py
 
       - name: Fetch latest SEC EDGAR signals
         env:
+          GURUMAP_LOCAL_TRANSLATION: "1"
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)' }}
         run: python3 scripts/fetch_signals.py
 
