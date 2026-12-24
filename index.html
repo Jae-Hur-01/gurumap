@@ -400,7 +400,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           </div>
           <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-3 flex items-center gap-1.5">
             <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i>
-            Hover for quick stats. Click any tile or slice to inspect details on the right.
+            <span data-i18n="explore.hoverHint">Hover for quick stats. Click any tile or slice to inspect details on the right.</span>
           </p>
         </div>
 
@@ -452,6 +452,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     <!-- ==================== TAB: MY PORTFOLIO & GAIN/LOSS TRACKER ==================== -->
     <section id="tab-portfolio" class="tab-panel hidden space-y-5">
+      <p data-i18n="port.pricePlan" class="text-xs text-slate-500 dark:text-slate-400 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800">Prices are manually entered or imported from CSV. Automatic market price updates are planned for a future Pro tier.</p>
       <!-- Compact Mobile Summary Card (< 768px) -->
       <div class="md:hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 space-y-3">
         <div>
@@ -2119,6 +2120,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'explore.yourMatch': 'Your Match Score',
         'explore.holdingsBreakdown': 'Holdings Breakdown',
         'explore.showing': 'Showing {shown} of {total}',
+        'explore.hoverHint': 'Hover for quick stats. Click any tile or slice to inspect details on the right.',
+        'port.pricePlan': 'Prices are manually entered or imported from CSV. Automatic market price updates are planned for a future Pro tier.',
         'explore.matchBadge': '{pct}% match',
         'port.unwrapTitle': 'Unwrap ETFs (Look-through)',
         'port.effExpTitle': 'Effective Underlying Exposure (Top 12)',
@@ -2369,6 +2372,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'explore.yourMatch': '내 일치율',
         'explore.holdingsBreakdown': '보유 종목 상세',
         'explore.showing': '{total}개 중 {shown}개 표시',
+        'explore.hoverHint': '마우스를 올리면 요약 정보가 표시됩니다. 타일이나 조각을 선택하면 상세 정보를 볼 수 있습니다.',
+        'port.pricePlan': '가격은 직접 입력 또는 CSV 가져오기를 기준으로 합니다. 자동 시세 연동은 향후 Pro 기능으로 제공할 계획입니다.',
         'explore.matchBadge': '{pct}% 일치',
         'port.unwrapTitle': 'ETF 분해 보기 (Look-through)',
         'port.effExpTitle': '실제 기초자산 노출 (상위 12)',
@@ -3475,7 +3480,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             ? `${investor.firm} · ${state.lang === 'ko' ? 'PTR 거래 범위 공시 · 실보유 비중 아님' : 'PTR Transaction Ranges · Not Exact Holdings'}`
             : `${investor.firm} · ${investor.aum}${investor.valueUnitValidation?.status === "suspected_thousands" ? (state.lang === "ko" ? " (공시 단위 오류 의심)" : " (suspected filing unit discrepancy)") : ""} ${state.lang === 'ko' ? (investor.verificationStatus === 'xml_parsed' ? '공시 비옵션 평가액' : '미검증 평가액') : (investor.verificationStatus === 'xml_parsed' ? 'Reported non-option value' : 'Unverified value')}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}${investor.reportDate ? ` · ${state.lang === 'ko' ? '보유 기준일' : 'Holdings as of'} ${investor.reportDate}` : ''}`;
       document.getElementById('explorer-investor-style').textContent = investor.style;
-      document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'media' ? t('badge.funNot13f') : investor.category === 'congress' ? 'Congress · STOCK Act' : investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
+      document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'media' ? t('badge.funNot13f') : investor.category === 'congress' ? (state.lang === 'ko' ? '미 의회 · STOCK Act' : 'Congress · STOCK Act') : investor.category === 'megafund' ? (state.lang === 'ko' ? '메가 펀드' : 'Mega Fund') : (state.lang === 'ko' ? '슈퍼투자자' : 'Superinvestor');
       const srcLinkEl = document.getElementById('explorer-source-link');
       if (srcLinkEl) {
         const src = getEntitySource(investor);
@@ -3499,7 +3504,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           statusBadgeEl.classList.add('hidden');
         }
       }
-      document.getElementById('inspector-match-badge').textContent = `${invSim.overall.toFixed(1)}% match`;
+      document.getElementById('inspector-match-badge').textContent = t("explore.matchBadge", {pct: invSim.overall.toFixed(1)});
 
       if (!state.selectedHoldingTicker || !investor.holdings.some(h => h.ticker === state.selectedHoldingTicker)) {
         state.selectedHoldingTicker = investor.holdings[0]?.ticker || null;
@@ -4261,7 +4266,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             data: {
               labels: barEntries.map(([k]) => state.myChartMode === 'sector' ? shortSector(k) : k),
               datasets: [{
-                label: 'Effective Weight %',
+                label: state.lang === 'ko' ? '실질 비중 %' : 'Effective Weight %',
                 data: barEntries.map(([, w]) => Number(w.toFixed(2))),
                 backgroundColor: barEntries.map(([k]) => {
                   if (state.myChartMode === 'sector') return getSectorColor(k);
@@ -4290,7 +4295,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             type: 'bar',
             data: {
               labels: byGain.map(i => i.ticker),
-              datasets: [{ label: 'Gain/Loss %', data: byGain.map(i => Number(i.gainPct.toFixed(2))), backgroundColor: byGain.map(i => i.gainPct >= 0 ? '#10b981' : '#f43f5e'), borderRadius: 6 }]
+              datasets: [{ label: state.lang === 'ko' ? '손익률 %' : 'Gain/Loss %', data: byGain.map(i => Number(i.gainPct.toFixed(2))), backgroundColor: byGain.map(i => i.gainPct >= 0 ? '#10b981' : '#f43f5e'), borderRadius: 6 }]
             },
             options: {
               responsive: true, maintainAspectRatio: false,
@@ -4743,7 +4748,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         data: {
           labels: allSectors.map(shortSector),
           datasets: [
-            { label: state.unwrapETFs ? 'My Portfolio (Look-through)' : 'My Portfolio', data: allSectors.map(s => Number((effComp.sectorWeights[s] || 0).toFixed(1))), backgroundColor: '#2563eb', borderRadius: 5 },
+            { label: state.lang === 'ko' ? (state.unwrapETFs ? '내 포트폴리오 (ETF 분해)' : '내 포트폴리오') : (state.unwrapETFs ? 'My Portfolio (Look-through)' : 'My Portfolio'), data: allSectors.map(s => Number((effComp.sectorWeights[s] || 0).toFixed(1))), backgroundColor: '#2563eb', borderRadius: 5 },
             { label: compared.investor.name, data: allSectors.map(s => Number((compared.invSectorMap[s] || 0).toFixed(1))), backgroundColor: compared.investor.accent, borderRadius: 5 }
           ]
         },
@@ -4889,7 +4894,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
       modal.classList.remove('flex');
     }
 
-    function openConfirmModal(title, desc, onConfirm) {
+    function openConfirmModal(title, desc, onConfirm, actionLabel = t("pos.remove")) {
+      const ok = document.getElementById("btn-confirm-ok");
+      ok.removeAttribute("data-i18n");
+      ok.textContent = actionLabel;
       document.getElementById('confirm-title').textContent = title;
       document.getElementById('confirm-desc').textContent = desc;
       state.pendingConfirmAction = onConfirm;
@@ -6246,7 +6254,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           savePortfolio();
           renderAll();
           showToast(state.lang === 'ko' ? '샘플 포트폴리오 복원 완료' : 'Starter portfolio restored', 'info');
-        });
+        }, state.lang === 'ko' ? '초기화' : 'Reset');
       });
 
       document.getElementById('btn-open-csv').addEventListener('click', openCsvModal);
