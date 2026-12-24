@@ -265,7 +265,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-12">
-      <div id="sample-portfolio-notice" hidden role="note" class="mb-2 px-3 py-2 rounded-lg border border-amber-300 text-xs text-amber-800 dark:text-amber-200"></div>
     <div id="data-freshness" class="mb-4 text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1" aria-live="polite"></div>
 
     <!-- ==================== EXPLORER VIEW (SHARED FOR SUPERINVESTORS & MEGA FUNDS) ==================== -->
@@ -452,6 +451,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     <!-- ==================== TAB: MY PORTFOLIO & GAIN/LOSS TRACKER ==================== -->
     <section id="tab-portfolio" class="tab-panel hidden space-y-5">
+      <div id="sample-portfolio-notice" hidden role="note" class="px-3 py-2 rounded-lg border border-blue-200 bg-blue-50 text-xs leading-relaxed text-blue-800 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200"></div>
       <p data-i18n="port.pricePlan" class="text-xs text-slate-500 dark:text-slate-400 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800">Prices are manually entered or imported from CSV. Automatic market price updates are planned for a future Pro tier.</p>
       <!-- Compact Mobile Summary Card (< 768px) -->
       <div class="md:hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 space-y-3">
@@ -6015,7 +6015,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const notice = document.getElementById('sample-portfolio-notice');
       const hasSample = state.portfolio.some(p => p.isSample || p.priceSource === 'sample');
       notice.hidden = !hasSample;
-      notice.textContent = state.lang === 'ko' ? '샘플 종목 포함: 예시 수량과 가격이며 실제 보유 또는 실시간 시세가 아닙니다.' : 'Contains sample positions: illustrative quantities and prices, not actual holdings or live quotes.';
+      notice.textContent = state.lang === 'ko' ? '예시 종목이 포함되어 있어요. 내 보유 종목을 추가해 맞춤 분석을 받아보세요.' : 'Your portfolio includes demo holdings. Add your own to personalize your match.';
       renderFeedFreshness();
       syncQuarterLabels();
       applyStaticI18n();
