@@ -5332,6 +5332,14 @@
         coveragePct: total ? Number((100 * priced / total).toFixed(1)) : 0 };
     }
 
+    function isReturnRankEligible(e) {
+      return Number.isFinite(e.ret) && Number.isFinite(e.coveragePct) && e.coveragePct >= 80;
+    }
+
+    function isReturnCoverageCaution(e) {
+      return isReturnRankEligible(e) && e.coveragePct < 90;
+    }
+
     function renderRankingsTab() {
       const { allResults, myStats, effective } = computeSimilarityScores();
       const period = state.returnsPeriod || '1Y';
@@ -5429,7 +5437,7 @@
         coveragePct: mineCalc.coveragePct
       };
 
-      const eligible = e => Number.isFinite(e.ret) && e.coveragePct >= 80;
+      const eligible = isReturnRankEligible;
       const rankableEntries = entries.filter(eligible);
       const excludedEntries = entries.filter(e => !eligible(e));
       const rankPool = [...rankableEntries];
@@ -5516,7 +5524,7 @@
                 : 'bg-rose-500 dark:bg-rose-400';
 
           const covTag = ((e.type === 'manager' || e.type === 'mine') && typeof e.coveragePct === 'number')
-            ? `<span class="text-[9px] text-slate-400 tabular-nums">· ${escapeHtml(t('ret.coverage', { pct: e.coveragePct.toFixed(1) }))}${e.coveragePct < 90 ? ' ⚠' : ''}</span>`
+            ? `<span class="text-[9px] text-slate-400 tabular-nums">· ${escapeHtml(t('ret.coverage', { pct: e.coveragePct.toFixed(1) }))}${isReturnCoverageCaution(e) ? ' ⚠' : ''}</span>`
             : '';
 
           if (isMine) {
