@@ -1895,10 +1895,6 @@
         headline: 'Ackman called the early-December pullback overblown; UBER (~11.4%) and AMZN (~10%) lead Pershing Square.',
         source: 'The Motley Fool', relativeDate: 'Dec 21, 2026', impactNote: 'Commentary · Top 3 bets',
         url: 'https://www.fool.com/investing/2026/12/21/bill-ackman-just-called-stocks-stupid-cheap-here-are-the-billionaire-s-3-biggest-bets/', linkLabel: 'Read article' },
-      { id: 'edgar-thiel-0001315863-26-000787', investorId: 'thiel', ticker: 'SOXX', action: 'New Buy', tier: '13F-HR', deltaWeight: 35.0,
-        headline: 'Thiel Macro Q3 2026 13F ($460.2M, 5 holdings): new $161.0M SOXX stake (35.0%), added VIST +58.6%, exited AEP/DTE/FE/CMS.',
-        source: 'SEC EDGAR · 13F-HR', relativeDate: 'Nov 16, 2026', impactNote: 'New 35.0% stake ($161M)',
-        url: 'https://www.sec.gov/Archives/edgar/data/1562087/000131586326000787/0001315863-26-000787-index.htm', linkLabel: 'SEC 13F-HR' },
       { id: 's5', investorId: 'pershing', ticker: 'ICE', action: 'New Buy', tier: '13F-HR', deltaWeight: 3.3,
         headline: 'Q3 2026 13F reveals new stakes in Intercontinental Exchange (ICE, 3.28%) and Alcon (ALC, 3.10%), plus NFLX +18%.',
         source: 'Seeking Alpha · Q3 13F', relativeDate: 'Nov 26, 2026', impactNote: 'New 3.28% stake',
@@ -2153,6 +2149,7 @@
         'sig.catCongress': 'Congress',
         'sig.actNewBuy': 'New Buy',
         'sig.actAdded': 'Added',
+        'sig.actFiled': 'Filed',
         'sig.actTrimmed': 'Trimmed',
         'sig.actSold': 'Sold',
         'sig.actRumor': 'Rumor/Watch',
@@ -2365,6 +2362,7 @@
         'sig.catCongress': '의회',
         'sig.actNewBuy': '신규 편입',
         'sig.actAdded': '비중 확대',
+        'sig.actFiled': '공시 제출',
         'sig.actTrimmed': '비중 축소',
         'sig.actSold': '전량 매도',
         'sig.actRumor': '관찰·루머',
@@ -4194,7 +4192,8 @@
         empty.classList.add('hidden');
         grid.innerHTML = filtered.map(s => {
           const inv = getEntityById(s.investorId);
-          const actionCls = ['New Buy', 'Added'].includes(s.action)
+          const canInspect = inv.category !== 'media' && !['13F','FORM4','13D/G','MEDIA','POLICY','KR-MEDIA'].includes(s.ticker) && inv.holdings.some(h => h.ticker === s.ticker);
+          const actionCls = s.action === 'Filed' ? 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' : ['New Buy', 'Added'].includes(s.action)
             ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
             : ['Trimmed', 'Sold'].includes(s.action)
               ? 'bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'
@@ -4202,7 +4201,7 @@
           const ext = getSignalExternalLink(s, inv);
           const isMediaCard = getSignalCategory(s, inv) === 'media';
           return `
-            <div role="button" tabindex="0" data-inv-id="${inv.id}" data-ticker="${escapeHtml(s.ticker)}" class="signal-card cursor-pointer text-left bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500/70 shadow-sm p-4 transition-all group focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+            <div ${canInspect ? 'role="button" tabindex="0"' : ''} data-inv-id="${inv.id}" data-ticker="${escapeHtml(s.ticker)}" class="${canInspect ? 'signal-card cursor-pointer' : 'signal-static-card'} text-left bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500/70 shadow-sm p-4 transition-all group focus:outline-none focus:ring-2 focus:ring-blue-500/40">
               <div class="flex items-start justify-between gap-2 mb-2.5">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <div class="w-9 h-9 rounded-xl text-white text-[11px] font-bold flex items-center justify-center shrink-0" style="background:${inv.accent}">${inv.initials}</div>
@@ -4223,6 +4222,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs font-extrabold">${escapeHtml(s.ticker)}</span>
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${actionCls}">${escapeHtml(
                   s.action === 'New Buy' ? t('sig.actNewBuy')
+                  : s.action === 'Filed' ? t('sig.actFiled')
                   : s.action === 'Added' ? t('sig.actAdded')
                   : s.action === 'Trimmed' ? t('sig.actTrimmed')
                   : s.action === 'Sold' ? t('sig.actSold')
@@ -4255,9 +4255,9 @@
                   <span class="text-slate-400 dark:text-slate-500 truncate">${escapeHtml(s.source)}</span>
                   <a href="${ext.url}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(ext.title)}" class="signal-ext-link shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-semibold transition-colors whitespace-nowrap ${ext.isSample ? 'bg-amber-50/90 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50' : 'bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/40 text-blue-600 dark:text-blue-400'}">${ext.isSample ? '<span class="px-1 rounded bg-amber-200/70 dark:bg-amber-900/70 text-[9px] font-bold uppercase tracking-wide">Sample</span>' : ''}${ext.label} ↗</a>
                 </div>
-                <span class="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform shrink-0">
+                ${canInspect ? `<span class="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform shrink-0">
                   ${escapeHtml(t('sig.inspectPie'))} <i data-lucide="arrow-right" class="w-3 h-3"></i>
-                </span>
+                </span>` : ''}
               </div>
             </div>
           `;
