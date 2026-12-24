@@ -2073,9 +2073,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (safeUrl) {
         return {
           url: safeUrl,
-          label: signal.linkLabel || 'Source',
+          label: state.lang === 'ko' ? (signal.linkLabel === 'Read article' ? '기사 읽기' : signal.linkLabel === 'SEC Filing' ? 'SEC 공시' : '출처') : signal.linkLabel || 'Source',
           isSample: false,
-          title: `Open source: ${signal.source || signal.url}`
+          title: state.lang === 'ko' ? `출처 열기 · ${signal.source || signal.url}` : `Open source: ${signal.source || signal.url}`
         };
       }
       if (investor && investor.category === 'congress') {
@@ -3982,11 +3982,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
                     <div class="flex items-center justify-between gap-2">
                       <div>
                         <span class="font-bold text-slate-800 dark:text-slate-100">${escapeHtml(s.action)}</span>
-                        <span class="text-slate-500 dark:text-slate-400"> · ${escapeHtml(s.relativeDate)} · ${escapeHtml(s.impactNote)}</span>
+                        <span class="text-slate-500 dark:text-slate-400"> · ${escapeHtml(state.lang === 'ko' && s.dateISO || s.relativeDate)} · ${escapeHtml(signalImpact(s))}</span>
                       </div>
                       <a href="${escapeHtml(ext.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(ext.title)}" class="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold whitespace-nowrap ${ext.isSample ? 'text-amber-700 dark:text-amber-300 hover:underline' : 'text-blue-600 dark:text-blue-400 hover:underline'}">${ext.isSample ? '<span class="px-1 py-0.2 rounded bg-amber-100/90 dark:bg-amber-900/50 text-[9px] font-bold uppercase tracking-wide">Sample</span>' : ''}${escapeHtml(ext.label)} ↗</a>
                     </div>
-                    <p class="text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(state.lang === 'ko' ? s.title_ko || s.headline_ko || s.headline : s.headline)}</p>
+                    <p class="text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(state.lang === 'ko' ? koreanNewsTitle(s) || s.headline : s.headline)}</p>
                   </div>
                 `;
                 }).join('')}
@@ -4418,9 +4418,34 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     let signalsPageLimit = 20;
     let signalsPageFilter = '';
+    function koreanNewsTitle(row) {
+      let title = String(row.title_ko || row.headline_ko || '');
+      const original = row.headline || row.title || '';
+      if (/\bCapital One\b/i.test(original)) title = title.replace(/캐피[털탈]\s*오네/g, '캐피털 원');
+      if (/\bBrookfield Corp\b/i.test(original)) title = title.replace(/브룩필드 코퍼레이트/g, '브룩필드 코퍼레이션');
+      return title;
+    }
+
+    function signalImpact(row) {
+      const note = row.impactNote || '';
+      if (state.lang !== 'ko') return note;
+      return ({
+        'Reported investment news; not an independently verified trade': '언론 보도 · 거래 사실 별도 검증 전',
+        'Insider Form 4': '내부자 거래 공시 (Form 4)',
+        'Quarterly 13F-HR': '분기 보유 내역 공시 (13F-HR)',
+        'Amended 13F-HR/A': '정정 공시 (13F-HR/A)',
+        'Market / policy / trade headline (not 13F)': '시장·정책·무역 뉴스 (13F 아님)',
+        'Media commentary / Investing Club mention (not 13F)': '미디어·인베스팅 클럽 언급 (13F 아님)',
+        'Media commentary / US stock discussion (not 13F)': '미디어·미국 주식 해설 (13F 아님)',
+        'Full exit (~15M sh)': '전량 매도 (약 1,500만 주)'
+      })[note] || note;
+    }
+
     function groupDuplicateNews(rows) {
       const output = [], keys = new Map(), topics = new Map();
       function topicKey(row, title) {
+        if (row.investorId === 'scion' && /\b(?:broadcom|avgo)\b/.test(title) &&
+            /\b(?:buys?|bought|buying)\s+(?:shares (?:of|in) )?(?:broadcom|avgo)\b/.test(title)) return 'scion-broadcom-buy';
         if (row.investorId === 'berkshire' && /\bdelta air lines\b/.test(title) && /\bstake\b/.test(title)) return 'berkshire-delta-stake';
         if (row.investorId === 'pershing' && /\b(?:artificial intelligence|ai)\b/.test(title) && /\bstocks?\b/.test(title)) return 'pershing-ai-stocks';
         return '';
@@ -4431,15 +4456,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const suffix = ' - ' + String(row.source || '');
         if (row.source && headline.toLowerCase().endsWith(suffix.toLowerCase())) headline = headline.slice(0, -suffix.length);
         const title = headline.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-        const url = String(row.url || '').split(/[?#]/)[0];
+        const url = String(row.url || '').split('#')[0];
         const aliases = [...(title ? ['title:' + title] : []), ...(url ? ['url:' + url] : [])];
         const topic = topicKey(row, title);
         const time = getSignalTimestamp(row);
-        const related = topic && Number.isFinite(time) ? (topics.get(topic) || []).find(p => Math.abs(getSignalTimestamp(p) - time) <= 5 * 86400000) : null;
+        const related = topic && time > 0 ? (topics.get(topic) || []).find(p => getSignalTimestamp(p) > 0 && Math.abs(getSignalTimestamp(p) - time) <= 5 * 86400000) : null;
         const existing = aliases.map(k => keys.get(k)).find(Boolean) || related;
         if (existing) {
           if (!existing.relatedIds.includes(row.investorId)) existing.relatedIds.push(row.investorId);
-          if (related && !existing.relatedArticles.some(a => a.url === row.url) && existing.url !== row.url) existing.relatedArticles.push(row);
+          if (row.url && !existing.relatedArticles.some(a => a.url === row.url) && existing.url !== row.url) existing.relatedArticles.push(row);
           for (const k of aliases) keys.set(k, existing);
         } else {
           const copy = {...row, relatedIds:[row.investorId], relatedArticles:[]};
@@ -4554,7 +4579,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                       <span class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml((s.relatedIds || [inv.id]).map(id => getEntityById(id)?.name || id).join(" · "))}</span>
                       <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${escapeHtml(inv.category === 'media' ? (state.lang === 'ko' ? '미디어' : 'Media') : inv.category === 'congress' ? t('sig.catCongress') : inv.category === 'megafund' ? t('sig.catMega') : t('sig.catGuru'))}</span>
                     </div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(inv.firm)} · ${escapeHtml(s.relativeDate)}</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(inv.firm)} · ${escapeHtml(state.lang === 'ko' && s.dateISO || s.relativeDate)}</div>
                     ${!isMediaCard && /\/Archives\/edgar\/data\/\d+\/\d{18}\//i.test(s.url || "") ? `<div class="text-[10px] text-slate-500 break-all">SEC #${escapeHtml(s.url.match(/\/Archives\/edgar\/data\/\d+\/(\d{18})\//i)[1])}</div>` : ""}
                   </div>
                 </div>
@@ -4574,11 +4599,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
                   : s.action === 'Rumor/Watch' ? t('sig.actRumor')
                   : s.action
                 )}</span>`}
-                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${escapeHtml(s.impactNote)}</span>
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${escapeHtml(signalImpact(s))}</span>
               </div>
 
               ${(() => {
-                const koText = s.title_ko || s.headline_ko || '';
+                const koText = koreanNewsTitle(s);
                 const enText = s.headline || s.title || '';
                 if (state.lang === 'ko' && koText) {
                   if (koText.trim() === enText.trim()) {
@@ -4595,7 +4620,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 return `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${escapeHtml(enText)}</p>`;
               })()}
 
-              ${s.relatedArticles?.length ? `<details class="mb-3 text-[11px] text-slate-500 dark:text-slate-400"><summary class="cursor-pointer font-semibold">${state.lang === 'ko' ? '관련 기사' : 'Related articles'} (${s.relatedArticles.length})</summary><div class="mt-2 space-y-2">${s.relatedArticles.map(a => { const link = getSignalExternalLink(a, getEntityById(a.investorId)); return `<a class="signal-ext-link block text-blue-600 dark:text-blue-400" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml((state.lang === 'ko' && a.title_ko) || a.headline || a.title || '')} · ${escapeHtml(a.source || '')} ↗</a>`; }).join('')}</div></details>` : ''}
+              ${s.relatedArticles?.length ? `<details class="mb-3 text-[11px] text-slate-500 dark:text-slate-400"><summary class="cursor-pointer font-semibold">${state.lang === 'ko' ? '관련 기사' : 'Related articles'} (${s.relatedArticles.length})</summary><div class="mt-2 space-y-2">${s.relatedArticles.map(a => { const link = getSignalExternalLink(a, getEntityById(a.investorId)); return `<a class="signal-ext-link block text-blue-600 dark:text-blue-400" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml((state.lang === 'ko' && koreanNewsTitle(a)) || a.headline || a.title || '')} · ${escapeHtml(a.source || '')} ↗</a>`; }).join('')}</div></details>` : ''}
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-2.5 border-t border-slate-100 dark:border-slate-800">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="text-slate-400 dark:text-slate-500 truncate">${escapeHtml(s.source)}</span>
@@ -4609,7 +4634,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           `;
         }).join('');
 
-        grid.querySelectorAll('.signal-ext-link').forEach(link => {
+        grid.querySelectorAll('.signal-ext-link, details').forEach(link => {
           link.addEventListener('click', (e) => e.stopPropagation());
         });
         grid.querySelectorAll('.sig-orig-toggle').forEach(btn => {
