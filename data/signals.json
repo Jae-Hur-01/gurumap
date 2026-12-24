@@ -15,7 +15,8 @@
       "impactNote": "Full exit (~15M sh)",
       "url": "https://247wallst.com/investing/2026/12/22/billionaire-bill-ackman-just-walked-away-from-nearly-15-million-shares-of-this-once-promising-turnaround-stock/",
       "linkLabel": "Read article",
-      "dateISO": "2026-12-22"
+      "dateISO": "2026-12-22",
+      "title_ko": "Pershing Square, 2026년 3분기 중 약 1,500만 주 규모의 Hertz Global(HTZ) 보통주 전량 매도."
     },
     {
       "id": "s6",
@@ -30,7 +31,8 @@
       "impactNote": "New $475M stake",
       "url": "https://247wallst.com/investing/2026/12/22/billionaire-daniel-loebs-third-point-sold-all-20-million-warner-bros-discovery-shares-and-opened-a-475-million-meta-stake/",
       "linkLabel": "Read article",
-      "dateISO": "2026-12-22"
+      "dateISO": "2026-12-22",
+      "title_ko": "Third Point, 2026년 3분기 4억 7,500만 달러 규모 Meta Platforms(META) 신규 편입 및 WBD 2,000만 주·AMZN 175만 주 전량 매도."
     },
     {
       "id": "s4",
@@ -45,7 +47,8 @@
       "impactNote": "Commentary · Top 3 bets",
       "url": "https://www.fool.com/investing/2026/12/21/bill-ackman-just-called-stocks-stupid-cheap-here-are-the-billionaire-s-3-biggest-bets/",
       "linkLabel": "Read article",
-      "dateISO": "2026-12-21"
+      "dateISO": "2026-12-21",
+      "title_ko": "Bill Ackman, 12월 초 하락을 과도하다고 평가; UBER(~11.4%)와 AMZN(~10%)이 Pershing Square 핵심 보유."
     },
     {
       "id": "s7",
@@ -60,7 +63,8 @@
       "impactNote": "STX +180% shares",
       "url": "https://seekingalpha.com/article/4977280-tracking-stanley-druckenmillers-duquesne-family-office-portfolio-q3-2026-update",
       "linkLabel": "13F Analysis",
-      "dateISO": "2026-12-11"
+      "dateISO": "2026-12-11",
+      "title_ko": "Duquesne Q3 2026 13F($4.47B): Natera가 1위 유지; Seagate(STX)가 AMZN·Unity(U)와 함께 상위 3위로 급부상."
     },
     {
       "id": "s8",
@@ -75,7 +79,8 @@
       "impactNote": "Official 13F-HR",
       "url": "https://sec-api.io/insights/what-does-carl-icahn-hold-13f-portfolio-at-q3-2026-9-43bn-icahn-enterprises-units-47-2-sec-filing-analysis",
       "linkLabel": "Filing report",
-      "dateISO": "2026-12-11"
+      "dateISO": "2026-12-11",
+      "title_ko": "Icahn Q3 2026 13F-HR($9.43B, 11월 13일 공시): IEP 47.2%, CVI 38.5%, UAN 5.5%; JBLU·AEP 전량 매도."
     },
     {
       "id": "s9",
@@ -90,7 +95,8 @@
       "impactNote": "Official 13F-HR",
       "url": "https://sec-api.io/insights/what-does-the-baupost-group-hold-13f-portfolio-at-q3-2026-5-05bn-amazon-com-at-18-5-sec-filing-analysis",
       "linkLabel": "Filing report",
-      "dateISO": "2026-12-11"
+      "dateISO": "2026-12-11",
+      "title_ko": "Baupost Q3 2026 13F-HR($5.05B, 21개 종목): AMZN 18.5%, Elevance Health(ELV) 9.8%, QSR 9.5%."
     },
     {
       "id": "s10",
@@ -105,7 +111,8 @@
       "impactNote": "Top 5 = ~56%",
       "url": "https://seekingalpha.com/article/4972673-tracking-david-teppers-appaloosa-management-portfolio-q3-2026-update",
       "linkLabel": "13F Analysis",
-      "dateISO": "2026-11-27"
+      "dateISO": "2026-11-27",
+      "title_ko": "Appaloosa Q3 2026 13F($7.56B, 24개 종목): 상위 5종목(~56%)은 MU, AMZN, TSM, SPCX, UBER."
     },
     {
       "id": "s5",
@@ -120,7 +127,8 @@
       "impactNote": "New 3.28% stake",
       "url": "https://seekingalpha.com/article/4972335-tracking-bill-ackmans-pershing-square-13f-portfolio-q3-2026-update",
       "linkLabel": "13F Analysis",
-      "dateISO": "2026-11-26"
+      "dateISO": "2026-11-26",
+      "title_ko": "Q3 2026 13F 공시: Intercontinental Exchange(ICE, 3.28%) 및 Alcon(ALC, 3.10%) 신규 편입, NFLX +18% 확대."
     },
     {
       "id": "s1",
@@ -135,7 +143,8 @@
       "impactNote": "Top 5 = ~72%",
       "url": "https://www.heygotrade.com/en/news/warren-buffett-portfolio/",
       "linkLabel": "13F Summary",
-      "dateISO": "2026-11-18"
+      "dateISO": "2026-11-18",
+      "title_ko": "Berkshire Q3 2026 13F($304.2B, 30개 종목): AAPL 25.0%, AXP 15.2%, GOOGL/GOOG 12.0%, KO 11.3%, BAC 8.2%(-5.7%)."
     },
     {
       "id": "s2",
@@ -150,7 +159,8 @@
       "impactNote": "LEN +98.6% shares",
       "url": "https://www.heygotrade.com/en/news/warren-buffett-portfolio/",
       "linkLabel": "13F Summary",
-      "dateISO": "2026-11-18"
+      "dateISO": "2026-11-18",
+      "title_ko": "Q3 2026 13F 기준 Lennar 보유 주식 약 2배 증가(+98.6%), Delta Air Lines +12.4% 확대, COF -61.7% 축소."
     },
     {
       "id": "edgar-thiel-0001315863-26-000787",
@@ -165,7 +175,8 @@
       "dateISO": "2026-11-16",
       "impactNote": "New 35.0% stake ($161M)",
       "url": "https://www.sec.gov/Archives/edgar/data/1562087/000131586326000787/0001315863-26-000787-index.htm",
-      "linkLabel": "SEC 13F-HR"
+      "linkLabel": "SEC 13F-HR",
+      "title_ko": "Thiel Macro Q3 2026 13F($460.2M, 5개 종목): SOXX 1억 6,100만 달러 신규 편입(35.0%), VIST +58.6% 확대, AEP·DTE·FE·CMS 전량 매도."
     },
     {
       "id": "s11",
@@ -180,7 +191,8 @@
       "impactNote": "Reported buys",
       "url": "https://www.wealthiertoday.com/news/here-s-every-stock-the-big-short-s-michael-burry-has-bought-in-2026/",
       "linkLabel": "Read article",
-      "dateISO": "2026-07-14"
+      "dateISO": "2026-07-14",
+      "title_ko": "Michael Burry, 2026년 7월 Substack에서 Flutter(FLUT), DraftKings(DKNG), JD.com(JD) 매수 공개."
     },
     {
       "id": "s14",
@@ -195,7 +207,8 @@
       "impactNote": "$1K–$15K range",
       "url": "https://www.congressstock.com/politicians/daniel-crenshaw",
       "linkLabel": "PTR Log",
-      "dateISO": "2026-06-01"
+      "dateISO": "2026-06-01",
+      "title_ko": "STOCK Act 공시에 2026년 6월 1일 GOOGL, META, AAPL, AMZN 거래($1K–$15K 구간) 기록."
     },
     {
       "id": "s13",
@@ -210,7 +223,8 @@
       "impactNote": "Options / LEAPS",
       "url": "https://www.nasdaq.com/articles/here-are-congresswoman-nancy-pelosis-initial-stock-moves-2026-they-include-nvidia-alphabet",
       "linkLabel": "Read article",
-      "dateISO": "2026-02-01"
+      "dateISO": "2026-02-01",
+      "title_ko": "Nancy Pelosi 2026년 1월 콜옵션 행사 내역: GOOGL($500K–$1M), AMZN($500K–$1M), NVDA($250K–$500K)."
     },
     {
       "id": "s12",
@@ -225,7 +239,8 @@
       "impactNote": "Official PTR · Spouse",
       "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033725.pdf",
       "linkLabel": "Official PDF",
-      "dateISO": "2026-01-23"
+      "dateISO": "2026-01-23",
+      "title_ko": "미 하원 공식 PTR(2026년 1월 23일): GOOGL, AMZN, NVDA, VST, TEM 콜옵션 각 50계약(5,000주) 행사."
     }
   ]
 }
