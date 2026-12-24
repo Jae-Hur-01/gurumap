@@ -847,19 +847,25 @@
               <h4 data-i18n="match.topShapeTitle" class="text-sm font-bold text-slate-900 dark:text-white mb-1">Top Holdings Shape</h4>
               <p data-i18n="match.topShapeSub" class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">Portfolio concentration side-by-side (Top 5 + Rest).</p>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <div class="text-center text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1.5">My Portfolio</div>
-                <div class="relative h-48">
+            <div class="grid grid-cols-2 gap-3 items-start">
+              <div class="min-w-0">
+                <div data-i18n="ret.myPortfolio" class="text-center text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1.5 truncate">My Portfolio</div>
+                <div class="relative h-40 sm:h-44">
                   <canvas id="compare-donut-mine"></canvas>
                 </div>
+                <div id="compare-donut-mine-legend" class="mt-2.5 space-y-1 text-[11px] leading-tight"></div>
               </div>
-              <div>
+              <div class="min-w-0">
                 <div id="compare-donut-guru-label" class="text-center text-[11px] font-semibold text-blue-600 dark:text-blue-400 mb-1.5 truncate">Manager</div>
-                <div class="relative h-48">
+                <div class="relative h-40 sm:h-44">
                   <canvas id="compare-donut-guru"></canvas>
                 </div>
+                <div id="compare-donut-guru-legend" class="mt-2.5 space-y-1 text-[11px] leading-tight"></div>
               </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400">
+              <span class="inline-block w-2 h-2 rounded-sm shrink-0" style="background:#94a3b8"></span>
+              <span data-i18n="match.donutColorNote">Color = Sector · Gray = Rest (outside Top 5)</span>
             </div>
           </div>
         </div>
@@ -2120,6 +2126,8 @@
         'match.sectorCompSub': 'Grouped bar comparison used to compute sector cosine similarity.',
         'match.topShapeTitle': 'Top Holdings Shape',
         'match.topShapeSub': 'Portfolio concentration side-by-side (Top 5 + Rest).',
+        'match.restLabel': 'Rest',
+        'match.donutColorNote': 'Color = Sector · Gray = Rest (outside Top 5)',
         'pos.ticker': 'Ticker *',
         'pos.sector': 'Sector',
         'pos.company': 'Company Name (optional)',
@@ -2324,6 +2332,8 @@
         'match.sectorCompSub': '섹터 코사인 유사도 계산에 사용되는 그룹 막대 비교입니다.',
         'match.topShapeTitle': '상위 보유 종목 구성',
         'match.topShapeSub': '상위 5개 종목 및 기타 비중을 나란히 비교합니다.',
+        'match.restLabel': '기타',
+        'match.donutColorNote': '색상 = 섹터 · 회색 = 기타 (상위 5개 외)',
         'pos.ticker': '티커 *',
         'pos.sector': '섹터',
         'pos.company': '기업명 (선택)',
@@ -4345,8 +4355,35 @@
         const labels = top.map(x => x.ticker);
         const data = top.map(x => Number(x.weight.toFixed(1)));
         const colors = top.map(x => getSectorColor(x.sector));
-        if (restWeight > 0.05) { labels.push('Other'); data.push(Number(restWeight.toFixed(1))); colors.push('#94a3b8'); }
-        return { labels, data, colors };
+        const sectors = top.map(x => x.sector || '');
+        if (restWeight > 0.05) {
+          labels.push(t('match.restLabel'));
+          data.push(Number(restWeight.toFixed(1)));
+          colors.push('#94a3b8');
+          sectors.push(t('match.restLabel'));
+        }
+        return { labels, data, colors, sectors };
+      }
+
+      function renderMiniDonutLegend(elId, slice) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (!slice || !slice.data.length) {
+          el.innerHTML = '';
+          return;
+        }
+        el.innerHTML = slice.labels.map((label, idx) => {
+          const color = slice.colors[idx] || '#94a3b8';
+          const val = slice.data[idx] || 0;
+          const sec = slice.sectors[idx] || '';
+          return `<div class="flex items-center justify-between gap-1.5 min-w-0 select-none" title="${sec ? `${label} · ${sec}` : label}">
+            <span class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${color}"></span>
+              <span class="truncate font-medium text-slate-700 dark:text-slate-200">${label}</span>
+            </span>
+            <span class="tabular-nums font-semibold text-slate-900 dark:text-white shrink-0">${val.toFixed(1)}%</span>
+          </div>`;
+        }).join('');
       }
 
       const borderCol = isDarkMode() ? '#0f172a' : '#ffffff';
@@ -4359,17 +4396,31 @@
         compareDonutMineChart = new Chart(ctxMine, {
           type: 'doughnut',
           data: { labels: mineSlice.labels, datasets: [{ data: mineSlice.data, backgroundColor: mineSlice.colors, borderColor: borderCol, borderWidth: 1.5 }] },
-          options: { responsive: true, maintainAspectRatio: false, cutout: '55%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw.toFixed(1)}%` } } } }
+          options: {
+            responsive: true, maintainAspectRatio: false, cutout: '55%',
+            plugins: {
+              legend: { display: false, onClick: () => {} },
+              tooltip: { callbacks: { label: c => { const s = mineSlice.sectors[c.dataIndex]; return ` ${c.label}${s && s !== c.label ? ` (${s})` : ''}: ${c.raw.toFixed(1)}%`; } } }
+            }
+          }
         });
       }
+      renderMiniDonutLegend('compare-donut-mine-legend', mineSlice);
 
       const ctxGuru = document.getElementById('compare-donut-guru').getContext('2d');
       if (compareDonutGuruChart) { compareDonutGuruChart.destroy(); compareDonutGuruChart = null; }
       compareDonutGuruChart = new Chart(ctxGuru, {
         type: 'doughnut',
         data: { labels: guruSlice.labels, datasets: [{ data: guruSlice.data, backgroundColor: guruSlice.colors, borderColor: borderCol, borderWidth: 1.5 }] },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '55%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw.toFixed(1)}%` } } } }
+        options: {
+          responsive: true, maintainAspectRatio: false, cutout: '55%',
+          plugins: {
+            legend: { display: false, onClick: () => {} },
+            tooltip: { callbacks: { label: c => { const s = guruSlice.sectors[c.dataIndex]; return ` ${c.label}${s && s !== c.label ? ` (${s})` : ''}: ${c.raw.toFixed(1)}%`; } } }
+          }
+        }
       });
+      renderMiniDonutLegend('compare-donut-guru-legend', guruSlice);
     }
 
     // ==================== MODALS ====================
@@ -5371,6 +5422,7 @@
         lbEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">${escapeHtml(t('ret.empty'))}</div>`;
       } else {
         lbEl.innerHTML = ranked.map((e, i) => {
+          if (e.type === 'spy') return '';
           const rankNum = i + 1;
           const isMine = e.type === 'mine';
           const isSpy = e.type === 'spy';
@@ -5480,11 +5532,15 @@
       // Update KPI summary cards
       document.getElementById('battle-mine-return').textContent = fmtRet(mineEnd);
       document.getElementById('battle-mine-sub').textContent = myStats.items.length > 0 ? `#${myRank} / ${totalCount}` : '—';
-      document.getElementById('battle-target-label').textContent = targetEntry.category === 'megafund'
-        ? t('ret.catMega')
-        : targetEntry.category === 'congress'
-          ? t('ret.catCongress')
-          : t('ret.catSuper');
+      document.getElementById('battle-target-label').textContent = targetEntry.category === 'media'
+        ? (state.lang === 'ko' ? '미디어·재미' : 'Media & Fun')
+        : targetEntry.category === 'megafund'
+          ? t('ret.catMega')
+          : targetEntry.category === 'congress'
+            ? t('ret.catCongress')
+            : targetEntry.category === 'superinvestor'
+              ? t('ret.catSuper')
+              : (state.lang === 'ko' ? '선택 대상' : 'Selected');
       document.getElementById('battle-target-sub').textContent = targetEntry.name;
       document.getElementById('battle-target-return').textContent = fmtRet(targetEntry.ret);
       document.getElementById('battle-target-return').style.color = targetEntry.accent;
