@@ -3097,9 +3097,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     // ==================== PORTFOLIO & SIMILARITY CALCULATIONS ====================
-    function getPortfolioStats() {
+    function getPortfolioStats(positions = state.portfolio) {
       let totalValue = 0, totalCost = 0;
-      const items = matchPositions().map((p, idx) => {
+      const items = positions.map((p, idx) => {
         const shares = Math.max(0, Number(p.shares) || 0);
         const avgCost = Math.max(0, Number(p.avgCost) || 0);
         const currentPrice = Math.max(0, Number(p.currentPrice) || 0);
@@ -3225,7 +3225,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function computeSimilarityScores() {
-      const myStats = getPortfolioStats();
+      const myStats = getPortfolioStats(matchPositions());
       const effective = getEffectivePortfolioExposure(myStats);
       const myTickerMap = effective.tickerWeights;
       const mySectorMap = effective.sectorWeights;
