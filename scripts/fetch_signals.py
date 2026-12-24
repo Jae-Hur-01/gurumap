@@ -205,7 +205,7 @@ def load_existing() -> dict:
             print(f"[warn] Failed to parse existing {SIGNALS_PATH}: {exc}", file=sys.stderr)
     return {
         "updatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "source": "verified-seed + github-actions",
+        "source": "source-linked filings and media; not independently verified",
         "signals": [],
     }
 
@@ -421,34 +421,24 @@ CONGRESS_IDS = {"pelosi", "tuberville", "khanna", "crenshaw", "gottheimer"}
 
 
 def _normalize_signal_tags(item: dict) -> dict:
-    """Ensure every signal has clean category ('media' | 'filing') and accurate filing tier."""
-    inv_id = str(item.get("entity_id") or item.get("investorId") or "").strip()
-    action = str(item.get("action") or "").upper()
-    source = str(item.get("source") or "")
-    source_l = source.lower()
-    headline_l = str(item.get("headline") or item.get("title") or "").lower()
-    tier = str(item.get("tier") or "")
-
-    if item.get("category") not in ("media", "filing"):
-        if inv_id in ("trump", "jim_cramer", "jeon_ingu") or action == "MEDIA" or "google news" in source_l:
-            item["category"] = "media"
-        else:
-            item["category"] = "filing"
-    if item["category"] == "media" and not item.get("entity_id") and inv_id in ("trump", "jim_cramer", "jeon_ingu"):
-        item["entity_id"] = inv_id
-
-    # Repair legacy misclassified tiers
-    if item["category"] == "media":
+    """Classify by primary document URL, not publisher claims."""
+    from urllib.parse import urlsplit
+    tier = item.get("tier")
+    try:
+        u = urlsplit(str(item.get("url", "")))
+        official = u.scheme == "https" and tier != "News" and item.get("category") != "media" and (
+            (u.hostname in {"www.sec.gov", "sec.gov"} and
+             re.match(r"/Archives/edgar/data/\d+/\d{18}/", u.path, re.I) and
+             tier in {"13F-HR", "Schedule 13D", "Schedule 13G", "13D/13G", "Form 4"}) or
+            (u.hostname == "disclosures-clerk.house.gov" and
+             re.fullmatch(r"/public_disc/ptr-pdfs/\d{4}/\d+\.pdf", u.path, re.I) and tier == "Congressional PTR"))
+    except ValueError:
+        official = False
+    item["category"] = "filing" if official else "media"
+    if not official:
         item["tier"] = "News"
-    elif "ptr" in source_l or (inv_id in CONGRESS_IDS and tier == "Form 4"):
-        item["tier"] = "Congressional PTR"
-    elif tier == "13D/13G":
-        if "13f" in source_l or "13f" in headline_l:
-            item["tier"] = "13F-HR"
-        elif "13d" in source_l or "13d" in headline_l:
-            item["tier"] = "Schedule 13D"
-        elif "13g" in source_l or "13g" in headline_l:
-            item["tier"] = "Schedule 13G"
+    item["deltaWeight"] = 0
+    item["verificationStatus"] = "source_linked_not_independently_verified"
     return item
 
 
@@ -458,7 +448,7 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
     merged: list[dict] = []
 
     for item in existing + fetched:
-        if not isinstance(item, dict):
+        if not isinstance(item, dict) or item.get("id") in {"s7", "s9"}:
             continue
         sig_id = str(item.get("id") or "").strip()
         sig_url = str(item.get("url") or "").strip()
@@ -537,7 +527,7 @@ def main() -> int:
     translated = enrich_korean_translations(existing_signals, merged)
     updated_doc = {
         "updatedAt": existing_doc.get("updatedAt", ""),
-        "source": "verified-seed + github-actions",
+        "source": "source-linked filings and media; not independently verified",
         "signals": merged,
     }
 
