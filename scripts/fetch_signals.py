@@ -51,13 +51,13 @@ SUPERINVESTOR_CIKS = [
 ]
 
 TARGET_FORMS = {
-    "13F-HR": ("13F-HR", "Added", "Quarterly 13F-HR"),
-    "13F-HR/A": ("13F-HR", "Added", "Amended 13F-HR/A"),
-    "SC 13D": ("Schedule 13D", "New Buy", "Activist 13D (>5%)"),
-    "SC 13D/A": ("Schedule 13D", "Added", "Amended 13D/A"),
-    "SC 13G": ("Schedule 13G", "New Buy", "Passive 13G (>5%)"),
-    "SC 13G/A": ("Schedule 13G", "Added", "Amended 13G/A"),
-    "4": ("Form 4", "Added", "Insider Form 4"),
+    "13F-HR": ("13F-HR", "Filed", "Quarterly 13F-HR"),
+    "13F-HR/A": ("13F-HR", "Filed", "Amended 13F-HR/A"),
+    "SC 13D": ("Schedule 13D", "Filed", "Activist 13D (>5%)"),
+    "SC 13D/A": ("Schedule 13D", "Filed", "Amended 13D/A"),
+    "SC 13G": ("Schedule 13G", "Filed", "Passive 13G (>5%)"),
+    "SC 13G/A": ("Schedule 13G", "Filed", "Amended 13G/A"),
+    "4": ("Form 4", "Filed", "Insider Form 4"),
 }
 
 _TRANSLATOR_INSTANCE = None
@@ -277,7 +277,7 @@ def extract_recent_signals(
                 "action": action,
                 "tier": tier,
                 "deltaWeight": 0,
-                "headline": f"{firm} filed SEC Form {form}{period_note} with EDGAR.",
+                "headline": f"{firm} EDGAR record includes SEC Form {form}{period_note}.",
                 "source": f"SEC EDGAR · Form {form}",
                 "relativeDate": format_display_date(fdate),
                 "dateISO": fdate,
@@ -437,6 +437,12 @@ def _normalize_signal_tags(item: dict) -> dict:
     item["category"] = "filing" if official else "media"
     if not official:
         item["tier"] = "News"
+    if official and item.get("ticker") in {"13F", "FORM4", "13D/G"}:
+        item["action"] = "Filed"
+        if item.get("investorId") == "oaktree":
+            item["headline"] = str(item.get("headline", "")).replace("Oaktree Capital filed", "Brookfield Corp. EDGAR record includes") .replace(" with EDGAR.", ".")
+            item.pop("title_ko", None)
+            item.pop("headline_ko", None)
     item["deltaWeight"] = 0
     item["verificationStatus"] = "source_linked_not_independently_verified"
     return item
@@ -445,13 +451,18 @@ def _normalize_signal_tags(item: dict) -> dict:
 def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MAX_SIGNALS) -> list[dict]:
     seen_ids: set[str] = set()
     seen_urls: set[str] = set()
+    seen_accessions: set[tuple] = set()
     merged: list[dict] = []
 
-    for item in existing + fetched:
+    for item in sorted(existing + fetched, key=lambda x: 0 if isinstance(x, dict) and x.get("ticker") in {"13F", "FORM4", "13D/G"} else 1):
         if not isinstance(item, dict) or item.get("id") in {"s7", "s9"}:
             continue
         sig_id = str(item.get("id") or "").strip()
         sig_url = str(item.get("url") or "").strip()
+        match = re.match(r"https://(?:www\.)?sec\.gov/Archives/edgar/data/\d+/(\d{18})/", sig_url, re.I)
+        accession_key = (item.get("investorId"), match.group(1)) if match else None
+        if accession_key and accession_key in seen_accessions:
+            continue
         if sig_id and sig_id in seen_ids:
             continue
         if sig_url and sig_url in seen_urls and sig_id.startswith("edgar-"):
@@ -460,6 +471,8 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
             seen_ids.add(sig_id)
         if sig_url:
             seen_urls.add(sig_url)
+        if accession_key:
+            seen_accessions.add(accession_key)
         merged.append(_normalize_signal_tags(dict(item)))
 
     merged.sort(key=parse_sort_key, reverse=True)
