@@ -9,6 +9,8 @@ using deep-translator ($0 cost, cached & fault-tolerant).
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
+from urllib.parse import urlencode
 import json
 import os
 import pathlib
@@ -29,7 +31,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SIGNALS_PATH = ROOT / "data" / "signals.json"
 ENTITIES_CONFIG_PATH = ROOT / "config" / "entities.json"
 
-MAX_SIGNALS = 40
+MAX_SIGNALS = 100
 REQUEST_DELAY_SEC = 0.2
 LOOKBACK_DAYS = 180
 
@@ -334,6 +336,8 @@ def _fetch_media_rss_news(
         pub = (item.findtext("pubDate") or "").strip()
         if not title or not link:
             continue
+        if not pub:
+            continue
         fdate = dt.date.today().isoformat()
         if pub:
             try:
@@ -341,11 +345,10 @@ def _fetch_media_rss_news(
                 if pdt.date() < cutoff_date:
                     continue
                 fdate = pdt.date().isoformat()
-            except Exception:
-                pass
+            except (ValueError, TypeError, OverflowError):
+                continue
         raw_slug = re.sub(r"[^a-z0-9]+", "-", title.lower())[:36].strip("-")
-        if not raw_slug:
-            raw_slug = str(abs(hash(title + link)) % 10**8)
+        raw_slug = hashlib.sha256(link.encode()).hexdigest()[:20]
         entry = {
             "id": f"{entity_id}-news-{fdate}-{raw_slug}",
             "investorId": entity_id,
@@ -356,7 +359,8 @@ def _fetch_media_rss_news(
             "tier": "News",
             "deltaWeight": 0,
             "headline": title[:180],
-            "source": source_label,
+            "source": (item.findtext("source") or source_label).strip(),
+            "publishedAt": pdt.astimezone(dt.timezone.utc).isoformat() if pdt.tzinfo else pdt.replace(tzinfo=dt.timezone.utc).isoformat(),
             "relativeDate": format_display_date(fdate),
             "dateISO": fdate,
             "impactNote": impact_note,
@@ -369,6 +373,27 @@ def _fetch_media_rss_news(
         if len(out) >= max_items:
             break
     return out
+
+
+def investor_news_url(ent: dict) -> str:
+    name = "Michael Burry" if ent["id"] == "scion" else ent["name"]
+    query = f'"{name}" (stock OR shares OR buys OR sells OR stake OR portfolio OR investment OR options) when:7d'
+    return "https://news.google.com/rss/search?" + urlencode({"q": query, "hl": "en-US", "gl": "US", "ceid": "US:en"})
+
+
+def news_priority(item: dict) -> tuple:
+    title = str(item.get("headline", "")).lower()
+    transaction = bool(re.search(r"\b(buy|buys|bought|sell|sells|sold|stake|position|invests|options|purchase|trimmed|exit)\b", title))
+    source = str(item.get("source", "")).lower()
+    preferred = source in {"cnbc", "reuters", "bloomberg", "the wall street journal", "financial times", "associated press"}
+    return (transaction, preferred, item.get("publishedAt", item.get("dateISO", "")))
+
+
+def fetch_investor_news(ent: dict, cutoff_date: dt.date, user_agent: str) -> list[dict]:
+    rows = _fetch_media_rss_news(investor_news_url(ent), ent["id"], "MEDIA",
+        "Google News RSS", "Reported investment news; not an independently verified trade",
+        cutoff_date, user_agent, max_items=30)
+    return sorted(rows, key=news_priority, reverse=True)[:MAX_NEWS_PER_ENTITY]
 
 
 def fetch_trump_market_news(cutoff_date: dt.date, user_agent: str, max_items: int = 3) -> list[dict]:
@@ -414,7 +439,8 @@ def fetch_jeon_ingu_news(cutoff_date: dt.date, user_agent: str, max_items: int =
     )
 
 
-MAX_MEDIA_SIGNALS = 12
+MAX_MEDIA_SIGNALS = 60
+MAX_NEWS_PER_ENTITY = 5
 
 
 CONGRESS_IDS = {"pelosi", "tuberville", "khanna", "crenshaw", "gottheimer"}
@@ -480,7 +506,20 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
     # Cap media items so official SEC filings are never drowned out
     filings = [x for x in merged if x.get("category") != "media"]
     media = [x for x in merged if x.get("category") == "media"]
-    capped_media = media[:MAX_MEDIA_SIGNALS]
+    capped_media = []
+    per_entity = {}
+    seen_headlines = set()
+    for item in sorted(media, key=lambda x: (parse_sort_key(x), news_priority(x)), reverse=True):
+        eid = item.get("investorId")
+        headline = re.sub(r"[^a-z0-9가-힣]+", " ", str(item.get("headline", "")).rsplit(" - ", 1)[0].lower()).strip()
+        key = (eid, headline)
+        if key in seen_headlines or per_entity.get(eid, 0) >= MAX_NEWS_PER_ENTITY:
+            continue
+        seen_headlines.add(key)
+        per_entity[eid] = per_entity.get(eid, 0) + 1
+        capped_media.append(item)
+        if len(capped_media) >= MAX_MEDIA_SIGNALS:
+            break
     capped_filings = filings[: max(0, max_items - len(capped_media))]
     result = capped_filings + capped_media
     result.sort(key=parse_sort_key, reverse=True)
@@ -509,6 +548,17 @@ def main() -> int:
             print(f"[ok] {name} ({cik10}): {len(items)} recent filing(s)")
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
             print(f"[warn] Skipped {name} ({cik10}): {exc}", file=sys.stderr)
+        time.sleep(REQUEST_DELAY_SEC)
+
+    news_cutoff = dt.date.today() - dt.timedelta(days=7)
+    for ent in load_superinvestors():
+        try:
+            items = fetch_investor_news(ent, news_cutoff, user_agent)
+            fetched.extend(items)
+            successes += 1
+            print(f"[ok] {ent['name']} news: {len(items)} headline(s)")
+        except (urllib.error.URLError, ET.ParseError, TimeoutError, OSError) as exc:
+            print(f"[warn] Skipped {ent['name']} news: {exc}", file=sys.stderr)
         time.sleep(REQUEST_DELAY_SEC)
 
     # Fetch recent Media & Fun RSS feeds (neutral media feeds, capped in merge_signals)
