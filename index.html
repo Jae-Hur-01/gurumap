@@ -638,6 +638,7 @@
             <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
               <button data-sig-group="all" data-i18n="sig.groupAll" class="sig-group-btn px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">All</button>
               <button data-sig-group="filing" data-i18n="sig.groupFilings" class="sig-group-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm whitespace-nowrap">SEC Filings</button>
+              <button data-sig-group="investor" data-i18n="sig.groupInvestor" class="sig-group-btn px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Investor News</button>
               <button data-sig-group="media" data-i18n="sig.groupMedia" class="sig-group-btn px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Media &amp; Fun</button>
             </div>
             <span id="signals-result-count" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">Showing 18 signals</span>
@@ -2117,8 +2118,9 @@
         'sig.subtitle': 'Tracks official 13F-HR, Schedule 13D, Schedule 13G, Form 4, and Congressional PTR disclosures separately from Media News. Media items never overwrite baseline 13F data.',
         'sig.verified': 'SOURCE LINKS',
         'sig.groupAll': 'All',
-        'sig.groupFilings': 'SEC Filings',
-        'sig.groupMedia': 'News',
+        'sig.groupFilings': 'Official Filings',
+        'sig.groupInvestor': 'Investor News',
+        'sig.groupMedia': 'Media & Fun',
         'sig.mediaBadge': 'Media',
         'sig.mediaJeon': 'Jeon In-gu',
         'sig.mediaSubLabel': 'Media Source:',
@@ -2364,7 +2366,8 @@
         'sig.verified': '출처 링크',
         'sig.groupAll': '전체',
         'sig.groupFilings': '공식 공시',
-        'sig.groupMedia': '뉴스',
+        'sig.groupInvestor': '투자자 뉴스',
+        'sig.groupMedia': '미디어 & 재미',
         'sig.mediaBadge': '미디어',
         'sig.mediaJeon': '전인구',
         'sig.mediaSubLabel': '미디어 출처:',
@@ -4257,8 +4260,10 @@
         const inv = getEntityById(s.investorId);
         const sigGroup = getSignalCategory(s, inv);
         if (state.signalsFilterGroup === 'filing' && sigGroup !== 'filing') return false;
+        const isEntertainment = ['trump', 'jim_cramer', 'jeon_ingu'].includes(String(s.entity_id || s.investorId || '').toLowerCase()) || inv.category === 'media';
+        if (state.signalsFilterGroup === 'investor' && (sigGroup !== 'media' || isEntertainment)) return false;
         if (state.signalsFilterGroup === 'media') {
-          if (sigGroup !== 'media') return false;
+          if (sigGroup !== 'media' || !isEntertainment) return false;
           if (state.signalsFilterMediaEntity !== 'all' && getSignalMediaEntity(s, inv) !== state.signalsFilterMediaEntity) return false;
         }
         if (state.signalsFilterTier === 'official' && sigGroup !== 'filing') return false;
@@ -6696,7 +6701,7 @@
         });
       });
       document.querySelectorAll('.sig-tier-btn').forEach(btn => {
-        btn.addEventListener('click', () => { state.signalsFilterTier = btn.dataset.sigTier; if (state.signalsFilterTier === 'news') state.signalsFilterGroup = 'media'; if (state.signalsFilterTier === 'official') state.signalsFilterGroup = 'filing'; renderSignalsTab(); });
+        btn.addEventListener('click', () => { state.signalsFilterTier = btn.dataset.sigTier; if (state.signalsFilterTier === 'news' && state.signalsFilterGroup === 'filing') state.signalsFilterGroup = 'all'; if (state.signalsFilterTier === 'official') state.signalsFilterGroup = 'filing'; renderSignalsTab(); });
       });
       document.querySelectorAll('.sig-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => { state.signalsFilterCategory = btn.dataset.sigCat; renderSignalsTab(); });
