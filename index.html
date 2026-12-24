@@ -497,6 +497,10 @@
             <p data-i18n="port.myPositionsSub" class="text-xs text-slate-500 dark:text-slate-400">Add, edit, delete positions or import CSV files. Similarity updates live across all 28 entities.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-sync-prices" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-emerald-200/80 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/35 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/50 transition-colors">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span data-i18n="port.syncPrices">Sync Prices</span>
+            </button>
             <button id="btn-open-csv" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
               <i data-lucide="upload" class="w-3.5 h-3.5"></i>
               <span data-i18n="port.importCsv">Import CSV</span>
@@ -1898,6 +1902,9 @@
         'kpi.matchSuffix': '{pct}% match',
         'kpi.addStocks': 'Add stocks',
         'port.clearAll': 'Clear all',
+        'port.syncPrices': 'Sync Prices',
+        'port.syncDone': 'Updated {n} of {total} position{s} to latest close ({date})',
+        'port.syncNone': 'No matching live prices found in returns.json yet.',
         'port.clearConfirm': 'Clear all holdings from your portfolio? You can restore the default sample anytime.',
         'port.clearedToast': 'All holdings cleared',
         'port.resetSample': 'Reset Sample',
@@ -2094,6 +2101,9 @@
         'kpi.matchSuffix': '{pct}% 일치',
         'kpi.addStocks': '종목을 추가하세요',
         'port.clearAll': '전체 삭제',
+        'port.syncPrices': '종가 반영',
+        'port.syncDone': '{total}개 중 {n}개 종목을 최신 종가({date})로 반영했어요',
+        'port.syncNone': 'returns.json에 일치하는 최신 종가 데이터가 아직 없어요.',
         'port.clearConfirm': '보유 종목을 모두 삭제할까? 기본 샘플로 다시 복원할 수도 있어.',
         'port.clearedToast': '보유 종목을 모두 삭제했어',
         'port.resetSample': '샘플 초기화',
@@ -5700,14 +5710,20 @@
         return -1;
       }
 
-      function getFallbackPrice(ticker) {
+      function getLivePrice(ticker) {
         try {
           if (typeof state !== 'undefined' && state && state.returnsData && state.returnsData.tickers && state.returnsData.tickers[ticker]) {
-            const lp = Number(state.returnsData.tickers[ticker].lastPrice || state.returnsData.tickers[ticker].price);
+            const entry = state.returnsData.tickers[ticker];
+            const lp = Number(entry.price || entry.lastPrice);
             if (Number.isFinite(lp) && lp > 0) return lp;
           }
         } catch (err) {}
-        return 1;
+        return 0;
+      }
+
+      function getFallbackPrice(ticker) {
+        const lp = getLivePrice(ticker);
+        return lp > 0 ? lp : 1;
       }
 
       function parseSmartPortfolioCSV(raw) {
@@ -5841,7 +5857,8 @@
             Object.entries(agg).forEach(([ticker, rec]) => {
               if (rec.shares < DUST_EPS) return;
               const avgCost = rec.costTotal > 0 ? rec.costTotal / rec.shares : rec.lastPrice;
-              const currentPrice = rec.lastPrice > 0 ? rec.lastPrice : avgCost;
+              const liveP = getLivePrice(ticker);
+              const currentPrice = liveP > 0 ? liveP : (rec.lastPrice > 0 ? rec.lastPrice : avgCost);
               if (avgCost > 0 && currentPrice > 0) {
                 const meta = TICKER_META[ticker];
                 rows.push({
@@ -6091,6 +6108,39 @@
             : (state.lang === 'ko' ? '4열 포맷' : '4-column');
         showToast(t('csv.toastImported', { n: res.rows.length, s: res.rows.length === 1 ? '' : 's', mode: modeLabel }));
       });
+
+      const btnSyncPrices = document.getElementById('btn-sync-prices');
+      if (btnSyncPrices) {
+        btnSyncPrices.addEventListener('click', () => {
+          const tickersMap = (state.returnsData && state.returnsData.tickers) ? state.returnsData.tickers : null;
+          if (!tickersMap || state.portfolio.length === 0) {
+            showToast(t('port.syncNone'));
+            return;
+          }
+          let updated = 0;
+          state.portfolio = state.portfolio.map((pos) => {
+            const lp = getLivePrice(pos.ticker);
+            if (lp > 0) {
+              updated++;
+              return { ...pos, currentPrice: Number(lp.toFixed(2)) };
+            }
+            return pos;
+          });
+          if (updated === 0) {
+            showToast(t('port.syncNone'));
+            return;
+          }
+          savePortfolio();
+          renderAll();
+          const asOf = (state.returnsData && state.returnsData.asOfDate) ? state.returnsData.asOfDate : 'latest';
+          showToast(t('port.syncDone', {
+            n: updated,
+            total: state.portfolio.length,
+            s: state.portfolio.length === 1 ? '' : 's',
+            date: asOf
+          }));
+        });
+      }
 
       document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
       document.getElementById('btn-confirm-ok').addEventListener('click', () => {
