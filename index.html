@@ -697,7 +697,7 @@
     <section id="tab-matcher" class="tab-panel hidden space-y-5">
       <!-- Dual Top Match Hero Cards: Superinvestor + Mega Fund Benchmark -->
             <div id="match-formula-note" class="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3.5 py-2 leading-relaxed">
-        <strong>Match Score Formula (Heuristic):</strong> Blend × (0.55 × min-weight overlap + 0.45 × Jaccard ticker overlap) + (1 − Blend) × Sector cosine similarity. Intended for educational comparison only — not investment advice.
+        <span data-i18n="match.formula">Match Score Formula (Heuristic): Blend × (0.55 × min-weight overlap + 0.45 × Jaccard ticker overlap) + (1 − Blend) × Sector cosine similarity. Intended for educational comparison only — not investment advice.</span>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Closest Superinvestor -->
@@ -709,7 +709,7 @@
               <div class="space-y-1 min-w-0">
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider border border-white/20">
                   <i data-lucide="award" class="w-3.5 h-3.5 text-amber-300"></i>
-                  Most Similar Superinvestor
+                  <span data-i18n="match.heroSuper">Most Similar Superinvestor</span>
                 </div>
                 <h2 id="hero-super-name" class="text-xl sm:text-2xl font-extrabold tracking-tight truncate">—</h2>
                 <p id="hero-super-firm" class="text-xs text-blue-100/90 truncate">—</p>
@@ -732,7 +732,7 @@
               <div class="space-y-1 min-w-0">
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider border border-white/20">
                   <i data-lucide="building-2" class="w-3.5 h-3.5 text-teal-300"></i>
-                  Closest Institutional Benchmark
+                  <span data-i18n="match.heroMega">Closest Institutional Benchmark</span>
                 </div>
                 <h2 id="hero-mega-name" class="text-xl sm:text-2xl font-extrabold tracking-tight truncate">—</h2>
                 <p id="hero-mega-firm" class="text-xs text-teal-100/90 truncate">—</p>
@@ -759,7 +759,7 @@
               <span data-i18n="match.includeSignals" class="text-xs font-bold text-slate-900 dark:text-white">Include recent post-13F signals (experimental)</span>
               <span id="signals-active-pill" data-i18n="match.adjusted" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">ADJUSTED</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Applies estimated deltas from recent filings without overwriting official 13F baseline holdings.</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400"><span data-i18n="match.deltaHelp">Applies estimated deltas from recent filings without overwriting official 13F baseline holdings.</span></p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-3">
@@ -781,7 +781,7 @@
           <i data-lucide="sliders-horizontal" class="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0"></i>
           <div>
             <h4 data-i18n="match.formulaBlend" class="text-xs font-bold text-slate-900 dark:text-white">Similarity Formula Blend</h4>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Weight between exact ticker overlap and sector-weight cosine similarity.<span id="matcher-etf-note" data-i18n="match.etfActiveNote" class="hidden ml-1.5 font-semibold text-indigo-600 dark:text-indigo-400">· ETF look-through active</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400"><span data-i18n="match.blendHelp">Weight between exact ticker overlap and sector-weight cosine similarity.</span><span id="matcher-etf-note" data-i18n="match.etfActiveNote" class="hidden ml-1.5 font-semibold text-indigo-600 dark:text-indigo-400">· ETF look-through active</span></p>
           </div>
         </div>
         <div class="flex items-center gap-3 min-w-[250px] sm:min-w-[290px]">
@@ -808,7 +808,7 @@
           </div>
           <div class="relative w-full sm:w-64">
             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="matcher-search" type="text" placeholder="Filter ranking list..." class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/35" />
+            <input id="matcher-search" data-i18n-placeholder="match.search" type="text" placeholder="Filter ranking list..." class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/35" />
           </div>
         </div>
         <div id="matcher-rankings-list" class="divide-y divide-slate-100 dark:divide-slate-800 max-h-[380px] overflow-y-auto custom-scrollbar"></div>
@@ -1240,7 +1240,7 @@
             <input id="welcome-dont-show" type="checkbox" class="rounded accent-blue-600" />
             <span data-i18n="welcome.dontShow">Don't show again</span>
           </label>
-          <span class="text-[10px] text-slate-400 dark:text-slate-500">Verified public reports where linked · Not investment advice.</span>
+          <span class="text-[10px] text-slate-400 dark:text-slate-500"><span data-i18n="welcome.disclaimer">Verified public reports where linked · Not investment advice.</span></span>
         </div>
       </div>
     </div>
@@ -1961,6 +1961,30 @@
     const LANG_STORAGE_KEY = 'gurumap_lang_v1';
     const I18N = {
       en: {
+        'match.heroSuper': "Most Similar Superinvestor",
+        'match.heroMega': "Closest Institutional Benchmark",
+        'match.deltaHelp': "Applies estimated deltas from recent filings without overwriting official 13F baseline holdings.",
+        'match.blendHelp': "Weight between exact ticker overlap and sector-weight cosine similarity.",
+        'welcome.disclaimer': "Verified public reports where linked · Not investment advice.",
+        'match.search': "Filter ranking list...",
+        'match.formula': "Match Score Formula (Heuristic): Blend × (0.55 × min-weight overlap + 0.45 × Jaccard ticker overlap) + (1 − Blend) × Sector cosine similarity. Intended for educational comparison only — not investment advice.",
+        'explore.superDesc': "Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.",
+        'explore.megaDesc': "Large asset managers, sovereign funds & quant shops — often mirror broad market weights rather than single-idea bets.",
+        'explore.congressDesc': "STOCK Act PTR disclosures (NOT 13F): range-only midpoint estimates, up to 45-day lag, spouse filings & Options/LEAPS tags.",
+        'holding.weight': "Portfolio Weight",
+        'holding.estimated': "Estimated Weight (Midpoint)",
+        'holding.inMine': "Also in My Portfolio",
+        'holding.notMine': "Not in My Portfolio",
+        'holding.new': "New Position",
+        'holding.unchanged': "Unchanged",
+        'holding.sector': "Sector",
+        'holding.qAction': "Est. Qtr Action",
+        'holding.add': "+ Add to Mine",
+        'match.rankSuper': "Superinvestors Ranked ({n})",
+        'match.rankMega': "Mega Funds Ranked ({n})",
+        'match.rankMedia': "Media & Fun Ranked ({n} · Not 13F)",
+        'match.rankCongress': "Congress Traders Ranked ({n} · STOCK Act)",
+        'match.rankAll': "All Ranked ({n})",
         'header.subtitle': '{superCount} Superinvestors · {megaCount} Mega · {congressCount} Congress · {mediaCount} Fun',
         'footer.privacy': 'Privacy Policy',
         'nav.explore': 'Explore',
@@ -2183,6 +2207,30 @@
         'pos.remove': 'Remove',
       },
       ko: {
+        'match.heroSuper': "가장 유사한 슈퍼투자자",
+        'match.heroMega': "가장 유사한 기관",
+        'match.deltaHelp': "검증된 기준일 이후 비중 변동만 반영하며 기존 13F 보유 내역은 유지합니다.",
+        'match.blendHelp': "종목 중복과 섹터 비중 코사인 유사도의 반영 비율입니다.",
+        'welcome.disclaimer': "출처 링크는 독립 검증을 의미하지 않습니다 · 투자 자문 아님",
+        'match.search': "순위 목록 검색...",
+        'match.formula': "유사도 산식(휴리스틱): 혼합비율 × (0.55 × 최소 비중 중복 + 0.45 × 자카드 종목 중복) + (1 − 혼합비율) × 섹터 코사인 유사도. 교육용 비교이며 투자 자문이 아닙니다.",
+        'explore.superDesc': "집중 투자 성향을 비교할 수 있도록 대형 인덱스 중심 운용사와 구분했습니다.",
+        'explore.megaDesc': "대형 자산운용사, 국부펀드 및 퀀트 운용사입니다.",
+        'explore.congressDesc': "STOCK Act 거래 공시(13F 아님): 금액 범위의 중간값 추정, 최대 45일 시차, 배우자 및 옵션 표시.",
+        'holding.weight': "포트폴리오 비중",
+        'holding.estimated': "추정 비중 (중간값)",
+        'holding.inMine': "내 포트폴리오에도 보유",
+        'holding.notMine': "내 포트폴리오에 없음",
+        'holding.new': "신규 편입",
+        'holding.unchanged': "변동 없음",
+        'holding.sector': "섹터",
+        'holding.qAction': "분기 변동 추정",
+        'holding.add': "+ 내 포트폴리오에 추가",
+        'match.rankSuper': "슈퍼투자자 순위 ({n})",
+        'match.rankMega': "메가 펀드 순위 ({n})",
+        'match.rankMedia': "미디어 순위 ({n} · 13F 아님)",
+        'match.rankCongress': "미 의회 순위 ({n} · STOCK Act)",
+        'match.rankAll': "전체 순위 ({n})",
         'header.subtitle': '슈퍼투자자 {superCount} · 메가 펀드 {megaCount} · 의회 {congressCount} · 미디어 {mediaCount}',
         'footer.privacy': '개인정보처리방침',
         'nav.explore': '탐색',
@@ -2432,6 +2480,11 @@
         str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), String(v));
       });
       return str;
+    }
+
+    function tSector(sector) {
+      if (state.lang !== 'ko') return sector;
+      return ({Technology:'기술',Financials:'금융','Consumer Staples':'필수소비재','Consumer Discretionary':'경기소비재','Communication Services':'커뮤니케이션',Energy:'에너지',Industrials:'산업재',Healthcare:'헬스케어','Health Care':'헬스케어','Real Estate':'부동산',Materials:'소재',Utilities:'유틸리티',Other:'기타',Cash:'현금'})[sector] || sector;
     }
 
     function tStyle(style) {
@@ -3177,10 +3230,10 @@
             ? '공개 방송·미디어에서 자주 언급된 테마를 재미·비교용 균등 비중으로 구성했어요. 공식 13F 공시가 아닙니다.'
             : 'Illustrative equal-weight baskets based on publicly discussed media themes — NOT SEC 13F filings, for entertainment & comparison only.')
         : isCongress
-          ? 'STOCK Act PTR disclosures (NOT 13F): range-only midpoint estimates, up to 45-day lag, spouse filings & Options/LEAPS tags.'
+          ? t('explore.congressDesc')
           : isMega
-            ? 'Large asset managers, sovereign funds & quant shops — often mirror broad market weights rather than single-idea bets.'
-            : 'Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.';
+            ? t('explore.megaDesc')
+            : t('explore.superDesc');
       document.getElementById('explorer-category-icon').innerHTML = `<i data-lucide="${isMedia ? 'sparkles' : isCongress ? 'landmark' : isMega ? 'building-2' : 'compass'}" class="w-4 h-4"></i>`;
 
       document.getElementById('exp-cat-super').className = (!isMega && !isCongress && !isMedia)
@@ -3296,7 +3349,7 @@
               </div>
               <div class="flex items-center justify-between gap-1 text-[10px] text-slate-500 dark:text-slate-400">
                 <div class="flex items-center gap-1 min-w-0 overflow-hidden">
-                  <span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(inv.style)}</span>
+                  <span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(tStyle(inv.style))}</span>
                   ${getEntityStatusBadgeHtml(inv, true)}
                 </div>
                 <span class="font-semibold text-slate-600 dark:text-slate-300 tabular-nums shrink-0">${inv.aum}</span>
@@ -3428,7 +3481,7 @@
             </div>
             <div class="text-slate-200 font-medium mb-1">${escapeHtml(h.company)}${getInlineSignalPillHTML(investor.id, h.ticker)}</div>
             <div class="flex items-center justify-between gap-2 text-[10px]">
-              <span class="text-slate-400">${escapeHtml(h.sector)}</span>
+              <span class="text-slate-400">${escapeHtml(tSector(h.sector))}</span>
               <span style="color:${qColor}" class="font-semibold">${qText}</span>
             </div>
           `;
@@ -3671,7 +3724,7 @@
         <div class="space-y-4">
           <div>
             <div class="flex items-center justify-between text-xs mb-1.5">
-              <span class="text-slate-500 dark:text-slate-400 font-medium">${holding.rangeLabel ? 'Estimated Weight (Midpoint)' : 'Portfolio Weight'}</span>
+              <span class="text-slate-500 dark:text-slate-400 font-medium">${holding.rangeLabel ? t('holding.estimated') : t('holding.weight')}</span>
               <span class="text-lg font-extrabold text-slate-900 dark:text-white tabular-nums">${holding.weight.toFixed(1)}%</span>
             </div>
             <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
@@ -3681,19 +3734,19 @@
 
           <div class="grid grid-cols-2 gap-3">
             <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3">
-              <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Sector</div>
+              <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">${t('holding.sector')}</div>
               <div class="text-xs font-bold text-slate-800 dark:text-slate-200 mt-1 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background:${color}"></span>
-                <span class="truncate">${escapeHtml(holding.sector)}</span>
+                <span class="truncate">${escapeHtml(tSector(holding.sector))}</span>
               </div>
             </div>
             <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3">
-              <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Est. Qtr Action</div>
+              <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">${t('holding.qAction')}</div>
               <div class="text-xs font-bold mt-1 ${
                 holding.isNew || holding.qChange > 0 ? 'text-emerald-600 dark:text-emerald-400'
                   : holding.qChange < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-600 dark:text-slate-300'
               }">
-                ${holding.isNew ? 'New Position' : (holding.qChange === null || holding.qChange === undefined) ? 'N/A' : holding.qChange > 0 ? `Added ${holding.qChange.toFixed(1)}%` : holding.qChange < 0 ? `Trimmed ${Math.abs(holding.qChange).toFixed(1)}%` : 'Unchanged'}
+                ${holding.isNew ? t('holding.new') : (holding.qChange === null || holding.qChange === undefined) ? 'N/A' : holding.qChange > 0 ? `Added ${holding.qChange.toFixed(1)}%` : holding.qChange < 0 ? `Trimmed ${Math.abs(holding.qChange).toFixed(1)}%` : t('holding.unchanged')}
               </div>
             </div>
           </div>
@@ -3705,11 +3758,11 @@
           }">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-xs font-bold ${myHolding ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-300'}">
-                ${myHolding ? 'Also in My Portfolio' : 'Not in My Portfolio'}
+                ${myHolding ? t('holding.inMine') : t('holding.notMine')}
               </span>
               ${myHolding
                 ? `<span class="text-xs font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">${myHolding.weight.toFixed(1)}% of mine</span>`
-                : `<button id="quick-add-from-inspector" data-ticker="${escapeHtml(holding.ticker)}" data-company="${escapeHtml(holding.company)}" data-sector="${escapeHtml(holding.sector)}" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline">+ Add to Mine</button>`
+                : `<button id="quick-add-from-inspector" data-ticker="${escapeHtml(holding.ticker)}" data-company="${escapeHtml(holding.company)}" data-sector="${escapeHtml(holding.sector)}" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline">${t('holding.add')}</button>`
               }
             </div>
             <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -3811,7 +3864,7 @@
                 </div>
               </div>
             </td>
-            <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(h.sector)}</td>
+            <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(tSector(h.sector))}</td>
             <td class="px-4 py-3 text-right font-bold tabular-nums text-slate-900 dark:text-white text-xs sm:text-sm">${h.weight.toFixed(1)}%</td>
             <td class="px-4 py-3 text-right">${getQuarterBadgeHTML(h)}</td>
             <td class="px-4 py-3 text-center">
@@ -3923,7 +3976,7 @@
                       <span class="font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(item.ticker)}</span>
                       ${etfBadge}
                     </div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.company || item.ticker)} · ${escapeHtml(item.sector)}</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.company || item.ticker)} · ${escapeHtml(tSector(item.sector))}</div>
                   </div>
                 </div>
               </td>
@@ -4356,12 +4409,12 @@
       if (topSuper) {
         document.getElementById('hero-super-avatar').innerHTML = getEditorialPortraitSVG(topSuper.investor);
         document.getElementById('hero-super-name').textContent = topSuper.investor.name;
-        document.getElementById('hero-super-firm').textContent = `${topSuper.investor.firm} · ${topSuper.investor.style}`;
+        document.getElementById('hero-super-firm').textContent = `${topSuper.investor.firm} · ${tStyle(topSuper.investor.style)}`;
         const sd = state.includeSignalsInMatch && topSuper.deltaVsBaseline !== 0
           ? ` (${topSuper.deltaVsBaseline > 0 ? '+' : ''}${topSuper.deltaVsBaseline.toFixed(1)}%)`
           : '';
         document.getElementById('hero-super-score').textContent = `${topSuper.overall.toFixed(1)}%`;
-        document.getElementById('hero-super-firm').textContent = `${topSuper.investor.firm} · ${topSuper.investor.style}${sd ? ' · ' + (topSuper.deltaVsBaseline > 0 ? '+' : '') + topSuper.deltaVsBaseline.toFixed(1) + '% vs 13F' : ''}`;
+        document.getElementById('hero-super-firm').textContent = `${topSuper.investor.firm} · ${tStyle(topSuper.investor.style)}${sd ? ' · ' + (topSuper.deltaVsBaseline > 0 ? '+' : '') + topSuper.deltaVsBaseline.toFixed(1) + '% vs 13F' : ''}`;
         document.getElementById('hero-super-shared').textContent = myStats.items.length > 0
           ? `${topSuper.sharedTickers.length} shared: ${topSuper.sharedTickers.slice(0, 5).join(', ') || 'None'} · Sector ${topSuper.sectorCosinePct.toFixed(0)}%`
           : 'Add stocks to compute match';
@@ -4369,12 +4422,12 @@
       if (topMega) {
         document.getElementById('hero-mega-avatar').innerHTML = getEditorialPortraitSVG(topMega.investor);
         document.getElementById('hero-mega-name').textContent = topMega.investor.name;
-        document.getElementById('hero-mega-firm').textContent = `${topMega.investor.firm} · ${topMega.investor.style}`;
+        document.getElementById('hero-mega-firm').textContent = `${topMega.investor.firm} · ${tStyle(topMega.investor.style)}`;
         const md = state.includeSignalsInMatch && topMega.deltaVsBaseline !== 0
           ? ` · ${topMega.deltaVsBaseline > 0 ? '+' : ''}${topMega.deltaVsBaseline.toFixed(1)}% vs 13F`
           : '';
         document.getElementById('hero-mega-score').textContent = `${topMega.overall.toFixed(1)}%`;
-        document.getElementById('hero-mega-firm').textContent = `${topMega.investor.firm} · ${topMega.investor.style}${md}`;
+        document.getElementById('hero-mega-firm').textContent = `${topMega.investor.firm} · ${tStyle(topMega.investor.style)}${md}`;
         document.getElementById('hero-mega-shared').textContent = myStats.items.length > 0
           ? `${topMega.sharedTickers.length} shared: ${topMega.sharedTickers.slice(0, 5).join(', ') || 'None'} · Sector ${topMega.sectorCosinePct.toFixed(0)}%`
           : 'Add stocks to compute match';
@@ -4400,14 +4453,14 @@
 
       document.getElementById('matcher-list-title').textContent =
         state.matchScope === 'superinvestor'
-          ? `Superinvestors Ranked (${superResults.length})`
+          ? t('match.rankSuper', {n: superResults.length})
           : state.matchScope === 'megafund'
-            ? `Mega Funds Ranked (${megaResults.length})`
+            ? t('match.rankMega', {n: megaResults.length})
             : state.matchScope === 'media'
-              ? `Media & Fun Ranked (${mediaResults.length} · Not 13F)`
+              ? t('match.rankMedia', {n: mediaResults.length})
             : state.matchScope === 'congress'
-              ? `Congress Traders Ranked (${congressResults.length} · STOCK Act)`
-              : `All Ranked (${allResults.length})`;
+              ? t('match.rankCongress', {n: congressResults.length})
+              : t('match.rankAll', {n: allResults.length});
 
       if (!state.comparedInvestorId || !allResults.some(r => r.investor.id === state.comparedInvestorId)) {
         state.comparedInvestorId = (scopedList[0] || topSuper).investor.id;
