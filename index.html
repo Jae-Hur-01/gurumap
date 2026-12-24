@@ -6581,6 +6581,11 @@
           return;
         }
         const res = parseSmartPortfolioCSV(raw);
+        if (res.mode === 'positions' && res.meta?.incomplete?.length) {
+          errEl.textContent = (state.lang === 'ko' ? '가격 또는 매입 단가 누락: ' : 'Missing price or cost basis: ') + res.meta.incomplete.join(', ');
+          errEl.classList.remove('hidden');
+          return;
+        }
         if (res.rows.length === 0) {
           if (res.mode === 'robinhood_activity' && res.meta && res.meta.totalRows > 0) {
             const codes = res.meta.transCodes.length > 0 ? res.meta.transCodes.slice(0, 5).join(', ') : 'none';
@@ -6592,6 +6597,10 @@
           return;
         }
         const mode = document.querySelector('input[name="csv-mode"]:checked').value;
+        if (mode === 'append' && res.mode === 'positions' && res.rows.some(row => state.portfolio.some(p => p.ticker === row.ticker))) {
+          if (!window.confirm(state.lang === 'ko' ? '중복 종목의 수량이 합산됩니다. 동일 계좌의 최신 파일이라면 전체 교체를 선택하세요. 계속할까요?' : 'Overlapping positions will be added together. For a new snapshot of the same account, choose Replace instead. Continue?')) return;
+        }
+        if (res.mode === 'positions') res.rows = res.rows.map(row => ({...row, importedAt: new Date().toISOString()}));
         if (mode === 'replace') {
           state.portfolio = res.rows;
         } else {
@@ -6601,7 +6610,7 @@
               const ex = state.portfolio[idx];
               const totalShares = ex.shares + row.shares;
               const newAvg = (ex.shares * ex.avgCost + row.shares * row.avgCost) / totalShares;
-              state.portfolio[idx] = { ...ex, shares: Number(totalShares.toFixed(4)), avgCost: Number(newAvg.toFixed(2)), currentPrice: getLivePrice(row.ticker) || ex.currentPrice || row.currentPrice };
+              state.portfolio[idx] = { ...ex, shares: Number(totalShares.toFixed(4)), avgCost: Number(newAvg.toFixed(2)), currentPrice: res.mode === 'positions' ? row.currentPrice : (getLivePrice(row.ticker) || ex.currentPrice || row.currentPrice), priceSource: row.priceSource, importedAt: row.importedAt };
             } else {
               state.portfolio.push(row);
             }
@@ -6635,7 +6644,7 @@
             const lp = getLivePrice(pos.ticker);
             if (lp > 0) {
               updated++;
-              return { ...pos, currentPrice: Number(lp.toFixed(2)) };
+              return { ...pos, currentPrice: Number(lp.toFixed(2)), priceSource: 'market_feed', importedAt: undefined };
             }
             return pos;
           });
