@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Fetch trailing 3M / 6M / 1Y / 2Y total returns (adjusted close) via yfinance
-for all unique tickers in GuruMap (data/holdings.json + embedded index.html
-entities + supported ETFs + default My Portfolio tickers) and compute weighted
-entity returns with coverage percentages.
+Fetch trailing 3M / 6M / 1Y / 2Y total returns (adjusted close) AND latest
+actual Close share price via yfinance for all unique tickers in GuruMap
+(data/holdings.json + embedded index.html entities + supported ETFs +
+default My Portfolio tickers + popular retail tickers/ETFs), and compute
+weighted entity returns with coverage percentages.
 
 Writes: data/returns.json
 Requires: yfinance, pandas (free, no API key required)
@@ -40,6 +41,10 @@ PERIODS: List[Tuple[str, int]] = [
 
 SUPPORTED_ETFS = ["VOO", "SPY", "QQQ", "VTI", "SCHD", "SMH", "SOXX", "ARKK"]
 DEFAULT_MY_PORTFOLIO = ["AAPL", "AXP", "BAC", "KO", "CVX", "OXY", "AMZN", "VOO"]
+BONUS_RETAIL_TICKERS = [
+    "GLD", "SLV", "IBIT", "FBTC", "INTC", "SOXL",
+    "TQQQ", "AMD", "PLTR", "COIN", "MSTR", "SPCX",
+]
 SKIP_TICKERS = {
     "",
     "OTHER",
@@ -84,7 +89,6 @@ def parse_embedded_entities_from_html(html_path: Path) -> Dict[str, List[dict]]:
         return entities
 
     text = html_path.read_text(encoding="utf-8", errors="ignore")
-    # Match each entity object block containing id: '...' and makeHoldings([...])
     block_pattern = re.compile(
         r"id\s*:\s*['\"]([a-z0-9_\-]+)['\"].*?holdings\s*:\s*makeHoldings\(\s*\[(.*?)\]\s*\)",
         re.DOTALL,
@@ -108,11 +112,9 @@ def parse_embedded_entities_from_html(html_path: Path) -> Dict[str, List[dict]]:
 def load_entities_and_tickers() -> Tuple[Dict[str, List[dict]], List[str]]:
     entities: Dict[str, List[dict]] = {}
 
-    # 1. Start with embedded entities (covers Mega Funds, Congress, and fallback Superinvestors)
     embedded = parse_embedded_entities_from_html(INDEX_HTML_PATH)
     entities.update(embedded)
 
-    # 2. Override Superinvestors with live data/holdings.json if available
     if HOLDINGS_PATH.exists():
         with HOLDINGS_PATH.open("r", encoding="utf-8") as f:
             raw = json.load(f)
@@ -129,9 +131,8 @@ def load_entities_and_tickers() -> Tuple[Dict[str, List[dict]], List[str]]:
                 if cleaned:
                     entities[inv_id] = cleaned
 
-    # 3. Collect unique valid tickers
     ticker_set = set()
-    for t in SUPPORTED_ETFS + DEFAULT_MY_PORTFOLIO:
+    for t in SUPPORTED_ETFS + DEFAULT_MY_PORTFOLIO + BONUS_RETAIL_TICKERS:
         if is_valid_ticker(t):
             ticker_set.add(t.upper())
 
@@ -144,40 +145,63 @@ def load_entities_and_tickers() -> Tuple[Dict[str, List[dict]], List[str]]:
     return entities, sorted(ticker_set)
 
 
-def extract_close_series(df: pd.DataFrame, yf_symbol: str, single_mode: bool = False) -> Optional[pd.Series]:
+def _clean_series(s: object) -> Optional[pd.Series]:
+    if s is None:
+        return None
+    if isinstance(s, pd.DataFrame):
+        if s.empty:
+            return None
+        s = s.iloc[:, 0]
+    if not isinstance(s, pd.Series):
+        return None
+    s = s.dropna()
+    return s if len(s) >= 1 else None
+
+
+def extract_price_series(
+    df: pd.DataFrame,
+    yf_symbol: str,
+    col_name: str,
+    single_mode: bool = False,
+) -> Optional[pd.Series]:
+    """Extract either 'Adj Close' or 'Close' series cleanly from yfinance output."""
     if df is None or df.empty:
         return None
     try:
+        sub = None
         if single_mode:
-            if "Close" in df.columns:
-                s = df["Close"]
-            elif "Adj Close" in df.columns:
-                s = df["Adj Close"]
-            else:
-                return None
+            sub = df
         elif isinstance(df.columns, pd.MultiIndex):
-            if yf_symbol in df.columns.get_level_values(0):
+            lvl0 = df.columns.get_level_values(0)
+            if yf_symbol in lvl0:
                 sub = df[yf_symbol]
-                s = sub["Close"] if "Close" in sub.columns else sub.get("Adj Close")
-            elif "Close" in df.columns.get_level_values(0) and yf_symbol in df["Close"].columns:
-                s = df["Close"][yf_symbol]
+            elif col_name in lvl0 and yf_symbol in df[col_name].columns:
+                return _clean_series(df[col_name][yf_symbol])
             else:
                 return None
         else:
-            s = df["Close"] if "Close" in df.columns else df.get("Adj Close")
-        if s is None:
+            sub = df
+
+        if sub is None or sub.empty:
             return None
-        s = s.dropna()
-        if isinstance(s, pd.DataFrame):
-            s = s.iloc[:, 0].dropna()
-        return s if len(s) >= 2 else None
+        if col_name in sub.columns:
+            return _clean_series(sub[col_name])
+        return None
     except Exception:
         return None
 
 
-def download_prices(tickers: List[str], start_date: dt.date, end_date: dt.date) -> Tuple[Dict[str, pd.Series], List[str]]:
+def download_prices(
+    tickers: List[str],
+    start_date: dt.date,
+    end_date: dt.date,
+) -> Tuple[Dict[str, Tuple[pd.Series, pd.Series]], List[str]]:
+    """
+    Returns map of ticker -> (adj_close_series, raw_close_series).
+    Falls back to Close if Adj Close is unavailable for a ticker.
+    """
     yf_map = {t: normalize_for_yf(t) for t in tickers}
-    series_map: Dict[str, pd.Series] = {}
+    series_map: Dict[str, Tuple[pd.Series, pd.Series]] = {}
     failed: List[str] = []
 
     batch_size = 40
@@ -190,23 +214,29 @@ def download_prices(tickers: List[str], start_date: dt.date, end_date: dt.date) 
                 tickers=yf_syms,
                 start=start_date.isoformat(),
                 end=(end_date + dt.timedelta(days=1)).isoformat(),
-                auto_adjust=True,
+                auto_adjust=False,
                 progress=False,
                 group_by="ticker",
                 threads=True,
             )
             single_mode = len(batch) == 1
             for t in batch:
-                s = extract_close_series(df, yf_map[t], single_mode=single_mode)
-                if s is not None:
-                    series_map[t] = s
+                sym = yf_map[t]
+                raw_close = extract_price_series(df, sym, "Close", single_mode=single_mode)
+                adj_close = extract_price_series(df, sym, "Adj Close", single_mode=single_mode)
+                if adj_close is None:
+                    adj_close = raw_close
+                if raw_close is None:
+                    raw_close = adj_close
+                if adj_close is not None and raw_close is not None and len(adj_close) >= 2:
+                    series_map[t] = (adj_close, raw_close)
                 else:
                     failed.append(t)
         except Exception as exc:
             print(f"  Batch download warning: {exc}", file=sys.stderr)
             failed.extend(batch)
 
-    # Single-ticker retry for missed tickers (handles occasional transient Yahoo drops)
+    # Single-ticker retry for missed tickers
     still_failed: List[str] = []
     if failed:
         print(f"Retrying {len(failed)} missed tickers individually...")
@@ -216,11 +246,16 @@ def download_prices(tickers: List[str], start_date: dt.date, end_date: dt.date) 
                 hist = yf.Ticker(sym).history(
                     start=start_date.isoformat(),
                     end=(end_date + dt.timedelta(days=1)).isoformat(),
-                    auto_adjust=True,
+                    auto_adjust=False,
                 )
-                s = extract_close_series(hist, sym, single_mode=True)
-                if s is not None:
-                    series_map[t] = s
+                raw_close = extract_price_series(hist, sym, "Close", single_mode=True)
+                adj_close = extract_price_series(hist, sym, "Adj Close", single_mode=True)
+                if adj_close is None:
+                    adj_close = raw_close
+                if raw_close is None:
+                    raw_close = adj_close
+                if adj_close is not None and raw_close is not None and len(adj_close) >= 2:
+                    series_map[t] = (adj_close, raw_close)
                 else:
                     still_failed.append(t)
             except Exception:
@@ -229,33 +264,46 @@ def download_prices(tickers: List[str], start_date: dt.date, end_date: dt.date) 
     return series_map, still_failed
 
 
-def compute_trailing_returns(series: pd.Series) -> Tuple[Dict[str, Optional[float]], Optional[dt.date]]:
-    idx = pd.to_datetime(series.index)
+def compute_trailing_returns(
+    adj_series: pd.Series,
+    raw_close_series: pd.Series,
+) -> Tuple[Dict[str, Optional[float]], Optional[dt.date]]:
+    idx = pd.to_datetime(adj_series.index)
     if getattr(idx, "tz", None) is not None:
         idx = idx.tz_localize(None)
-    s = pd.Series(series.values, index=idx).sort_index()
+    s = pd.Series(adj_series.values, index=idx).sort_index()
+
+    r_idx = pd.to_datetime(raw_close_series.index)
+    if getattr(r_idx, "tz", None) is not None:
+        r_idx = r_idx.tz_localize(None)
+    rc = pd.Series(raw_close_series.values, index=r_idx).sort_index()
 
     last_date = s.index[-1]
-    last_price = float(s.iloc[-1])
-    if last_price <= 0:
-        return {label: None for label, _ in PERIODS}, last_date.date()
+    last_adj = float(s.iloc[-1])
+    latest_close = float(rc.iloc[-1]) if len(rc) > 0 else last_adj
 
     out: Dict[str, Optional[float]] = {}
+    if latest_close > 0:
+        out["price"] = round(latest_close, 2)
+
+    if last_adj <= 0:
+        for label, _ in PERIODS:
+            out[label] = None
+        return out, last_date.date()
+
     for label, days in PERIODS:
         target = last_date - pd.Timedelta(days=days)
         prior = s.loc[:target]
         if not prior.empty:
             base_price = float(prior.iloc[-1])
             base_date = prior.index[-1]
-            # Ensure base observation is reasonably close to target window
             if (target - base_date).days <= 20 and base_price > 0:
-                out[label] = round(((last_price / base_price) - 1.0) * 100.0, 2)
+                out[label] = round(((last_adj / base_price) - 1.0) * 100.0, 2)
                 continue
-        # Fallback if stock has slightly shorter history than full window (e.g., recent IPO)
         first_date = s.index[0]
         if (first_date - target).days <= 15:
             base_price = float(s.iloc[0])
-            out[label] = round(((last_price / base_price) - 1.0) * 100.0, 2) if base_price > 0 else None
+            out[label] = round(((last_adj / base_price) - 1.0) * 100.0, 2) if base_price > 0 else None
         else:
             out[label] = None
     return out, last_date.date()
@@ -267,7 +315,6 @@ def compute_entity_returns(
 ) -> Dict[str, dict]:
     result: Dict[str, dict] = {}
     for ent_id, holdings in entities.items():
-        # Filter non-ticker buckets for weight normalization
         equity_holdings = [h for h in holdings if is_valid_ticker(h["ticker"])]
         total_eq_weight = sum(h["weight"] for h in equity_holdings)
         ent_entry: dict = {}
@@ -296,7 +343,6 @@ def compute_entity_returns(
 
 def main() -> None:
     today = dt.date.today()
-    # ~2.1 years covers 2Y trailing window plus weekends/holidays buffer
     start_date = today - dt.timedelta(days=775)
 
     entities, tickers = load_entities_and_tickers()
@@ -309,8 +355,8 @@ def main() -> None:
 
     ticker_returns: Dict[str, Dict[str, Optional[float]]] = {}
     latest_dates: List[dt.date] = []
-    for t, s in sorted(series_map.items()):
-        rets, as_of = compute_trailing_returns(s)
+    for t, (adj_s, raw_s) in sorted(series_map.items()):
+        rets, as_of = compute_trailing_returns(adj_s, raw_s)
         ticker_returns[t] = rets
         if as_of:
             latest_dates.append(as_of)
@@ -321,7 +367,7 @@ def main() -> None:
     payload = {
         "updatedAt": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "asOfDate": as_of_date,
-        "source": "yfinance (adjusted close)",
+        "source": "yfinance (close price + adjusted close returns)",
         "isEstimate": False,
         "periods": [label for label, _ in PERIODS],
         "benchmark": "SPY",
