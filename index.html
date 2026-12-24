@@ -122,7 +122,7 @@
               <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">GuruMap</span>
               <span id="header-quarter-badge" class="inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/60">Q3 2026 · Live</span>
             </div>
-            <p data-i18n="header.subtitle" class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">13 Superinvestors · 10 Mega · 5 Congress</p>
+            <p data-i18n="header.subtitle" class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">13 Superinvestors · 10 Mega · 5 Congress · 2 Fun</p>
           </div>
         </div>
 
@@ -131,7 +131,7 @@
           <button data-tab="explore" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap" role="tab" aria-selected="true">
             <i data-lucide="compass" class="w-4 h-4 shrink-0"></i>
             <span data-i18n="nav.explore">Explore</span>
-            <span id="nav-explore-count" class="inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 tabular-nums">28</span>
+            <span id="nav-explore-count" class="inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 tabular-nums">30</span>
           </button>
           <button data-tab="portfolio" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
             <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
@@ -213,15 +213,18 @@
           </div>
         </div>
         <!-- Inline Category Switcher -->
-        <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 shrink-0 self-start md:self-auto">
-          <button id="exp-cat-super" data-i18n="cat.super" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap">
+        <div class="inline-flex flex-wrap items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 max-w-full self-start md:self-auto">
+          <button id="exp-cat-super" data-i18n="cat.super" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap">
             Superinvestors (13)
           </button>
-          <button id="exp-cat-mega" data-i18n="cat.mega" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
+          <button id="exp-cat-mega" data-i18n="cat.mega" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
             Mega Funds (10)
           </button>
-          <button id="exp-cat-congress" data-i18n="cat.congress" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
+          <button id="exp-cat-congress" data-i18n="cat.congress" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
             Congress (5)
+          </button>
+          <button id="exp-cat-media" data-i18n="cat.media" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
+            Media &amp; Fun (2)
           </button>
         </div>
       </div>
@@ -231,6 +234,14 @@
         <i data-lucide="landmark" class="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0 mt-0.5"></i>
         <div class="leading-relaxed">
           <strong class="font-bold">STOCK Act PTR Disclosures (NOT 13F filings):</strong> Illustrative sample data based on Periodic Transaction Reports — up to a <strong>45-day reporting lag</strong>, <strong>range-only amounts</strong> (e.g., $1M–$5M shown as midpoint <em>Estimated</em> weights), includes spouse filings where applicable (e.g., Paul Pelosi), and marks option-heavy bets with an <span class="px-1.5 py-0.2 rounded bg-purple-200/80 dark:bg-purple-900/60 font-bold text-[10px]">Options / LEAPS</span> badge.
+        </div>
+      </div>
+
+      <!-- Media & Fun Disclaimer Banner (Media tab only) -->
+      <div id="media-fun-banner" class="hidden rounded-2xl border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/75 dark:bg-amber-950/30 px-4 py-3 text-[11px] text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
+        <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
+        <div class="leading-relaxed" data-i18n="media.banner">
+          <strong>Just for Fun · NOT SEC 13F Filings:</strong> These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—completely separated from the 28 official filings. Not financial advice or verified personal holdings.
         </div>
       </div>
 
@@ -745,7 +756,8 @@
           <button data-match-scope="superinvestor" data-i18n="ret.catSuper" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap">Superinvestors</button>
           <button data-match-scope="megafund" data-i18n="ret.catMega" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Mega Funds</button>
           <button data-match-scope="congress" data-i18n="ret.catCongress" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Congress</button>
-          <button data-match-scope="all" data-i18n="match.scopeAll" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">All (28)</button>
+          <button data-match-scope="media" data-i18n="ret.catMedia" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Media</button>
+          <button data-match-scope="all" data-i18n="match.scopeAll" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">All (30)</button>
         </div>
       </div>
 
@@ -889,6 +901,7 @@
             <button type="button" data-ret-cat="superinvestor" data-i18n="ret.catSuper" class="ret-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Superinvestors</button>
             <button type="button" data-ret-cat="megafund" data-i18n="ret.catMega" class="ret-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Mega Funds</button>
             <button type="button" data-ret-cat="congress" data-i18n="ret.catCongress" class="ret-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Congress</button>
+            <button type="button" data-ret-cat="media" data-i18n="ret.catMedia" class="ret-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Media</button>
           </div>
           <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 text-[11px] font-semibold self-start sm:self-auto shrink-0">
             <button id="battle-target-super" type="button" data-i18n="ret.followMatch" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap">Follow #1 Match</button>
@@ -966,7 +979,7 @@
       <button type="button" data-tab="explore" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-blue-600 dark:text-blue-400" role="tab" aria-selected="true">
         <span class="relative inline-flex items-center justify-center">
           <i data-lucide="compass" class="w-5 h-5"></i>
-          <span id="mob-nav-explore-count" class="absolute -top-1.5 -right-3.5 px-1 min-w-[16px] h-3.5 rounded-full text-[9px] font-bold leading-none flex items-center justify-center bg-blue-600 text-white tabular-nums">28</span>
+          <span id="mob-nav-explore-count" class="absolute -top-1.5 -right-3.5 px-1 min-w-[16px] h-3.5 rounded-full text-[9px] font-bold leading-none flex items-center justify-center bg-blue-600 text-white tabular-nums">30</span>
         </span>
         <span data-i18n="nav.explore" class="truncate max-w-full px-0.5">Explore</span>
       </button>
@@ -1714,8 +1727,61 @@
     ];
 
     // Add initials automatically
-    [...SUPERINVESTORS, ...MEGAFUNDS, ...CONGRESS].forEach(e => { e.initials = initialsFromName(e.name); });
-    const ALL_ENTITIES = [...SUPERINVESTORS, ...MEGAFUNDS, ...CONGRESS];
+    // ==================== 2 MEDIA & FUN ILLUSTRATIVE BASKETS (NOT 13F) ====================
+    const MEDIA_FUN = [
+      {
+        id: 'jim_cramer',
+        category: 'media',
+        name: 'Jim Cramer',
+        firm: 'CNBC Investing Club · Media',
+        style: 'Media · Core',
+        accent: '#d97706',
+        aum: 'Equal-Wt',
+        filingNote: 'Public media basket (NOT an SEC 13F filing)',
+        badgeEn: 'Not 13F · Media',
+        badgeKo: '공시 아님 · 방송 공개',
+        summary: 'Based on publicly discussed CNBC Investing Club Charitable Trust holdings (illustrative equal weights — NOT an SEC 13F filing, for entertainment/comparison only).',
+        summaryKo: 'CNBC Investing Club 자선신탁 관련 공개 언급 종목 기준 (임의 균등 비중 — 공식 13F 공시가 아닌 참고·재미용).',
+        holdings: makeHoldings([
+          ['NVDA',10.0,0,false],
+          ['AMD',10.0,0,false],
+          ['AMZN',10.0,0,false],
+          ['GOOGL',10.0,0,false],
+          ['META',10.0,0,false],
+          ['MSFT',10.0,0,false],
+          ['AAPL',10.0,0,false],
+          ['AVGO',10.0,0,false],
+          ['CRWD',10.0,0,false],
+          ['LLY',10.0,0,false]
+        ])
+      },
+      {
+        id: 'jeon_ingu',
+        category: 'media',
+        name: 'Jeon In-gu',
+        nameKo: '전인구',
+        firm: '전인구경제연구소 · YouTube',
+        style: 'Theme · Fun',
+        accent: '#ea580c',
+        aum: 'Equal-Wt',
+        filingNote: 'Illustrative media theme basket (NOT verified holdings)',
+        badgeEn: 'Just for Fun · Theme',
+        badgeKo: '재미용 · 언급 테마',
+        summary: 'Illustrative basket of major US tech/AI themes publicly discussed on media channels — NOT verified personal holdings or an official filing. Entertainment & comparison only.',
+        summaryKo: '공개 방송에서 자주 다루는 주요 미국 빅테크·AI 테마 기반 예시 바스켓 — 실제 개인 보유 내역이나 공식 공시가 아닌 재미·비교용입니다.',
+        holdings: makeHoldings([
+          ['NVDA',16.7,0,false],
+          ['MSFT',16.7,0,false],
+          ['GOOGL',16.7,0,false],
+          ['AAPL',16.7,0,false],
+          ['AMZN',16.6,0,false],
+          ['TSLA',16.6,0,false]
+        ])
+      }
+    ];
+
+    [...SUPERINVESTORS, ...MEGAFUNDS, ...CONGRESS, ...MEDIA_FUN].forEach(e => { e.initials = initialsFromName(e.name); });
+    const ALL_ENTITIES = [...SUPERINVESTORS, ...MEGAFUNDS, ...CONGRESS, ...MEDIA_FUN];
 
     const DEFAULT_PORTFOLIO = [
       { ticker: 'AAPL', company: 'Apple Inc.', sector: 'Technology', shares: 22, avgCost: 198.00, currentPrice: 229.10 },
@@ -1829,7 +1895,7 @@
     const LANG_STORAGE_KEY = 'gurumap_lang_v1';
     const I18N = {
       en: {
-        'header.subtitle': '13 Superinvestors · 10 Mega · 5 Congress',
+        'header.subtitle': '13 Superinvestors · 10 Mega · 5 Congress · 2 Fun',
         'footer.privacy': 'Privacy Policy',
         'nav.explore': 'Explore',
         'nav.portfolio': 'My Portfolio',
@@ -1873,6 +1939,11 @@
         'cat.super': 'Superinvestors (13)',
         'cat.mega': 'Mega Funds (10)',
         'cat.congress': 'Congress (5)',
+        'cat.media': 'Media & Fun (2)',
+        'ret.catMedia': 'Media',
+        'source.media': 'CNBC Investing Club ↗',
+        'badge.funNot13f': 'Just for Fun · Not 13F',
+        'media.banner': '<strong>Just for Fun · NOT SEC 13F Filings:</strong> These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—completely separated from the 28 official filings. Not financial advice or verified personal holdings.',
         'explore.searchPh': 'Search name, firm, or ticker (e.g. AAPL)...',
         'explore.badgeCaption': 'Badge shows live similarity % vs. My Portfolio',
         'explore.sortLabel': 'Sort',
@@ -2012,7 +2083,7 @@
         'match.adjusted': 'ADJUSTED',
         'match.newsNote': 'Unverified news never replaces 13F data.',
         'match.etfActiveNote': '· ETF look-through active',
-        'match.scopeAll': 'All (28)',
+        'match.scopeAll': 'All (30)',
         'match.clickRowHint': 'Click any row to compare side-by-side below',
         'match.sectorCompTitle': 'Sector Weight Comparison (%)',
         'match.sectorCompSub': 'Grouped bar comparison used to compute sector cosine similarity.',
@@ -2028,7 +2099,7 @@
         'pos.remove': 'Remove',
       },
       ko: {
-        'header.subtitle': '슈퍼투자자 13 · 메가 펀드 10 · 미 의회 5',
+        'header.subtitle': '슈퍼투자자 13 · 메가 펀드 10 · 미 의회 5 · 미디어 2',
         'footer.privacy': '개인정보처리방침',
         'nav.explore': '탐색',
         'nav.portfolio': '내 포트폴리오',
@@ -2072,6 +2143,11 @@
         'cat.super': '슈퍼투자자 (13)',
         'cat.mega': '메가 펀드 (10)',
         'cat.congress': '미 의회 (5)',
+        'cat.media': '미디어·재미 (2)',
+        'ret.catMedia': '미디어',
+        'source.media': 'CNBC Investing Club ↗',
+        'badge.funNot13f': '재미용 · 공시 아님',
+        'media.banner': '<strong>재미용 · 공식 13F 공시 아님:</strong> 공개 방송·미디어에서 자주 언급되는 테마를 참고·비교용 균등 비중 바스켓으로 구성했습니다. 28개 공식 공시 데이터와 완전히 분리되며, 투자 자문이나 실제 개인 보유 내역이 아닙니다.',
         'explore.searchPh': '이름, 운용사, 티커 검색 (예: AAPL)...',
         'explore.badgeCaption': '배지는 내 포트폴리오와의 실시간 일치율(%)입니다',
         'explore.sortLabel': '정렬',
@@ -2211,7 +2287,7 @@
         'match.adjusted': '반영됨',
         'match.newsNote': '미확인 뉴스는 13F 기본 데이터를 덮어쓰지 않습니다.',
         'match.etfActiveNote': '· ETF 분해 적용 중',
-        'match.scopeAll': '전체 (28)',
+        'match.scopeAll': '전체 (30)',
         'match.clickRowHint': '행을 클릭하면 아래에서 나란히 비교할 수 있어요',
         'match.sectorCompTitle': '섹터 비중 비교 (%)',
         'match.sectorCompSub': '섹터 코사인 유사도 계산에 사용되는 그룹 막대 비교입니다.',
@@ -2303,6 +2379,7 @@
       selectedSuperId: 'berkshire',
       selectedMegaId: 'fidelity',
       selectedCongressId: 'pelosi',
+      selectedMediaId: 'jim_cramer',
       explorerViewMode: 'pie',
       selectedHoldingTicker: null,
       explorerSort: 'weight-desc',
@@ -2375,6 +2452,7 @@
     function getCurrentExplorerPool() {
       if (state.explorerCategory === 'megafund') return MEGAFUNDS;
       if (state.explorerCategory === 'congress') return CONGRESS;
+      if (state.explorerCategory === 'media') return MEDIA_FUN;
       return SUPERINVESTORS;
     }
 
@@ -2414,6 +2492,8 @@
       mccaul:      { url: 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
       khanna:      { url: 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
       tuberville:  { url: 'https://efdsearch.senate.gov/search/', labelKey: 'source.ptr', title: 'U.S. Senate Electronic Financial Disclosures (eFD)' },
+      // Media & Fun (2) — illustrative entertainment baskets (NOT 13F)
+      jim_cramer:  { url: 'https://www.cnbc.com/investingclub/', labelKey: 'source.media', title: 'CNBC Investing Club (Public media reference — NOT 13F)' },
     };
 
     // Embedded fallback status/notes synced with config/entities.json
@@ -2430,6 +2510,12 @@
       const note = investor.note || reg.note || '';
       const filerLabel = investor.filerLabel || reg.filerLabel || '';
       const pad = compact ? 'px-1.5 py-0.2 text-[9px]' : 'px-2 py-0.5 text-[10px]';
+      if (investor.category === 'media') {
+        const label = state.lang === 'ko'
+          ? (investor.badgeKo || t('badge.funNot13f'))
+          : (investor.badgeEn || t('badge.funNot13f'));
+        return `<span title="${escapeHtml(t('badge.funNot13f'))}" class="inline-flex items-center ${pad} rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800/60 whitespace-nowrap">${escapeHtml(label)}</span>`;
+      }
       if (investor.stale) {
         const tip = investor.staleReason || note || 'Latest 13F filing looks stale or switched to 13F-NT.';
         return `<span title="${escapeHtml(tip)}" class="inline-flex items-center ${pad} rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800/60 whitespace-nowrap">${escapeHtml(t('status.stale'))}</span>`;
@@ -2457,12 +2543,14 @@
     function getSelectedExplorerId() {
       if (state.explorerCategory === 'megafund') return state.selectedMegaId;
       if (state.explorerCategory === 'congress') return state.selectedCongressId;
+      if (state.explorerCategory === 'media') return state.selectedMediaId;
       return state.selectedSuperId;
     }
 
     function setSelectedExplorerId(id) {
       if (state.explorerCategory === 'megafund') state.selectedMegaId = id;
       else if (state.explorerCategory === 'congress') state.selectedCongressId = id;
+      else if (state.explorerCategory === 'media') state.selectedMediaId = id;
       else state.selectedSuperId = id;
     }
 
@@ -2781,7 +2869,8 @@
       const superResults = allResults.filter(r => r.investor.category === 'superinvestor');
       const megaResults = allResults.filter(r => r.investor.category === 'megafund');
       const congressResults = allResults.filter(r => r.investor.category === 'congress');
-      return { allResults, superResults, megaResults, congressResults, myStats, effective };
+      const mediaResults = allResults.filter(r => r.investor.category === 'media');
+      return { allResults, superResults, megaResults, congressResults, mediaResults, myStats, effective };
     }
 
     function countGurusHolding(ticker) {
@@ -2804,6 +2893,9 @@
         tabId = 'explore';
       } else if (tabId === 'congress') {
         state.explorerCategory = 'congress';
+        tabId = 'explore';
+      } else if (tabId === 'media') {
+        state.explorerCategory = 'media';
         tabId = 'explore';
       }
       state.activeTab = tabId;
@@ -2894,33 +2986,56 @@
 
       const isMega = state.explorerCategory === 'megafund';
       const isCongress = state.explorerCategory === 'congress';
+      const isMedia = state.explorerCategory === 'media';
       const pool = getCurrentExplorerPool();
 
       document.getElementById('congress-stock-act-banner').classList.toggle('hidden', !isCongress);
+      const mediaBannerEl = document.getElementById('media-fun-banner');
+      if (mediaBannerEl) mediaBannerEl.classList.toggle('hidden', !isMedia);
 
-      document.getElementById('explorer-category-title').textContent = isCongress ? 'Congress Traders (STOCK Act)' : isMega ? 'Mega Funds Explorer' : 'Superinvestors Explorer';
-      document.getElementById('explorer-category-badge').textContent = isCongress ? `${CONGRESS.length} Bipartisan Filers` : isMega ? `${MEGAFUNDS.length} Institutional Giants` : `${SUPERINVESTORS.length} Concentrated Managers`;
-      document.getElementById('explorer-category-badge').className = isCongress
-        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 border border-violet-200/60 dark:border-violet-800/60'
-        : isMega
-          ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60'
-          : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60';
-      document.getElementById('explorer-category-desc').textContent = isCongress
-        ? 'STOCK Act PTR disclosures (NOT 13F): range-only midpoint estimates, up to 45-day lag, spouse filings & Options/LEAPS tags.'
-        : isMega
-          ? 'Large asset managers, sovereign funds & quant shops — often mirror broad market weights rather than single-idea bets.'
-          : 'Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.';
-      document.getElementById('explorer-category-icon').innerHTML = `<i data-lucide="${isCongress ? 'landmark' : isMega ? 'building-2' : 'compass'}" class="w-4 h-4"></i>`;
+      document.getElementById('explorer-category-title').textContent = isMedia
+        ? (state.lang === 'ko' ? '미디어 · 재미 (공시 아님)' : 'Media & Fun (Not 13F)')
+        : isCongress ? 'Congress Traders (STOCK Act)'
+        : isMega ? 'Mega Funds Explorer'
+        : 'Superinvestors Explorer';
+      document.getElementById('explorer-category-badge').textContent = isMedia
+        ? (state.lang === 'ko' ? `${MEDIA_FUN.length}개 재미용 바스켓` : `${MEDIA_FUN.length} Illustrative Baskets`)
+        : isCongress ? `${CONGRESS.length} Bipartisan Filers`
+        : isMega ? `${MEGAFUNDS.length} Institutional Giants`
+        : `${SUPERINVESTORS.length} Concentrated Managers`;
+      document.getElementById('explorer-category-badge').className = isMedia
+        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60'
+        : isCongress
+          ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 border border-violet-200/60 dark:border-violet-800/60'
+          : isMega
+            ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60'
+            : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60';
+      document.getElementById('explorer-category-desc').textContent = isMedia
+        ? (state.lang === 'ko'
+            ? '공개 방송·미디어에서 자주 언급된 테마를 재미·비교용 균등 비중으로 구성했어요. 공식 13F 공시가 아닙니다.'
+            : 'Illustrative equal-weight baskets based on publicly discussed media themes — NOT SEC 13F filings, for entertainment & comparison only.')
+        : isCongress
+          ? 'STOCK Act PTR disclosures (NOT 13F): range-only midpoint estimates, up to 45-day lag, spouse filings & Options/LEAPS tags.'
+          : isMega
+            ? 'Large asset managers, sovereign funds & quant shops — often mirror broad market weights rather than single-idea bets.'
+            : 'Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.';
+      document.getElementById('explorer-category-icon').innerHTML = `<i data-lucide="${isMedia ? 'sparkles' : isCongress ? 'landmark' : isMega ? 'building-2' : 'compass'}" class="w-4 h-4"></i>`;
 
-      document.getElementById('exp-cat-super').className = (!isMega && !isCongress)
-        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap'
-        : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
+      document.getElementById('exp-cat-super').className = (!isMega && !isCongress && !isMedia)
+        ? 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap'
+        : 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
       document.getElementById('exp-cat-mega').className = isMega
-        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-teal-600 dark:text-teal-400 shadow-sm whitespace-nowrap'
-        : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
+        ? 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-teal-600 dark:text-teal-400 shadow-sm whitespace-nowrap'
+        : 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
       document.getElementById('exp-cat-congress').className = isCongress
-        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-violet-600 dark:text-violet-400 shadow-sm whitespace-nowrap'
-        : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
+        ? 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-violet-600 dark:text-violet-400 shadow-sm whitespace-nowrap'
+        : 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
+      const expMediaBtn = document.getElementById('exp-cat-media');
+      if (expMediaBtn) {
+        expMediaBtn.className = isMedia
+          ? 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm whitespace-nowrap'
+          : 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
+      }
 
       // Style / Party filter pills
       const styles = getExplorerStyleOptions(pool);
@@ -3042,9 +3157,9 @@
       const invSim = scoreById[investor.id];
 
       document.getElementById('explorer-investor-name').textContent = investor.name;
-      document.getElementById('explorer-investor-firm').textContent = `${investor.firm} · ${investor.aum} illustrative US long equities`;
+      document.getElementById('explorer-investor-firm').textContent = investor.category === 'media' ? `${investor.firm} · ${investor.filingNote}` : `${investor.firm} · ${investor.aum} illustrative US long equities`;
       document.getElementById('explorer-investor-style').textContent = investor.style;
-      document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'congress' ? 'Congress · STOCK Act' : investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
+      document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'media' ? t('badge.funNot13f') : investor.category === 'congress' ? 'Congress · STOCK Act' : investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
       const srcLinkEl = document.getElementById('explorer-source-link');
       if (srcLinkEl) {
         const src = getEntitySource(investor);
@@ -3443,7 +3558,7 @@
             `;
           })()}
 
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 italic leading-relaxed">"${escapeHtml(investor.summary)}"</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 italic leading-relaxed">"${escapeHtml((state.lang === 'ko' && investor.summaryKo) ? investor.summaryKo : investor.summary)}"</p>
         </div>
       `;
 
@@ -3965,7 +4080,7 @@
 
     // ==================== RENDER: SIMILARITY MATCHER TAB ====================
     function renderMatcherTab() {
-      const { allResults, superResults, megaResults, congressResults, myStats } = computeSimilarityScores();
+      const { allResults, superResults, megaResults, congressResults, mediaResults, myStats } = computeSimilarityScores();
       const topSuper = superResults[0];
       const topMega = megaResults[0];
 
@@ -4019,6 +4134,8 @@
         ? superResults
         : state.matchScope === 'megafund'
           ? megaResults
+          : state.matchScope === 'media'
+            ? mediaResults
           : state.matchScope === 'congress'
             ? congressResults
             : allResults;
@@ -4028,6 +4145,8 @@
           ? `Superinvestors Ranked (${superResults.length})`
           : state.matchScope === 'megafund'
             ? `Mega Funds Ranked (${megaResults.length})`
+            : state.matchScope === 'media'
+              ? `Media & Fun Ranked (${mediaResults.length} · Not 13F)`
             : state.matchScope === 'congress'
               ? `Congress Traders Ranked (${congressResults.length} · STOCK Act)`
               : `All Ranked (${allResults.length})`;
@@ -4053,6 +4172,7 @@
           const isCompared = r.investor.id === state.comparedInvestorId;
           const isMega = r.investor.category === 'megafund';
           const isCongress = r.investor.category === 'congress';
+          const isMedia = r.investor.category === 'media';
           return `
             <button data-compare-id="${r.investor.id}" class="matcher-rank-row w-full text-left px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-colors ${
               isCompared ? 'bg-blue-50/70 dark:bg-blue-950/35' : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
@@ -4064,10 +4184,11 @@
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(r.investor.name)}</span>
                     <span class="px-1.5 py-0.2 rounded text-[9px] font-bold uppercase ${
-                      isCongress ? 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300'
+                      isMedia ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
+                        : isCongress ? 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300'
                         : isMega ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'
                         : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
-                    }">${isCongress ? 'Congress · PTR' : isMega ? 'Mega' : r.investor.style}</span>
+                    }">${isMedia ? (state.lang === 'ko' ? '재미용' : 'Fun · Not 13F') : isCongress ? 'Congress · PTR' : isMega ? 'Mega' : r.investor.style}</span>
                     ${isCompared ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">COMPARING</span>` : ''}
                   </div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(r.investor.firm)} · ${r.sharedTickers.length} shared${state.includeSignalsInMatch && r.appliedSignalsCount > 0 ? ` · <span class="text-blue-600 dark:text-blue-400 font-semibold">Adj. (${r.appliedSignalsCount} sig)</span>` : ''}</div>
@@ -4105,7 +4226,7 @@
       // Side-by-side comparison detail
       const compared = allResults.find(r => r.investor.id === state.comparedInvestorId) || topSuper;
       document.getElementById('compare-target-name').textContent = compared.investor.name;
-      document.getElementById('compare-target-cat-badge').textContent = compared.investor.category === 'congress' ? 'Congress · STOCK Act' : compared.investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
+      document.getElementById('compare-target-cat-badge').textContent = compared.investor.category === 'media' ? t('badge.funNot13f') : compared.investor.category === 'congress' ? 'Congress · STOCK Act' : compared.investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
       document.getElementById('compare-donut-guru-label').textContent = compared.investor.name;
 
       document.getElementById('shared-tickers-count').textContent = compared.sharedTickers.length;
@@ -4492,6 +4613,67 @@
 
       if (portraits[id]) return portraits[id].trim();
 
+      // Original stylized SVG caricatures for Media & Fun (NOT 13F)
+      if (id === 'jim_cramer') {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="g-cramer" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#g-cramer)"/>
+          <circle cx="96" cy="24" r="28" fill="#fef3c7" opacity="0.18"/>
+          <rect x="0" y="92" width="120" height="28" fill="#78350f" opacity="0.28"/>
+          <path d="M22 120 C24 93 40 84 60 84 C80 84 96 93 98 120 Z" fill="#e2e8f0"/>
+          <path d="M48 85 L60 104 L72 85 Z" fill="#94a3b8"/>
+          <path d="M56 87 L64 87 L62 118 L58 118 Z" fill="#dc2626"/>
+          <ellipse cx="60" cy="52" rx="22" ry="25" fill="#f3c6a8"/>
+          <ellipse cx="38" cy="53" rx="4" ry="6" fill="#eab595"/>
+          <ellipse cx="82" cy="53" rx="4" ry="6" fill="#eab595"/>
+          <path d="M38 48 C37 40 40 36 43 35 L42 50 Z" fill="#cbd5e1"/>
+          <path d="M82 48 C83 40 80 36 77 35 L78 50 Z" fill="#cbd5e1"/>
+          <rect x="44" y="45" width="13" height="9" rx="3" fill="#ffffff" fill-opacity="0.35" stroke="#1e293b" stroke-width="2.2"/>
+          <rect x="63" y="45" width="13" height="9" rx="3" fill="#ffffff" fill-opacity="0.35" stroke="#1e293b" stroke-width="2.2"/>
+          <line x1="57" y1="49" x2="63" y2="49" stroke="#1e293b" stroke-width="2.2"/>
+          <circle cx="50.5" cy="49.5" r="2.1" fill="#0f172a"/>
+          <circle cx="69.5" cy="49.5" r="2.1" fill="#0f172a"/>
+          <path d="M44 41 Q50 38 56 41" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+          <path d="M64 41 Q70 38 76 41" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+          <path d="M49 62 Q60 72 71 62" fill="#ffffff" stroke="#9a5c46" stroke-width="2" stroke-linecap="round"/>
+          <path d="M42 63 C46 75 74 75 78 63 C74 70 46 70 42 63 Z" fill="#cbd5e1" opacity="0.55"/>
+          <rect x="78" y="88" width="28" height="14" rx="7" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+          <text x="92" y="98" text-anchor="middle" fill="#92400e" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="7.5">TV</text>
+        </svg>`;
+      }
+      if (id === 'jeon_ingu') {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="g-jeoning" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fb923c"/>
+              <stop offset="100%" stop-color="#9a3412"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#g-jeoning)"/>
+          <circle cx="24" cy="24" r="30" fill="#ffedd5" opacity="0.16"/>
+          <path d="M24 120 C26 94 42 84 60 84 C78 84 94 94 96 120 Z" fill="#1e293b"/>
+          <path d="M48 84 L60 103 L72 84 Z" fill="#f8fafc"/>
+          <ellipse cx="60" cy="53" rx="21" ry="23" fill="#f6cfb2"/>
+          <ellipse cx="39" cy="54" rx="3.8" ry="5.5" fill="#eabfa0"/>
+          <ellipse cx="81" cy="54" rx="3.8" ry="5.5" fill="#eabfa0"/>
+          <path d="M38 48 C37 29 48 22 61 22 C74 22 83 30 82 48 C76 37 64 34 51 37 C45 39 41 42 38 48 Z" fill="#1e293b"/>
+          <circle cx="51" cy="51" r="7.5" fill="#ffffff" fill-opacity="0.3" stroke="#0f172a" stroke-width="2.1"/>
+          <circle cx="69" cy="51" r="7.5" fill="#ffffff" fill-opacity="0.3" stroke="#0f172a" stroke-width="2.1"/>
+          <line x1="58.5" y1="51" x2="61.5" y2="51" stroke="#0f172a" stroke-width="2.1"/>
+          <circle cx="51" cy="51" r="2.1" fill="#0f172a"/>
+          <circle cx="69" cy="51" r="2.1" fill="#0f172a"/>
+          <path d="M51 64 Q60 70 69 64" fill="none" stroke="#9a5c46" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="78" y="79" width="12" height="20" rx="6" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/>
+          <line x1="84" y1="99" x2="84" y2="112" stroke="#e2e8f0" stroke-width="2.5"/>
+          <line x1="76" y1="112" x2="92" y2="112" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+
       // Stylish editorial monogram emblem for remaining superinvestors & Mega Funds
       const isMega = entity && entity.category === 'megafund';
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
@@ -4506,7 +4688,7 @@
         <path d="M-10 92 L130 34 L130 56 L-10 114 Z" fill="#ffffff" opacity="0.06"/>
         <circle cx="60" cy="60" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" ${isMega ? '' : 'stroke-dasharray="4 4"'}/>
         <text x="60" y="64" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="34" letter-spacing="-1">${initials}</text>
-        <text x="60" y="96" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="9" letter-spacing="1.6">${entity && entity.category === 'congress' ? 'CONGRESS' : isMega ? 'MEGA FUND' : 'GURU'}</text>
+        <text x="60" y="96" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="9" letter-spacing="1.6">${entity && entity.category === 'media' ? 'MEDIA · FUN' : entity && entity.category === 'congress' ? 'CONGRESS' : isMega ? 'MEGA FUND' : 'GURU'}</text>
       </svg>`;
     }
 
@@ -5062,6 +5244,8 @@
         ? t('ret.catSuper')
         : cat === 'megafund'
           ? t('ret.catMega')
+          : cat === 'media'
+            ? t('ret.catMedia')
           : cat === 'congress'
             ? t('ret.catCongress')
             : t('ret.catAll');
@@ -5193,7 +5377,7 @@
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
                       <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHtml(e.name)}</span>
-                      ${e.category === 'congress' ? `<span class="px-1 py-0.2 rounded bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 text-[8px] font-bold">PTR</span>` : ''}
+                      ${e.category === 'media' ? `<span class="px-1 py-0.2 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[8px] font-bold">FUN</span>` : e.category === 'congress' ? `<span class="px-1 py-0.2 rounded bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 text-[8px] font-bold">PTR</span>` : ''}
                       ${isSelected ? `<span class="px-1 py-0.2 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-[8px] font-bold">VS</span>` : ''}
                     </div>
                     <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(e.subtitle)} ${covTag}</div>
@@ -5334,7 +5518,7 @@
     function renderAll() {
       syncQuarterLabels();
       applyStaticI18n();
-      const totalEntCount = SUPERINVESTORS.length + MEGAFUNDS.length + CONGRESS.length;
+      const totalEntCount = SUPERINVESTORS.length + MEGAFUNDS.length + CONGRESS.length + MEDIA_FUN.length;
       document.getElementById('nav-explore-count').textContent = totalEntCount;
       document.getElementById('nav-portfolio-count').textContent = state.portfolio.length;
       document.getElementById('nav-signals-count').textContent = POST_13F_SIGNALS.length;
@@ -5361,6 +5545,8 @@
       document.getElementById('exp-cat-super').addEventListener('click', () => switchTab('superinvestors'));
       document.getElementById('exp-cat-mega').addEventListener('click', () => switchTab('megafunds'));
       document.getElementById('exp-cat-congress').addEventListener('click', () => switchTab('congress'));
+      const expCatMediaEl = document.getElementById('exp-cat-media');
+      if (expCatMediaEl) expCatMediaEl.addEventListener('click', () => switchTab('media'));
 
       document.getElementById('explorer-search').addEventListener('input', (e) => {
         state.explorerSearch = e.target.value;
@@ -5440,7 +5626,10 @@
       document.getElementById('btn-inspect-compared').addEventListener('click', () => {
         const ent = getEntityById(state.comparedInvestorId);
         state.selectedHoldingTicker = null;
-        if (ent.category === 'congress') {
+        if (ent.category === 'media') {
+          state.selectedMediaId = ent.id;
+          switchTab('media');
+        } else if (ent.category === 'congress') {
           state.selectedCongressId = ent.id;
           switchTab('congress');
         } else if (ent.category === 'megafund') {
@@ -5456,8 +5645,8 @@
         btn.addEventListener('click', () => {
           state.matchScope = btn.dataset.matchScope;
           const { superResults, megaResults, allResults } = computeSimilarityScores();
-          const { congressResults } = computeSimilarityScores();
-          const list = state.matchScope === 'superinvestor' ? superResults : state.matchScope === 'megafund' ? megaResults : state.matchScope === 'congress' ? congressResults : allResults;
+          const { congressResults, mediaResults } = computeSimilarityScores();
+          const list = state.matchScope === 'superinvestor' ? superResults : state.matchScope === 'megafund' ? megaResults : state.matchScope === 'congress' ? congressResults : state.matchScope === 'media' ? mediaResults : allResults;
           if (list[0]) state.comparedInvestorId = list[0].investor.id;
           state.battleSelectedId = null;
           renderMatcherTab();
