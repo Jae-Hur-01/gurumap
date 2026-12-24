@@ -1131,7 +1131,7 @@
             <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
           </div>
           <div id="csv-file-name" data-i18n="csv.dropTitle" class="text-xs font-semibold text-slate-700 dark:text-slate-200">Choose a .csv / .tsv file or drag &amp; drop</div>
-          <div data-i18n="csv.dropSub" class="text-[10px] text-slate-500 dark:text-slate-400">Auto-detects Fidelity, Schwab, Vanguard, Webull, Robinhood Activity &amp; 4-column CSV</div>
+          <div data-i18n="csv.dropSub" class="text-[10px] text-slate-500 dark:text-slate-400">Brokerage Positions CSV with prices and cost basis, or 4-column CSV</div>
         </label>
 
         <div class="flex items-center justify-between gap-2">
@@ -2077,7 +2077,7 @@
         'csv.title': 'Import CSV / Brokerage Export',
         'csv.privacy': 'Processed locally in your browser · Never uploaded to any server',
         'csv.dropTitle': 'Choose a .csv / .tsv file or drag & drop',
-        'csv.dropSub': 'Auto-detects Fidelity, Schwab, Vanguard, Webull, Robinhood Activity & 4-column CSV',
+        'csv.dropSub': 'Brokerage Positions CSV with prices and cost basis, or 4-column CSV',
         'csv.orPaste': 'Or paste rows directly:',
         'csv.insertExample': 'Insert Example',
         'csv.modeAppend': 'Append / Merge',
@@ -2323,7 +2323,7 @@
         'csv.title': 'CSV / 증권사 파일 가져오기',
         'csv.privacy': '브라우저 안에서만 처리되며 서버로 전송되지 않습니다',
         'csv.dropTitle': '.csv / .tsv 파일 선택 또는 드래그 앤 드롭',
-        'csv.dropSub': 'Fidelity, Schwab, Vanguard, Webull, Robinhood 거래내역 및 4열 포맷 자동 감지',
+        'csv.dropSub': '가격과 매입 단가가 포함된 증권사 보유종목 CSV 또는 4열 CSV',
         'csv.orPaste': '또는 직접 붙여넣기:',
         'csv.insertExample': '예시 채우기',
         'csv.modeAppend': '추가 / 병합',
@@ -3985,7 +3985,7 @@
               </td>
               <td class="px-4 py-3 text-right tabular-nums text-slate-700 dark:text-slate-200 font-medium">${item.shares.toLocaleString('en-US', { maximumFractionDigits: 4 })}</td>
               <td class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${fmtCurrency(item.avgCost)}</td>
-              <td class="px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}${item.priceSource === "csv_snapshot" ? `<div class="text-[10px] font-normal text-slate-500">${state.lang === "ko" ? "CSV 가격" : "CSV price"}${item.importedAt ? " · " + escapeHtml(String(item.importedAt).slice(0,10)) : ""}</div>` : ""}</td>
+              <td class="px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}${item.priceSource === "csv_snapshot" ? `<div class="text-[10px] font-normal text-slate-500">${state.lang === "ko" ? "CSV 가격" : "CSV price"}${item.importedAt ? (state.lang === "ko" ? " · 가져온 날짜 " : " · Imported ") + escapeHtml(String(item.importedAt).slice(0,10)) : ""}</div>` : ""}</td>
               <td class="px-4 py-3 text-right tabular-nums font-bold text-slate-900 dark:text-white">${fmtCurrency(item.value)}</td>
               <td class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${item.weight.toFixed(1)}%</td>
               <td class="px-4 py-3 text-right">
