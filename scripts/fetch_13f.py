@@ -465,6 +465,78 @@ def find_latest_13f(submissions: dict) -> tuple[str, str, str] | None:
     return None
 
 
+def select_figi_ticker(result: dict) -> str | None:
+    """Accept only unambiguous US listed equity symbols."""
+    candidates = set()
+    for item in result.get("data", []):
+        if item.get("exchCode") != "US" or item.get("marketSector") != "Equity":
+            continue
+        if item.get("securityType2") not in {"Common Stock", "Depositary Receipt", "ETP", "REIT", "Preferred Stock"} and item.get("securityType") not in {"Common Stock", "ADR", "GDR", "ETF", "REIT", "Preferred Stock"}:
+            continue
+        ticker = str(item.get("ticker", "")).upper().replace("/", ".")
+        if re.fullmatch(r"[A-Z][A-Z0-9.-]{0,14}", ticker):
+            candidates.add(ticker)
+    return next(iter(candidates)) if len(candidates) == 1 else None
+
+
+def enrich_cusips(investors: dict, cache: dict) -> None:
+    rows = [h for inv in investors.values()
+            if inv.get("verificationStatus") == "xml_parsed"
+            for h in inv.get("holdings", []) if h.get("ticker", "").startswith("CUSIP:")]
+    ids = sorted({h["cusip"] for h in rows if re.fullmatch(r"[A-Z0-9]{9}", h.get("cusip", ""))})
+    now = dt.datetime.now(dt.timezone.utc).date()
+    def fresh(c):
+        try:
+            return (now - dt.date.fromisoformat(cache[c]["checked"])).days < (30 if cache[c].get("ticker") else 7)
+        except (KeyError, ValueError, TypeError):
+            return False
+    pending = [c for c in ids if not fresh(c)]
+    key = os.getenv("OPENFIGI_API_KEY", "")
+    batch_size = 100 if key else 10
+    headers = {"Content-Type": "application/json"}
+    if key:
+        headers["X-OPENFIGI-APIKEY"] = key
+    for i in range(0, len(pending), batch_size):
+        batch = pending[i:i+batch_size]
+        jobs = [{"idType": "ID_CINS" if c[0].isalpha() else "ID_CUSIP",
+                 "idValue": c, "exchCode": "US", "marketSecDes": "Equity"} for c in batch]
+        req = urllib.request.Request("https://api.openfigi.com/v3/mapping",
+                                     data=json.dumps(jobs).encode(), headers=headers)
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=30) as response:
+                    results = json.load(response)
+                if not isinstance(results, list) or len(results) != len(batch):
+                    raise ValueError("Unexpected OpenFIGI response")
+                for c, result in zip(batch, results):
+                    if isinstance(result, dict) and ("data" in result or "warning" in result):
+                        cache[c] = {"ticker": select_figi_ticker(result), "checked": now.isoformat()}
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code == 429 or exc.code >= 500:
+                    time.sleep(min(65, int(exc.headers.get("Retry-After", "60")) if str(exc.headers.get("Retry-After", "")).isdigit() else 60))
+                else:
+                    print(f"[warn] OpenFIGI HTTP {exc.code}")
+                    break
+            except (OSError, ValueError) as exc:
+                print(f"[warn] OpenFIGI: {exc}")
+                time.sleep(2 ** attempt)
+        time.sleep(0.3 if key else 2.6)
+    for inv in investors.values():
+        if inv.get("verificationStatus") != "xml_parsed":
+            continue
+        holdings = inv.get("holdings", [])
+        used = {h["ticker"] for h in holdings if not h.get("ticker", "").startswith("CUSIP:")}
+        for h in holdings:
+            c = h.get("cusip", "")
+            ticker = cache.get(c, {}).get("ticker") if fresh(c) else None
+            if h.get("ticker", "").startswith("CUSIP:") and ticker and ticker not in used:
+                h["ticker"] = ticker
+                h["tickerSource"] = "OpenFIGI"
+                used.add(ticker)
+        inv["mappedWeightPct"] = round(sum(h["weight"] for h in holdings if not h["ticker"].startswith("CUSIP:") and h["ticker"] not in {"OTHER", "UNMAPPED"}), 4)
+
+
 def main() -> int:
     doc = load_existing()
     investors_map: dict = doc.setdefault("investors", {})
@@ -552,6 +624,7 @@ def main() -> int:
             time.sleep(REQUEST_DELAY_SEC)
 
     if updated_count > 0:
+        enrich_cusips(investors_map, doc.setdefault("cusipMappingCache", {}))
         doc["source"] = "SEC XML parsed where marked; other snapshots unverified"
         doc["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         HOLDINGS_PATH.parent.mkdir(parents=True, exist_ok=True)

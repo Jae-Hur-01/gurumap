@@ -3487,7 +3487,12 @@
       const ctx = document.getElementById('investor-donut-canvas').getContext('2d');
       if (investorDonutChart) { investorDonutChart.destroy(); investorDonutChart = null; }
 
-      const sorted = [...investor.holdings].sort((a, b) => b.weight - a.weight);
+      const all = [...investor.holdings].sort((a, b) => b.weight - a.weight);
+      const unmapped = h => /^(CUSIP:|UNMAPPED$)/.test(h.ticker);
+      const top = all.filter(h => !unmapped(h) && h.ticker !== 'OTHER').slice(0, 10);
+      const rest = all.filter(h => !top.includes(h));
+      const sorted = [...top];
+      if (rest.length) sorted.push({ticker: 'Others', company: state.lang === 'ko' ? '기타 종목' : 'Other holdings', sector: 'Other', weight: rest.reduce((s,h) => s+h.weight,0), aggregate: true});
       const totalW = sorted.reduce((acc, h) => acc + h.weight, 0) || 100;
 
       const sliceLabelPlugin = {
@@ -3556,7 +3561,7 @@
           labels: sorted.map(h => h.ticker),
           datasets: [{
             data: sorted.map(h => h.weight),
-            backgroundColor: sorted.map(h => getSectorColor(h.sector)),
+            backgroundColor: sorted.map(h => h.aggregate ? '#94a3b8' : getSectorColor(h.sector)),
             borderColor: isDarkMode() ? '#0f172a' : '#ffffff',
             borderWidth: 2,
             hoverOffset: 8
@@ -3568,7 +3573,13 @@
           cutout: '46%',
           onClick: (_evt, elements) => {
             if (elements.length > 0) {
-              state.selectedHoldingTicker = sorted[elements[0].index].ticker;
+              const selected = sorted[elements[0].index];
+              if (selected.aggregate) {
+                state.expandedHoldingsInvestor = investor.id;
+                renderExplorer();
+                return;
+              }
+              state.selectedHoldingTicker = selected.ticker;
               renderExplorer();
             }
           },
@@ -3592,6 +3603,7 @@
               callbacks: {
                 label: c => {
                   const h = sorted[c.dataIndex];
+                  if (h.aggregate) return ` ${h.company}: ${h.weight.toFixed(1)}%`;
                   const q = h.isNew ? 'NEW' : (h.qChange === null || h.qChange === undefined) ? 'N/A' : h.qChange > 0 ? `+${h.qChange}% Q/Q` : h.qChange < 0 ? `${h.qChange}% Q/Q` : 'Hold';
                   return ` ${h.company}: ${h.weight.toFixed(1)}% (${q})`;
                 }
