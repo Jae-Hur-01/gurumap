@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T23:03:57Z",
+  "updatedAt": "2026-12-24T23:22:44Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -150,6 +150,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "thirdpoint-news-2026-12-24-fa2bd9b97a53377a7107",
+      "investorId": "thirdpoint",
+      "entity_id": "thirdpoint",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Brad Gerstner and Dan Loeb Each Have 10% or More of Their Stock Portfolios in Meta - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-24T23:15:00+00:00",
+      "relativeDate": "Dec 24, 2026",
+      "dateISO": "2026-12-24",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOYzNZWWVxVXV3RXUyaGJKN1BxalRaVjY0MlVYOGxXNGlHdHRYYUdJdHM5VDZoSkw2NFNjc3lyb2xiNkhmUXRzampDZC0wc3JiM0dGZ1NKLUUzWTFUQk9adGRDR1JpWjZLbzF2VDIyMm1yakRSOGNuU1huRzdRa0pFWVpJcHJVR3ZubGw3ZXlZVGo2VWdLMl9aSk9fQzR4TWx6LVk2VThBS2FGUjA?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "브래드 거스트너와 댄 롭, 각각 주식 포트폴리오의 10% 이상을 메타에 투자 - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "trump-news-2026-12-24-10d45de4f867affa4714",
       "investorId": "trump",
       "entity_id": "trump",
@@ -213,27 +234,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "thirdpoint-news-2026-12-24-e77f575b5ffdac729ea3",
-      "investorId": "thirdpoint",
-      "entity_id": "thirdpoint",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Brad Gerstner and Dan Loeb Each Have 10% or More of Their Stock Portfolios in Meta - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-24T13:20:47+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVHUwYWpQOUoxWEl0Nk5BektJMUdDX3hNZkItNjJoQzNLNjZrem5WcWF6WDVQTHhQa3R5eVN0YW1vYURneWtpanBlamszT1R0TDRXZ0dmUFktemk5S25Pam9BcjZkbGdrbVV3NWRvMHE4N0lvZFlGZ0xlS2Y2YUVSMDExR3AyTG5uMmlBeTJYbU1md1pSZEw1cVNBb1NvN2pOWlloa3VUajVUTHlM?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브래드 거스트너와 댄 로브, 주식 포트폴리오의 10% 이상을 메타에 투자 - TIKR.com",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "trump-news-2026-12-24-a49e72ebedb46e917e0f",
       "investorId": "trump",
       "entity_id": "trump",
@@ -272,7 +272,7 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOb2JLNGNOX3ZYVFk0blZWamlnMnNLc1RTejJRcTRaa0xFZGFpQW5IUjh5YUE4ZC14dlRSWG80S2Y5YWRLMlgyVU9FSUI1ZVNJcEcwZEhhZ3ZrSG9DLVlaQ2J2al9DcDhVLWIteHM5WlRUSlM1M29kMlVVN3IzMFE3eDIwcVBrWkVWRmJpNFFZbkNGeTAxUnBuemNHbmhPRmI4UFdUclBrUmUzaVdYT0dRRFpNTQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "리 루의 힐말라야 캐피탈 매니지먼트 13F 포트폴리오 추적 – 2026년 3분기 업데이트",
+      "title_ko": "리 루의 Himalaya Capital 13F 포트폴리오 추적 – 2026년 3분기 업데이트",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1370,8 +1370,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1001085/000095014226003149/xslF345X06/es260859455_4-csqr.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Brookfield Corp. — SEC 4 공시 기록 확인 (보고 기간 종료일: 2026-11-20)",
-      "titleKoProvider": "filing-template-v1"
+      "titleKoProvider": "filing-template-v1",
+      "title_ko": "Brookfield Corp. — SEC 4 공시 기록 확인 (보고 기간 종료일: 2026-11-20)"
     },
     {
       "id": "edgar-oaktree-000119312526473371",
@@ -1389,8 +1389,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1001085/000119312526473371/xslF345X06/ownership.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Brookfield Corp. — SEC 4 공시 기록 확인 (보고 기간 종료일: 2026-11-20)",
-      "titleKoProvider": "filing-template-v1"
+      "titleKoProvider": "filing-template-v1",
+      "title_ko": "Brookfield Corp. — SEC 4 공시 기록 확인 (보고 기간 종료일: 2026-11-20)"
     },
     {
       "id": "edgar-berkshire-000119312526468887",
