@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gurumap-pwa-v2-audit';
+const CACHE_NAME = 'gurumap-pwa-v3-no-market-data';
 
 const STATIC_ASSETS = [
   './',
@@ -85,6 +85,11 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.endsWith('/data/returns.json')) {
+    event.respondWith(new Response(null, {status: 410}));
+    return;
+  }
 
   if (isStaticIconOrManifest(url)) {
     event.respondWith(cacheFirst(request));

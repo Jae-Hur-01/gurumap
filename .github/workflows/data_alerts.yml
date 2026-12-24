@@ -6,7 +6,6 @@ on:
       - Update Live Signals
       - Sync 13F Holdings XML
       - Update Media & Fun Baskets
-      - Update Returns
     types: [completed]
     branches: [main]
 
