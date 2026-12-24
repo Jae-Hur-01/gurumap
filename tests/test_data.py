@@ -288,3 +288,25 @@ class NewsAttributionTests(unittest.TestCase):
             {"headline":"Baupost Group buys shares"},
         ]):
             self.assertEqual(len(f.fetch_investor_news(ent, dt.date.today(), "test")), 2)
+
+
+class GeminiTranslationTests(unittest.TestCase):
+    def test_upgrade_and_cache(self):
+        import fetch_signals as f
+        import io, json
+        from unittest.mock import patch
+        rows = [{"tier":"News","headline":"Burry buys Broadcom","title_ko":"기존 번역"}]
+        response = {"candidates":[{"content":{"parts":[{"text":json.dumps(["버리, 브로드컴 매수"])}]}}]}
+        with patch.dict(f.os.environ, {"GEMINI_API_KEY":"test","GEMINI_MODEL":"gemini-3.5-flash-lite"}), patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(response).encode())) as call:
+            self.assertEqual(f.enrich_gemini_headlines(rows),1)
+            self.assertEqual(rows[0]["title_ko"],"버리, 브로드컴 매수")
+            self.assertEqual(f.enrich_gemini_headlines(rows),0)
+            self.assertEqual(call.call_count,1)
+
+    def test_failure_preserves_translation(self):
+        import fetch_signals as f
+        from unittest.mock import patch
+        rows = [{"tier":"News","headline":"Burry buys Broadcom","title_ko":"기존 번역"}]
+        with patch.dict(f.os.environ, {"GEMINI_API_KEY":"test"}), patch("urllib.request.urlopen", side_effect=OSError("offline")):
+            self.assertEqual(f.enrich_gemini_headlines(rows),0)
+        self.assertEqual(rows[0]["title_ko"],"기존 번역")
