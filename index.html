@@ -3074,6 +3074,7 @@
 
     // ==================== RENDER: EXPLORER (SUPERINVESTORS / MEGA FUNDS) ====================
     function parseEntityAum(inv) {
+      if (inv.valueUnitValidation?.status === 'suspected_thousands') return 0;
       if (typeof inv.aumBillions === 'number' && isFinite(inv.aumBillions)) return inv.aumBillions;
       const raw = String(inv.aum || '').replace(/,/g, '');
       const m = raw.match(/([0-9]+(?:\.[0-9]+)?)\s*([TBMK])?/i);
@@ -3311,7 +3312,7 @@
           ? `${investor.firm} · ${investor.filingNote}`
           : investor.category === 'congress'
             ? `${investor.firm} · ${state.lang === 'ko' ? 'PTR 거래 범위 공시 · 실보유 비중 아님' : 'PTR Transaction Ranges · Not Exact Holdings'}`
-            : `${investor.firm} · ${investor.aum} ${state.lang === 'ko' ? (investor.verificationStatus === 'xml_parsed' ? '공시 비옵션 평가액' : '미검증 평가액') : (investor.verificationStatus === 'xml_parsed' ? 'Reported non-option value' : 'Unverified value')}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}`;
+            : `${investor.firm} · ${investor.aum}${investor.valueUnitValidation?.status === "suspected_thousands" ? (state.lang === "ko" ? " (공시 단위 오류 의심)" : " (suspected filing unit discrepancy)") : ""} ${state.lang === 'ko' ? (investor.verificationStatus === 'xml_parsed' ? '공시 비옵션 평가액' : '미검증 평가액') : (investor.verificationStatus === 'xml_parsed' ? 'Reported non-option value' : 'Unverified value')}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}`;
       document.getElementById('explorer-investor-style').textContent = investor.style;
       document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'media' ? t('badge.funNot13f') : investor.category === 'congress' ? 'Congress · STOCK Act' : investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
       const srcLinkEl = document.getElementById('explorer-source-link');
@@ -6906,7 +6907,14 @@
               : (h.change !== undefined && h.change !== null && Number.isFinite(Number(h.change)) ? Number(h.change) : null),
             isNew: Boolean(h.isNew)
           })).filter(h => h.ticker && h.weight > 0);
-          inv.aum = remote.aum || "N/A";
+          inv.valueUnitValidation = remote.valueUnitValidation || null;
+          const unitSuspect = inv.valueUnitValidation?.status === 'suspected_thousands';
+          inv.aum = unitSuspect ? 'N/A' : (remote.aum || 'N/A');
+          inv.aumBillions = unitSuspect ? null : (remote.aumBillions ?? null);
+          if (unitSuspect) {
+            inv.summary += ' Reported value withheld due to a suspected filing unit discrepancy.';
+            inv.summaryKo += ' 공시 금액 단위 오류가 의심되어 총액을 표시하지 않습니다.';
+          }
           if (remote.quarter) inv.quarter = String(remote.quarter);
           if (remote.filedDate) inv.filedDate = String(remote.filedDate);
           if (remote.totalHoldings !== undefined) inv.totalHoldings = Number(remote.totalHoldings);

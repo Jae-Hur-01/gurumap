@@ -537,6 +537,41 @@ def enrich_cusips(investors: dict, cache: dict) -> None:
         inv["mappedWeightPct"] = round(sum(h["weight"] for h in holdings if not h["ticker"].startswith("CUSIP:") and h["ticker"] not in {"OTHER", "UNMAPPED"}), 4)
 
 
+def validate_value_units(investors: dict) -> None:
+    """Flag likely thousand-dollar filings using independent same-quarter CUSIP prices.
+    Preserve reported values; record a suspected scale anomaly without correction.
+    """
+    from statistics import median
+    peers = defaultdict(list)
+    for key, inv in investors.items():
+        if inv.get("verificationStatus") != "xml_parsed":
+            continue
+        for h in inv.get("holdings", []):
+            if h.get("cusip") and h.get("reportedSharesOrPrincipal", 0) > 0 and h.get("valueUSD", 0) > 0:
+                peers[(inv.get("reportDate"), h["cusip"])].append(
+                    (key, h.get("reportedValueUSD", h["valueUSD"]) / h["reportedSharesOrPrincipal"]))
+    for key, inv in investors.items():
+        if inv.get("verificationStatus") != "xml_parsed" or inv.get("reportedValueMultiplier") != 1:
+            continue
+        ratios = []
+        for h in inv.get("holdings", []):
+            shares = h.get("reportedSharesOrPrincipal", 0)
+            raw = h.get("reportedValueUSD", h.get("valueUSD", 0))
+            if not shares or not raw or not h.get("cusip"):
+                continue
+            refs = [p for k, p in peers[(inv.get("reportDate"), h["cusip"])] if k != key]
+            if refs:
+                ratios.append(median(refs) / (raw / shares))
+        matches = sum(980 <= r <= 1020 for r in ratios)
+        if len(ratios) >= 5 and matches / len(ratios) >= 0.9:
+            inv["valueUnitValidation"] = {"status": "suspected_thousands", "matchedPositions": matches,
+                                          "comparedPositions": len(ratios), "medianRatio": round(median(ratios), 3)}
+            print(f"[warn] {key}: likely thousand-dollar reporting; {matches}/{len(ratios)} same-quarter comparisons")
+        elif inv.get("valueUnitValidation", {}).get("status") != "suspected_thousands":
+            inv["valueUnitValidation"] = {"status": "no_scale_anomaly_detected" if len(ratios) >= 5 else "insufficient_peers",
+                                          "comparedPositions": len(ratios)}
+
+
 def main() -> int:
     doc = load_existing()
     investors_map: dict = doc.setdefault("investors", {})
@@ -624,6 +659,7 @@ def main() -> int:
             time.sleep(REQUEST_DELAY_SEC)
 
     if updated_count > 0:
+        validate_value_units(investors_map)
         enrich_cusips(investors_map, doc.setdefault("cusipMappingCache", {}))
         doc["source"] = "SEC XML parsed where marked; other snapshots unverified"
         doc["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
