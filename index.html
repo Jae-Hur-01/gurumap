@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GuruMap - 13F Portfolio Comparator</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GuruMap">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -943,6 +949,10 @@
         </div>
       </div>
     </section>
+    <footer class="mt-10 pt-5 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+      <span>© 2026 GuruMap · SEC 13F · US Congress Disclosures</span>
+      <a href="./privacy.html" data-i18n="footer.privacy" class="hover:text-blue-600 dark:hover:text-blue-400 underline-offset-2 hover:underline transition-colors font-medium">Privacy Policy</a>
+    </footer>
   </main>
 
 
@@ -1816,6 +1826,7 @@
     const I18N = {
       en: {
         'header.subtitle': '13 Superinvestors · 10 Mega · 5 Congress',
+        'footer.privacy': 'Privacy Policy',
         'nav.explore': 'Explore',
         'nav.portfolio': 'My Portfolio',
         'nav.portfolioShort': 'Mine',
@@ -2009,6 +2020,7 @@
       },
       ko: {
         'header.subtitle': '슈퍼투자자 13 · 메가 펀드 10 · 미 의회 5',
+        'footer.privacy': '개인정보처리방침',
         'nav.explore': '탐색',
         'nav.portfolio': '내 포트폴리오',
         'nav.portfolioShort': '내 포폴',
@@ -6319,6 +6331,11 @@
       } catch (err) {}
       if (!hideWelcome) openWelcomeModal();
     });
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
