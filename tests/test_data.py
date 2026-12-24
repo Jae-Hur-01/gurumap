@@ -117,3 +117,16 @@ class DataTests(unittest.TestCase):
         e={'x':[{'ticker':'AAPL','weight':100}]}
         self.assertEqual(fetch_returns.compute_entity_returns(e,{'AAPL':{'1Y':0}})['x']['coveragePct'],100)
 if __name__=='__main__': unittest.main()
+
+
+class FilingEventTests(unittest.TestCase):
+    def test_accession_dedup_and_neutral_action(self):
+        import fetch_signals
+        base = "https://www.sec.gov/Archives/edgar/data/1562087/000131586326000787/"
+        common = dict(investorId="thiel", tier="13F-HR", category="filing", dateISO="2026-11-16")
+        summary = dict(common, id="summary", ticker="SOXX", action="New Buy", url=base+"index.htm")
+        filing = dict(common, id="filing", ticker="13F", action="Added", url=base+"primary.xml")
+        result = fetch_signals.merge_signals([summary], [filing])
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["id"], "filing")
+        self.assertEqual(result[0]["action"], "Filed")
