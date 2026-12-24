@@ -671,6 +671,8 @@ def main() -> int:
     user_agent = get_user_agent()
     updated_count = 0
     parsed_count = 0
+    active_failures = []
+    archived_failures = []
 
     entities = load_superinvestors()
     today_utc = dt.datetime.now(dt.timezone.utc).date()
@@ -681,6 +683,7 @@ def main() -> int:
         firm = ent["firm"]
         cik10 = ent["cik"]
         is_archived = ent.get("status") == "archived"
+        failures = archived_failures if is_archived else active_failures
         try:
             sub = http_get_json(f"https://data.sec.gov/submissions/CIK{cik10}.json", user_agent)
             time.sleep(REQUEST_DELAY_SEC)
@@ -693,10 +696,7 @@ def main() -> int:
 
             latest = find_latest_13f(sub)
             if not latest:
-                if not is_archived and investor_id in investors_map:
-                    investors_map[investor_id]["stale"] = True
-                    investors_map[investor_id]["staleReason"] = stale_reason or "No 13F-HR found in recent filings"
-                    updated_count += 1
+                failures.append(f"{name}: no 13F-HR found in recent filings")
                 print(f"[skip] {name}: no 13F-HR found in recent filings")
                 continue
 
@@ -711,6 +711,7 @@ def main() -> int:
 
             xml_name = pick_infotable_xml(index_json)
             if not xml_name:
+                failures.append(f"{name}: missing information table XML")
                 print(f"[skip] {name}: no information table XML in {acc}")
                 continue
 
@@ -720,6 +721,7 @@ def main() -> int:
 
             parsed = parse_infotable_xml(xml_bytes, filed_date, existing_entry.get("holdings"))
             if not parsed or not parsed.get("holdings"):
+                failures.append(f"{name}: empty information table")
                 print(f"[warn] {name}: XML parsed empty; preserving existing entry")
                 continue
 
@@ -748,8 +750,19 @@ def main() -> int:
             updated_count += 1
             print(f"[ok] {name}: {parsed['totalHoldings']} equity longs, {parsed['aum']} ({quarter_label_from_date(report_date)})")
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+            failures.append(f"{name}: {type(exc).__name__}")
             print(f"[warn] Skipped {name} ({cik10}): {exc}", file=sys.stderr)
             time.sleep(REQUEST_DELAY_SEC)
+
+    # Fail closed: never publish a mixed snapshot after an active filer fails.
+    # Archived failures are logged but do not block active data updates.
+    for failure in archived_failures:
+        print(f"[warn] Archived filer: {failure}", file=sys.stderr)
+    if active_failures or not parsed_count:
+        for failure in active_failures:
+            print(f"[error] Active filer: {failure}", file=sys.stderr)
+        print("[error] Incomplete 13F sync; preserving previous holdings.json unchanged.", file=sys.stderr)
+        return 1
 
     if updated_count > 0:
         validate_value_units(investors_map)
