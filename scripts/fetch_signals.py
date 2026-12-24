@@ -71,6 +71,18 @@ _TRANSLATION_ATTEMPTS = 0
 MAX_TRANSLATION_ATTEMPTS = 100
 
 
+def translate_local_ko(cleaned: str) -> str | None:
+    """Use installed Argos model without sending headlines to a translation API."""
+    try:
+        from argostranslate import translate
+        result = translate.translate(cleaned, "en", "ko")
+        if isinstance(result, str) and re.search(r"[\uac00-\ud7a3]", result):
+            return result.strip()
+    except Exception as exc:
+        print(f"[warn] Local translation failed: {exc}", file=sys.stderr)
+    return None
+
+
 def translate_to_ko(text: str) -> str | None:
     """Translate with pacing, bounded retries and a per-run circuit breaker."""
     global _TRANSLATOR_INSTANCE, _TRANSLATION_BLOCKED, _TRANSLATION_ATTEMPTS
@@ -79,6 +91,11 @@ def translate_to_ko(text: str) -> str | None:
         return None
     if cleaned in _TRANSLATION_CACHE:
         return _TRANSLATION_CACHE[cleaned]
+    if os.environ.get("GURUMAP_LOCAL_TRANSLATION") == "1":
+        result = translate_local_ko(cleaned)
+        if result:
+            _TRANSLATION_CACHE[cleaned] = result
+        return result
     if GoogleTranslator is None or _TRANSLATION_BLOCKED or _TRANSLATION_ATTEMPTS >= MAX_TRANSLATION_ATTEMPTS:
         return None
     for attempt in range(3):
