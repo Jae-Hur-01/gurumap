@@ -1050,31 +1050,49 @@
   <div id="csv-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-lg overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900 dark:text-white">Import CSV Rows</h3>
+        <div>
+          <h3 data-i18n="csv.title" class="text-base font-bold text-slate-900 dark:text-white">Import CSV / Brokerage Export</h3>
+          <p data-i18n="csv.privacy" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5 flex items-center gap-1">
+            Processed locally in your browser · Never uploaded to any server
+          </p>
+        </div>
         <button id="btn-close-csv-modal" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-white">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <div class="p-5 space-y-3.5">
-        <div class="flex items-center justify-between">
-          <p class="text-xs text-slate-500 dark:text-slate-400">Format: <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-[11px]">ticker, shares, avgCost, currentPrice</code></p>
-          <button id="btn-fill-csv-sample" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline">Insert Example</button>
+        <!-- File Upload Dropzone -->
+        <label id="csv-dropzone" for="csv-file-input" class="flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/50 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50/40 dark:hover:bg-blue-950/20 px-4 py-4 cursor-pointer transition-colors text-center">
+          <input id="csv-file-input" type="file" accept=".csv,.tsv,.txt" class="sr-only" />
+          <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+          </div>
+          <div id="csv-file-name" data-i18n="csv.dropTitle" class="text-xs font-semibold text-slate-700 dark:text-slate-200">Choose a .csv / .tsv file or drag &amp; drop</div>
+          <div data-i18n="csv.dropSub" class="text-[10px] text-slate-500 dark:text-slate-400">Auto-detects Fidelity, Schwab, Vanguard, Webull, Robinhood Activity &amp; 4-column CSV</div>
+        </label>
+
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400"><span data-i18n="csv.orPaste">Or paste rows directly:</span> <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-[10px]">ticker, shares, avgCost, currentPrice</code></p>
+          <button id="btn-fill-csv-sample" type="button" data-i18n="csv.insertExample" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline shrink-0">Insert Example</button>
         </div>
-        <textarea id="csv-textarea" rows="6" placeholder="NVDA, 15, 110.00, 138.40&#10;TSLA, 10, 240.00, 325.50&#10;BRK.B, 8, 410.00, 462.20" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500/40"></textarea>
+        <textarea id="csv-textarea" rows="5" placeholder="NVDA, 15, 110.00, 138.40&#10;TSLA, 10, 240.00, 325.50&#10;BRK.B, 8, 410.00, 462.20" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500/40"></textarea>
+
+        <div id="csv-detected-msg" class="hidden text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 dark:bg-blue-900/35 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60"></div>
+
         <div class="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-300">
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
             <input type="radio" name="csv-mode" value="append" checked class="accent-blue-600" />
-            Append / Merge
+            <span data-i18n="csv.modeAppend">Append / Merge</span>
           </label>
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
             <input type="radio" name="csv-mode" value="replace" class="accent-blue-600" />
-            Replace Portfolio
+            <span data-i18n="csv.modeReplace">Replace Portfolio</span>
           </label>
         </div>
         <div id="csv-error-msg" class="hidden text-xs text-rose-600 dark:text-rose-400 font-medium"></div>
         <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" id="btn-cancel-csv" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
-          <button type="button" id="btn-submit-csv" class="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm">Import Rows</button>
+          <button type="button" id="btn-cancel-csv" data-i18n="csv.cancel" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+          <button type="button" id="btn-submit-csv" data-i18n="csv.importBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm">Import Rows</button>
         </div>
       </div>
     </div>
@@ -1876,6 +1894,22 @@
         'port.emptyDesc': 'Add a position, paste CSV rows, or reload the starter sample.',
         'port.emptyAdd': 'Add First Position',
         'port.restoreDemo': 'Restore demo',
+        'csv.title': 'Import CSV / Brokerage Export',
+        'csv.privacy': 'Processed locally in your browser · Never uploaded to any server',
+        'csv.dropTitle': 'Choose a .csv / .tsv file or drag & drop',
+        'csv.dropSub': 'Auto-detects Fidelity, Schwab, Vanguard, Webull, Robinhood Activity & 4-column CSV',
+        'csv.orPaste': 'Or paste rows directly:',
+        'csv.insertExample': 'Insert Example',
+        'csv.modeAppend': 'Append / Merge',
+        'csv.modeReplace': 'Replace Portfolio',
+        'csv.cancel': 'Cancel',
+        'csv.importBtn': 'Import Rows',
+        'csv.errEmpty': 'Upload a CSV file or paste at least one row first.',
+        'csv.errInvalid': 'No valid holdings found. Supports Brokerage Positions CSV, Robinhood Activity CSV, or: ticker, shares, avgCost, currentPrice',
+        'csv.detRobinhood': 'Detected: Robinhood Activity ({n} open ticker{s})',
+        'csv.detPositions': 'Detected: Brokerage Positions ({n} ticker{s})',
+        'csv.detFourCol': 'Detected: 4-column format ({n} ticker{s})',
+        'csv.toastImported': 'Imported {n} ticker{s} ({mode})',
         'port.addPosition': 'Add Position',
         'port.allocTitle': 'Allocation Breakdown',
         'port.byTicker': 'By Ticker',
@@ -2008,6 +2042,22 @@
         'port.emptyDesc': '종목을 추가하거나 CSV를 붙여넣거나 기본 샘플을 복원해 보세요.',
         'port.emptyAdd': '첫 종목 추가',
         'port.restoreDemo': '기본값 복원',
+        'csv.title': 'CSV / 증권사 파일 가져오기',
+        'csv.privacy': '브라우저 안에서만 처리되며 서버로 전송되지 않습니다',
+        'csv.dropTitle': '.csv / .tsv 파일 선택 또는 드래그 앤 드롭',
+        'csv.dropSub': 'Fidelity, Schwab, Vanguard, Webull, Robinhood 거래내역 및 4열 포맷 자동 감지',
+        'csv.orPaste': '또는 직접 붙여넣기:',
+        'csv.insertExample': '예시 채우기',
+        'csv.modeAppend': '추가 / 병합',
+        'csv.modeReplace': '전체 교체',
+        'csv.cancel': '취소',
+        'csv.importBtn': '가져오기',
+        'csv.errEmpty': 'CSV 파일을 업로드하거나 최소 한 줄 이상 붙여넣어 주세요.',
+        'csv.errInvalid': '유효한 종목을 찾지 못했어요. 증권사 보유종목 CSV, Robinhood 거래내역 CSV 또는 ticker, shares, avgCost, currentPrice 형식을 지원해요.',
+        'csv.detRobinhood': '감지됨: Robinhood 거래내역 (보유 {n}종목)',
+        'csv.detPositions': '감지됨: 증권사 보유종목 ({n}종목)',
+        'csv.detFourCol': '감지됨: 4열 기본 포맷 ({n}종목)',
+        'csv.toastImported': '{n}종목 가져오기 완료 ({mode})',
         'port.addPosition': '종목 추가',
         'port.allocTitle': '자산 비중 분포',
         'port.byTicker': '종목별',
@@ -4037,9 +4087,15 @@
     function openCsvModal() {
       const modal = document.getElementById('csv-modal');
       document.getElementById('csv-error-msg').classList.add('hidden');
+      const detEl = document.getElementById('csv-detected-msg');
+      if (detEl) detEl.classList.add('hidden');
+      const fileInput = document.getElementById('csv-file-input');
+      if (fileInput) fileInput.value = '';
+      const fileNameEl = document.getElementById('csv-file-name');
+      if (fileNameEl) fileNameEl.textContent = t('csv.dropTitle');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      document.getElementById('csv-textarea').focus();
+      refreshIcons();
     }
 
     function closeCsvModal() {
@@ -5377,37 +5433,368 @@
         ].join('\n');
       });
 
+      // ---- Smart Client-Side CSV / TSV / Brokerage Parser ----
+      function detectDelimiter(text) {
+        const sampleLines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).slice(0, 6);
+        const candidates = [',', '\t', ';'];
+        let best = ',';
+        let bestScore = -1;
+        for (const delim of candidates) {
+          let totalCols = 0;
+          for (const line of sampleLines) {
+            let inQuotes = false;
+            let count = 0;
+            for (let i = 0; i < line.length; i++) {
+              const ch = line[i];
+              if (ch === '"') {
+                if (inQuotes && line[i + 1] === '"') i++;
+                else inQuotes = !inQuotes;
+              } else if (ch === delim && !inQuotes) {
+                count++;
+              }
+            }
+            totalCols += count;
+          }
+          if (totalCols > bestScore) {
+            bestScore = totalCols;
+            best = delim;
+          }
+        }
+        return best;
+      }
+
+      function parseDelimitedLine(line, delim) {
+        const out = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === delim && !inQuotes) {
+            out.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function sanitizeNumber(val) {
+        if (val === null || val === undefined) return NaN;
+        let s = String(val).trim();
+        if (!s || s === '--' || s === '-' || s.toUpperCase() === 'N/A') return NaN;
+        let neg = false;
+        if (/^\(.*\)$/.test(s)) {
+          neg = true;
+          s = s.slice(1, -1);
+        }
+        s = s.replace(/[$,%+\s"']/g, '');
+        if (!s) return NaN;
+        const n = Number(s);
+        if (!Number.isFinite(n)) return NaN;
+        return neg ? -n : n;
+      }
+
+      function normalizeHeader(h) {
+        return String(h || '')
+          .replace(/^\uFEFF/, '')
+          .toLowerCase()
+          .replace(/["']/g, '')
+          .replace(/[\-_()]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function isValidEquityTicker(rawTicker) {
+        const t = String(rawTicker || '').replace(/["'*]/g, '').trim().toUpperCase();
+        if (!t) return '';
+        const skipSet = new Set([
+          'CASH', 'PENDING', 'TOTAL', 'ACCOUNT TOTAL', 'GRAND TOTAL',
+          'SPAXX', 'FDRXX', 'VMFXX', 'SWVXX', 'CORE', 'MONEY MARKET',
+          'USD', 'MARGIN', 'SYMBOL', 'TICKER', 'INSTRUMENT', 'FCASH'
+        ]);
+        if (skipSet.has(t)) return '';
+        if (t.startsWith('PENDING ') || t.startsWith('TOTAL ') || t.includes('ACCOUNT TOTAL') || t.includes('CASH')) return '';
+        // Skip option contracts or long multi-word descriptions
+        if (/\s/.test(t) && t.length > 6) return '';
+        if (/\d{1,2}\/\d{1,2}\/\d{2,4}/.test(t) || /\b(CALL|PUT)\b/.test(t)) return '';
+        if (!/^[A-Z0-9.\-]{1,10}$/.test(t)) return '';
+        return t;
+      }
+
+      function findHeaderIndex(normHeaders, aliases) {
+        for (const alias of aliases) {
+          const idx = normHeaders.findIndex(h => h === alias);
+          if (idx >= 0) return idx;
+        }
+        for (const alias of aliases) {
+          const idx = normHeaders.findIndex(h => h.startsWith(alias + ' ') || h.includes(alias));
+          if (idx >= 0) return idx;
+        }
+        return -1;
+      }
+
+      function parseSmartPortfolioCSV(raw) {
+        const cleanRaw = String(raw || '').replace(/^\uFEFF/, '').trim();
+        if (!cleanRaw) return { mode: 'empty', rows: [] };
+        const delim = detectDelimiter(cleanRaw);
+        const allLines = cleanRaw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const table = allLines.map(l => parseDelimitedLine(l, delim));
+
+        // 1. Check first 10 rows for Robinhood Activity or Brokerage Positions header
+        const scanLimit = Math.min(10, table.length);
+        for (let r = 0; r < scanLimit; r++) {
+          const nh = table[r].map(normalizeHeader);
+          if (nh.length < 3) continue;
+
+          // 1A. Robinhood Activity / History CSV: trans code + instrument + quantity
+          const idxTrans = findHeaderIndex(nh, ['trans code', 'transaction code']);
+          const idxInst = findHeaderIndex(nh, ['instrument', 'symbol', 'ticker']);
+          const idxQty = findHeaderIndex(nh, ['quantity', 'qty', 'shares']);
+          if (idxTrans >= 0 && idxInst >= 0 && idxQty >= 0) {
+            const idxPrice = findHeaderIndex(nh, ['price', 'avg price', 'last price']);
+            const idxAmt = findHeaderIndex(nh, ['amount', 'total amount', 'net amount']);
+            const idxDate = findHeaderIndex(nh, ['activity date', 'process date', 'settle date', 'date']);
+            const dataRows = table.slice(r + 1).filter(cols => cols.length >= 3);
+            // Sort chronologically ascending if date column exists
+            if (idxDate >= 0) {
+              dataRows.sort((a, b) => {
+                const ta = Date.parse(a[idxDate] || '') || 0;
+                const tb = Date.parse(b[idxDate] || '') || 0;
+                return ta - tb;
+              });
+            }
+            const agg = {};
+            for (const cols of dataRows) {
+              const tc = String(cols[idxTrans] || '').trim().toUpperCase();
+              if (tc !== 'BUY' && tc !== 'SELL') continue;
+              const ticker = isValidEquityTicker(cols[idxInst]);
+              if (!ticker) continue;
+              const qty = Math.abs(sanitizeNumber(cols[idxQty]));
+              if (!Number.isFinite(qty) || qty <= 0) continue;
+              let unitPrice = idxPrice >= 0 ? Math.abs(sanitizeNumber(cols[idxPrice])) : NaN;
+              if ((!Number.isFinite(unitPrice) || unitPrice <= 0) && idxAmt >= 0) {
+                const amt = Math.abs(sanitizeNumber(cols[idxAmt]));
+                if (Number.isFinite(amt) && amt > 0) unitPrice = amt / qty;
+              }
+              if (!agg[ticker]) agg[ticker] = { shares: 0, costTotal: 0, lastPrice: 0 };
+              const rec = agg[ticker];
+              if (tc === 'BUY') {
+                const p = Number.isFinite(unitPrice) && unitPrice > 0 ? unitPrice : rec.lastPrice;
+                rec.shares += qty;
+                if (p > 0) {
+                  rec.costTotal += qty * p;
+                  rec.lastPrice = p;
+                }
+              } else if (tc === 'SELL') {
+                const avg = rec.shares > 0 ? rec.costTotal / rec.shares : 0;
+                rec.shares -= qty;
+                if (Number.isFinite(unitPrice) && unitPrice > 0) rec.lastPrice = unitPrice;
+                if (rec.shares <= 1e-6) {
+                  rec.shares = 0;
+                  rec.costTotal = 0;
+                } else {
+                  rec.costTotal = rec.shares * avg;
+                }
+              }
+            }
+            const rows = [];
+            Object.entries(agg).forEach(([ticker, rec]) => {
+              if (rec.shares <= 1e-5) return;
+              const avgCost = rec.costTotal > 0 ? rec.costTotal / rec.shares : rec.lastPrice;
+              const currentPrice = rec.lastPrice > 0 ? rec.lastPrice : avgCost;
+              if (avgCost > 0 && currentPrice > 0) {
+                const meta = TICKER_META[ticker];
+                rows.push({
+                  ticker,
+                  company: meta ? meta[0] : ticker,
+                  sector: meta ? meta[1] : 'Other',
+                  shares: Number(rec.shares.toFixed(4)),
+                  avgCost: Number(avgCost.toFixed(2)),
+                  currentPrice: Number(currentPrice.toFixed(2))
+                });
+              }
+            });
+            return { mode: 'robinhood_activity', rows };
+          }
+
+          // 1B. Brokerage Positions CSV
+          const idxTicker = findHeaderIndex(nh, ['symbol', 'ticker', 'instrument']);
+          const idxShares = findHeaderIndex(nh, ['quantity', 'qty', 'shares', 'total shares']);
+          if (idxTicker >= 0 && idxShares >= 0) {
+            const idxAvgCost = findHeaderIndex(nh, ['average cost basis', 'cost basis per share', 'average cost', 'avg cost', 'avg price', 'average price', 'cost/share']);
+            const idxTotalCost = findHeaderIndex(nh, ['cost basis total', 'total cost', 'cost basis']);
+            const idxCurrPrice = findHeaderIndex(nh, ['last price', 'current price', 'mark price', 'price', 'last']);
+            const idxMarketVal = findHeaderIndex(nh, ['current value', 'market value', 'equity', 'total value', 'value']);
+
+            const hasCostOrPrice = idxAvgCost >= 0 || idxTotalCost >= 0 || idxCurrPrice >= 0 || idxMarketVal >= 0;
+            if (hasCostOrPrice) {
+              const rows = [];
+              for (let i = r + 1; i < table.length; i++) {
+                const cols = table[i];
+                if (cols.length < 2) continue;
+                const ticker = isValidEquityTicker(cols[idxTicker]);
+                if (!ticker) continue;
+                const shares = sanitizeNumber(cols[idxShares]);
+                if (!Number.isFinite(shares) || shares <= 0) continue;
+
+                let avgCost = idxAvgCost >= 0 ? sanitizeNumber(cols[idxAvgCost]) : NaN;
+                const totalCost = idxTotalCost >= 0 ? sanitizeNumber(cols[idxTotalCost]) : NaN;
+                let currentPrice = idxCurrPrice >= 0 ? sanitizeNumber(cols[idxCurrPrice]) : NaN;
+                const marketVal = idxMarketVal >= 0 ? sanitizeNumber(cols[idxMarketVal]) : NaN;
+
+                if ((!Number.isFinite(currentPrice) || currentPrice <= 0) && Number.isFinite(marketVal) && marketVal > 0) {
+                  currentPrice = marketVal / shares;
+                }
+                if ((!Number.isFinite(avgCost) || avgCost <= 0) && Number.isFinite(totalCost) && totalCost > 0) {
+                  avgCost = totalCost / shares;
+                }
+                if ((!Number.isFinite(currentPrice) || currentPrice <= 0) && Number.isFinite(avgCost) && avgCost > 0) {
+                  currentPrice = avgCost;
+                }
+                if ((!Number.isFinite(avgCost) || avgCost <= 0) && Number.isFinite(currentPrice) && currentPrice > 0) {
+                  avgCost = currentPrice;
+                }
+
+                if (Number.isFinite(avgCost) && avgCost > 0 && Number.isFinite(currentPrice) && currentPrice > 0) {
+                  const meta = TICKER_META[ticker];
+                  rows.push({
+                    ticker,
+                    company: meta ? meta[0] : ticker,
+                    sector: meta ? meta[1] : 'Other',
+                    shares: Number(shares.toFixed(4)),
+                    avgCost: Number(avgCost.toFixed(2)),
+                    currentPrice: Number(currentPrice.toFixed(2))
+                  });
+                }
+              }
+              return { mode: 'positions', rows };
+            }
+          }
+        }
+
+        // 2. Fallback: existing positional 4-column format (with quote/$ /comma sanitization)
+        const rows = [];
+        for (const cols of table) {
+          if (cols.length < 4) continue;
+          const rawT = String(cols[0] || '').replace(/["'*]/g, '').trim().toUpperCase();
+          if (!rawT || rawT === 'TICKER' || rawT === 'SYMBOL' || rawT === 'INSTRUMENT') continue;
+          const ticker = isValidEquityTicker(rawT);
+          if (!ticker) continue;
+          const shares = sanitizeNumber(cols[1]);
+          const avgCost = sanitizeNumber(cols[2]);
+          const currentPrice = sanitizeNumber(cols[3]);
+          if (Number.isFinite(shares) && shares > 0 && Number.isFinite(avgCost) && avgCost > 0 && Number.isFinite(currentPrice) && currentPrice > 0) {
+            const meta = TICKER_META[ticker];
+            rows.push({
+              ticker,
+              company: meta ? meta[0] : ticker,
+              sector: meta ? meta[1] : 'Other',
+              shares: Number(shares.toFixed(4)),
+              avgCost: Number(avgCost.toFixed(2)),
+              currentPrice: Number(currentPrice.toFixed(2))
+            });
+          }
+        }
+        return { mode: 'four_column', rows };
+      }
+
+      function previewCsvDetection(raw) {
+        const detEl = document.getElementById('csv-detected-msg');
+        const errEl = document.getElementById('csv-error-msg');
+        if (!detEl) return;
+        if (!raw || !raw.trim()) {
+          detEl.classList.add('hidden');
+          return;
+        }
+        const res = parseSmartPortfolioCSV(raw);
+        if (res.rows.length === 0) {
+          detEl.classList.add('hidden');
+          return;
+        }
+        const key = res.mode === 'robinhood_activity'
+          ? 'csv.detRobinhood'
+          : res.mode === 'positions'
+            ? 'csv.detPositions'
+            : 'csv.detFourCol';
+        detEl.textContent = t(key, { n: res.rows.length, s: res.rows.length === 1 ? '' : 's' });
+        detEl.classList.remove('hidden');
+        if (errEl) errEl.classList.add('hidden');
+      }
+
+      function handleCsvFileSelected(file) {
+        if (!file) return;
+        const nameEl = document.getElementById('csv-file-name');
+        if (nameEl) nameEl.textContent = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const text = String(reader.result || '');
+          const ta = document.getElementById('csv-textarea');
+          if (ta) ta.value = text;
+          previewCsvDetection(text);
+        };
+        reader.readAsText(file);
+      }
+
+      const csvFileInput = document.getElementById('csv-file-input');
+      if (csvFileInput) {
+        csvFileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleCsvFileSelected(file);
+        });
+      }
+
+      const csvDropzone = document.getElementById('csv-dropzone');
+      if (csvDropzone) {
+        ['dragenter', 'dragover'].forEach(evt => {
+          csvDropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            csvDropzone.classList.add('border-blue-500', 'bg-blue-50/60', 'dark:bg-blue-950/30');
+          });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+          csvDropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            csvDropzone.classList.remove('border-blue-500', 'bg-blue-50/60', 'dark:bg-blue-950/30');
+          });
+        });
+        csvDropzone.addEventListener('drop', (e) => {
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleCsvFileSelected(file);
+        });
+      }
+
+      document.getElementById('csv-textarea').addEventListener('input', (e) => {
+        previewCsvDetection(e.target.value);
+      });
+
       document.getElementById('btn-submit-csv').addEventListener('click', () => {
         const raw = document.getElementById('csv-textarea').value.trim();
         const errEl = document.getElementById('csv-error-msg');
         if (!raw) {
-          errEl.textContent = 'Paste at least one CSV row first.';
+          errEl.textContent = t('csv.errEmpty');
           errEl.classList.remove('hidden');
           return;
         }
-        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-        const parsed = [];
-        for (const line of lines) {
-          const cols = line.split(',').map(c => c.trim());
-          if (cols.length < 4) continue;
-          const ticker = cols[0].toUpperCase();
-          if (ticker === 'TICKER' || ticker === 'SYMBOL') continue;
-          const shares = Number(cols[1]), avgCost = Number(cols[2]), currentPrice = Number(cols[3]);
-          if (ticker && shares > 0 && avgCost > 0 && currentPrice > 0) {
-            const meta = TICKER_META[ticker];
-            parsed.push({ ticker, company: meta ? meta[0] : ticker, sector: meta ? meta[1] : 'Other', shares, avgCost, currentPrice });
-          }
-        }
-        if (parsed.length === 0) {
-          errEl.textContent = 'No valid rows found. Use format: ticker, shares, avgCost, currentPrice';
+        const res = parseSmartPortfolioCSV(raw);
+        if (res.rows.length === 0) {
+          errEl.textContent = t('csv.errInvalid');
           errEl.classList.remove('hidden');
           return;
         }
         const mode = document.querySelector('input[name="csv-mode"]:checked').value;
         if (mode === 'replace') {
-          state.portfolio = parsed;
+          state.portfolio = res.rows;
         } else {
-          parsed.forEach(row => {
+          res.rows.forEach(row => {
             const idx = state.portfolio.findIndex(p => p.ticker === row.ticker);
             if (idx >= 0) {
               const ex = state.portfolio[idx];
@@ -5422,8 +5809,14 @@
         savePortfolio();
         closeCsvModal();
         document.getElementById('csv-textarea').value = '';
+        if (csvFileInput) csvFileInput.value = '';
         renderAll();
-        showToast(`Imported ${parsed.length} row${parsed.length === 1 ? '' : 's'}`);
+        const modeLabel = res.mode === 'robinhood_activity'
+          ? (state.lang === 'ko' ? 'Robinhood 거래내역' : 'Robinhood Activity')
+          : res.mode === 'positions'
+            ? (state.lang === 'ko' ? '증권사 보유종목' : 'Brokerage Positions')
+            : (state.lang === 'ko' ? '4열 포맷' : '4-column');
+        showToast(t('csv.toastImported', { n: res.rows.length, s: res.rows.length === 1 ? '' : 's', mode: modeLabel }));
       });
 
       document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
