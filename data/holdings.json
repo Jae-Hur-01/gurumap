@@ -3,8 +3,8 @@
   "source": "verified-seed + sec-edgar-13f-xml",
   "investors": {
     "berkshire": {
-      "name": "Warren Buffett",
-      "firm": "Berkshire Hathaway",
+      "name": "Berkshire Hathaway",
+      "firm": "Institutional 13F · Legacy Buffett",
       "quarter": "Q3 2026",
       "filedDate": "2026-11-16",
       "aum": "$304.2B",
@@ -123,7 +123,8 @@
           "change": 0,
           "isNew": false
         }
-      ]
+      ],
+      "note": "Institutional 13F portfolio (separate from personal estates). Greg Abel CEO Jan 2026; Howard Buffett Chair Sep 2026; Warren Buffett passed away Dec 1, 2026."
     },
     "pershing": {
       "name": "Bill Ackman",
@@ -145,7 +146,7 @@
         {
           "ticker": "UBER",
           "company": "Uber Technologies Inc.",
-          "sector": "Technology",
+          "sector": "Industrials",
           "weight": 13.6,
           "change": 0,
           "isNew": false
@@ -217,8 +218,8 @@
       ]
     },
     "scion": {
-      "name": "Michael Burry",
-      "firm": "Scion Asset Management",
+      "name": "Michael Burry (Archived)",
+      "firm": "Scion Asset Management · Historical",
       "quarter": "Q3 2026",
       "filedDate": "2026-11-16",
       "aum": "$43.7M+",
@@ -289,7 +290,9 @@
           "change": 0,
           "isNew": true
         }
-      ]
+      ],
+      "status": "archived",
+      "note": "Archived entity (not an active current SEC 13F filer). Retained as historical reference only."
     },
     "ark": {
       "name": "Cathie Wood",
@@ -517,7 +520,7 @@
         {
           "ticker": "UBER",
           "company": "Uber Technologies Inc.",
-          "sector": "Technology",
+          "sector": "Industrials",
           "weight": 11.9,
           "change": 0,
           "isNew": false
