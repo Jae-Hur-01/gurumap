@@ -508,7 +508,7 @@
         <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 data-i18n="port.myPositions" class="text-base font-bold text-slate-900 dark:text-white">My Positions</h3>
-            <p data-i18n="port.myPositionsSub" class="text-xs text-slate-500 dark:text-slate-400">Add, edit, delete positions or import CSV files. Similarity updates live across all 31 entities.</p>
+            <p data-i18n="port.myPositionsSub" class="text-xs text-slate-500 dark:text-slate-400">Add, edit, delete positions or import CSV files. Similarity updates live across all {entityCount} entities.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-sync-prices" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-emerald-200/80 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/35 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/50 transition-colors">
@@ -819,7 +819,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-base font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
             <i data-lucide="git-compare" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
-            <span>Side-by-Side: My Portfolio vs.</span>
+            <span data-i18n="match.sideBySide">Side-by-Side: My Portfolio vs.</span>
             <span id="compare-target-name" class="text-blue-600 dark:text-blue-400">—</span>
             <span id="compare-target-cat-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 uppercase">—</span>
           </h3>
@@ -846,7 +846,7 @@
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-bold text-blue-700 dark:text-blue-400 flex items-center gap-1.5">
                 <i data-lucide="user-plus" class="w-4 h-4"></i>
-                Manager-Only
+                <span data-i18n="match.managerOnly">Manager-Only</span>
               </span>
               <span id="investor-only-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 tabular-nums">0</span>
             </div>
@@ -857,7 +857,7 @@
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                 <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
-                Unique to Me
+                <span data-i18n="match.mineOnly">Unique to Me</span>
               </span>
               <span id="mine-only-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 tabular-nums">0</span>
             </div>
@@ -1207,12 +1207,12 @@
 
         <div class="space-y-2">
           <h2 id="welcome-modal-title" data-i18n="welcome.title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">Which investing legend matches your style?</h2>
-          <p data-i18n="welcome.subtitle" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Compare your portfolio and see which rank you hit across 28 legends, mega funds &amp; Congress.</p>
+          <p data-i18n="welcome.subtitle" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Compare your portfolio and see which rank you hit across investors, mega funds, Congress &amp; Media.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
-            <i data-lucide="sparkles" class="w-3 h-3"></i> <span data-i18n="welcome.chip1">Match vs 31 Entities</span>
+            <i data-lucide="sparkles" class="w-3 h-3"></i> <span data-i18n="welcome.chip1">Match across entities</span>
           </span>
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
             <i data-lucide="trophy" class="w-3 h-3"></i> <span data-i18n="welcome.chip2">1Y Return Rank</span>
@@ -1231,7 +1231,7 @@
             Build my portfolio
           </button>
           <button id="welcome-cta-explore" data-i18n="welcome.ctaExplore" type="button" class="w-full py-2 px-4 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 transition-colors">
-            Just explore 31
+            Explore all
           </button>
         </div>
 
@@ -1961,7 +1961,7 @@
     const LANG_STORAGE_KEY = 'gurumap_lang_v1';
     const I18N = {
       en: {
-        'header.subtitle': '13 Superinvestors · 10 Mega · 5 Congress · 3 Fun',
+        'header.subtitle': '{superCount} Superinvestors · {megaCount} Mega · {congressCount} Congress · {mediaCount} Fun',
         'footer.privacy': 'Privacy Policy',
         'nav.explore': 'Explore',
         'nav.portfolio': 'My Portfolio',
@@ -2107,14 +2107,23 @@
         'match.rankedTitle': 'Superinvestors Ranked',
         'match.openPie': 'Open in Pie Map',
         'match.sharedTickers': 'Shared Tickers',
+        'match.sideBySide': 'Side-by-Side: My Portfolio vs.',
+        'match.managerOnly': 'Manager-Only',
+        'match.mineOnly': 'Unique to Me',
+        'explore.congressTitle': 'Congress Traders (STOCK Act)',
+        'explore.megaTitle': 'Mega Funds Explorer',
+        'explore.superTitle': 'Superinvestors Explorer',
+        'explore.congressCount': '{congressCount} Congressional Filers',
+        'explore.megaCount': '{megaCount} Institutional Giants',
+        'explore.superCount': '{superCount} Managers',
         'welcome.title': 'Which investing legend matches your style?',
-        'welcome.subtitle': 'Compare your portfolio and see which rank you hit across 31 investors, mega funds, Congress & Media.',
-        'welcome.chip1': 'Match vs 31 Entities',
+        'welcome.subtitle': 'Compare your portfolio and see which rank you hit across {entityCount} investors, mega funds, Congress & Media.',
+        'welcome.chip1': 'Match vs {entityCount} Entities',
         'welcome.chip2': '1Y Return Rank',
         'welcome.chip3': 'Shareable Card',
         'welcome.ctaMatch': 'See my Buffett-style demo match',
         'welcome.ctaPort': 'Build my portfolio',
-        'welcome.ctaExplore': 'Just explore 31',
+        'welcome.ctaExplore': 'Just explore {entityCount}',
         'welcome.dontShow': "Don't show again",
         'share.title': 'Investor Persona Card',
         'share.subtitle': 'Save as PNG or copy your match summary to share',
@@ -2135,7 +2144,7 @@
         'port.activeBadge': 'ACTIVE',
         'port.etfHelper': 'Expand VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX & ARKK into underlying stocks for true sector & similarity math.',
         'port.etfNote': 'Using illustrative ETF top-holding weights · Direct editable rows unchanged',
-        'port.myPositionsSub': 'Add, edit, delete positions or import CSV files. Similarity updates live across all 31 entities.',
+        'port.myPositionsSub': 'Add, edit, delete positions or import CSV files. Similarity updates live across all {entityCount} entities.',
         'sig.allMoves': 'All Moves',
         'sig.buys': 'Buys',
         'sig.sells': 'Sells',
@@ -2174,7 +2183,7 @@
         'pos.remove': 'Remove',
       },
       ko: {
-        'header.subtitle': '슈퍼투자자 13 · 메가 펀드 10 · 미 의회 5 · 미디어 3',
+        'header.subtitle': '슈퍼투자자 {superCount} · 메가 펀드 {megaCount} · 의회 {congressCount} · 미디어 {mediaCount}',
         'footer.privacy': '개인정보처리방침',
         'nav.explore': '탐색',
         'nav.portfolio': '내 포트폴리오',
@@ -2320,14 +2329,23 @@
         'match.rankedTitle': '슈퍼투자자 유사도 순위',
         'match.openPie': '파이맵에서 보기',
         'match.sharedTickers': '공통 보유 종목',
+        'match.sideBySide': '나란히 비교: 내 포트폴리오 vs.',
+        'match.managerOnly': '비교 대상만 보유',
+        'match.mineOnly': '나만 보유',
+        'explore.congressTitle': '미 의회 거래 공시 (STOCK Act)',
+        'explore.megaTitle': '메가 펀드 둘러보기',
+        'explore.superTitle': '슈퍼투자자 둘러보기',
+        'explore.congressCount': '의원 {congressCount}명',
+        'explore.megaCount': '기관 {megaCount}개',
+        'explore.superCount': '운용 주체 {superCount}개',
         'welcome.title': '나와 투자 스타일이 가장 비슷한 거장은?',
-        'welcome.subtitle': '내 포트폴리오를 31개 투자 거장·메가 펀드·의회·미디어 바스켓과 비교하고 순위를 확인해 보세요.',
-        'welcome.chip1': '31개 대상과 매칭',
+        'welcome.subtitle': '내 포트폴리오를 {entityCount}개 투자 거장·메가 펀드·의회·미디어 바스켓과 비교하고 순위를 확인해 보세요.',
+        'welcome.chip1': '{entityCount}개 대상과 매칭',
         'welcome.chip2': '1년 수익률 랭킹',
         'welcome.chip3': '공유 카드 생성',
         'welcome.ctaMatch': '버핏 스타일 데모 매칭 보기',
         'welcome.ctaPort': '내 포트폴리오 만들기',
-        'welcome.ctaExplore': '28명 둘러보기',
+        'welcome.ctaExplore': '{entityCount}개 대상 둘러보기',
         'welcome.dontShow': '다시 보지 않기',
         'share.title': '투자자 페르소나 카드',
         'share.subtitle': 'PNG로 저장하거나 매칭 요약을 복사해 공유하세요',
@@ -2348,7 +2366,7 @@
         'port.activeBadge': '활성',
         'port.etfHelper': 'VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX, ARKK를 기초자산으로 분해해 실제 섹터 및 유사도를 계산합니다.',
         'port.etfNote': 'ETF 상위 보유 비중 추정치 사용 · 직접 입력한 종목 행은 그대로 유지됨',
-        'port.myPositionsSub': '종목을 추가·수정·삭제하거나 CSV 파일을 가져오세요. 31개 투자자·바스켓과의 유사도가 실시간 갱신됩니다.',
+        'port.myPositionsSub': '종목을 추가·수정·삭제하거나 CSV 파일을 가져오세요. {entityCount}개 투자자·바스켓과의 유사도가 실시간 갱신됩니다.',
         'sig.allMoves': '전체 동향',
         'sig.buys': '매수',
         'sig.sells': '매도',
@@ -2403,10 +2421,14 @@
       return nav.startsWith('ko') ? 'ko' : 'en';
     }
 
+    function entityCountVars() {
+      return {entityCount: ALL_ENTITIES.length, superCount: SUPERINVESTORS.length, megaCount: MEGAFUNDS.length, congressCount: CONGRESS.length, mediaCount: MEDIA_FUN.length};
+    }
+
     function t(key, vars = {}) {
       const lang = (state && state.lang && I18N[state.lang]) ? state.lang : 'en';
       let str = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
-      Object.entries(vars).forEach(([k, v]) => {
+      Object.entries({...entityCountVars(), ...vars}).forEach(([k, v]) => {
         str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), String(v));
       });
       return str;
@@ -3135,14 +3157,14 @@
 
       document.getElementById('explorer-category-title').textContent = isMedia
         ? (state.lang === 'ko' ? '미디어 · 재미 (공시 아님)' : 'Media & Fun (Not 13F)')
-        : isCongress ? 'Congress Traders (STOCK Act)'
-        : isMega ? 'Mega Funds Explorer'
-        : 'Superinvestors Explorer';
+        : isCongress ? t('explore.congressTitle')
+        : isMega ? t('explore.megaTitle')
+        : t('explore.superTitle');
       document.getElementById('explorer-category-badge').textContent = isMedia
         ? (state.lang === 'ko' ? `${MEDIA_FUN.length}개 재미용 바스켓` : `${MEDIA_FUN.length} Illustrative Baskets`)
-        : isCongress ? `${CONGRESS.length} Bipartisan Filers`
-        : isMega ? `${MEGAFUNDS.length} Institutional Giants`
-        : `${SUPERINVESTORS.length} Concentrated Managers`;
+        : isCongress ? t('explore.congressCount')
+        : isMega ? t('explore.megaCount')
+        : t('explore.superCount');
       document.getElementById('explorer-category-badge').className = isMedia
         ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60'
         : isCongress

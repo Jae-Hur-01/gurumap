@@ -58,3 +58,17 @@ assert.strictEqual(ctx.donutLabelFits({...arc,startAngle:0,endAngle:2*Math.PI},7
 assert.strictEqual(ctx.donutLabelFits({...arc,endAngle:arc.startAngle},75,0,20,12),false);
 assert.strictEqual(ctx.donutLabelFits(arc,NaN,0,20,12),false);
 console.log('Donut label geometry tests passed');
+
+// Translation dictionaries must remain in parity, and counts must follow the arrays.
+const loc={state:{lang:'en'},SUPERINVESTORS:[1,2],MEGAFUNDS:[3],CONGRESS:[4],MEDIA_FUN:[5],ALL_ENTITIES:[1,2,3,4,5]};
+vm.createContext(loc);
+vm.runInContext(html.slice(html.indexOf('const I18N ='),html.indexOf('const STYLE_KO'))+html.slice(html.indexOf('    function entityCountVars('),html.indexOf('    function tStyle(')),loc);
+assert.strictEqual(vm.runInContext('JSON.stringify(Object.keys(I18N.en).sort()) === JSON.stringify(Object.keys(I18N.ko).sort())',loc),true);
+assert.strictEqual(loc.t('welcome.ctaExplore'),'Just explore 5');
+loc.state.lang='ko';
+assert.strictEqual(loc.t('welcome.ctaExplore'),'5개 대상 둘러보기');
+assert.strictEqual(loc.t('match.managerOnly'),'비교 대상만 보유');
+loc.ALL_ENTITIES.push(6);loc.SUPERINVESTORS.push(6);
+assert.strictEqual(loc.t('welcome.ctaExplore'),'6개 대상 둘러보기');
+assert.ok(loc.t('header.subtitle').includes('슈퍼투자자 3'));
+console.log('Localization parity and dynamic count tests passed');
