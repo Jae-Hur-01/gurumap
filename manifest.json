@@ -1,0 +1,33 @@
+{
+  "id": "/gurumap/",
+  "name": "GuruMap — Superinvestor Portfolio Tracker",
+  "short_name": "GuruMap",
+  "description": "Compare your portfolio against 28 superinvestors, mega funds, and US Congress disclosures with live returns and news.",
+  "start_url": "/gurumap/",
+  "scope": "/gurumap/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "categories": ["finance"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
