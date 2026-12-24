@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Fetch recent SEC EDGAR filings for GuruMap's 13 Superinvestors and merge them
-cleanly into data/signals.json without wiping existing verified seed items.
-
-Zero external dependencies (Python 3.12+ stdlib only).
+Fetch recent SEC EDGAR filings for GuruMap's 13 Superinvestors, merge them
+cleanly into data/signals.json without wiping existing verified seed items,
+and automatically translate new/untranslated headlines into Korean (title_ko)
+using deep-translator ($0 cost, cached & fault-tolerant).
 """
 
 from __future__ import annotations
@@ -16,6 +16,11 @@ import sys
 import time
 import urllib.error
 import urllib.request
+
+try:
+    from deep_translator import GoogleTranslator
+except ImportError:
+    GoogleTranslator = None  # Graceful fallback if not installed locally
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SIGNALS_PATH = ROOT / "data" / "signals.json"
@@ -52,6 +57,83 @@ TARGET_FORMS = {
     "4": ("Form 4", "Added", "Insider Form 4"),
 }
 
+_TRANSLATOR_INSTANCE = None
+_TRANSLATION_CACHE: dict[str, str] = {}
+
+
+def translate_to_ko(text: str) -> str | None:
+    """Translate English text to Korean using deep-translator with caching & fallback."""
+    global _TRANSLATOR_INSTANCE
+    cleaned = str(text or "").strip()
+    if not cleaned:
+        return None
+    if cleaned in _TRANSLATION_CACHE:
+        return _TRANSLATION_CACHE[cleaned]
+    if GoogleTranslator is None:
+        return None
+    try:
+        if _TRANSLATOR_INSTANCE is None:
+            _TRANSLATOR_INSTANCE = GoogleTranslator(source="auto", target="ko")
+        translated = _TRANSLATOR_INSTANCE.translate(cleaned)
+        if isinstance(translated, str) and translated.strip():
+            result = translated.strip()
+            _TRANSLATION_CACHE[cleaned] = result
+            return result
+    except Exception as exc:
+        print(f"[warn] Translation skipped ({exc})", file=sys.stderr)
+    return None
+
+
+def enrich_korean_translations(existing: list[dict], merged: list[dict]) -> int:
+    """
+    Preserve existing title_ko/summary_ko for matching URLs or headlines,
+    and translate only new/untranslated entries via deep-translator.
+    """
+    prev_by_url: dict[str, dict] = {}
+    prev_by_text: dict[str, dict] = {}
+    for item in existing:
+        if not isinstance(item, dict):
+            continue
+        url = str(item.get("url") or "").strip()
+        src_title = str(item.get("headline") or item.get("title") or "").strip()
+        if url and (item.get("title_ko") or item.get("summary_ko")):
+            prev_by_url[url] = item
+        if src_title and (item.get("title_ko") or item.get("summary_ko")):
+            prev_by_text[src_title] = item
+
+    translated_count = 0
+    for item in merged:
+        if not isinstance(item, dict):
+            continue
+        url = str(item.get("url") or "").strip()
+        src_title = str(item.get("headline") or item.get("title") or "").strip()
+        src_summary = str(item.get("summary") or "").strip()
+
+        # Carry forward cached translations from previous signals.json
+        prev = prev_by_text.get(src_title) or prev_by_url.get(url)
+        if prev:
+            if not item.get("title_ko") and prev.get("title_ko"):
+                prev_src = str(prev.get("headline") or prev.get("title") or "").strip()
+                if prev_src == src_title:
+                    item["title_ko"] = prev["title_ko"]
+            if src_summary and not item.get("summary_ko") and prev.get("summary_ko"):
+                if str(prev.get("summary") or "").strip() == src_summary:
+                    item["summary_ko"] = prev["summary_ko"]
+
+        # Translate only missing Korean fields
+        if src_title and not item.get("title_ko"):
+            ko = translate_to_ko(src_title)
+            if ko:
+                item["title_ko"] = ko
+                translated_count += 1
+                time.sleep(0.15)
+        if src_summary and not item.get("summary_ko"):
+            ko_sum = translate_to_ko(src_summary)
+            if ko_sum:
+                item["summary_ko"] = ko_sum
+                time.sleep(0.15)
+
+    return translated_count
 
 
 def load_superinvestors(config_path: pathlib.Path = ENTITIES_CONFIG_PATH) -> list[dict]:
@@ -253,21 +335,28 @@ def main() -> int:
         time.sleep(REQUEST_DELAY_SEC)
 
     if successes == 0 and existing_signals:
-        print("[info] No EDGAR endpoints reachable; preserving existing data/signals.json unchanged.")
+        translated = enrich_korean_translations(existing_signals, existing_signals)
+        if translated > 0:
+            existing_doc["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            SIGNALS_PATH.write_text(json.dumps(existing_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"[updated] Translated {translated} existing signal(s) into Korean.")
+        else:
+            print("[info] No EDGAR endpoints reachable; preserving existing data/signals.json unchanged.")
         return 0
 
     merged = merge_signals(existing_signals, fetched)
+    translated = enrich_korean_translations(existing_signals, merged)
     updated_doc = {
         "updatedAt": existing_doc.get("updatedAt", ""),
         "source": "verified-seed + github-actions",
         "signals": merged,
     }
 
-    if merged != existing_signals:
+    if merged != existing_signals or translated > 0:
         updated_doc["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         SIGNALS_PATH.parent.mkdir(parents=True, exist_ok=True)
         SIGNALS_PATH.write_text(json.dumps(updated_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"[updated] Wrote {len(merged)} signals to {SIGNALS_PATH}")
+        print(f"[updated] Wrote {len(merged)} signals ({translated} newly translated to KO) to {SIGNALS_PATH}")
     else:
         print(f"[unchanged] No new filings beyond existing {len(existing_signals)} signals.")
 
