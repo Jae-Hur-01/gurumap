@@ -6434,6 +6434,7 @@
             const hasCostOrPrice = idxAvgCost >= 0 || idxTotalCost >= 0 || idxCurrPrice >= 0 || idxMarketVal >= 0;
             if (hasCostOrPrice) {
               const rows = [];
+              const incomplete = [];
               for (let i = r + 1; i < table.length; i++) {
                 const cols = table[i];
                 if (cols.length < 2) continue;
@@ -6453,11 +6454,9 @@
                 if ((!Number.isFinite(avgCost) || avgCost <= 0) && Number.isFinite(totalCost) && totalCost > 0) {
                   avgCost = totalCost / shares;
                 }
-                if ((!Number.isFinite(currentPrice) || currentPrice <= 0) && Number.isFinite(avgCost) && avgCost > 0) {
-                  currentPrice = avgCost;
-                }
-                if ((!Number.isFinite(avgCost) || avgCost <= 0) && Number.isFinite(currentPrice) && currentPrice > 0) {
-                  avgCost = currentPrice;
+                if (!(Number.isFinite(currentPrice) && currentPrice > 0 && Number.isFinite(avgCost) && avgCost > 0)) {
+                  incomplete.push(ticker);
+                  continue;
                 }
 
                 if (Number.isFinite(avgCost) && avgCost > 0 && Number.isFinite(currentPrice) && currentPrice > 0) {
@@ -6466,13 +6465,12 @@
                     ticker,
                     company: meta ? meta[0] : ticker,
                     sector: meta ? meta[1] : 'Other',
-                    shares: Number(shares.toFixed(4)),
-                    avgCost: Number(avgCost.toFixed(2)),
-                    currentPrice: Number(currentPrice.toFixed(2))
+                    shares, avgCost, currentPrice,
+                    priceSource: 'csv_snapshot'
                   });
                 }
               }
-              return { mode: 'positions', rows, meta: null };
+              return { mode: 'positions', rows, meta: { incomplete } };
             }
           }
         }
