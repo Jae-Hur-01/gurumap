@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T22:52:03Z",
+  "updatedAt": "2026-12-24T23:03:57Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -485,6 +485,48 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "baupost-news-2026-12-23-19200793b9499d15816a",
+      "investorId": "baupost",
+      "entity_id": "baupost",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Peter Thiel, Seth Klarman and Another Famous Investor Each Have 14% or More of Their Stock Portfolios in Amazon - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-23T17:30:21+00:00",
+      "relativeDate": "Dec 23, 2026",
+      "dateISO": "2026-12-23",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQYXFkcFd6WnpSajNIcWZmWlB0bWRaUUo1OFZtTjcwckxWYTBRamQxMGlFU3YyVFAwclNydmdVcFFSZmxFZEVCV3NXOW9jSnd0LTVpeFpuZDV0Y1dXR2pjWWo5WmV2SmotSmF1SFF3QTZVOENhMnBwNVNTcElIdmVxVGFreGtNM2xwYkFsZTBqaHNycktaX2dyOXhGaUNtYXQtd1ZyMGtTQXR5WXdPd21XQ2Vjclk4UjJ1bGE5dU1LUjU3aUhjZ0ZGVWhKN2k3d2pq?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "피터 틸, 세스 클라먼 등 유명 투자자들, 아마존에 주식 포트폴리오의 14% 이상 투자 - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "thiel-news-2026-12-23-19200793b9499d15816a",
+      "investorId": "thiel",
+      "entity_id": "thiel",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Peter Thiel, Seth Klarman and Another Famous Investor Each Have 14% or More of Their Stock Portfolios in Amazon - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-23T17:30:21+00:00",
+      "relativeDate": "Dec 23, 2026",
+      "dateISO": "2026-12-23",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQYXFkcFd6WnpSajNIcWZmWlB0bWRaUUo1OFZtTjcwckxWYTBRamQxMGlFU3YyVFAwclNydmdVcFFSZmxFZEVCV3NXOW9jSnd0LTVpeFpuZDV0Y1dXR2pjWWo5WmV2SmotSmF1SFF3QTZVOENhMnBwNVNTcElIdmVxVGFreGtNM2xwYkFsZTBqaHNycktaX2dyOXhGaUNtYXQtd1ZyMGtTQXR5WXdPd21XQ2Vjclk4UjJ1bGE5dU1LUjU3aUhjZ0ZGVWhKN2k3d2pq?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "피터 틸, 세스 클라먼 등 유명 투자자들, 아마존에 주식 포트폴리오의 14% 이상 투자 - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "oaktree-news-2026-12-23-a8764ea979e8764bb99d",
       "investorId": "oaktree",
       "entity_id": "oaktree",
@@ -524,48 +566,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "브룩필드 코퍼레이트, RBC로부터 아웃퍼폼(시장수익률 상회) 의견 유지 - Moomoo",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "baupost-news-2026-12-23-039a4d5a1a451335b5d3",
-      "investorId": "baupost",
-      "entity_id": "baupost",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Peter Thiel, Seth Klarman and Another Famous Investor Each Have 14% or More of Their Stock Portfolios in Amazon - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-23T14:09:58+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQXzRpMlpaN1RqU3VwMk5GUHlweTA2RjY3d2oyVHlLdEtrdl8xeWpBa1E5dWxxNzhWb29ucEJHeU1qUHRXYmR5R3NDQnhSRzZvdmRCWDdpRFpmWU1VUmM5VlBxdnZBcl9ZTlozeXViaE1VaElwWFdwclNLYkEtUlhJeGU3U0NZNU1UV3NNbFltMlQ3Z1dzN05lLUhxUkpZV3FCOU5TVFhhdFdxRXV0TExNVlhMUTlyOEJONHNzNzlMSmpYT0U2U2J5S2ZMTTRGeG5KZmc?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "피터 틸, 세스 클라먼 및 또 다른 유명 투자자, 주식 포트폴리오의 14% 이상을 아마존에 보유 - TIKR.com",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "thiel-news-2026-12-23-039a4d5a1a451335b5d3",
-      "investorId": "thiel",
-      "entity_id": "thiel",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Peter Thiel, Seth Klarman and Another Famous Investor Each Have 14% or More of Their Stock Portfolios in Amazon - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-23T14:09:58+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQXzRpMlpaN1RqU3VwMk5GUHlweTA2RjY3d2oyVHlLdEtrdl8xeWpBa1E5dWxxNzhWb29ucEJHeU1qUHRXYmR5R3NDQnhSRzZvdmRCWDdpRFpmWU1VUmM5VlBxdnZBcl9ZTlozeXViaE1VaElwWFdwclNLYkEtUlhJeGU3U0NZNU1UV3NNbFltMlQ3Z1dzN05lLUhxUkpZV3FCOU5TVFhhdFdxRXV0TExNVlhMUTlyOEJONHNzNzlMSmpYT0U2U2J5S2ZMTTRGeG5KZmc?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "피터 틸, 세스 클라먼 및 또 다른 유명 투자자, 주식 포트폴리오의 14% 이상을 아마존에 보유 - TIKR.com",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -902,25 +902,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "s6",
-      "investorId": "thirdpoint",
-      "ticker": "META",
-      "action": "New Buy",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Third Point opened a new $475M Meta Platforms (META) stake and exited all 20M WBD & 1.75M AMZN shares in Q3 2026.",
-      "source": "24/7 Wall St. · SEC 13F",
-      "relativeDate": "Dec 22, 2026",
-      "impactNote": "New $475M stake",
-      "url": "https://247wallst.com/investing/2026/12/22/billionaire-daniel-loebs-third-point-sold-all-20-million-warner-bros-discovery-shares-and-opened-a-475-million-meta-stake/",
-      "linkLabel": "Read article",
-      "dateISO": "2026-12-22",
-      "title_ko": "서드 포인트, 2026년 3분기 4억 7,500만 달러 규모의 메타 플랫폼스 지분을 신규 취득하고 워너 브라더스 디스커버리 2,000만 주 및 아마존 175만 주 전량 처분",
-      "category": "media",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "jim_cramer-news-2026-12-22-f154ec03f0d52acc97ec",
       "investorId": "jim_cramer",
       "entity_id": "jim_cramer",
@@ -1152,6 +1133,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "thirdpoint-news-2026-12-21-bb322a7a6adf1d213c1a",
+      "investorId": "thirdpoint",
+      "entity_id": "thirdpoint",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Dan Loeb and 4 Other Big Funds Bought Capital One Financial. It’s 34% Below Its High. Bargain or Trap? - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-21T17:55:04+00:00",
+      "relativeDate": "Dec 21, 2026",
+      "dateISO": "2026-12-21",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNcEJpb0x2MWw4eW5ZbWlOZW9HbHNuNkpValJaaUNPd1hNbkdwbGhNdmVDOXFZdlhOWDFjQmNHdnI5bVk5VWp0cFlCZ2pRRDljSEoybEdQRW5QVjFuQ2xoYk8wbHllSURxaUk1WVVYTDBhaVdJSzZ6cGVFejVINE5uR3YwcTRKbTFPVkdSeEJWaDdUeHhfOVBUbWNCM3VtUXNfdzEwX25BZlkwazdDdHo1Y2xheWU3U2JjczJoZUpPblQ?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "댄 로브 등 5대 대형 펀드, 캐피털 오네 파이낸셜 매수… 고점 대비 34% 하락, 저가 매수인가 함정인가? - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "berkshire-news-2026-12-20-a7ae262a723fd0a70f65",
       "investorId": "berkshire",
       "entity_id": "berkshire",
@@ -1251,7 +1253,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/xslF345X06/ownership.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Berkshire Hathaway는 EDGAR로 SEC 양식 4 (기간 종료 2026-12-16)을 제출했습니다."
+      "title_ko": "Berkshire Hathaway — SEC 4 공시 제출 (보고 기간 종료일: 2026-12-16)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-icahn-000153949726003273",
@@ -1269,7 +1272,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003273/xslF345X06/ownership.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Icahn Enterprises는 EDGAR로 SEC Form 4 (기간 종료 2026-12-04)를 신청했습니다."
+      "title_ko": "Icahn Enterprises — SEC 4 공시 제출 (보고 기간 종료일: 2026-12-04)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "jeon_ingu-news-2026-12-07-a08e58f2d3aafef82259",
@@ -1307,7 +1311,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003145/xslF345X06/ownership.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Icahn Enterprises는 EDGAR로 SEC Form 4 (기간 종료 2026-12-01)를 신청했습니다."
+      "title_ko": "Icahn Enterprises — SEC 4 공시 제출 (보고 기간 종료일: 2026-12-01)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "jeon_ingu-news-2026-11-30-5edc13b82a413c47c405",
@@ -1365,7 +1370,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1001085/000095014226003149/xslF345X06/es260859455_4-csqr.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Brookfield Corp. EDGAR 레코드는 SEC 양식 4 (기간 종료 2026-11-20)를 포함합니다."
+      "title_ko": "Brookfield Corp. — SEC 4 공시 기록 확인 (보고 기간 종료일: 2026-11-20)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-oaktree-000119312526473371",
@@ -1383,7 +1389,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1001085/000119312526473371/xslF345X06/ownership.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Brookfield Corp. EDGAR 레코드는 SEC 양식 4 (기간 종료 2026-11-20)를 포함합니다."
+      "title_ko": "Brookfield Corp. — SEC 4 공시 기록 확인 (보고 기간 종료일: 2026-11-20)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-berkshire-000119312526468887",
@@ -1401,7 +1408,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526468887/xslF345X06/ownership.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Berkshire Hathaway는 EDGAR로 SEC 양식 4 (기간 종료 2026-11-17)을 신청했습니다."
+      "title_ko": "Berkshire Hathaway — SEC 4 공시 제출 (보고 기간 종료일: 2026-11-17)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-pershing-000117266126005427",
@@ -1419,7 +1427,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/2026053/000117266126005427/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Pershing Square는 EDGAR를 가진 SEC 모양 13F-HR (기간 종료 2026-09-30)를 신청했습니다."
+      "title_ko": "Pershing Square — SEC 13F-HR 공시 제출 (보고 기간 종료일: 2026-09-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-pershing-000117266126005426",
@@ -1437,7 +1446,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/2026053/000117266126005426/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Pershing Square는 EDGAR를 가진 SEC 모양 13F-HR/A (2026-06-30)를 신청했습니다."
+      "title_ko": "Pershing Square — SEC 13F-HR/A 공시 제출 (보고 기간 종료일: 2026-06-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-duquesne-000153641126000011",
@@ -1455,7 +1465,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1536411/000153641126000011/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Duquesne 가족 사무실은 EDGAR와 SEC 양식 13F-HR (기간 종료 2026-09-30)을 신청했습니다."
+      "title_ko": "Duquesne Family Office — SEC 13F-HR 공시 제출 (보고 기간 종료일: 2026-09-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-appaloosa-000165645626000004",
@@ -1473,7 +1484,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000004/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Appaloosa LP는 EDGAR를 가진 SEC 모양 13F-HR (기간 종료 2026-09-30)를 신청했습니다."
+      "title_ko": "Appaloosa LP — SEC 13F-HR 공시 제출 (보고 기간 종료일: 2026-09-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-himalaya-000204358526000030",
@@ -1491,7 +1503,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1709323/000204358526000030/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "히말라야 수도는 EDGAR로 SEC Form 13F-HR (기간 종료 2026-09-30)를 신청했습니다."
+      "title_ko": "Himalaya Capital — SEC 13F-HR 공시 제출 (보고 기간 종료일: 2026-09-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-tigerglobal-000091957426008062",
@@ -1509,7 +1522,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1167483/000091957426008062/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Tiger Global은 SEC 양식 13F-HR (기간 종료 2026-09-30)을 EDGAR로 제출했습니다."
+      "title_ko": "Tiger Global — SEC 13F-HR 공시 제출 (보고 기간 종료일: 2026-09-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-thirdpoint-000104027326000004",
@@ -1527,7 +1541,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1040273/000104027326000004/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "세 번째 포인트는 SEC 양식 13F-HR (기간 종료 2026-09-30) EDGAR."
+      "title_ko": "Third Point — SEC 13F-HR 공시 제출 (보고 기간 종료일: 2026-09-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-thiel-000131586326000787",
@@ -1545,7 +1560,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1562087/000131586326000787/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Thiel Macro LLC는 EDGAR로 SEC Form 13F-HR (기간 종료 2026-09-30)를 신청했습니다."
+      "title_ko": "Thiel Macro LLC — SEC 13F-HR 공시 제출 (보고 기간 종료일: 2026-09-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-ark-000110465926126785",
@@ -1563,7 +1579,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "ARK Invest Filed SEC Form 13F-HR (기간 종료 2026-09-30) EDGAR."
+      "title_ko": "ARK Invest — SEC 13F-HR 공시 제출 (보고 기간 종료일: 2026-09-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-baupost-000106176826000015",
@@ -1581,7 +1598,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1061768/000106176826000015/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Baupost Group은 EDGAR과 SEC 양식 13F-HR (기간 종료 2026-09-30)을 신청했습니다."
+      "title_ko": "Baupost Group — SEC 13F-HR 공시 제출 (보고 기간 종료일: 2026-09-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-thirdpoint-000089914026001214",
@@ -1599,7 +1617,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1040273/000089914026001214/xslF345X06/form4.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "세 번째 포인트 파일 SEC 양식 4 기간 종료 2026-11-03) EDGAR."
+      "title_ko": "Third Point — SEC 4 공시 제출 (보고 기간 종료일: 2026-11-03)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-ark-000110465926096910",
@@ -1617,7 +1636,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926096910/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "ARK Invest Filed SEC Form 13F-HR (기간 종료 2026-06-30) EDGAR."
+      "title_ko": "ARK Invest — SEC 13F-HR 공시 제출 (보고 기간 종료일: 2026-06-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-duquesne-000153641126000006",
@@ -1635,7 +1655,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1536411/000153641126000006/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Duquesne Family Office EDGAR 레코드에는 SEC 양식 13F-HR (기간 종료 2026-06-30)이 포함됩니다."
+      "title_ko": "Duquesne Family Office — SEC 13F-HR 공시 기록 확인 (보고 기간 종료일: 2026-06-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-appaloosa-000165645626000003",
@@ -1653,7 +1674,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000003/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Appaloosa LP EDGAR 레코드에는 SEC 양식 13F-HR (기간 종료 2026-06-30)가 포함되어 있습니다."
+      "title_ko": "Appaloosa LP — SEC 13F-HR 공시 기록 확인 (보고 기간 종료일: 2026-06-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-himalaya-000204358526000022",
@@ -1671,7 +1693,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1709323/000204358526000022/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "히말라야 수도 EDGAR 레코드는 SEC 양식 13F-HR (기간 종료 2026-06-30)을 포함합니다."
+      "title_ko": "Himalaya Capital — SEC 13F-HR 공시 기록 확인 (보고 기간 종료일: 2026-06-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-tigerglobal-000091957426005427",
@@ -1689,7 +1712,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1167483/000091957426005427/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Tiger Global EDGAR 레코드에는 SEC 양식 13F-HR (기간 종료 2026-06-30)이 포함됩니다."
+      "title_ko": "Tiger Global — SEC 13F-HR 공시 기록 확인 (보고 기간 종료일: 2026-06-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-thiel-000131586326000593",
@@ -1707,7 +1731,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1562087/000131586326000593/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Thiel Macro LLC EDGAR 레코드에는 SEC 양식 13F-HR (기간 종료 2026-06-30)가 포함되어 있습니다."
+      "title_ko": "Thiel Macro LLC — SEC 13F-HR 공시 기록 확인 (보고 기간 종료일: 2026-06-30)",
+      "titleKoProvider": "filing-template-v1"
     },
     {
       "id": "edgar-baupost-000106176826000010",
@@ -1725,7 +1750,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1061768/000106176826000010/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Baupost Group EDGAR 레코드에는 SEC 양식 13F-HR (기간 종료 2026-06-30)이 포함됩니다."
+      "title_ko": "Baupost Group — SEC 13F-HR 공시 기록 확인 (보고 기간 종료일: 2026-06-30)",
+      "titleKoProvider": "filing-template-v1"
     }
   ]
 }
