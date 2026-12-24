@@ -767,8 +767,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
     <!-- ==================== TAB: INVESTOR SIMILARITY MATCHER ==================== -->
     <section id="tab-matcher" class="tab-panel hidden space-y-5">
       <!-- Dual Top Match Hero Cards: Superinvestor + Mega Fund Benchmark -->
-            <div id="match-formula-note" class="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3.5 py-2 leading-relaxed">
-        <details class="compact-details"><summary class="compact-details-summary text-xs text-slate-500 dark:text-slate-400" data-i18n="compact.formula"></summary><div class="compact-details-content"><span data-i18n="match.formula">Match Score Formula (Heuristic): Blend × (0.55 × min-weight overlap + 0.45 × Jaccard ticker overlap) + (1 − Blend) × Sector cosine similarity. Intended for educational comparison only — not investment advice.</span></div></details>
+            <div id="match-formula-note" class="min-w-0 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3.5 py-2 leading-relaxed">
+        <details class="compact-details"><summary class="compact-details-summary text-xs text-slate-500 dark:text-slate-400" data-i18n="compact.formula">Match formula</summary><div class="compact-details-content"><span data-i18n="match.formula">Match Score Formula (Heuristic): Blend × (0.55 × min-weight overlap + 0.45 × Jaccard ticker overlap) + (1 − Blend) × Sector cosine similarity. Intended for educational comparison only — not investment advice.</span></div></details>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Closest Superinvestor -->
@@ -4540,6 +4540,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     // ==================== RENDER: SIMILARITY MATCHER TAB ====================
     function renderMatcherTab() {
+      const formula = document.querySelector('#match-formula-note details');
+      if (formula && !window.matchMedia('(max-width:767px), (max-height:700px) and (max-width:1023px)').matches) formula.open = true;
       const { allResults, superResults, megaResults, congressResults, mediaResults, myStats } = computeSimilarityScores();
       const topSuper = superResults[0];
       const topMega = megaResults[0];
@@ -6182,7 +6184,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
           errEl.classList.remove('hidden');
           return;
         }
-        if (!meta && !window.confirm(state.lang === 'ko' ? '내부 목록에서 확인되지 않은 티커입니다. 직접 확인한 종목을 저장할까요?' : 'This ticker is not verified by the local reference list. Save this manually verified position?')) return;
+        if (!meta && !(editIdx >= 0 && state.portfolio[editIdx]?.ticker === ticker)) {
+          errEl.textContent = state.lang === 'ko' ? '내부 종목 목록에서 확인되지 않은 티커입니다. 지원되는 티커를 입력하세요.' : 'Ticker not found in the local reference list. Enter a supported ticker.';
+          errEl.classList.remove('hidden');
+          return;
+        }
         if (editIdx >= 0 && state.portfolio.some((p,i) => i !== editIdx && p.ticker === ticker)) {
           errEl.textContent = state.lang === 'ko' ? '이미 보유 중인 티커입니다. 종목 추가 기능을 이용하세요.' : 'Ticker already exists. Use Add Position to merge.';
           errEl.classList.remove('hidden');
@@ -6196,6 +6202,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           const existingIdx = state.portfolio.findIndex(p => p.ticker === ticker);
           if (existingIdx >= 0) {
             const ex = state.portfolio[existingIdx];
+            if (!window.confirm(state.lang === 'ko' ? ticker + ' 기존 종목에 수량을 합산하고 평균단가를 다시 계산합니다. 기존 현재가는 유지됩니다. 계속할까요?' : 'Merge shares into ' + ticker + ' and recalculate average cost? The existing price will be retained.')) return;
             const totalShares = ex.shares + shares;
             const newAvg = (ex.shares * ex.avgCost + shares * avgCost) / totalShares;
             state.portfolio[existingIdx] = { ...ex, shares: Number(totalShares.toFixed(4)), avgCost: Number(newAvg.toFixed(2)) };
