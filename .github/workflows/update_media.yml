@@ -1,0 +1,37 @@
+name: Update Media & Fun Baskets
+
+on:
+  schedule:
+    # Weekly every Monday at 15:00 UTC (7:00 AM PST)
+    - cron: '0 15 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-media:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch public media mentions
+        run: python scripts/fetch_media.py
+
+      - name: Commit updated media_holdings.json if changed
+        run: |
+          if git diff --quiet data/media_holdings.json; then
+            echo "No changes to data/media_holdings.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/media_holdings.json
+          git commit -m "chore: auto-update Media & Fun baskets [skip ci]"
+          git push
