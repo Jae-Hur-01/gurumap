@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T06:49:03Z",
+  "updatedAt": "2026-12-24T08:32:01Z",
   "asOfDate": "2026-12-23",
   "source": "yfinance (close price + adjusted close returns)",
   "isEstimate": false,
@@ -781,7 +781,7 @@
       "3M": -34.26,
       "6M": -38.85,
       "1Y": 115.87,
-      "2Y": 601.1
+      "2Y": 601.11
     },
     "TDS": {
       "price": 34.8,
