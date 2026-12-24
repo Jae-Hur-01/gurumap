@@ -10,9 +10,9 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import re
 import os
 import pathlib
+import re
 import sys
 import time
 import urllib.error
@@ -123,13 +123,16 @@ def enrich_korean_translations(existing: list[dict], merged: list[dict]) -> int:
                 if str(prev.get("summary") or "").strip() == src_summary:
                     item["summary_ko"] = prev["summary_ko"]
 
-        # Translate only missing Korean fields
+        # Translate only missing Korean fields (preserve native Korean headlines cleanly)
         if src_title and not item.get("title_ko"):
-            ko = translate_to_ko(src_title)
-            if ko:
-                item["title_ko"] = ko
-                translated_count += 1
-                time.sleep(0.15)
+            if re.search(r"[\uac00-\ud7a3]", src_title):
+                item["title_ko"] = src_title
+            else:
+                ko = translate_to_ko(src_title)
+                if ko:
+                    item["title_ko"] = ko
+                    translated_count += 1
+                    time.sleep(0.15)
         if src_summary and not item.get("summary_ko"):
             ko_sum = translate_to_ko(src_summary)
             if ko_sum:
@@ -279,6 +282,7 @@ def extract_recent_signals(
                 "relativeDate": format_display_date(fdate),
                 "dateISO": fdate,
                 "impactNote": form_label,
+                "category": "filing",
                 "url": filing_url,
                 "linkLabel": "SEC Filing",
             }
@@ -295,11 +299,31 @@ TRUMP_MARKET_RSS = (
     "q=%22Donald+Trump%22+(stock+OR+market+OR+tariff+OR+trade+OR+DJT+OR+Nvidia)"
     "&hl=en-US&gl=US&ceid=US:en"
 )
+CRAMER_MARKET_RSS = (
+    "https://news.google.com/rss/search?"
+    "q=%22Jim+Cramer%22+(%22Investing+Club%22+OR+%22Charitable+Trust%22+OR+stock+OR+market+OR+CNBC)"
+    "&hl=en-US&gl=US&ceid=US:en"
+)
+JEON_INGU_RSS = (
+    "https://news.google.com/rss/search?"
+    "q=%22%EC%A0%84%EC%9D%B8%EA%B5%AC%22+(%EC%A3%BC%EC%8B%9D+OR+%EB%AF%B8%EA%B5%AD%EC%A3%BC%EC%8B%9D+OR+%EA%B2%BD%EC%A0%9C%EC%97%B0%EA%B5%AC%EC%86%8C)"
+    "&hl=ko&gl=KR&ceid=KR:ko"
+)
 
 
-def fetch_trump_market_news(cutoff_date: dt.date, user_agent: str, max_items: int = 3) -> list[dict]:
-    """Fetch recent neutral market/policy/trade headlines mentioning Donald Trump via Google News RSS."""
-    req = urllib.request.Request(TRUMP_MARKET_RSS, headers={"User-Agent": user_agent})
+def _fetch_media_rss_news(
+    rss_url: str,
+    entity_id: str,
+    ticker: str,
+    source_label: str,
+    impact_note: str,
+    cutoff_date: dt.date,
+    user_agent: str,
+    max_items: int = 3,
+    is_korean: bool = False,
+) -> list[dict]:
+    """Fetch recent neutral media headlines via Google News RSS and tag as category='media'."""
+    req = urllib.request.Request(rss_url, headers={"User-Agent": user_agent})
     with urllib.request.urlopen(req, timeout=15) as resp:
         xml_bytes = resp.read()
     root = ET.fromstring(xml_bytes)
@@ -319,25 +343,93 @@ def fetch_trump_market_news(cutoff_date: dt.date, user_agent: str, max_items: in
                 fdate = pdt.date().isoformat()
             except Exception:
                 pass
-        slug = re.sub(r"[^a-z0-9]+", "-", title.lower())[:36].strip("-") or "news"
-        out.append({
-            "id": f"trump-news-{fdate}-{slug}",
-            "investorId": "trump",
-            "ticker": "POLICY",
+        raw_slug = re.sub(r"[^a-z0-9]+", "-", title.lower())[:36].strip("-")
+        if not raw_slug:
+            raw_slug = str(abs(hash(title + link)) % 10**8)
+        entry = {
+            "id": f"{entity_id}-news-{fdate}-{raw_slug}",
+            "investorId": entity_id,
+            "entity_id": entity_id,
+            "category": "media",
+            "ticker": ticker,
             "action": "MEDIA",
-            "tier": "tier2",
+            "tier": "News",
             "deltaWeight": 0,
             "headline": title[:180],
-            "source": "Google News RSS · Media",
+            "source": source_label,
             "relativeDate": format_display_date(fdate),
             "dateISO": fdate,
-            "impactNote": "Market / policy / trade headline (not 13F)",
+            "impactNote": impact_note,
             "url": link,
             "linkLabel": "Read article",
-        })
+        }
+        if is_korean or re.search(r"[\uac00-\ud7a3]", title):
+            entry["title_ko"] = title[:180]
+        out.append(entry)
         if len(out) >= max_items:
             break
     return out
+
+
+def fetch_trump_market_news(cutoff_date: dt.date, user_agent: str, max_items: int = 3) -> list[dict]:
+    """Fetch recent neutral market/policy/trade headlines mentioning Donald Trump via Google News RSS."""
+    return _fetch_media_rss_news(
+        rss_url=TRUMP_MARKET_RSS,
+        entity_id="trump",
+        ticker="POLICY",
+        source_label="Google News RSS · Media",
+        impact_note="Market / policy / trade headline (not 13F)",
+        cutoff_date=cutoff_date,
+        user_agent=user_agent,
+        max_items=max_items,
+    )
+
+
+def fetch_jim_cramer_news(cutoff_date: dt.date, user_agent: str, max_items: int = 3) -> list[dict]:
+    """Fetch recent Jim Cramer / Investing Club market headlines via Google News RSS."""
+    return _fetch_media_rss_news(
+        rss_url=CRAMER_MARKET_RSS,
+        entity_id="jim_cramer",
+        ticker="MEDIA",
+        source_label="Google News RSS · Jim Cramer",
+        impact_note="Media commentary / Investing Club mention (not 13F)",
+        cutoff_date=cutoff_date,
+        user_agent=user_agent,
+        max_items=max_items,
+    )
+
+
+def fetch_jeon_ingu_news(cutoff_date: dt.date, user_agent: str, max_items: int = 3) -> list[dict]:
+    """Fetch recent Korean Google News RSS headlines mentioning Jeon In-gu (전인구)."""
+    return _fetch_media_rss_news(
+        rss_url=JEON_INGU_RSS,
+        entity_id="jeon_ingu",
+        ticker="KR-MEDIA",
+        source_label="Google News KR · 전인구",
+        impact_note="Media commentary / US stock discussion (not 13F)",
+        cutoff_date=cutoff_date,
+        user_agent=user_agent,
+        max_items=max_items,
+        is_korean=True,
+    )
+
+
+MAX_MEDIA_SIGNALS = 12
+
+
+def _normalize_signal_tags(item: dict) -> dict:
+    """Ensure every signal has clean category ('media' | 'filing') and entity_id for media items."""
+    inv_id = str(item.get("entity_id") or item.get("investorId") or "").strip()
+    action = str(item.get("action") or "").upper()
+    source = str(item.get("source") or "").lower()
+    if item.get("category") not in ("media", "filing"):
+        if inv_id in ("trump", "jim_cramer", "jeon_ingu") or action == "MEDIA" or "google news" in source:
+            item["category"] = "media"
+        else:
+            item["category"] = "filing"
+    if item["category"] == "media" and not item.get("entity_id") and inv_id in ("trump", "jim_cramer", "jeon_ingu"):
+        item["entity_id"] = inv_id
+    return item
 
 
 def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MAX_SIGNALS) -> list[dict]:
@@ -358,10 +450,18 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
             seen_ids.add(sig_id)
         if sig_url:
             seen_urls.add(sig_url)
-        merged.append(item)
+        merged.append(_normalize_signal_tags(dict(item)))
 
     merged.sort(key=parse_sort_key, reverse=True)
-    return merged[:max_items]
+
+    # Cap media items so official SEC filings are never drowned out
+    filings = [x for x in merged if x.get("category") != "media"]
+    media = [x for x in merged if x.get("category") == "media"]
+    capped_media = media[:MAX_MEDIA_SIGNALS]
+    capped_filings = filings[: max(0, max_items - len(capped_media))]
+    result = capped_filings + capped_media
+    result.sort(key=parse_sort_key, reverse=True)
+    return result[:max_items]
 
 
 def main() -> int:
@@ -388,15 +488,20 @@ def main() -> int:
             print(f"[warn] Skipped {name} ({cik10}): {exc}", file=sys.stderr)
         time.sleep(REQUEST_DELAY_SEC)
 
-    # Fetch recent Donald Trump market / policy / trade news RSS (neutral media feed)
-    try:
-        trump_items = fetch_trump_market_news(cutoff, user_agent, max_items=3)
-        if trump_items:
-            fetched.extend(trump_items)
-            successes += 1
-            print(f"[ok] Donald Trump market RSS: {len(trump_items)} headline(s)")
-    except (urllib.error.URLError, ET.ParseError, TimeoutError, OSError) as exc:
-        print(f"[warn] Skipped Donald Trump market RSS: {exc}", file=sys.stderr)
+    # Fetch recent Media & Fun RSS feeds (neutral media feeds, capped in merge_signals)
+    for label, fn in (
+        ("Donald Trump market RSS", fetch_trump_market_news),
+        ("Jim Cramer market RSS", fetch_jim_cramer_news),
+        ("Jeon In-gu KR RSS", fetch_jeon_ingu_news),
+    ):
+        try:
+            media_items = fn(cutoff, user_agent, max_items=3)
+            if media_items:
+                fetched.extend(media_items)
+                successes += 1
+                print(f"[ok] {label}: {len(media_items)} headline(s)")
+        except (urllib.error.URLError, ET.ParseError, TimeoutError, OSError) as exc:
+            print(f"[warn] Skipped {label}: {exc}", file=sys.stderr)
 
     if successes == 0 and existing_signals:
         translated = enrich_korean_translations(existing_signals, existing_signals)
