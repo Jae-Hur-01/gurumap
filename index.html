@@ -2482,6 +2482,11 @@
       return str;
     }
 
+    function tSector(sector) {
+      if (state.lang !== 'ko') return sector;
+      return ({Technology:'기술',Financials:'금융','Consumer Staples':'필수소비재','Consumer Discretionary':'경기소비재','Communication Services':'커뮤니케이션',Energy:'에너지',Industrials:'산업재',Healthcare:'헬스케어','Health Care':'헬스케어','Real Estate':'부동산',Materials:'소재',Utilities:'유틸리티',Other:'기타',Cash:'현금'})[sector] || sector;
+    }
+
     function tStyle(style) {
       if (state.lang !== 'ko') return style;
       return STYLE_KO[style] || style;
@@ -3344,7 +3349,7 @@
               </div>
               <div class="flex items-center justify-between gap-1 text-[10px] text-slate-500 dark:text-slate-400">
                 <div class="flex items-center gap-1 min-w-0 overflow-hidden">
-                  <span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(inv.style)}</span>
+                  <span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(tStyle(inv.style))}</span>
                   ${getEntityStatusBadgeHtml(inv, true)}
                 </div>
                 <span class="font-semibold text-slate-600 dark:text-slate-300 tabular-nums shrink-0">${inv.aum}</span>
@@ -3476,7 +3481,7 @@
             </div>
             <div class="text-slate-200 font-medium mb-1">${escapeHtml(h.company)}${getInlineSignalPillHTML(investor.id, h.ticker)}</div>
             <div class="flex items-center justify-between gap-2 text-[10px]">
-              <span class="text-slate-400">${escapeHtml(h.sector)}</span>
+              <span class="text-slate-400">${escapeHtml(tSector(h.sector))}</span>
               <span style="color:${qColor}" class="font-semibold">${qText}</span>
             </div>
           `;
@@ -3732,7 +3737,7 @@
               <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">${t('holding.sector')}</div>
               <div class="text-xs font-bold text-slate-800 dark:text-slate-200 mt-1 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background:${color}"></span>
-                <span class="truncate">${escapeHtml(holding.sector)}</span>
+                <span class="truncate">${escapeHtml(tSector(holding.sector))}</span>
               </div>
             </div>
             <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3">
@@ -3859,7 +3864,7 @@
                 </div>
               </div>
             </td>
-            <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(h.sector)}</td>
+            <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(tSector(h.sector))}</td>
             <td class="px-4 py-3 text-right font-bold tabular-nums text-slate-900 dark:text-white text-xs sm:text-sm">${h.weight.toFixed(1)}%</td>
             <td class="px-4 py-3 text-right">${getQuarterBadgeHTML(h)}</td>
             <td class="px-4 py-3 text-center">
@@ -3971,7 +3976,7 @@
                       <span class="font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(item.ticker)}</span>
                       ${etfBadge}
                     </div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.company || item.ticker)} · ${escapeHtml(item.sector)}</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.company || item.ticker)} · ${escapeHtml(tSector(item.sector))}</div>
                   </div>
                 </div>
               </td>
@@ -4404,12 +4409,12 @@
       if (topSuper) {
         document.getElementById('hero-super-avatar').innerHTML = getEditorialPortraitSVG(topSuper.investor);
         document.getElementById('hero-super-name').textContent = topSuper.investor.name;
-        document.getElementById('hero-super-firm').textContent = `${topSuper.investor.firm} · ${topSuper.investor.style}`;
+        document.getElementById('hero-super-firm').textContent = `${topSuper.investor.firm} · ${tStyle(topSuper.investor.style)}`;
         const sd = state.includeSignalsInMatch && topSuper.deltaVsBaseline !== 0
           ? ` (${topSuper.deltaVsBaseline > 0 ? '+' : ''}${topSuper.deltaVsBaseline.toFixed(1)}%)`
           : '';
         document.getElementById('hero-super-score').textContent = `${topSuper.overall.toFixed(1)}%`;
-        document.getElementById('hero-super-firm').textContent = `${topSuper.investor.firm} · ${topSuper.investor.style}${sd ? ' · ' + (topSuper.deltaVsBaseline > 0 ? '+' : '') + topSuper.deltaVsBaseline.toFixed(1) + '% vs 13F' : ''}`;
+        document.getElementById('hero-super-firm').textContent = `${topSuper.investor.firm} · ${tStyle(topSuper.investor.style)}${sd ? ' · ' + (topSuper.deltaVsBaseline > 0 ? '+' : '') + topSuper.deltaVsBaseline.toFixed(1) + '% vs 13F' : ''}`;
         document.getElementById('hero-super-shared').textContent = myStats.items.length > 0
           ? `${topSuper.sharedTickers.length} shared: ${topSuper.sharedTickers.slice(0, 5).join(', ') || 'None'} · Sector ${topSuper.sectorCosinePct.toFixed(0)}%`
           : 'Add stocks to compute match';
@@ -4417,12 +4422,12 @@
       if (topMega) {
         document.getElementById('hero-mega-avatar').innerHTML = getEditorialPortraitSVG(topMega.investor);
         document.getElementById('hero-mega-name').textContent = topMega.investor.name;
-        document.getElementById('hero-mega-firm').textContent = `${topMega.investor.firm} · ${topMega.investor.style}`;
+        document.getElementById('hero-mega-firm').textContent = `${topMega.investor.firm} · ${tStyle(topMega.investor.style)}`;
         const md = state.includeSignalsInMatch && topMega.deltaVsBaseline !== 0
           ? ` · ${topMega.deltaVsBaseline > 0 ? '+' : ''}${topMega.deltaVsBaseline.toFixed(1)}% vs 13F`
           : '';
         document.getElementById('hero-mega-score').textContent = `${topMega.overall.toFixed(1)}%`;
-        document.getElementById('hero-mega-firm').textContent = `${topMega.investor.firm} · ${topMega.investor.style}${md}`;
+        document.getElementById('hero-mega-firm').textContent = `${topMega.investor.firm} · ${tStyle(topMega.investor.style)}${md}`;
         document.getElementById('hero-mega-shared').textContent = myStats.items.length > 0
           ? `${topMega.sharedTickers.length} shared: ${topMega.sharedTickers.slice(0, 5).join(', ') || 'None'} · Sector ${topMega.sectorCosinePct.toFixed(0)}%`
           : 'Add stocks to compute match';
