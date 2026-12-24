@@ -140,10 +140,7 @@
             <span data-i18n="nav.portfolio">My Portfolio</span>
             <span id="nav-portfolio-count" class="inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 tabular-nums">8</span>
           </button>
-          <button data-tab="rankings" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
-            <i data-lucide="trophy" class="w-4 h-4 shrink-0 text-amber-500"></i>
-            <span data-i18n="nav.returns">Returns</span>
-          </button>
+          
           <button data-tab="signals" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
             <i data-lucide="radio" class="w-4 h-4 shrink-0 text-rose-500"></i>
             <span data-i18n="nav.signals">News &amp; Activity</span>
@@ -514,10 +511,7 @@
             <p data-i18n="port.myPositionsSub" class="text-xs text-slate-500 dark:text-slate-400">Add, edit, delete positions or import CSV files. Similarity updates live across all {entityCount} entities.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-sync-prices" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-emerald-200/80 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/35 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/50 transition-colors">
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-              <span data-i18n="port.syncPrices">Sync Prices</span>
-            </button>
+            
             <button id="btn-open-csv" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
               <i data-lucide="upload" class="w-3.5 h-3.5"></i>
               <span data-i18n="port.importCsv">Import CSV</span>
@@ -1037,12 +1031,7 @@
         </span>
         <span data-i18n="nav.portfolioShort" class="truncate max-w-full px-0.5">Mine</span>
       </button>
-      <button type="button" data-tab="rankings" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-slate-500 dark:text-slate-400" role="tab" aria-selected="false">
-        <span class="relative inline-flex items-center justify-center">
-          <i data-lucide="trophy" class="w-5 h-5"></i>
-        </span>
-        <span data-i18n="nav.returns" class="truncate max-w-full px-0.5">Returns</span>
-      </button>
+      
       <button type="button" data-tab="signals" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-slate-500 dark:text-slate-400" role="tab" aria-selected="false">
         <span class="relative inline-flex items-center justify-center">
           <i data-lucide="radio" class="w-5 h-5"></i>
@@ -5821,9 +5810,7 @@
       const feeds = [
         [ko ? '13F 수집' : '13F sync', feedFreshness.holdings, 9],
         [ko ? '뉴스 수집' : 'News sync', feedFreshness.signals, 3],
-        [ko ? '미디어 수집' : 'Media sync', feedFreshness.media, 9],
-        [ko ? '가격 기준일' : 'Price as of', feedFreshness.priceDate, 5],
-        [ko ? '가격 수집' : 'Price sync', feedFreshness.returns, 5]
+        [ko ? '미디어 수집' : 'Media sync', feedFreshness.media, 9]
       ];
       el.replaceChildren();
       for (const [label, value, limit] of feeds) {
@@ -6581,6 +6568,11 @@
           return;
         }
         const res = parseSmartPortfolioCSV(raw);
+        if (res.mode === 'robinhood_activity' || res.mode === 'robinhood_cdiv') {
+          errEl.textContent = state.lang === 'ko' ? '현재 가격이 포함된 보유종목 CSV 또는 4열 형식을 사용하세요. 거래내역만으로는 현재 평가액을 계산할 수 없습니다.' : 'Use a Positions CSV with current prices or the four-column format. Activity history alone cannot establish current market value.';
+          errEl.classList.remove('hidden');
+          return;
+        }
         if (res.mode === 'positions' && res.meta?.incomplete?.length) {
           errEl.textContent = (state.lang === 'ko' ? '가격 또는 매입 단가 누락: ' : 'Missing price or cost basis: ') + res.meta.incomplete.join(', ');
           errEl.classList.remove('hidden');
@@ -6960,18 +6952,16 @@
       if (window.location && window.location.protocol === 'file:') return;
       let changed = false;
 
-      const [sigRes, holdRes, cfgRes, retRes, mediaRes] = await Promise.allSettled([
+      const [sigRes, holdRes, cfgRes, mediaRes] = await Promise.allSettled([
         fetch('./data/signals.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
         fetch('./data/holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
         fetch('./config/entities.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
-        fetch('./data/returns.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)),
         fetch('./data/media_holdings.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))
       ]);
 
-      for (const [key, result] of [['holdings', holdRes], ['signals', sigRes], ['media', mediaRes], ['returns', retRes]]) {
+      for (const [key, result] of [['holdings', holdRes], ['signals', sigRes], ['media', mediaRes]]) {
         feedFreshness[key] = result.status === 'fulfilled' && result.value ? result.value.updatedAt : null;
       }
-      feedFreshness.priceDate = retRes.status === 'fulfilled' && retRes.value ? retRes.value.asOfDate : null;
       renderFeedFreshness();
 
       if (cfgRes.status === 'fulfilled' && cfgRes.value && Array.isArray(cfgRes.value.superinvestors)) {
@@ -7069,11 +7059,6 @@
           syncQuarterLabels(getLatestQuarterLabel(invMap));
           changed = true;
         }
-      }
-
-      if (retRes.status === 'fulfilled' && retRes.value && typeof retRes.value === 'object' && (retRes.value.tickers || retRes.value.entities)) {
-        state.returnsData = retRes.value;
-        changed = true;
       }
 
       if (mediaRes.status === 'fulfilled' && mediaRes.value && typeof mediaRes.value === 'object' && mediaRes.value.entities) {
