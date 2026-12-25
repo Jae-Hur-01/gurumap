@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T10:52:56Z",
+  "updatedAt": "2026-12-25T12:59:16Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -126,6 +126,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "캐시 우드, TSMC 주식 대량 매수 및 앤스로픽 지분 축소 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "thiel-news-2026-12-24-30eb9a28b00f0c888fbc",
+      "investorId": "thiel",
+      "entity_id": "thiel",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Peter Thiel buys $122M in Palantir shares at $143.81 average price - scanx.trade",
+      "source": "scanx.trade",
+      "publishedAt": "2026-12-24T21:37:09+00:00",
+      "relativeDate": "Dec 24, 2026",
+      "dateISO": "2026-12-24",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRnBHUll3eVVaZUlORTE0SU5RX2s0NWhBV0szWExtZ2xVTGNEWmh6SXVDUUdmU1VLQ0VUd3pmaUJZZHFDZllNX1NWUVk2ZmkwbFBfTWpKY3BzS3lka2sydlpLdVBRTm5vRGs2THcxTkwtbDZIc0hoZndmQWR5dkJCektZX0h3UTA2QUZ0UW9NaTBFeDJ6bW5HS2QwRmo1Z2tZZWpMNk1HZ0YwQ2VIWmR4SEU0YXRzZw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "피터 틸, 팔란티어 주식 1억 2,200만 달러어치 평균 143.81달러에 매수 - scanx.trade",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1130,27 +1151,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "버크셔 해서웨이가 델타항공 주식 지분을 늘리는 이유 - 바차트",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "thiel-news-2026-12-21-287351193defd2b899ca",
-      "investorId": "thiel",
-      "entity_id": "thiel",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Peter Thiel Sold $290M of PLTR in 2026; Now Worth $409M - FourWeekMBA",
-      "source": "FourWeekMBA",
-      "publishedAt": "2026-12-21T19:37:25+00:00",
-      "relativeDate": "Dec 21, 2026",
-      "dateISO": "2026-12-21",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQXzNfY2hWV3RFSWZyS1hHVnh2M3htMlJFM1l0QV9hSjdydUllNFR4LXpveWw0eTJ1eExyR05TQldEZkNsdmhpNFdGVUtJS3FzbzRybVBOdW9acmZ2S2VSbXNhYm05bjJLNXUtOXF1Tm9mU3JmZnJXVXZsa1RKbzJ0U2RuQXJTZ0U?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "피터 틸, 2026년에 PLTR 2억 9,000만 달러 매각; 현재 가치 4억 9,000만 달러 - 포위크MBA",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
