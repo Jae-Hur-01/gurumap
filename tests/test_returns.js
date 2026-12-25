@@ -172,3 +172,39 @@ assert.ok(polish.holdingsBasis(combined,true).includes('비중'));
 assert.ok(polish.holdingsBasis(combined,false).includes('SEC XML parsed'));
 assert.strictEqual(polish.holdingsBasis({category:'megafund'},false),'Illustrative basket');
 console.log('News pagination, filing distinction and localized holdings labels passed');
+
+// Use the real catalog and scoring functions. Quick picks must never enter the saved portfolio.
+const quickContext = vm.createContext({assert, window:{addEventListener(){}}, navigator:{language:'en'}});
+const appScript = html.split('<script>').pop().split('</script>')[0];
+vm.runInContext(appScript + `
+{
+  const catalog = quickCatalog();
+  const tickers = ['NVDA','TSLA','AAPL','AMD','VOO'];
+  assert.equal(quickRows(tickers.slice(1),catalog),null);
+  assert.equal(quickRows([...tickers,'MSFT'],catalog),null);
+  assert.equal(quickRows([...tickers.slice(1),'AMD'],catalog),null);
+  assert.equal(quickRows([...tickers.slice(1),'CUSIP:123'],catalog),null);
+  state.portfolio = [{ticker:'KO',shares:2,currentPrice:55,avgCost:50,sector:'Consumer Staples'}];
+  const saved = JSON.stringify(state.portfolio);
+  state.activeTab = 'matcher';
+  state.matchPreview = quickRows(tickers,catalog);
+  for (const lang of ['en','ko']) {
+    state.lang = lang;
+    for (const unwrap of [false,true]) {
+      state.unwrapETFs = unwrap;
+      const {effective,superResults,megaResults} = computeSimilarityScores();
+      assert.equal(Object.keys(effective.tickerWeights).length,5);
+      for(const symbol of tickers) assert.strictEqual(effective.tickerWeights[symbol],20);
+      assert.equal(effective.unwrappedEtfs.length,0);
+      assert(superResults.length && megaResults.length);
+      assert(superResults.every(r=>Number.isFinite(r.overall)));
+      assert(buildPersonaSummaryText().includes(t('quick.equal')));
+      assert.equal(getPortfolioStats().totalValue,110);
+    }
+  }
+  state.matchPreview = null;
+  assert.equal(computeSimilarityScores().effective.tickerWeights.KO,100);
+  assert.equal(JSON.stringify(state.portfolio),saved);
+}
+`,quickContext);
+console.log('Quick Match selection, weights, sharing and saved portfolio tests passed');
