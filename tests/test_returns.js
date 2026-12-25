@@ -274,3 +274,27 @@ vm.runInContext(`
 }
 `,quickContext);
 console.log('Quick Match extended catalog and SOXL card passed');
+
+quickContext.directory = require('../data/us-tickers.json');
+vm.runInContext(`
+{
+  const stocks=quickCatalog();
+  const original=stocks.get('AAPL');
+  extendQuickCatalog(stocks,directory.rows);
+  assert.equal(stocks.get('AAPL'),original);
+  assert.equal(quickSymbol(' brk-b '),'BRK.B');
+  for (const input of ['USD','OTHER','<img>','CASH','A B','../','A..B']) assert.equal(quickSymbol(input),'');
+  assert(directory.rows.length>7000);
+  assert(directory.rows.every(([ticker])=>stocks.has(quickSymbol(ticker,true))));
+  const extra=[...stocks.values()].filter(h=>h.unknownSector);
+  assert(extra.length>5000);
+  assert.equal(quickSearch(stocks,extra.at(-1).ticker)[0].ticker,extra.at(-1).ticker);
+  const id=quickSymbol(' zztest99 ');
+  stocks.set(id,{ticker:id,company:id,manual:true,unknownSector:true,sector:'Other'});
+  state.activeTab='matcher';
+  state.matchPreview=quickRows([id,...extra.slice(0,4).map(h=>h.ticker)],stocks);
+  assert(state.matchPreview[0].manual);
+  assert(computeSimilarityScores().superResults.every(r=>Number.isFinite(r.overall)&&r.sectorCosinePct===0));
+  console.log('SEC snapshot and custom entries passed',stocks.size-1);
+}
+`,quickContext);
