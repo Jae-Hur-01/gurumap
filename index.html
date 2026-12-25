@@ -286,16 +286,16 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <!-- Inline Category Switcher -->
         <div id="compact-category-switcher" class="inline-flex flex-wrap items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 max-w-full self-start md:self-auto">
           <button id="exp-cat-super" data-i18n="cat.super" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap">
-            Superinvestors (13)
+            Superinvestors
           </button>
           <button id="exp-cat-mega" data-i18n="cat.mega" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
-            Mega Funds (10)
+            Mega Funds
           </button>
           <button id="exp-cat-congress" data-i18n="cat.congress" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
-            Congress (5)
+            Congress
           </button>
           <button id="exp-cat-media" data-i18n="cat.media" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
-            Media &amp; Fun (3)
+            Media &amp; Fun
           </button>
         </div>
       </div>
@@ -2183,10 +2183,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'banner.focus': 'Concentrated Conviction vs. Market Weights',
         'banner.focusBody': 'Mega funds (BlackRock, Vanguard, NBIM) manage trillions and largely mirror broad market indexes. Superinvestors run concentrated, high-conviction bets that reveal distinct investment philosophies.',
         'banner.whySeparate': 'Why separate Gurus & Mega Funds?',
-        'cat.super': 'Superinvestors (13)',
-        'cat.mega': 'Mega Funds (10)',
-        'cat.congress': 'Congress (5)',
-        'cat.media': 'Media & Fun (3)',
+        'cat.super': 'Superinvestors ({superCount})',
+        'cat.mega': 'Mega Funds ({megaCount})',
+        'cat.congress': 'Congress ({congressCount})',
+        'cat.media': 'Media & Fun ({mediaCount})',
         'ret.catMedia': 'Media',
         'source.media': 'CNBC Investing Club ↗',
         'badge.funNot13f': 'Just for Fun · Not 13F',
@@ -2438,10 +2438,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'banner.focus': '집중 투자와 시장 비중의 차이',
         'banner.focusBody': '블랙록, 뱅가드, 노르웨이 국부펀드 같은 대형 운용사는 시장 전반에 폭넓게 투자합니다. 반면 소수 종목에 집중하는 투자자의 포트폴리오에는 개인의 투자 철학이 더 뚜렷하게 드러납니다.',
         'banner.whySeparate': '왜 거장과 메가 펀드를 분리했나요?',
-        'cat.super': '슈퍼투자자 (13)',
-        'cat.mega': '메가 펀드 (10)',
-        'cat.congress': '미 의회 (5)',
-        'cat.media': '미디어·재미 (3)',
+        'cat.super': '슈퍼투자자 ({superCount})',
+        'cat.mega': '메가 펀드 ({megaCount})',
+        'cat.congress': '미 의회 ({congressCount})',
+        'cat.media': '미디어·재미 ({mediaCount})',
         'ret.catMedia': '미디어',
         'source.media': 'CNBC Investing Club ↗',
         'badge.funNot13f': '재미용 · 공시 아님',
@@ -2838,7 +2838,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik10}&type=13F-HR&dateb=&owner=include&count=10`;
     }
     const ENTITY_SOURCES = {
-      // Superinvestors (13) — verified SEC EDGAR 13F-HR CIKs
+      // Superinvestors — verified SEC EDGAR 13F-HR CIKs
       berkshire:   { url: sec13fUrl('0001067983'), labelKey: 'source.sec13f', title: 'Berkshire Hathaway Inc. (CIK 0001067983)' },
       pershing:    { url: sec13fUrl('0002026053'), labelKey: 'source.sec13f', title: 'Pershing Square Inc. (CIK 0002026053)' },
       scion:       { url: sec13fUrl('0001649339'), labelKey: 'source.sec13f', title: 'Scion Asset Management (CIK 0001649339)' },
@@ -2852,7 +2852,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       tigerglobal: { url: sec13fUrl('0001167483'), labelKey: 'source.sec13f', title: 'Tiger Global Management (CIK 0001167483)' },
       thirdpoint:  { url: sec13fUrl('0001040273'), labelKey: 'source.sec13f', title: 'Third Point LLC (CIK 0001040273)' },
       thiel:       { url: sec13fUrl('0001562087'), labelKey: 'source.sec13f', title: 'Thiel Macro LLC (CIK 0001562087)' },
-      // Mega Funds (10) — verified SEC EDGAR 13F-HR CIKs + NBIM official holdings portal
+      // Mega Funds — verified SEC EDGAR 13F-HR CIKs + NBIM official holdings portal
       blackrock:   { url: sec13fUrl('0002012383'), labelKey: 'source.sec13f', title: 'BlackRock, Inc. (CIK 0002012383)' },
       vanguard:    { url: sec13fUrl('0000102909'), labelKey: 'source.sec13f', title: 'Vanguard Group Inc (CIK 0000102909)' },
       statestreet: { url: sec13fUrl('0000093751'), labelKey: 'source.sec13f', title: 'State Street Corp (CIK 0000093751)' },
@@ -2863,7 +2863,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       citadel:     { url: sec13fUrl('0001423053'), labelKey: 'source.sec13f', title: 'Citadel Advisors LLC (CIK 0001423053)' },
       rentech:     { url: sec13fUrl('0001037389'), labelKey: 'source.sec13f', title: 'Renaissance Technologies LLC (CIK 0001037389)' },
       nbim:        { url: 'https://www.nbim.no/en/investments/all-investments/', labelKey: 'source.nbim', title: 'Norges Bank Investment Management — Official Holdings' },
-      // Congress (5) — official House Clerk & Senate eFD disclosure portals
+      // Congress — official House Clerk & Senate eFD disclosure portals
       pelosi:      { url: 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
       crenshaw:    { url: 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
       mccaul:      { url: 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
