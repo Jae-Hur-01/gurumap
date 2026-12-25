@@ -220,7 +220,7 @@ vm.runInContext(`
     const card = roastModel(scores);
     assert.equal(card.best.overall,scores.superResults[0].overall);
     assert.equal(card.mode,t('quick.equal'));
-    assert(card.joke.join(' ').includes(lang==='ko'?'반도체':'chips'));
+    assert(roastModel(scores,1).joke.join(' ').includes(lang==='ko'?'반도체':'chips'));
     assert(card.meters.every(([,n])=>n>=0 && n<=100));
     assert(roastText(card).endsWith('https://jae-hur-01.github.io/gurumap/#quick-match'));
     assert(!roastText(card).includes('NVDA'));
@@ -235,18 +235,18 @@ console.log('Bilingual roast card tests passed');
 
 vm.runInContext(`
 {
-  const lines = Object.values(roastLines).flat();
-  assert.equal(lines.length,42);
+  const lines = [...Object.values(roastLines).flat(),...Object.values(roastProfiles).flatMap(p=>p.lines)];
+  assert.equal(lines.length,105);
   for (const lang of ['ko','en']) {
     state.lang=lang;
     const i=lang==='ko'?0:1;
-    assert.equal(new Set(lines.map(pair=>pair[i].join(' '))).size,42);
+    assert.equal(new Set(lines.map(pair=>pair[i].join(' '))).size,105);
     assert(lines.every(pair=>pair[i].length===2 && pair[i].every(line=>line.trim())));
     for (const [ticker,key] of Object.entries({SOXL:'soxl',TSLA:'tesla',NVDA:'nvda',AAPL:'apple',SCHD:'income'})) {
       state.portfolio=[{ticker,shares:1,currentPrice:10,avgCost:10,sector:'Technology'}];
       const scores=computeSimilarityScores();
       const first=roastModel(scores);
-      assert.equal(first.joke,roastLines[key][0][i]);
+      assert.equal(roastModel(scores,1).joke,roastLines[key][0][i]);
       const next=roastModel(scores,1);
       assert.notEqual(first.joke,next.joke);
       assert.deepEqual(first.meters,next.meters);
@@ -256,7 +256,7 @@ vm.runInContext(`
   }
 }
 `,quickContext);
-console.log('42 roast pairs, ticker selection and stable scores passed');
+console.log('105 roast pairs, ticker selection and stable scores passed');
 
 vm.runInContext(`
 {
@@ -270,7 +270,7 @@ vm.runInContext(`
   state.lang='en';
   state.matchPreview=quickRows(['SOXL','SNDK','WDC','MU','STX'],catalog);
   assert(state.matchPreview.every(h=>h.weight===20));
-  assert.equal(roastModel(computeSimilarityScores()).joke,roastLines.soxl[0][1]);
+  assert.equal(roastModel(computeSimilarityScores(),1).joke,roastLines.soxl[0][1]);
 }
 `,quickContext);
 console.log('Quick Match extended catalog and SOXL card passed');
@@ -322,8 +322,35 @@ vm.runInContext(`
     assert.equal(card.best.investor.id,inv.id);
     assert.equal(card.best.sharedTickers.length,5);
     assert.equal(card.title,lang==='ko'?'특이점 선발대':'The Singularity Scout');
-    assert.equal(card.joke,roastLines.situational[0][lang==='ko'?0:1]);
+    assert.equal(card.joke,roastProfiles.situational.lines[0][lang==='ko'?0:1]);
   }
 }
 `,quickContext);
 console.log('Situational Awareness filing, Quick Match and bilingual cards passed');
+
+vm.runInContext(`
+{
+  assert.equal(Object.keys(roastProfiles).length,13);
+  assert.equal(new Set(Object.values(investorArt)).size,13);
+  assert.deepEqual([0,9.9,10,29.9,30,49.9,50,69.9,70,100].map(x=>roastTier(x,true)),
+    ['사실상 남남','사실상 남남','같은 주식시장에 살고 있음','같은 주식시장에 살고 있음','어딘가 닮은 구석이 있음','어딘가 닮은 구석이 있음','월가의 제자','월가의 제자','잃어버린 쌍둥이','잃어버린 쌍둥이']);
+  for (const investor of SUPERINVESTORS) {
+    const profile=roastProfiles[investor.id];
+    assert(investorArt[investor.id].startsWith('data:image/webp;base64,'));
+    assert.equal(profile.lines.length,5);
+    const cards=[];
+    for (const lang of ['ko','en']) {
+      state.lang=lang;
+      const scores={...computeSimilarityScores(),superResults:[{investor,overall:38.2}]};
+      const m=roastModel(scores);
+      assert.equal(m.joke,profile.lines[0][lang==='ko'?0:1]);
+      assert(roastText(m).includes(m.tier));
+      assert.deepEqual(m.meters,roastModel(scores,4).meters);
+      assert(m.meters.every(([,value])=>Number.isInteger(value)&&value>=1&&value<=99));
+      cards.push(m.meters.map(([,value])=>value));
+    }
+    assert.deepEqual(cards[0],cards[1]);
+  }
+}
+`,quickContext);
+console.log('13 portraits, persona jokes, deterministic scores and tier boundaries passed');
