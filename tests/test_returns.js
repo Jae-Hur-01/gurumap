@@ -513,3 +513,16 @@ vm.runInContext(`
 }
 `,quickContext);
 console.log('Bilingual theme switch, notices, art and filters passed');
+
+vm.runInContext(`
+{
+  assert.equal(filingPeriodText('Q3 2026','ko'),'최신 13F 기준일 2026-09-30 · 공시 마감 2026-11-16');
+  assert.equal(filingPeriodText(null,'en'),'13F date unavailable');
+  assert.equal(filingPeriodText('Q1 2030','en'),'Latest 13F period end 2030-03-31');
+  for(const lang of ['ko','en']){
+    state.lang=lang;
+    assert(getEntityStatusBadgeHtml(CONGRESS[0]).includes(lang==='ko'?'샘플':'Sample'));
+  }
+}
+`,quickContext);
+assert(!/verification pending/i.test(html));
