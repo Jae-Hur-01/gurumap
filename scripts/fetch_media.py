@@ -1,16 +1,5 @@
-#!/usr/bin/env python3
-"""
-Fetch recent public media mentions for GuruMap's "Media & Fun" baskets
-(Jim Cramer + Jeon In-gu / 전인구) using only Python standard library + free
-public RSS feeds (no API keys, no paid dependencies).
-
-Outputs: data/media_holdings.json
-NOTE: These are illustrative equal-weight public-mention baskets for
-entertainment/comparison ONLY — NOT SEC 13F filings or verified personal holdings.
-"""
-
-from __future__ import annotations
-
+"""Build equal-weight themes from public news headlines, never personal holdings."""
+from urllib.parse import urlencode
 import datetime as dt
 import json
 import os
@@ -26,30 +15,33 @@ from typing import Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_PATH = ROOT / "data" / "media_holdings.json"
 
-JIM_CRAMER_RSS = (
-    "https://news.google.com/rss/search?"
-    "q=%22Jim+Cramer%22+(%22Charitable+Trust%22+OR+%22Investing+Club%22+OR+%22Mad+Money%22)"
-    "&hl=en-US&gl=US&ceid=US:en"
-)
-TRUMP_MEDIA_RSS = (
-    "https://news.google.com/rss/search?"
-    "q=%22Donald+Trump%22+(stock+OR+portfolio+OR+disclosure+OR+DJT+OR+Nvidia+OR+Apple+OR+Intel)"
-    "&hl=en-US&gl=US&ceid=US:en"
-)
+THEMES = {
+    "america_first": ('("US tariffs" OR "trade war" OR "reshoring" OR "US manufacturing" OR "tariff") (stocks OR shares OR companies)', "America First", "POLICY"),
+    "wall_street_tv": ('(site:cnbc.com OR site:foxbusiness.com OR site:bloomberg.com) (stocks OR earnings OR shares)', "Wall Street TV", "MEDIA"),
+    "kr_retail": ('"서학개미" (순매수 OR 매수 OR 보유 OR 보관액 OR 인기)', "서학개미 인기주", "KR-MEDIA"),
+}
 
-JEON_INGU_RSS = (
-    "https://news.google.com/rss/search?"
-    "q=%22%EC%A0%84%EC%9D%B8%EA%B5%AC%22+%EB%AF%B8%EA%B5%AD%EC%A3%BC%EC%8B%9D+OR+%22%EC%A0%84%EC%9D%B8%EA%B5%AC%EA%B2%BD%EC%A0%9C%EC%97%B0%EA%B5%AC%EC%86%8C%22"
-    "&hl=ko&gl=KR&ceid=KR:ko"
-)
-# Optional: set JEON_INGU_CHANNEL_ID in env/secrets to also scan YouTube channel RSS
-JEON_INGU_CHANNEL_ID = os.environ.get("JEON_INGU_CHANNEL_ID", "").strip()
+
+def theme_url(key):
+    query, _, _ = THEMES[key]
+    hl, gl = ("ko", "KR") if key == "kr_retail" else ("en", "US")
+    return "https://news.google.com/rss/search?" + urlencode(
+        dict(q=query+" when:30d", hl=hl, gl=gl, ceid=gl+":"+hl))
+
+
+def matches_theme(key, title):
+    if key == "kr_retail":
+        return bool(re.search(r"서학\s*개미", title) and re.search("매수|보유|보관|인기", title))
+    if key == "america_first":
+        return bool(re.search(r"tariff|trade war|reshor|trade deal|trade office|u\.?s\.? manufacturing", title, re.I))
+    return bool(re.search(r"CNBC|Fox Business|Bloomberg", title, re.I))
+
 
 USER_AGENT = "GuruMap-MediaBot/1.0 (+https://github.com/Jae-Hur-01/gurumap)"
 
 # ~85+ major US equities/ETFs (company names -> canonical ticker; avoids ambiguous 1-2 letter words)
 EN_NAME_TO_TICKER: List[Tuple[str, str]] = [
-    ("trump media", "DJT"),
+    ("ford", "F"), ("general motors", "GM"), ("gm", "GM"),
     ("nvidia", "NVDA"),
     ("apple", "AAPL"),
     ("microsoft", "MSFT"),
@@ -151,7 +143,7 @@ EN_NAME_TO_TICKER: List[Tuple[str, str]] = [
 
 # Explicit 3-5 letter ticker tokens safe to match with word boundaries
 EN_SAFE_TICKERS = {
-    "DJT", "VIG", "NVDA", "AAPL", "MSFT", "GOOGL", "GOOG", "AMZN", "META", "AVGO",
+    "SOXL", "VIG", "NVDA", "AAPL", "MSFT", "GOOGL", "GOOG", "AMZN", "META", "AVGO",
     "CRWD", "LLY", "PANW", "WFC", "COF", "COST", "SBUX", "CRM",
     "INTC", "TSLA", "PLTR", "GEV", "NFLX", "ORCL", "TSM", "ASML",
     "AMD", "QCOM", "TXN", "AMAT", "LRCX", "MRVL", "ANET", "SNOW",
@@ -164,10 +156,10 @@ EN_SAFE_TICKERS = {
     "SCHD", "SMH", "SOXX", "IBIT", "GLD", "SLV", "ARKK",
 }
 
-# Korean + English keyword mapping for Jeon In-gu / Korean US-stock news
+# Korean + English keyword mapping for Korean US-stock news
 KO_KEYWORDS_TO_TICKER: List[Tuple[str, str]] = [
     ("엔비디아", "NVDA"),
-    ("테슬라", "TSLA"),
+    ("속슬", "SOXL"), ("테슬라", "TSLA"),
     ("애플", "AAPL"),
     ("마이크로소프트", "MSFT"),
     ("구글", "GOOGL"),
@@ -328,7 +320,6 @@ def scan_entity(
     if len(counts) < min_required and prev_entry and prev_entry.get("holdings"):
         # Preserve previous basket on quiet news weeks so UI never blanks out
         preserved = dict(prev_entry)
-        preserved["articleCount"] = len(items)
         preserved["preservedPrevious"] = True
         return preserved
 
@@ -343,88 +334,41 @@ def scan_entity(
     }
 
 
+def build_theme(key, items, previous, date):
+    unique = {}
+    for item in items:
+        title = item["title"]
+        if matches_theme(key, title):
+            unique.setdefault(" ".join(title.rsplit(" - ", 1)[0].casefold().split()), item)
+    extract = extract_tickers_ko if key == "kr_retail" else extract_tickers_en
+    entry = scan_entity(list(unique.values()), extract, 10, 2, THEMES[key][1], previous)
+    if len(entry["holdings"]) < 2:
+        raise ValueError(f"Insufficient coverage for {key}")
+    if not entry["preservedPrevious"]:
+        entry["asOfDate"] = date
+    return entry
+
+
 def main() -> None:
     today = dt.date.today().isoformat()
     now_iso = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     prev_entities = load_previous()
 
-    # 1. Jim Cramer (EN Google News RSS)
-    try:
-        cramer_items = fetch_rss_items(JIM_CRAMER_RSS)
-        print(f"Fetched {len(cramer_items)} RSS items for jim_cramer.")
-    except (urllib.error.URLError, ET.ParseError, TimeoutError, OSError) as exc:
-        print(f"WARN: jim_cramer RSS fetch failed: {exc}", file=sys.stderr)
-        cramer_items = []
-
-    jim_cramer = scan_entity(
-        items=cramer_items,
-        extractor=extract_tickers_en,
-        max_tickers=10,
-        min_required=4,
-        source_label="Public news RSS mentions (not 13F)",
-        prev_entry=prev_entities.get("jim_cramer"),
-    )
-
-    # 2. Jeon In-gu / 전인구 (KO Google News RSS + optional YouTube channel RSS)
-    jeon_items: List[Dict[str, str]] = []
-    if JEON_INGU_CHANNEL_ID:
-        yt_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={JEON_INGU_CHANNEL_ID}"
+    entities = {}
+    for key, (_, label, _) in THEMES.items():
         try:
-            yt_items = fetch_rss_items(yt_url)
-            print(f"Fetched {len(yt_items)} YouTube RSS items for jeon_ingu.")
-            jeon_items.extend(yt_items)
-        except (urllib.error.URLError, ET.ParseError, TimeoutError, OSError) as exc:
-            print(f"WARN: jeon_ingu YouTube RSS fetch failed: {exc}", file=sys.stderr)
-
-    try:
-        ko_items = fetch_rss_items(JEON_INGU_RSS)
-        print(f"Fetched {len(ko_items)} Korean news RSS items for jeon_ingu.")
-        jeon_items.extend(ko_items)
-    except (urllib.error.URLError, ET.ParseError, TimeoutError, OSError) as exc:
-        print(f"WARN: jeon_ingu Korean RSS fetch failed: {exc}", file=sys.stderr)
-
-    jeon_ingu = scan_entity(
-        items=jeon_items,
-        extractor=extract_tickers_ko,
-        max_tickers=8,
-        min_required=4,
-        source_label="Public media mention themes (not personal holdings)",
-        prev_entry=prev_entities.get("jeon_ingu"),
-    )
-
-
-    # 3. Donald Trump (neutral EN media summary RSS — NOT raw OGE filing scraping)
-    try:
-        trump_rss_items = fetch_rss_items(TRUMP_MEDIA_RSS)
-        print(f"Fetched {len(trump_rss_items)} RSS items for trump.")
-    except (urllib.error.URLError, ET.ParseError, TimeoutError, OSError) as exc:
-        print(f"WARN: trump RSS fetch failed: {exc}", file=sys.stderr)
-        trump_rss_items = []
-
-    trump_entry = scan_entity(
-        items=trump_rss_items,
-        extractor=extract_tickers_en,
-        max_tickers=10,
-        min_required=4,
-        source_label="Public media reporting summary (not raw OGE filing)",
-        prev_entry=prev_entities.get("trump"),
-    )
-
-    payload = {
-        "updatedAt": now_iso,
-        "asOfDate": today,
-        "isStarter": False,
-        "note": "Illustrative equal-weight public media mention baskets — NOT SEC 13F filings or verified personal holdings.",
-        "entities": {
-            "jim_cramer": jim_cramer,
-            "jeon_ingu": jeon_ingu,
-            "trump": trump_entry,
-        },
-    }
-
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {OUTPUT_PATH} (jim_cramer={len(jim_cramer.get('holdings', []))}, jeon_ingu={len(jeon_ingu.get('holdings', []))}, trump={len(trump_entry.get('holdings', []))}).")
+            items = fetch_rss_items(theme_url(key))
+        except (OSError, ET.ParseError) as exc:
+            print(f"{key}: {exc}", file=sys.stderr)
+            items = []
+        entities[key] = build_theme(key, items, prev_entities.get(key), today)
+    if all(x.get("preservedPrevious") for x in entities.values()):
+        print("No fresh themes, retaining the prior snapshot")
+        return
+    payload = dict(updatedAt=now_iso, asOfDate=today, isStarter=False,
+                   note="Headline mentions, equal weights. Not holdings or trading rankings.",
+                   entities=entities)
+    OUTPUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
