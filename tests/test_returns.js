@@ -152,3 +152,23 @@ assert.strictEqual(snapshotStats.totalCost,12000);
 assert.strictEqual(snapshotStats.totalGainDollar,6500);
 assert.ok(Math.abs(snapshotStats.items.reduce((sum,x)=>sum+x.weight,0)-100)<1e-9);
 console.log('CSV-only portfolio valuation passed');
+
+// Exercise the pagination boundary after filtering and the two distinct Brookfield filings.
+const polish = {};
+vm.createContext(polish);
+vm.runInContext(html.slice(html.indexOf('    function visibleSignals('),html.indexOf('    function signalImpact(')) +
+  html.slice(html.indexOf('    function holdingsBasis('),html.indexOf('    function renderExplorerTable(')),polish);
+for (const [total,limit,shown] of [[0,20,0],[25,20,25],[26,20,20],[81,80,81],[85,80,85],[86,80,80]]) {
+  assert.strictEqual(polish.visibleSignals(Array(total),limit).length,shown);
+}
+for (const id of ['000095014226003149','000119312526473371']) {
+  const url = 'https://www.sec.gov/Archives/edgar/data/1001085/' + id + '/ownership.xml';
+  assert.strictEqual(polish.form4Reference({tier:'Form 4',url}).replace(/-/g,''),id);
+  assert.strictEqual(polish.form4Reference({tier:'News',url}),'');
+}
+assert.strictEqual(polish.koreanNewsTitle({title_ko:'버크셔 하서웨이의 지분'}),'버크셔 해서웨이의 지분');
+const combined = {category:'megafund',verificationStatus:'xml_parsed'};
+assert.ok(polish.holdingsBasis(combined,true).includes('비중'));
+assert.ok(polish.holdingsBasis(combined,false).includes('SEC XML parsed'));
+assert.strictEqual(polish.holdingsBasis({category:'megafund'},false),'Illustrative basket');
+console.log('News pagination, filing distinction and localized holdings labels passed');
