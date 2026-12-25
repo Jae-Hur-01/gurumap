@@ -64,7 +64,7 @@ const loc={state:{lang:'en'},SUPERINVESTORS:[1,2],MEGAFUNDS:[3],CONGRESS:[4],MED
 vm.createContext(loc);
 vm.runInContext(html.slice(html.indexOf('const I18N ='),html.indexOf('const STYLE_KO'))+html.slice(html.indexOf('    function entityCountVars('),html.indexOf('    function tStyle(')),loc);
 assert.strictEqual(vm.runInContext('JSON.stringify(Object.keys(I18N.en).sort()) === JSON.stringify(Object.keys(I18N.ko).sort())',loc),true);
-assert.strictEqual(loc.t('welcome.ctaExplore'),'Just explore 5');
+assert.strictEqual(loc.t('welcome.ctaExplore'),'Explore 5 portfolios');
 loc.state.lang='ko';
 assert.strictEqual(loc.t('welcome.ctaExplore'),'5개 대상 둘러보기');
 assert.strictEqual(loc.t('match.managerOnly'),'비교 대상만 보유');
@@ -459,3 +459,10 @@ vm.runInContext(`
   SUPERINVESTORS[0].holdings=saved;
 }
 `,quickContext);
+
+assert.match(html,/class="share-formats [^"]+">\s*<button id="share-classic"/);
+assert.match(html,/class="share-actions [^"]+">\s*<button id="btn-copy-persona-text"/);
+assert.match(html,/#share-next \{ grid-column:1 \/ -1;/);
+assert(!html.includes('Retry / 다시 시도'));
+assert(!html.includes('Loading data… /'));
+assert(!html.includes('Just explore '));
