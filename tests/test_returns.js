@@ -526,3 +526,21 @@ vm.runInContext(`
 }
 `,quickContext);
 assert(!/verification pending/i.test(html));
+
+const officialSources = [
+  'https://www.sec.gov/edgar/search/',
+  'https://disclosures-clerk.house.gov/FinancialDisclosure',
+  'https://efdsearch.senate.gov/search/home/'
+];
+for (const section of [html.slice(0, html.indexOf('id="congress-stock-act-banner"')),guideMarkup]) {
+  assert(section.includes('data-i18n="gov.notice"'));
+  for (const url of officialSources) assert(section.includes('href="'+url+'"'));
+}
+for (const lang of ['ko','en']) {
+  loc.state.lang=lang;
+  for (const key of ['gov.notice','gov.heading','gov.sec','gov.house','gov.senate','gov.about']) {
+    assert(loc.t(key).trim() && loc.t(key)!==key);
+  }
+  assert(loc.t('explore.congressTitle').includes(lang==='ko'?'샘플':'Sample'));
+}
+console.log('Government sources and bilingual sample disclosures passed');

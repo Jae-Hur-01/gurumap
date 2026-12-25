@@ -1,0 +1,27 @@
+Which investor does your portfolio resemble? Pick 3–7 stocks or ETFs to find your closest match in GuruMap.
+
+Government affiliation and official sources
+
+GuruMap is an independent app. It is not affiliated with, endorsed by or authorized by any government agency. It does not represent any government or political entity or provide government services.
+
+U.S. Securities and Exchange Commission (SEC) — EDGAR securities filings, including Form 13F, Schedules 13D and 13G, and Form 4
+https://www.sec.gov/edgar/search/
+
+U.S. House of Representatives — Financial Disclosure Reports and Periodic Transaction Reports
+https://disclosures-clerk.house.gov/FinancialDisclosure
+
+U.S. Senate — Financial Disclosures and Periodic Transaction Reports
+https://efdsearch.senate.gov/search/home/
+
+GuruMap creates the comparisons, scores and sample portfolios. Congressional portfolios are illustrative examples. They do not show verified holdings of individual lawmakers. Official transaction reports can disclose ranges rather than exact amounts.
+
+Explore your investing style
+
+• Quick Match gives each pick equal weight. Try different combinations without changing your saved portfolio.
+• Create a Classic or Roast investor persona card to save or share.
+• Compare holdings and sector weights with investment managers and large funds. Explore the underlying stocks of supported ETFs.
+• Browse selected SEC filings and financial news. Media & Fun baskets reflect themes and public mentions, not personal holdings or endorsements.
+• Enter positions manually or import a supported brokerage CSV. GuruMap processes portfolio data locally on your device.
+• Switch between English and Korean, and choose light or dark mode.
+
+Form 13F shows historical positions with a reporting delay. Coverage varies by manager. Prices for your portfolio come from manual entries or CSV imports. GuruMap provides educational comparisons and entertainment, not investment advice.
