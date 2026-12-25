@@ -2,7 +2,7 @@ Which investor does your portfolio resemble? Pick 3–7 stocks or ETFs to find y
 
 Government affiliation and official sources
 
-GuruMap is an independent app. It is not affiliated with, endorsed by or authorized by any government agency. It does not represent any government or political entity or provide government services.
+GuruMap is an independent app. It is not affiliated with, endorsed by, or authorized by the U.S. government, the U.S. Securities and Exchange Commission (SEC), the U.S. Congress, or any other government entity. GuruMap does not represent any government or political entity or provide government services.
 
 U.S. Securities and Exchange Commission (SEC) — EDGAR securities filings, including Form 13F, Schedules 13D and 13G, and Form 4
 https://www.sec.gov/edgar/search/
