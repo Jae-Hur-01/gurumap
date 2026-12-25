@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GuruMap Arena · Sprint</title>
+<style>
+*{box-sizing:border-box}body{background:#080e20;color:#f2f6ff;max-width:620px;padding:20px 16px;margin:auto;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.flex{display:flex;justify-content:space-between;align-items:center;gap:6px}
+header{font-size:18px;font-weight:800}em{color:#84fdd0;font-style:normal}
+small{color:#abbada;letter-spacing:.05em}h1{font-size:clamp(22px,6vw,32px);letter-spacing:-.04em;line-height:1.25;margin:12px 0}
+p{margin:7px 0;color:#c2cde8;font-size:13px}
+article{background:radial-gradient(ellipse at top right,#383679,transparent 78%),#14203b;border:1px solid #394465;border-radius:24px;padding:18px;margin:16px 0}
+button{font:inherit;color:inherit;cursor:pointer;font-weight:700;background:#15203a;border:1px solid #354367;border-radius:13px;min-height:44px;padding:8px 12px}
+button:focus-visible{outline:3px solid #fff}button:disabled{opacity:.5;cursor:default}
+#tickers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+#tickers button{padding:10px 3px}button span{display:block;font-size:11px;font-weight:500;color:#c0cdec}
+button[aria-pressed=true]{background:#163d40;border-color:#7efacf;color:#87ffcf}
+button[aria-pressed=true] span{color:#afffdf}
+#go{background:#84fdd0;color:#081427;width:100%;min-height:52px}
+#go:disabled{opacity:.65}#back{margin-top:12px;display:block;text-align:center;color:#bcc8e2}
+svg{width:100%;display:block;overflow:visible;margin:14px 0}
+#scores{font-size:clamp(15px,4vw,22px);font-weight:750}
+#rival{color:#c9b5ff}.tag{color:#83f6cf;font-size:12px;font-weight:800;letter-spacing:.1em}
+#steps{display:flex;gap:5px;margin:14px 0}i{background:#ffffff25;height:4px;flex:1;border-radius:10px}i.done{background:#87ffda}
+</style></head>
+<body>
+<header><div>GuruMap <em>Arena</em></div><button id="lang">EN</button></header>
+<article>
+<div class="flex"><span class="tag">⚡ SPRINT　/　$100,000</span><small id="stage"></small></div>
+<div id="steps"></div>
+<h1 id="title" aria-live="polite"></h1>
+<div class="flex" id="scores"><em id="me"></em><span id="rival"></span></div>
+<svg viewBox="0 0 500 130" role="img" aria-label="Portfolio performance">
+<path stroke="#ffffff24" stroke-dasharray="5 6" d="M0 65H500"/>
+<polyline fill="none" id="purple" stroke="#b897ff" stroke-width="6" stroke-linejoin="round"/>
+<polyline fill="none" id="green" stroke="#83f6cf" stroke-width="4" stroke-linejoin="round"/>
+</svg>
+<div class="flex"><small id="balance"></small><small id="opponent"></small></div>
+<p id="bench"></p>
+</article>
+<div class="flex"><b id="choose"></b><small id="count"></small></div>
+<div id="tickers"></div>
+<button id="go"></button>
+<p id="hint"></p>
+<p id="note"></p>
+<a id="back" href="./"></a>
+<script>
+const el=id=>document.getElementById(id);
+const stocks=['NVDA','TSLA','SOXL','AAPL','MSFT','AMZN','GOOGL','KO','BAC','AXP','AMD','VOO'];
+const benchmark=['AAPL','AXP','KO','GOOGL','BAC'];
+let ko=!navigator.language.startsWith('en'),team=[],round=0,prices,historyA,historyB,headline;
+const t=(a,b)=>ko?a:b;
+const moves=[
+ ['반도체 수요 급증','Chip demand surges',.047,-.004],
+ ['기술주 차익 실현','Tech selloff',-.042,.007],
+ ['소비 회복','Consumer rebound',.003,.029],
+ ['금리 급등','Rates spike',-.031,-.013],
+ ['투자 심리 회복','Risk appetite returns',.023,.018],
+ ['은행주 약세','Banks under pressure',.002,-.026],
+ ['시장의 숨 고르기','Quiet session',0,0]
+];
+function reset(){
+ round=0;team=[];prices=Object.fromEntries(stocks.map(s=>[s,1]));
+ historyA=[1];historyB=[1];headline=null;draw();
+}
+const average=list=>list.reduce((a,s)=>a+prices[s],0)/list.length;
+const pct=x=>((x-1)*100).toFixed(2)+'%';
+const usd=x=>(100000*x).toLocaleString('en-US',{style:'currency',currency:'USD'});
+function advance(){
+ if(round===7)return reset();
+ if(team.length!==3)return;
+ headline=moves[Math.floor(Math.random()*moves.length)];
+ const [, ,tech,consumer]=headline;
+ const noise=()=>Math.random()*.022-.011;
+ const chips=tech+noise();
+ for(const s of stocks){
+  let change=benchmark.includes(s)&&!['AAPL','GOOGL'].includes(s)?consumer:tech;
+  if(['SOXL','NVDA','AMD'].includes(s))change=chips;
+  if(s==='VOO')change=(tech+consumer)/2;
+  prices[s]*=1+(change+noise())*(s==='SOXL'?3:1);
+ }
+ historyA.push(average(team));historyB.push(average(benchmark));round++;draw();
+}
+function draw(){
+ document.documentElement.lang=t('ko','en');el('lang').textContent=t('EN','KO');
+ const a=historyA.at(-1),b=historyB.at(-1),final=round===7;
+ const gap=Math.round(a*1e7)-Math.round(b*1e7);
+ el('stage').textContent=round+' / 7';
+ el('steps').replaceChildren(...Array.from({length:7},(_,j)=>{
+  const i=document.createElement('i');if(j<round)i.className='done';return i;
+ }));
+ el('title').textContent=final?(gap===0?t('무승부','Draw'):gap>0?t('🏆 버크셔 팀을 이겼어!','🏆 You beat the basket!'):t('버크셔 팀의 승리','Berkshire basket wins')):round?headline[ko?0:1]:t('버크셔 팀에 도전하세요','Take on the Berkshire basket');
+ el('me').textContent=t('나 ','You ')+pct(a);el('rival').textContent=t('버크셔 ','Berkshire ')+pct(b);
+ el('balance').textContent=usd(a);el('opponent').textContent=usd(b);
+ const scale=Math.max(.04,...[...historyA,...historyB].map(x=>Math.abs(x-1)));
+ for(const [color,arr] of [['purple',historyB],['green',historyA]]){
+  el(color).setAttribute('points',arr.map((v,i)=>[500*i/7,65-(v-1)*60/scale].join(',')).join(' '));
+ }
+ el('bench').textContent=benchmark.join(' · ');
+ el('choose').textContent=round?t('내 종목 · 누적 등락률','My picks · cumulative'):t('내 종목 3개 선택','Pick 3 tickers');
+ el('count').textContent=team.length+' / 3';
+ el('tickers').replaceChildren(...(round?team:stocks).map(s=>{
+  const btn=document.createElement('button'),selected=team.includes(s);
+  btn.textContent=s;btn.setAttribute('aria-pressed',String(selected));btn.disabled=!!round||(!selected&&team.length===3);
+  if(round){const sub=document.createElement('span');sub.textContent=pct(prices[s]);btn.append(sub);btn.style.opacity=1}
+  btn.onclick=()=>{team=selected?team.filter(v=>v!==s):[...team,s];draw()};
+  return btn;
+ }));
+ el('go').disabled=team.length!==3;
+ el('go').textContent=final?t('다시 도전','Play again'):round?t('다음 라운드 →','Next round →'):t('대결 시작 →','Start →');
+ el('hint').textContent=final?t('최종 격차 ','Final gap ')+usd(gap/1e7):t('각 팀은 동일 비중으로 시작합니다. 매 라운드 두 팀에 같은 가상 시장 상황을 적용해요.','Both teams start equally weighted and experience the same simulated market each round.');
+ el('note').textContent=t('연습용 가상 시나리오 · 모든 뉴스와 등락률은 무작위로 생성됩니다. 상대는 버크셔 2026년 3분기 13F 상위 5종목을 재구성한 팀입니다. 실제 시세·펀드 수익률과 무관하며 전적에 저장되지 않아요.','Practice only · Random fictional events and returns. Opponent uses the top five Berkshire Q3 2026 13F positions. No real quotes, fund performance or saved record.');
+ el('back').textContent=t('← 아레나로 돌아가기','← Back to Arena');
+}
+el('lang').onclick=()=>{ko=!ko;draw()};
+el('go').onclick=advance;reset();
+</script></body></html>
