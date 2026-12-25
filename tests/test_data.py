@@ -316,8 +316,7 @@ class ThemeTests(unittest.TestCase):
         import fetch_media as m, fetch_signals as f
         self.assertEqual(set(m.THEMES), f.MEDIA_ENTITY_IDS)
         samples = {
-            'america_first':'Tariffs hit Ford and General Motors - Reuters',
-            'wall_street_tv':'Tesla and Apple earnings - CNBC',
+            'america_first':'Trump tariffs hit Ford and General Motors - Reuters',
             'kr_retail':'서학개미 순매수 엔비디아·속슬 - 경제신문'
         }
         for key,title in samples.items():
@@ -331,3 +330,12 @@ class ThemeTests(unittest.TestCase):
             self.assertEqual(retained['asOfDate'],'2026-12-25')
         self.assertEqual({h['ticker'] for h in entry['holdings']},{'NVDA','SOXL'})
         self.assertFalse(m.matches_theme('kr_retail','서학개미 환율 걱정'))
+
+    def test_broadcast_selection(self):
+        import fetch_media as m
+        self.assertFalse(m.matches_theme('america_first','Tariffs on cars'))
+        self.assertFalse(m.matches_theme('wall_street_tv','Tesla shares - CNBC'))
+        self.assertTrue(m.matches_theme('wall_street_tv','Jim Cramer on Mad Money'))
+        row=m.build_theme('wall_street_tv',[{'title':'Jim Cramer on Tesla and Nvidia - Mad Money'}],None,'')
+        self.assertEqual({h['ticker'] for h in row['holdings']},{'AAPL','AXP','KO','GOOGL','BAC'})
+        self.assertEqual(row['asOfDate'],'2026-12-02')
