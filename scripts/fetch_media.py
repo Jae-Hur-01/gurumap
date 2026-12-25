@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_PATH = ROOT / "data" / "media_holdings.json"
 
 THEMES = {
-    "america_first": ('("US tariffs" OR "trade war" OR "reshoring" OR "US manufacturing" OR "tariff") (stocks OR shares OR companies)', "America First", "POLICY"),
-    "wall_street_tv": ('(site:cnbc.com OR site:foxbusiness.com OR site:bloomberg.com) (stocks OR earnings OR shares)', "Wall Street TV", "MEDIA"),
+    "america_first": ('"Trump" ("US tariffs" OR "trade war" OR "reshoring" OR "US manufacturing" OR "tariff") (stocks OR shares OR companies)', "Trump Policy Watch", "POLICY"),
+    "wall_street_tv": ('"Jim Cramer" ("Mad Money" OR "Lightning Round")', "Jim Cramer Watch", "MEDIA"),
     "kr_retail": ('"서학개미" (순매수 OR 매수 OR 보유 OR 보관액 OR 인기)', "서학개미 인기주", "KR-MEDIA"),
 }
 
@@ -33,8 +33,8 @@ def matches_theme(key, title):
     if key == "kr_retail":
         return bool(re.search(r"서학\s*개미", title) and re.search("매수|보유|보관|인기", title))
     if key == "america_first":
-        return bool(re.search(r"tariff|trade war|reshor|trade deal|trade office|u\.?s\.? manufacturing", title, re.I))
-    return bool(re.search(r"CNBC|Fox Business|Bloomberg", title, re.I))
+        return bool(re.search(r"\bTrump\b", title, re.I) and re.search(r"tariff|trade war|reshor|trade deal|trade office|u\.?s\.? manufacturing", title, re.I))
+    return bool(re.search(r"\bCramer", title, re.I) and re.search("Mad Money|Lightning Round", title, re.I))
 
 
 USER_AGENT = "GuruMap-MediaBot/1.0 (+https://github.com/Jae-Hur-01/gurumap)"
@@ -335,6 +335,16 @@ def scan_entity(
 
 
 def build_theme(key, items, previous, date):
+    # Only manually reviewed episode segments can supply tickers. RSS is news-only.
+    if key == "wall_street_tv":
+        return {
+            "basis": "mad-money-20261202", "asOfDate": "2026-12-02",
+            "source": "Mad Money · Berkshire segment", "articleCount": 0,
+            "mentionCount": 5, "preservedPrevious": False,
+            "holdings": build_equal_weight_holdings(Counter(["AAPL","AXP","KO","GOOGL","BAC"]), 5),
+            "sampleHeadlines": [{"title": "Mad Money · 2026-12-02",
+                                 "url": "https://www.youtube.com/watch?v=9rPLGSpSa-k"}]
+        }
     unique = {}
     for item in items:
         title = item["title"]
@@ -356,17 +366,20 @@ def main() -> None:
 
     entities = {}
     for key, (_, label, _) in THEMES.items():
+        if key == "wall_street_tv":
+            entities[key] = build_theme(key, [], None, today)
+            continue
         try:
             items = fetch_rss_items(theme_url(key))
         except (OSError, ET.ParseError) as exc:
             print(f"{key}: {exc}", file=sys.stderr)
             items = []
         entities[key] = build_theme(key, items, prev_entities.get(key), today)
-    if all(x.get("preservedPrevious") for x in entities.values()):
+    if all(x.get("preservedPrevious") for k,x in entities.items() if k!="wall_street_tv"):
         print("No fresh themes, retaining the prior snapshot")
         return
     payload = dict(updatedAt=now_iso, asOfDate=today, isStarter=False,
-                   note="Headline mentions, equal weights. Not holdings or trading rankings.",
+                   note="Headlines and dated broadcast mentions, equal weights. Not holdings or trading rankings.",
                    entities=entities)
     OUTPUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
 
