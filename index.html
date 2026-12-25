@@ -155,10 +155,17 @@
 }
 </style>
 <style>
-#share-card-modal > div { min-width:0; }
+#share-card-modal { box-sizing:border-box; width:100%; max-width:100dvw; }
+#share-card-modal > div { min-width:0; width:min(100%,36rem); max-width:calc(100vw - 32px); }
+#share-card-modal * { box-sizing:border-box; min-width:0; max-width:100%; }
+#share-card-modal span, #share-card-modal p { overflow-wrap:anywhere; }
+#share-card-modal .share-actions { flex-wrap:wrap; }
+@media (max-width:380px) {
+  #share-card-modal .share-actions.share-actions { grid-template-columns:minmax(0,1fr); }
+}
 #share-card-modal button { min-width:0; overflow-wrap:anywhere; white-space:normal; }
 #share-card-modal canvas { max-width:100%; }
-@media (max-width: 540px) {
+@media (max-width: 640px) {
   #share-card-modal { padding:10px; }
   #share-card-modal .share-formats, #share-card-modal .share-actions {
     display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%;
@@ -316,7 +323,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       <div id="congress-stock-act-banner" class="hidden rounded-2xl border border-violet-200/80 dark:border-violet-800/60 bg-violet-50/70 dark:bg-violet-950/30 px-4 py-3 text-[11px] text-violet-900 dark:text-violet-200 flex items-start gap-2.5">
         <i data-lucide="landmark" class="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0 mt-0.5"></i>
         <div class="leading-relaxed">
-          <strong class="font-bold">STOCK Act PTR Disclosures (NOT 13F filings):</strong> Illustrative sample data based on Periodic Transaction Reports — up to a <strong>45-day reporting lag</strong>, <strong>range-only amounts</strong> (e.g., $1M–$5M shown as midpoint <em>Estimated</em> weights), includes spouse filings where applicable (e.g., Paul Pelosi), and marks option-heavy bets with an <span class="px-1.5 py-0.2 rounded bg-purple-200/80 dark:bg-purple-900/60 font-bold text-[10px]">Options / LEAPS</span> badge.
+          <span data-i18n="congress.notice"></span>
         </div>
       </div>
 
@@ -2248,6 +2255,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.formula': "Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.",
         'explore.superDesc': "Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.",
         'explore.megaDesc': "Large asset managers, sovereign funds & quant shops — often mirror broad market weights rather than single-idea bets.",
+        'congress.notice': 'Illustrative congressional transaction reports, not 13F holdings. Reports can lag by 45 days. Estimates use the midpoint of reported ranges and may include spouses and options.',
         'explore.congressDesc': "STOCK Act PTR disclosures (NOT 13F): range-only midpoint estimates, up to 45-day lag, spouse filings & Options/LEAPS tags.",
         'holding.weight': "Portfolio Weight",
         'holding.estimated': "Estimated Weight (Midpoint)",
@@ -2553,6 +2561,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.formula': "유사도 = 100 × [혼합비율 × 종목 점수 + (1 − 혼합비율) × 섹터 코사인 유사도]. 종목 점수 = min(1, 0.55 × 정규화된 최소 비중 중복 + 0.45 × 1.45 × 자카드 종목 중복). 기본 비율: 종목 50% / 섹터 50% (아래에서 조절 가능). 교육용 비교이며 투자 자문이 아닙니다.",
         'explore.superDesc': "집중 투자 성향을 비교할 수 있도록 대형 인덱스 중심 운용사와 구분했습니다.",
         'explore.megaDesc': "대형 자산운용사, 국부펀드 및 퀀트 운용사입니다.",
+        'congress.notice': '미 의회 거래 공시를 바탕으로 만든 예시이며 실제 보유 내역이나 13F 공시가 아닙니다. 최대 45일의 시차가 있고, 금액 범위의 중간값으로 비중을 추정합니다. 배우자 거래와 옵션도 포함될 수 있습니다.',
         'explore.congressDesc': "STOCK Act 거래 공시(13F 아님): 금액 범위의 중간값 추정, 최대 45일 시차, 배우자 및 옵션 표시.",
         'holding.weight': "포트폴리오 비중",
         'holding.estimated': "추정 비중 (중간값)",
@@ -4838,6 +4847,19 @@ body:not(.feed-pending) #feed-startup { display:none; }
         return '';
       }
       for (const row of rows) {
+        // Keep each SEC accession accessible even when the filing summaries coincide.
+        if (row.investorId==='oaktree' && form4Reference(row) && row.dateISO && row.headline) {
+          const key = JSON.stringify([row.investorId,row.dateISO,row.ticker,row.headline]);
+          const group = keys.get(key);
+          if (!group) {
+            const first = {...row,relatedArticles:[],relatedIds:[row.investorId]};
+            keys.set(key,first);
+            output.push(first);
+          } else if (form4Reference(group)!==form4Reference(row) && !group.relatedArticles.some(x=>form4Reference(x)===form4Reference(row))) {
+            group.relatedArticles.push(row);
+          }
+          continue;
+        }
         if (getSignalCategory(row, getEntityById(row.investorId)) !== 'media') { output.push(row); continue; }
         let headline = String(row.headline || row.title || '').trim();
         const suffix = ' - ' + String(row.source || '');
@@ -5009,7 +5031,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 return `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${escapeHtml(enText)}</p>`;
               })()}
 
-              ${s.relatedArticles?.length ? `<details class="mb-3 text-[11px] text-slate-500 dark:text-slate-400"><summary class="cursor-pointer font-semibold">${state.lang === 'ko' ? '관련 기사' : 'Related articles'} (${s.relatedArticles.length})</summary><div class="mt-2 space-y-2">${s.relatedArticles.map(a => { const link = getSignalExternalLink(a, getEntityById(a.investorId)); return `<a class="signal-ext-link block text-blue-600 dark:text-blue-400" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml((state.lang === 'ko' && koreanNewsTitle(a)) || a.headline || a.title || '')} · ${escapeHtml(a.source || '')} ↗</a>`; }).join('')}</div></details>` : ''}
+              ${s.relatedArticles?.length ? `<details class="mb-3 text-[11px] text-slate-500 dark:text-slate-400"><summary class="cursor-pointer font-semibold">${form4Reference(s) ? (state.lang==='ko'?'관련 공시':'Related filings') : (state.lang === 'ko' ? '관련 기사' : 'Related articles')} (${s.relatedArticles.length})</summary><div class="mt-2 space-y-2">${s.relatedArticles.map(a => { const link = getSignalExternalLink(a, getEntityById(a.investorId)); return `<a class="signal-ext-link block text-blue-600 dark:text-blue-400" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(form4Reference(a) || (state.lang === 'ko' && koreanNewsTitle(a)) || a.headline || a.title || '')} · ${escapeHtml(a.source || '')} ↗</a>`; }).join('')}</div></details>` : ''}
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-2.5 border-t border-slate-100 dark:border-slate-800">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="text-slate-400 dark:text-slate-500 truncate">${escapeHtml(s.source)}</span>
@@ -6747,7 +6769,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
         document.getElementById('form-curr-price').value = existing ? existing.currentPrice : '';
         const err = document.getElementById('form-error-msg');
         err.textContent = state.lang === 'ko' ? '내부 종목 목록에 없는 티커입니다. 종목 정보를 확인해 주세요.' : 'Ticker not found in local reference data. Verify the symbol.';
-        err.classList.toggle('hidden', !!meta || !t);
+        const duplicate = state.portfolio.some((row,i)=>i!==Number(document.getElementById('form-edit-index').value) && row.ticker===t);
+        if (duplicate) err.textContent = state.lang==='ko' ? t+' 이미 목록에 있는 종목입니다. 기존 수량을 확인하세요.' : t+' is already listed. Check the existing quantity.';
+        err.classList.toggle('hidden', !duplicate && (!!meta || !t));
       });
 
       document.getElementById('position-form').addEventListener('submit', (e) => {
