@@ -1291,7 +1291,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     </div>
   </dialog>
 
-  <div id="welcome-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title">
+  <div id="welcome-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="GuruMap">
     <div class="relative w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xl overflow-y-auto max-h-[calc(100dvh-2rem)]">
       <div class="h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600"></div>
       <button id="welcome-modal-close" type="button" class="absolute top-4 right-4 p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Close welcome modal">
@@ -1306,6 +1306,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">DEMO</span>
         </div>
 
+        <div class="flex gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold">
+          <button type="button" data-guide="intro" aria-controls="guide-intro" aria-pressed="true" class="flex-1 min-h-[40px] rounded-lg text-slate-600 dark:text-slate-300 aria-pressed:bg-indigo-600 aria-pressed:!text-white" data-i18n="guide.intro">Intro</button>
+          <button type="button" data-guide="faq" aria-controls="guide-faq" aria-pressed="false" class="flex-1 min-h-[40px] rounded-lg text-slate-600 dark:text-slate-300 aria-pressed:bg-indigo-600 aria-pressed:!text-white" data-i18n="guide.faq">FAQ</button>
+          <button type="button" data-guide="next" aria-controls="guide-next" aria-pressed="false" class="flex-1 min-h-[40px] rounded-lg text-slate-600 dark:text-slate-300 aria-pressed:bg-indigo-600 aria-pressed:!text-white" data-i18n="guide.next">What’s Next</button>
+        </div>
+        <div id="guide-intro" class="space-y-5">
         <div class="space-y-2">
           <h2 id="welcome-modal-title" data-i18n="welcome.title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">Which investing legend matches your style?</h2>
           <p data-i18n="welcome.subtitle" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Find your closest match, then explore investor news and related stories.</p>
@@ -1338,6 +1344,64 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <button id="welcome-cta-explore" data-i18n="welcome.ctaExplore" type="button" class="w-full py-2 px-4 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 transition-colors">
             Explore all
           </button>
+        </div>
+
+        </div>
+        <div id="guide-faq" hidden class="divide-y divide-slate-200 dark:divide-slate-700">
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-900 dark:text-white"><span data-i18n="faq.data.q"></span><i aria-hidden="true" data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-indigo-500 group-open:rotate-180"></i></summary>
+            <p data-i18n="faq.data.a" class="pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+          </details>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-900 dark:text-white"><span data-i18n="faq.delay.q"></span><i aria-hidden="true" data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-indigo-500 group-open:rotate-180"></i></summary>
+            <p data-i18n="faq.delay.a" class="pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+          </details>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-900 dark:text-white"><span data-i18n="faq.match.q"></span><i aria-hidden="true" data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-indigo-500 group-open:rotate-180"></i></summary>
+            <p data-i18n="faq.match.a" class="pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+          </details>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-900 dark:text-white"><span data-i18n="faq.etf.q"></span><i aria-hidden="true" data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-indigo-500 group-open:rotate-180"></i></summary>
+            <p data-i18n="faq.etf.a" class="pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+          </details>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-900 dark:text-white"><span data-i18n="faq.privacy.q"></span><i aria-hidden="true" data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-indigo-500 group-open:rotate-180"></i></summary>
+            <p data-i18n="faq.privacy.a" class="pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+          </details>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-900 dark:text-white"><span data-i18n="faq.price.q"></span><i aria-hidden="true" data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-indigo-500 group-open:rotate-180"></i></summary>
+            <p data-i18n="faq.price.a" class="pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+          </details>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-900 dark:text-white"><span data-i18n="faq.free.q"></span><i aria-hidden="true" data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-indigo-500 group-open:rotate-180"></i></summary>
+            <p data-i18n="faq.free.a" class="pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+          </details>
+        </div>
+        <div id="guide-next" hidden class="space-y-4">
+          <div class="space-y-2">
+            <span data-i18n="next.status" class="inline-block rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-200 text-xs font-bold px-2.5 py-1"></span>
+            <p data-i18n="next.note" class="text-xs leading-relaxed text-slate-500 dark:text-slate-400"></p>
+          </div>
+          <div class="flex items-start gap-3 rounded-2xl bg-gradient-to-br from-indigo-700 to-violet-800 text-white p-4">
+            <i data-lucide="trophy" aria-hidden="true" class="mt-0.5 w-5 h-5 shrink-0 text-amber-300"></i>
+            <div><h3 data-i18n="next.arena.title" class="text-sm font-bold"></h3>
+              <p data-i18n="next.arena.body" class="mt-1 text-[13px] leading-relaxed text-indigo-50"></p></div>
+          </div>
+          <div class="flex items-start gap-3 text-slate-900 dark:text-white px-2">
+            <i data-lucide="trending-up" aria-hidden="true" class="mt-0.5 w-5 h-5 shrink-0 text-indigo-500 dark:text-indigo-400"></i>
+            <div><h3 data-i18n="next.performance.title" class="text-sm font-bold"></h3>
+              <p data-i18n="next.performance.body" class="mt-1 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300"></p></div>
+          </div>
+          <div class="flex items-start gap-3 text-slate-900 dark:text-white px-2">
+            <i data-lucide="link-2" aria-hidden="true" class="mt-0.5 w-5 h-5 shrink-0 text-indigo-500 dark:text-indigo-400"></i>
+            <div><h3 data-i18n="next.sync.title" class="text-sm font-bold"></h3>
+              <p data-i18n="next.sync.body" class="mt-1 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300"></p></div>
+          </div>
+          <div class="flex items-start gap-3 text-slate-900 dark:text-white px-2">
+            <i data-lucide="gem" aria-hidden="true" class="mt-0.5 w-5 h-5 shrink-0 text-indigo-500 dark:text-indigo-400"></i>
+            <div><h3 data-i18n="next.pro.title" class="text-sm font-bold"></h3>
+              <p data-i18n="next.pro.body" class="mt-1 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300"></p></div>
+          </div>
         </div>
 
         <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
@@ -2396,6 +2460,34 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'explore.congressCount': '{congressCount} Congressional Filers',
         'explore.megaCount': '{megaCount} Institutional Giants',
         'explore.superCount': '{superCount} Managers',
+        'guide.intro': "Intro",
+        'guide.faq': "FAQ",
+        'guide.next': "What’s Next",
+        'guide.close': "Close",
+        'faq.data.q': "Are these real holdings?",
+        'faq.data.a': "Check the source and date on each profile. A 13F shows the manager’s reported positions, not a personal account. GuruMap compares long shares and excludes options. Media baskets are illustrative.",
+        'faq.delay.q': "Why might holdings have changed?",
+        'faq.delay.a': "A 13F shows quarter-end holdings and is generally due within 45 days. Trades after that date are outside the snapshot.",
+        'faq.match.q': "How does matching work?",
+        'faq.match.a': "By default, holdings overlap and sector similarity each count for half. Adjust the slider in Match. Quick Match gives five picks 20% each. Roast scores are just for fun and never affect the match.",
+        'faq.etf.q': "Can I compare ETFs?",
+        'faq.etf.a': "Yes. In your portfolio you can expand supported ETFs into illustrative holdings. Quick Match compares each ETF as a single ticker.",
+        'faq.privacy.q': "Where is my portfolio stored?",
+        'faq.privacy.a': "CSV files are processed on this device. Your portfolio stays in this browser’s local storage. Clearing site data can erase it. Quick Match does not overwrite it.",
+        'faq.price.q': "Why aren’t prices and returns live?",
+        'faq.price.a': "Live market data requires paid licensing. For now, calculations use prices you enter or import from a CSV. Update those prices to refresh your results.",
+        'faq.free.q': "Is GuruMap free?",
+        'faq.free.a': "You can currently explore, read news, match portfolios and share cards for free. Pro is an idea under consideration. Pricing and features haven’t been decided.",
+        'next.status': "Under consideration",
+        'next.note': "These ideas are being explored. Features and release dates are still undecided.",
+        'next.arena.title': "GuruMap Arena",
+        'next.arena.body': "One week or one month. Build a virtual portfolio and challenge a friend to see whose picks come out ahead.",
+        'next.performance.title': "Performance",
+        'next.performance.body': "What if you followed a manager after each filing went public? Compare simulated historical returns with a benchmark.",
+        'next.sync.title': "Brokerage sync",
+        'next.sync.body': "Connect a brokerage account with your permission to update holdings without repeated CSV imports.",
+        'next.pro.title': "GuruMap Pro",
+        'next.pro.body': "An optional paid plan could offer automatic price updates and deeper performance analysis.",
         'welcome.title': 'Which investing legend matches your style?',
         'welcome.subtitle': 'Find your closest match among {entityCount} portfolios, then explore investor news and related stories.',
         'welcome.chip1': 'Portfolio match',
@@ -2671,6 +2763,34 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'explore.congressCount': '의원 {congressCount}명',
         'explore.megaCount': '기관 {megaCount}개',
         'explore.superCount': '운용 주체 {superCount}개',
+        'guide.intro': "소개",
+        'guide.faq': "자주 묻는 질문",
+        'guide.next': "What’s Next",
+        'guide.close': "닫기",
+        'faq.data.q': "투자 대가의 실제 보유 종목인가요?",
+        'faq.data.a': "투자자별 출처와 기준일을 확인하세요. 13F는 운용사가 신고한 내역으로, 개인 계좌 전체를 뜻하지 않아요. 매칭에는 옵션을 제외한 현물 주식을 사용해요. 미디어·재미 바스켓은 예시예요.",
+        'faq.delay.q': "현재 보유 종목과 왜 다를 수 있나요?",
+        'faq.delay.a': "13F는 분기 말 기준으로 작성하고 통상 45일 이내에 제출해요. 분기가 끝난 뒤 매매한 종목은 해당 공시에 반영되지 않아요.",
+        'faq.match.q': "매칭 점수는 어떻게 계산하나요?",
+        'faq.match.a': "기본값은 종목과 비중의 겹침 50%, 섹터 구성의 유사도 50%예요. 매칭 화면에서 비율을 바꿀 수 있어요. 퀵 매칭은 5종목을 각각 20%로 계산하고, 매운맛 재미 점수는 매칭에 영향을 주지 않아요.",
+        'faq.etf.q': "ETF도 비교할 수 있나요?",
+        'faq.etf.a': "네. 내 포트폴리오에서는 지원하는 ETF를 예시 구성 종목으로 풀어 비교할 수 있어요. 퀵 매칭에서는 ETF 하나를 한 종목으로 비교해요.",
+        'faq.privacy.q': "내 포트폴리오는 어디에 저장되나요?",
+        'faq.privacy.a': "CSV는 기기 안에서 처리하고 포트폴리오는 브라우저에 저장해요. GuruMap 서버로 전송하지 않아요. 사이트 데이터를 지우면 사라질 수 있어요. 퀵 매칭은 저장한 포트폴리오를 바꾸지 않아요.",
+        'faq.price.q': "실시간 시세와 수익률은 왜 없나요?",
+        'faq.price.a': "실시간 시세 제공에는 데이터 라이선스 비용이 들어요. 지금은 직접 입력하거나 CSV로 가져온 가격을 기준으로 계산하므로, 가격을 갱신하면 결과도 바뀌어요.",
+        'faq.free.q': "GuruMap은 무료인가요?",
+        'faq.free.a': "현재 탐색, 뉴스, 매칭, 카드 공유는 무료예요. Pro는 검토 중이며 가격과 제공 기능은 정해지지 않았어요.",
+        'next.status': "검토 중",
+        'next.note': "앞으로 선보일 기능을 검토하고 있어요. 출시 여부와 일정은 아직 정해지지 않았어요.",
+        'next.arena.title': "GuruMap Arena",
+        'next.arena.body': "친구와 일주일 또는 한 달 동안 모의투자로 대결한다면? 각자 가상 포트폴리오를 꾸려 수익률을 겨루는 게임이에요.",
+        'next.performance.title': "수익률 분석",
+        'next.performance.body': "공시가 공개된 뒤 투자 대가를 따라 샀다면 어땠을까요? 과거 모의 수익률을 기준 지수와 비교하는 기능이에요.",
+        'next.sync.title': "증권 계좌 연동",
+        'next.sync.body': "직접 동의한 계좌의 보유 내역을 자동으로 갱신해 매번 CSV를 불러오는 번거로움을 줄여요.",
+        'next.pro.title': "GuruMap Pro",
+        'next.pro.body': "자동 시세 갱신과 심화 수익률 분석을 담은 선택형 유료 플랜을 검토하고 있어요.",
         'welcome.title': '나와 투자 스타일이 가장 비슷한 거장은?',
         'welcome.subtitle': '{entityCount}개 포트폴리오를 비교해 나와 가장 비슷한 투자자를 찾아보세요. 투자자 뉴스와 관련 기사도 함께 볼 수 있어요.',
         'welcome.chip1': '포트폴리오 매칭',
@@ -7594,6 +7714,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     // ==================== WELCOME MODAL ====================
+    function showGuide(modal, page) {
+      modal.querySelectorAll('[data-guide]').forEach(btn => {
+        const active = btn.dataset.guide === page;
+        btn.setAttribute('aria-pressed', String(active));
+        document.getElementById(btn.getAttribute('aria-controls')).hidden = !active;
+      });
+      modal.firstElementChild.scrollTop = 0;
+    }
+
     function openWelcomeModal() {
       const m = document.getElementById('welcome-modal');
       if (!m) return;
@@ -7603,6 +7732,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
           cb.checked = localStorage.getItem(WELCOME_HIDE_KEY) === '1';
         } catch (err) {}
       }
+      showGuide(m,'intro');
+      m.querySelectorAll('details').forEach(item => { item.open = false; });
+      document.getElementById('welcome-modal-close').setAttribute('aria-label',t('guide.close'));
       m.classList.remove('hidden');
       m.classList.add('flex');
       refreshIcons();
@@ -7759,6 +7891,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (btnOpen) btnOpen.addEventListener('click', openWelcomeModal);
       if (btnClose) btnClose.addEventListener('click', closeWelcomeModal);
       if (modal) {
+        modal.querySelectorAll('[data-guide]').forEach(btn => {
+          btn.addEventListener('click', () => showGuide(modal,btn.dataset.guide));
+        });
         modal.addEventListener('click', (e) => {
           if (e.target === modal) closeWelcomeModal();
         });
