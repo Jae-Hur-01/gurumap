@@ -1,13 +1,13 @@
-const CACHE_NAME = 'gurumap-pwa-v3-no-market-data';
+const CACHE_NAME = 'gurumap-pwa-v4-icons';
 
 const STATIC_ASSETS = [
   './',
-  './manifest.json',
+  './manifest.json?v=4',
   './privacy.html',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-512-maskable.png',
-  './icons/apple-touch-icon.png'
+  './icons/icon-192.png?v=4',
+  './icons/icon-512.png?v=4',
+  './icons/icon-512-maskable.png?v=4',
+  './icons/apple-touch-icon.png?v=4'
 ];
 
 self.addEventListener('install', (event) => {
