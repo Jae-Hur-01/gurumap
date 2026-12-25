@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T02:59:03Z",
+  "updatedAt": "2026-12-25T05:02:15Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -168,6 +168,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "캐시 우드, 트럼프의 반도체 규제 의문 제기 속 TSMC 주식 추가 매수 및 아크의 앤스로픽 지분 축소 - 벤징가",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "appaloosa-news-2026-12-24-87c4bc71b97220f14f19",
+      "investorId": "appaloosa",
+      "entity_id": "appaloosa",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "David Tepper and Other Big Funds Piled Into Software Stocks. Core Scientific Is Down 32% Since. Time to Buy? - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-24T00:56:15+00:00",
+      "relativeDate": "Dec 24, 2026",
+      "dateISO": "2026-12-24",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNclpzd0w3eGpZOWNMVTF5bEVfQnFpTzkyUTVzU3RIVndYNlpKT2dFYVk3U1lkV1RIUkFmck50WGphbkhkUTl5Q1AxcG1mWG83ckJwb0Q3enV2T0NkMF9Md3ZqemRfZExKTTV0bGdTcWZ1X3hfMWppRzQ4eEVzQzI4Z1RvaXdfWEM0NnE3b01kbWh2SjB5bWVSdW5DN3VXMWZlLXdMYnBZUDdQSjgwdldhT1dOaWpOcHBKTXc0dEIwTFVZSDV6WlJocVFR?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "데이비드 테퍼 및 대형 펀드들, 소프트웨어 주식 대거 매수. 코어 사이언티픽은 이후 32% 하락. 매수 타이밍인가? - TIKR.com",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -377,27 +398,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "캐시 우드의 ARK, 아처 에비에이션 다시 매수하고 팔란티어 지분 축소",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "appaloosa-news-2026-12-23-9a3690a846de0884dda7",
-      "investorId": "appaloosa",
-      "entity_id": "appaloosa",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "David Tepper and Other Big Funds Piled Into Software Stocks. Core Scientific Is Down 32% Since. Time to Buy? - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-23T17:37:20+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWWtUZVVzV2VENEtwM1JEdEdPLVF6UnloSnFKRXJ0Z3o3dE9oN1J6OHVfTFJHYVJ3UGJRVEJ5QnBybE9LV0J5aXpEakdDWDNPMkU0TkhTNlBucjhkZWx2bU1rMTNjWVlzQXlHalJpUk1ZOEpjNXRfcXFtaEowcjRwNTV1NklVOEJqcVFxaW9xWU1wak1UU2dPbw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "데이비드 테퍼 등 대형 펀드, 소프트웨어 주식 대거 매수... 코어 사이언티픽은 그후 32% 하락, 지금이 매수 타이밍인가?",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
