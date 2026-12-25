@@ -1351,7 +1351,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
   </div>
 
   <div id="share-card-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-xl overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-xl max-h-[94dvh] overflow-y-auto">
       <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <div class="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
@@ -1366,20 +1366,24 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="p-5 space-y-4">
+      <div class="p-4 space-y-3">
+        <div class="flex gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <button id="share-classic" type="button" data-i18n="share.classic">Classic</button>
+          <button id="share-roast" type="button" data-i18n="share.roast">🌶️ Roast</button>
+        </div>
         <div class="rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 shadow-sm bg-slate-950 flex items-center justify-center">
           <canvas id="persona-share-canvas" width="960" height="540" class="w-full h-auto block"></canvas>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-[11px] text-slate-400 dark:text-slate-500">Generated locally from illustrative 13F match scores.</span>
+          <span class="text-[11px] text-slate-400 dark:text-slate-500" data-i18n="share.local">Generated on this device</span>
           <div class="flex items-center gap-2">
             <button id="btn-copy-persona-text" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              Copy Text Summary
+              <span data-i18n="share.copy">Copy text</span>
             </button>
             <button id="btn-download-persona-png" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-colors">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              Download PNG
+              <span data-i18n="share.save">Save PNG</span>
             </button>
           </div>
         </div>
@@ -2363,6 +2367,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'welcome.ctaPort': 'Build my portfolio',
         'welcome.ctaExplore': 'Just explore {entityCount}',
         'welcome.dontShow': "Don't show again",
+        'share.classic': "Classic",
+        'share.roast': "🌶️ Roast",
+        'share.local': "Generated on this device",
+        'share.copy': "Copy text",
+        'share.save': "Save PNG",
         'share.title': 'Investor Persona Card',
         'share.subtitle': 'Save as PNG or copy your match summary to share',
         'source.sec13f': 'View SEC 13F Filings ↗',
@@ -2631,6 +2640,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'welcome.ctaPort': '내 포트폴리오 만들기',
         'welcome.ctaExplore': '{entityCount}개 대상 둘러보기',
         'welcome.dontShow': '다시 보지 않기',
+        'share.classic': "일반",
+        'share.roast': "🌶️ 매운맛",
+        'share.local': "기기에서 생성한 카드입니다",
+        'share.copy': "텍스트 복사",
+        'share.save': "PNG 저장",
         'share.title': '투자자 페르소나 카드',
         'share.subtitle': 'PNG로 저장하거나 매칭 요약을 복사해 공유하세요',
         'source.sec13f': 'SEC 13F 공시 원문 ↗',
@@ -5646,7 +5660,161 @@ body:not(.feed-pending) #feed-startup { display:none; }
       ctx.restore();
     }
 
-    async function drawPersonaShareCard() {
+    const challengeURL = 'https://jae-hur-01.github.io/gurumap/#quick-match';
+    // Static QR for challengeURL (version 4, M). Each base36 row encodes 33 modules.
+    const challengeRows = '3xdxawv 20jn3up 2vbhisd 2vpxaal 2veqn31 205z3gh 3xbl6yn gzy0w 2tnx6iz 2h7vpm5 yltvuj 7msfu0 2g6qly2 10hzkpy 3rag3u0 2xev7xo 3vr7h0c 1z8dsrd 2bab0dy 1jvcv68 3bqeo7i 3pka8o5 w9aypf 16x7yeg 27r5ofs g1mai 3xekvo0 20hgufy 2vdvwmv 2vro4yp 2vlopr8 20ckxmh 3xc82dw'.split(' ');
+    function drawChallengeQR(ctx, x, y) {
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(x,y,205,205);
+      ctx.fillStyle = '#100d22';
+      challengeRows.forEach((row,r) => {
+        const bits = parseInt(row,36).toString(2).padStart(33,'0');
+        for (let c=0;c<33;c++) if (bits[c]==='1') ctx.fillRect(x+20+c*5,y+20+r*5,5,5);
+      });
+    }
+
+    const roastNames = {
+      berkshire:['존버의 인간문화재','The Forever Holder'],
+      pershing:['월가의 참견왕','The Boardroom Boss'],
+      scion:['폭락장 예언가','The Crash Whisperer'],
+      thiel:['반대로 가는 선구자','The Contrarian'],
+      ark:['미래에서 온 주주','The Time Traveler'],
+      duquesne:['인간 매크로 지표','The Macro Oracle'],
+      appaloosa:['공포에 줍는 야수','The Dip Predator'],
+      himalaya:['복리의 수도승','The Compounding Monk'],
+      icahn:['주주총회 최종 보스','The Proxy Boss'],
+      baupost:['할인 없인 못 사는 자','The Bargain Hunter'],
+      tigerglobal:['성장주 사냥꾼','The Growth Hunter'],
+      thirdpoint:['이사회 저승사자','The Boardroom Rebel']
+    };
+
+    function roastModel(result) {
+      const {superResults, myStats, effective} = result;
+      const best = superResults[0];
+      if (!myStats.items.length || !best) return null;
+      const ko = state.lang === 'ko';
+      const pick = (a,b) => ko ? a : b;
+      const holdings = myStats.items;
+      const share = pattern => holdings.reduce((n,p) => n + (pattern.test(p.ticker) ? p.weight : 0),0);
+      const sectors = Object.values(effective.sectorWeights);
+      const focus = Math.max(0,...sectors);
+      const largest = Math.max(...holdings.map(p=>p.weight));
+      const chips = share(/^(NVDA|AMD|AVGO|INTC|MU|TSM|ASML|QCOM|SMH|SOXX|ARM|MRVL|AMAT|LRCX|KLAC)$/);
+      const funds = holdings.reduce((n,p)=>n+(ETF_LOOKTHROUGH[p.ticker] || /\bETF\b/i.test(p.company || '') ? p.weight : 0),0);
+      const leverage = share(/^(SOXL|TQQQ|SQQQ|SOXS|UPRO|SPXL|SPXS|NVDL|TSLL|QLD)$/);
+      const tech = effective.sectorWeights.Technology || 0;
+      const joke = leverage >= 20
+        ? pick(['놀이공원 갈 돈을 아꼈다.','계좌에 롤러코스터를 들였다.'],['Saved on theme park tickets.','My portfolio came with a roller coaster.'])
+        : chips >= 60
+        ? pick(['분산투자 한다며?','반도체 회사별로 나눴잖아.'],['Of course I diversified.','I bought several brands of chips.'])
+        : largest >= 65
+        ? pick(['종목 하나에 이 정도 정성이면','주주보다 가족에 가깝다.'],['At this point I’m not a shareholder.','I’m practically family.'])
+        : funds >= 60
+        ? pick(['종목 고르기 귀찮아서','종목 골라주는 애들을 골랐다.'],['Picking stocks sounded exhausting.','So I picked the people who pick them.'])
+        : tech >= 60
+        ? pick(['내 포트폴리오의 최대 리스크?','와이파이 끊기는 날.'],['My entire investment thesis','needs a stable Wi-Fi connection.'])
+        : holdings.length >= 15
+        ? pick(['ETF 수수료가 아까워서','직접 ETF가 되기로 했다.'],['Why pay an ETF fee','when I can become the ETF?'])
+        : pick(['장기투자 하기로 결심했다.','일단 5분 뒤에 다시 보자.'],['I’m in it for the long haul.','See you in five minutes for a price check.']);
+      const names = best.overall > 0 && roastNames[best.investor.id];
+      const labels = pick(['야수의 심장','새로고침 중독','ETF 사장님 기질'],['Nerves of steel','Refresh addiction','Fund manager energy']);
+      // Playful proxies only. Never feed these values back into similarity or risk analysis.
+      const values = [12+focus*.66+leverage*.4,20+largest*.6+tech*.32,holdings.length*6+funds*.55];
+      return {
+        title: names ? names[ko?0:1] : pick('월가의 미스터리','Wall Street Mystery'),
+        best, joke, meters: labels.map((label,i)=>[label,Math.min(99,Math.round(values[i]))]),
+        mode: isQuickMatch() ? t('quick.equal') : holdings.some(isDemoPosition) ? pick('예시 포트폴리오','Demo portfolio') : pick('내 포트폴리오','My portfolio'),
+        match: best.overall > 0 ? best.investor.name + pick(' · 유사도 ', ' · Match ') + best.overall.toFixed(1)+'%' : pick('투자 거장 유사도 0%','No positive match · 0%'),
+        note: pick('재미로 보는 점수 · 실제 성향이나 투자 위험 측정값이 아닙니다','Just for fun · Not a personality or risk assessment'),
+        cta: pick('넌 누구랑 닮았어?', 'Who’s your match?'),
+        prompt: pick('종목 5개 고르고 나랑 비교해 봐!', 'Pick 5 stocks and compare with me!')
+      };
+    }
+
+    function roastText(m) {
+      return [m.title, m.mode, m.match, '', ...m.joke, '', m.note,
+        ...m.meters.map(([name,n])=>name+' '+n+'/100'), '', m.cta, m.prompt, 'GuruMap · '+challengeURL].join('\n');
+    }
+
+    function drawRoast(ctx,m,img) {
+      const cream='#fff7e8', lime='#d5fc65', orange='#ff6744', muted='#c0b9d4';
+      function box(x,y,w,h,r,color) {
+        ctx.fillStyle=color;
+        roundRectPath(ctx,x,y,w,h,r);
+        ctx.fill();
+      }
+      function type(value,x,y,size,color,width=944,weight=800) {
+        ctx.font=weight+' '+size+'px system-ui, "Noto Sans CJK KR", sans-serif';
+        ctx.fillStyle=color;
+        ctx.fillText(value,x,y,width);
+      }
+      const bg=ctx.createLinearGradient(0,0,1080,1350);
+      bg.addColorStop(0,'#392054'); bg.addColorStop(.58,'#171127'); bg.addColorStop(1,'#100e21');
+      ctx.fillStyle=bg; ctx.fillRect(0,0,1080,1350);
+      type('GuruMap',64,94,46,cream);
+      type('INVESTOR DNA   /   ROAST',64,147,24,orange);
+      ctx.textAlign='right'; type(m.mode,1016,91,30,muted,580,600); ctx.textAlign='left';
+      type(m.title,60,288,90,cream,730,900);
+      type(m.match,65,370,39,lime,712);
+      if (m.best.overall>0) {
+        drawCircularImage(ctx,img,905,269,110,orange,7);
+        if (!img) {
+          ctx.textAlign='center';
+          type(m.best.investor.initials || m.best.investor.name[0],905,295,76,cream,170);
+          ctx.textAlign='left';
+        }
+      }
+      box(60,448,960,280,44,orange);
+      for(let i=0;i<2;i++) type(m.joke[i],108,565+i*88,61,'#1a1027',866,900);
+      type(m.note,68,804,28,muted,943,600);
+      m.meters.forEach(([name,n],i)=>{
+        const y=878+i*76;
+        type(name,68,y,35,cream,355);
+        box(450,y-24,440,19,9,'#39304c');
+        box(450,y-24,440*n/100,19,9,[lime,orange,'#bc9eff'][i]);
+        ctx.textAlign='right'; type(n+'',1010,y,40,cream,94); ctx.textAlign='left';
+      });
+      ctx.fillStyle='#49405a'; ctx.fillRect(64,1081,952,2);
+      type(m.cta,65,1173,56,lime,685);
+      type(m.prompt,66,1235,34,cream,695,600);
+      type('jae-hur-01.github.io/gurumap',66,1290,26,muted,680,500);
+      drawChallengeQR(ctx,809,1113);
+    }
+
+    let cardMode = 'classic', renderSequence = 0, cardCopy = '';
+    async function renderShare(mode) {
+      const seq = ++renderSequence;
+      cardMode = mode;
+      const canvas = document.getElementById('persona-share-canvas');
+      const save = document.getElementById('btn-download-persona-png');
+      const copy = document.getElementById('btn-copy-persona-text');
+      const spicy = mode === 'roast';
+      save.disabled = copy.disabled = true;
+      for (const key of ['classic','roast']) {
+        const btn = document.getElementById('share-'+key);
+        btn.setAttribute('aria-pressed',String(key===mode));
+        btn.className='flex-1 py-2 rounded-lg text-sm font-bold '+(key===mode ?
+          (spicy ? 'bg-orange-600 text-white' : 'bg-indigo-600 text-white') : 'text-slate-600 dark:text-slate-300');
+      }
+      canvas.width = spicy ? 1080 : 960;
+      canvas.height = spicy ? 1350 : 540;
+      canvas.style.maxHeight = spicy ? '58dvh' : 'none';
+      canvas.style.width = spicy ? 'min(100%,46.4dvh)' : '100%';
+      if (spicy) {
+        const m = roastModel(computeSimilarityScores());
+        if (!m) return;
+        cardCopy = roastText(m);
+        const avatar = await loadAvatarImage(m.best.investor);
+        if (seq!==renderSequence) return;
+        drawRoast(canvas.getContext('2d'),m,avatar);
+      } else {
+        cardCopy = buildPersonaSummaryText();
+        await drawPersonaShareCard(seq);
+      }
+      if (seq===renderSequence) save.disabled = copy.disabled = false;
+    }
+
+    async function drawPersonaShareCard(seq) {
       const quick = isQuickMatch();
       const canvas = document.getElementById('persona-share-canvas');
       const ctx = canvas.getContext('2d');
@@ -5663,6 +5831,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         top3[2] ? loadAvatarImage(top3[2].investor) : null,
         topMega ? loadAvatarImage(topMega.investor) : null
       ]);
+      if (seq !== renderSequence) return;
       const matchImgs = [img1, img2, img3];
 
       // Rich editorial dark fintech gradient backdrop
@@ -6283,7 +6452,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function openShareCardModal() {
-      drawPersonaShareCard();
+      if (!matchPositions().length) {
+        showToast(state.lang === 'ko' ? '종목을 추가하거나 퀵 매칭을 시작해 주세요.' : 'Add holdings or start Quick Match.', 'info');
+        return;
+      }
+      renderShare('classic');
       const modal = document.getElementById('share-card-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -6291,6 +6464,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function closeShareCardModal() {
+      renderSequence++;
       const modal = document.getElementById('share-card-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -7275,13 +7449,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
         renderRankingsTab();
       });
 
+      for (const mode of ['classic','roast']) document.getElementById('share-'+mode).onclick = () => renderShare(mode);
       document.getElementById('btn-open-share-card').addEventListener('click', openShareCardModal);
       document.getElementById('btn-close-share-modal').addEventListener('click', closeShareCardModal);
       document.getElementById('btn-download-persona-png').addEventListener('click', () => {
         try {
           const canvas = document.getElementById('persona-share-canvas');
           const link = document.createElement('a');
-          link.download = 'gurumap-investor-persona.png';
+          link.download = cardMode === 'roast' ? 'gurumap-roast.png' : 'gurumap-investor-persona.png';
           link.href = canvas.toDataURL('image/png');
           document.body.appendChild(link);
           link.click();
@@ -7292,7 +7467,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         }
       });
       document.getElementById('btn-copy-persona-text').addEventListener('click', () => {
-        const text = buildPersonaSummaryText();
+        const text = cardCopy;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => {
             showToast('Copied persona summary!');
@@ -7727,7 +7902,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       try {
         hideWelcome = localStorage.getItem(WELCOME_HIDE_KEY) === '1';
       } catch (err) {}
-      if (!hideWelcome) openWelcomeModal();
+      if (location.hash === '#quick-match') document.getElementById('quick-open').click();
+      else if (!hideWelcome) openWelcomeModal();
     });
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
