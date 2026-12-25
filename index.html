@@ -1417,6 +1417,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
       '116794207': 'BRKRP', '02079K404': 'GOOGM', '71531T105': 'PSUS',
       '464287523': 'SOXX', '464286400': 'EWZ', '464286772': 'EWY',
       '46137V357': 'RSP', '71535D106': 'PSNL', '77543R102': 'ROKU',
+      '778920306': 'SHAZ',
+      '18452B209': 'CLSK',
+      'Q4982L109': 'IREN',
+      'G11448100': 'BTDR',
+      '314911108': 'FRMI',
       '29273V100': 'ET', '55336V100': 'MPLX'
     });
 
@@ -1431,6 +1436,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     const TICKER_META = {
+      'SHAZ': ['SharonAI Holdings', 'Technology'],
+      'CLSK': ['CleanSpark', 'Financials'],
+      'IREN': ['IREN', 'Financials'],
+      'BTDR': ['Bitdeer Technologies Group', 'Financials'],
+      'FRMI': ['Fermi', 'Real Estate'],
       'SOXL': ['Direxion Daily Semiconductor Bull 3X ETF', 'Technology'],
       'SNDK': ['SanDisk', 'Technology'],
       'WDC': ['Western Digital', 'Technology'],
@@ -1861,6 +1871,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       { id: 'tigerglobal', category: 'superinvestor', name: 'Chase Coleman', firm: 'Tiger Global', style: 'Tech', accent: '#7c3aed', aum: '$20.17B',
         summary: 'Q3 2026 13F ($20.17B, 45 holdings): Led by NVDA (13.6%), AMZN (11.5%), META (8.1%), TSM (7.1%), MSFT & GOOGL.',
         holdings: makeHoldings([['NVDA',13.6,7.2],['AMZN',11.5,-4.2],['META',8.1,-20.4],['TSM',7.1,-35.8],['MSFT',5.8,0],['GOOGL',5.7,-42.3],['CPAY',4.1,0],['CBRS',3.9,48.3],['LRCX',3.6,-30.7],['SE',3.4,-43.4]]) },
+      { id: 'situational', category: 'superinvestor', name: 'Leopold Aschenbrenner', firm: 'Situational Awareness LP', style: 'Tech', accent: '#6d28d9', aum: '$532.68M',
+        holdings: makeHoldings([["SHAZ", 82.72755569, 0], ["CLSK", 7.29988547, 0], ["IREN", 4.05103335, 0], ["BTDR", 3.80981256, 0], ["FRMI", 2.11171293, 0]]) },
       { id: 'thirdpoint', category: 'superinvestor', name: 'Dan Loeb', firm: 'Third Point', style: 'Activist', accent: '#0e7490', aum: '$4.59B',
         summary: 'Q3 2026 13F ($4.59B, 39 holdings): New top stakes in META ($475M), UNM & NVDA; exited WBD & AMZN; cut GOOGL -42%.',
         holdings: makeHoldings([['META',10.3,100,true],['UNM',9.2,100,true],['NVDA',8.5,100,true],['MSFT',7.0,0],['TSM',6.5,0],['GOOGL',5.0,-42.0],['CORZ',4.2,0],['V',3.8,0]]) }
@@ -3001,6 +3013,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       oaktree:     { url: sec13fUrl('0001001085'), labelKey: 'source.sec13f', title: 'Brookfield Corp. — combination 13F-HR (CIK 0001001085)' },
       baupost:     { url: sec13fUrl('0001061768'), labelKey: 'source.sec13f', title: 'Baupost Group LLC (CIK 0001061768)' },
       tigerglobal: { url: sec13fUrl('0001167483'), labelKey: 'source.sec13f', title: 'Tiger Global Management (CIK 0001167483)' },
+      situational: { url: sec13fUrl('0002045724'), labelKey: 'source.sec13f', title: 'Situational Awareness LP (CIK 0002045724)' },
       thirdpoint:  { url: sec13fUrl('0001040273'), labelKey: 'source.sec13f', title: 'Third Point LLC (CIK 0001040273)' },
       thiel:       { url: sec13fUrl('0001562087'), labelKey: 'source.sec13f', title: 'Thiel Macro LLC (CIK 0001562087)' },
       // Mega Funds — verified SEC EDGAR 13F-HR CIKs + NBIM official holdings portal
@@ -4242,6 +4255,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function holdingsBasis(investor, ko) {
+      if (investor.verificationStatus === 'sec_table') {
+        return ko ? 'SEC 13F 공시표 · 옵션 제외 현물 비중' : 'SEC 13F table · equity weights excluding options';
+      }
       if (investor.verificationStatus === 'xml_parsed') {
         return ko ? 'SEC XML 분석 · 롱 포지션 기준 비중' : 'SEC XML parsed · long-only weights';
       }
@@ -5741,10 +5757,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
       icahn:['주주총회 최종 보스','The Proxy Boss'],
       baupost:['할인 없인 못 사는 자','The Bargain Hunter'],
       tigerglobal:['성장주 사냥꾼','The Growth Hunter'],
+      situational:['특이점 선발대','The Singularity Scout'],
       thirdpoint:['이사회 저승사자','The Boardroom Rebel']
     };
 
     const roastLines = {
+      situational: [
+        [['AI가 내 일자리를 뺏기 전에','AI 회사 주주가 되기로 했다.'],['Before AI takes my job,','I bought a seat at the table.']],
+        [['AGI가 인류를 대체할까 봐','일단 주식부터 샀다.'],['Worried AGI might replace us.','Bought shares just in case.']]
+      ],
       lev: [
         [["놀이공원 갈 돈을 아꼈다.", "계좌에 롤러코스터를 들였다."], ["Saved on theme park tickets.", "My portfolio came with a roller coaster."]],
         [["놀이기구 안전바는 확인하고", "계좌엔 브레이크도 안 달았다."], ["I check the lap bar.", "My portfolio has no brakes."]],
@@ -5838,6 +5859,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (funds>=60) categories.push('funds');
       if (tech>=60) categories.push('tech');
       if (holdings.length>=15) categories.push('many');
+      if (best.overall>0 && best.investor.id==='situational' && best.sharedTickers?.length) categories.unshift('situational');
       categories.push('general');
       const choices = categories.flatMap(key=>roastLines[key]);
       const joke = choices[offset % choices.length][ko?0:1];
@@ -6179,7 +6201,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     function computeEntityPeriodReturn(inv, invSectorMap, period) {
       const rd = state.returnsData;
       if (rd?.isEstimate !== false || inv.status === 'archived' ||
-          ((inv.category === 'superinvestor' || inv.id === 'oaktree') && inv.verificationStatus !== 'xml_parsed')) {
+          ((inv.category === 'superinvestor' || inv.id === 'oaktree') && !['xml_parsed','sec_table'].includes(inv.verificationStatus))) {
         return { ret: null, coveragePct: 0 };
       }
       let total = 0, priced = 0, weighted = 0;
@@ -7880,7 +7902,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         : (investors && typeof investors === 'object' ? Object.values(investors) : []);
       let best = null;
       for (const inv of list) {
-        if (!inv || !inv.quarter || inv.verificationStatus !== 'xml_parsed' || inv.status === 'archived') continue;
+        if (!inv || !inv.quarter || !['xml_parsed','sec_table'].includes(inv.verificationStatus) || inv.status === 'archived') continue;
         const m = String(inv.quarter).trim().match(/^Q([1-4])\s+(\d{4})$/i);
         if (!m) continue;
         const qNum = Number(m[1]);
@@ -7984,6 +8006,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
           inv.verificationStatus = remote.verificationStatus || 'unverified';
           inv.summary = inv.verificationStatus === 'xml_parsed' ? 'SEC XML parsed; long-only weights. Ticker mapping may be incomplete.' : 'Unverified snapshot; not an independently confirmed SEC portfolio.';
           inv.summaryKo = inv.verificationStatus === 'xml_parsed' ? 'SEC XML 파싱 데이터. 롱 포지션 기준이며 티커 매핑은 일부 미확인일 수 있습니다.' : '미검증 스냅샷이며 SEC 확인 완료 포트폴리오가 아닙니다.';
+          if (inv.id === 'situational' && ['sec_table','xml_parsed'].includes(inv.verificationStatus)) {
+            const n = Number(remote.optionsExcluded);
+            const count = Number.isInteger(n) && n>0 ? ' '+n : '';
+            inv.summary = 'Situational Awareness LP 13F. Weights and matches use long shares only. Options excluded'+(count ? ':'+count+' entries' : '')+'.';
+            inv.summaryKo = 'Situational Awareness LP의 13F 공시입니다. 옵션'+(count ? count+'개 항목' : '')+'을 제외한 현물 주식만으로 비중과 유사도를 계산합니다.';
+          }
           inv.filedDate = remote.filedDate || ''; inv.quarter = remote.quarter || ''; inv.reportDate = remote.reportDate || '';
           inv.sourceUrl = remote.sourceUrl || '';
           if (remote.name) inv.name = remote.name;
