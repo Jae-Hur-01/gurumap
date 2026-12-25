@@ -1430,6 +1430,26 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     const TICKER_META = {
+      'SOXL': ['Direxion Daily Semiconductor Bull 3X ETF', 'Technology'],
+      'SNDK': ['SanDisk', 'Technology'],
+      'WDC': ['Western Digital', 'Technology'],
+      'ARM': ['Arm Holdings', 'Technology'],
+      'MRVL': ['Marvell Technology', 'Technology'],
+      'SOXS': ['Direxion Daily Semiconductor Bear 3X ETF', 'Inverse ETF'],
+      'TQQQ': ['ProShares UltraPro QQQ ETF', 'Index ETF'],
+      'SQQQ': ['ProShares UltraPro Short QQQ ETF', 'Inverse ETF'],
+      'UPRO': ['ProShares UltraPro S&P 500 ETF', 'Index ETF'],
+      'SPXL': ['Direxion Daily S&P 500 Bull 3X ETF', 'Index ETF'],
+      'SPXS': ['Direxion Daily S&P 500 Bear 3X ETF', 'Inverse ETF'],
+      'QLD': ['ProShares Ultra QQQ ETF', 'Index ETF'],
+      'NVDL': ['GraniteShares 2x Long NVDA ETF', 'Technology'],
+      'TSLL': ['Direxion Daily TSLA Bull 2X ETF', 'Consumer Discretionary'],
+      'VYM': ['Vanguard High Dividend Yield ETF', 'Dividend ETF'],
+      'HDV': ['iShares Core High Dividend ETF', 'Dividend ETF'],
+      'SPYD': ['SPDR S&P 500 High Dividend ETF', 'Dividend ETF'],
+      'JEPI': ['JPMorgan Equity Premium Income ETF', 'Dividend ETF'],
+      'JEPQ': ['JPMorgan Nasdaq Equity Premium Income ETF', 'Dividend ETF'],
+      'DVY': ['iShares Select Dividend ETF', 'Dividend ETF'],
       'EWY': ["iShares MSCI South Korea ETF", 'Index ETF'],
       'RSP': ["Invesco S&P 500 Equal Weight ETF", 'Index ETF'],
       'CQP': ["Cheniere Energy Partners", 'Energy'],
@@ -2741,7 +2761,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function tSector(sector) {
       if (state.lang !== 'ko') return sector;
-      return ({Technology:'기술',Financials:'금융','Consumer Staples':'필수소비재','Consumer Discretionary':'경기소비재','Communication Services':'커뮤니케이션',Energy:'에너지',Industrials:'산업재',Healthcare:'헬스케어','Health Care':'헬스케어','Real Estate':'부동산',Materials:'소재',Utilities:'유틸리티','Index ETF':'지수 ETF',Other:'기타',Cash:'현금'})[sector] || sector;
+      return ({Technology:'기술',Financials:'금융','Inverse ETF':'인버스 ETF','Consumer Staples':'필수소비재','Consumer Discretionary':'경기소비재','Communication Services':'커뮤니케이션',Energy:'에너지',Industrials:'산업재',Healthcare:'헬스케어','Health Care':'헬스케어','Real Estate':'부동산',Materials:'소재',Utilities:'유틸리티','Index ETF':'지수 ETF',Other:'기타',Cash:'현금'})[sector] || sector;
     }
 
     const shortSector = s => state.lang === 'ko' ? tSector(s) : s
@@ -2860,11 +2880,23 @@ body:not(.feed-pending) #feed-startup { display:none; }
         if (!/^[A-Z][A-Z0-9.-]{0,9}$/.test(ticker) || ['OTHER','UNMAPPED','CASH','USD','MEDIA'].includes(ticker)) return;
         if (!stocks.has(ticker)) stocks.set(ticker, {ticker, company: company || ticker, sector: sector || 'Other'});
       };
-      const shortcuts = ['AAPL','NVDA','MSFT','TSLA','AMZN','GOOGL','META','AMD','BRK.B','JPM','KO','VOO'];
+      const shortcuts = ['AAPL','NVDA','MSFT','TSLA','AMZN','GOOGL','META','AMD','BRK.B','JPM','KO','VOO','SOXL','SNDK'];
       for (const ticker of shortcuts) if (TICKER_META[ticker]) add(ticker, ...TICKER_META[ticker]);
       for (const [ticker, [company, sector]] of Object.entries(TICKER_META)) add(ticker, company, sector);
       for (const entity of ALL_ENTITIES) for (const h of entity.holdings) add(h.ticker, h.company, h.sector);
       return stocks;
+    }
+
+    function quickSearch(catalog, input) {
+      const query = input.trim().toUpperCase();
+      const aliases = {SOXL:'속슬 쏙슬 반도체', SNDK:'샌디스크', WDC:'웨스턴디지털', SOXS:'속스 반도체'};
+      const rows = [...catalog.values()].filter(h => h.ticker.includes(query) ||
+        h.company.toUpperCase().includes(query) || aliases[h.ticker]?.includes(query));
+      if (query) {
+        const rank = h => h.ticker === query ? 2 : Number(h.ticker.startsWith(query));
+        rows.sort((a,b) => rank(b)-rank(a));
+      }
+      return rows;
     }
 
     function quickRows(tickers, catalog) {
@@ -7665,8 +7697,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         byId('chips').replaceChildren();
         const query = search.value.trim().toUpperCase();
         const scroll = list.scrollTop;
-        const rows = [...catalog.values()].filter(h => h.ticker.includes(query) || h.company.toUpperCase().includes(query));
-        if (query) rows.sort((a,b) => Number(b.ticker.startsWith(query)) - Number(a.ticker.startsWith(query)));
+        const rows = quickSearch(catalog, query);
         list.replaceChildren();
         if (!rows.length) list.textContent = t('quick.empty');
         function toggle(ticker) {
