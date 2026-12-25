@@ -1304,10 +1304,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <button id="quick-close" type="button" class="text-sm px-2 py-1" data-i18n="quick.cancel">Cancel</button>
       </div>
       <p class="text-sm text-slate-600 dark:text-slate-300" data-i18n="quick.help"></p>
-      <div class="flex items-center gap-2">
-        <span id="quick-count" aria-live="polite" class="text-xs font-bold shrink-0"></span>
-        <div id="quick-chips" class="flex flex-wrap gap-1"></div>
+      <div class="flex items-center gap-3 shrink-0">
+        <div id="quick-progress" aria-hidden="true" class="flex gap-1"></div>
+        <span id="quick-count" aria-live="polite" class="text-xs font-bold"></span>
       </div>
+      <div id="quick-chips" class="flex flex-wrap gap-1 empty:hidden"></div>
       <input type="search" id="quick-search" data-i18n-placeholder="quick.search" class="w-full shrink-0 p-3 text-base bg-slate-100 dark:bg-slate-800 rounded-xl" autocomplete="off" autocapitalize="characters" />
       <p id="quick-source" class="text-xs text-slate-500 dark:text-slate-400"></p>
       <div id="quick-list" class="min-h-0 h-[38dvh] overflow-y-auto overscroll-contain divide-y divide-slate-100 dark:divide-slate-800"></div>
@@ -1357,7 +1358,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         </div>
 
         <div class="space-y-2.5 pt-1">
-          <button id="welcome-quick" type="button" data-i18n="quick.start" class="w-full py-3 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700">Quick Match · Pick 5 stocks</button>
+          <button id="welcome-quick" type="button" data-i18n="quick.start" class="w-full py-3 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700">Quick Match · Pick 3–7 stocks</button>
           <button id="welcome-cta-match" type="button" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-indigo-700 dark:text-indigo-300 hover:underline flex items-center justify-center gap-2">
             <span data-i18n="welcome.ctaMatch">See my Buffett-style demo match</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -2245,16 +2246,16 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.search': "Filter ranking list...",
         'match.meaning': 'The score combines holdings and sector weights. Two portfolios can score above zero even without a shared stock.',
         'quick.title': "Quick Match",
-        'quick.start': "Quick Match · Pick 5 stocks",
+        'quick.start': "Quick Match · Pick 3–7 stocks",
         'quick.hint': "No prices or quantities needed",
-        'quick.help': "Pick 5 tickers. Each counts for 20%, including ETFs as single holdings. Your saved portfolio stays unchanged.",
+        'quick.help': "Pick 3–7 stocks or ETFs. We recommend 5. Each gets equal weight. Your saved portfolio stays unchanged.",
         'quick.cancel': "Cancel",
         'quick.edit': "Edit picks",
         'quick.search': "Search ticker or company",
         'quick.empty': "No matching tickers",
-        'quick.submit': "See my matches",
+        'quick.submit': "See my investor DNA",
         'quick.exit': "Exit Quick Match",
-        'quick.equal': "Quick Match · 20% each",
+        'quick.equal': "Quick Match · {n} × {w}%",
         'quick.remove': "Remove",
         'match.formula': "Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.",
         'explore.superDesc': "Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.",
@@ -2451,7 +2452,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'faq.delay.q': "Why might holdings have changed?",
         'faq.delay.a': "A 13F shows quarter-end holdings and is generally due within 45 days. Trades after that date are outside the snapshot.",
         'faq.match.q': "How does matching work?",
-        'faq.match.a': "By default, holdings overlap and sector similarity each count for half. Adjust the slider in Match. Quick Match gives five picks 20% each. Matching combines GOOG and GOOGL and groups CLSK, IREN and BTDR as digital infrastructure. Roast scores never affect the match.",
+        'faq.match.a': "By default, holdings overlap and sector similarity each count for half. Adjust the slider in Match. Quick Match gives 3–7 picks equal weight. Matching combines GOOG and GOOGL and groups CLSK, IREN and BTDR as digital infrastructure. Roast scores never affect the match.",
         'faq.etf.q': "Can I compare ETFs?",
         'faq.etf.a': "Yes. In your portfolio you can expand supported ETFs into illustrative holdings. Quick Match compares each ETF as a single ticker.",
         'faq.privacy.q': "Where is my portfolio stored?",
@@ -2551,16 +2552,16 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.search': "순위 목록 검색...",
         'match.meaning': '유사도는 공통 종목의 수와 비중, 섹터별 비중을 종합한 점수입니다. 공통 종목이 없어도 섹터 구성이 비슷하면 점수가 나올 수 있어요.',
         'quick.title': "퀵 매칭",
-        'quick.start': "퀵 매칭 · 관심 종목 5개 선택",
+        'quick.start': "퀵 매칭 · 관심 종목 3~7개 선택",
         'quick.hint': "가격이나 수량 입력 없이 바로 비교하세요",
-        'quick.help': "5개 종목을 각각 20%로 비교해요. ETF도 한 종목으로 계산하며 내 포트폴리오는 바뀌지 않아요.",
+        'quick.help': "3~7개를 골라주세요. 5개를 추천해요! 모두 같은 비중으로 비교해요. ETF도 한 종목으로 계산하며 내 포트폴리오는 바뀌지 않아요.",
         'quick.cancel': "취소",
         'quick.edit': "종목 변경",
         'quick.search': "티커 또는 영문 회사명 검색",
         'quick.empty': "일치하는 종목이 없어요",
-        'quick.submit': "매칭 결과 보기",
+        'quick.submit': "내 투자 DNA 확인하기",
         'quick.exit': "퀵 매칭 종료",
-        'quick.equal': "퀵 매칭 · 종목당 20%",
+        'quick.equal': "퀵 매칭 · {n}개 × {w}%",
         'quick.remove': "선택 해제",
         'match.formula': "유사도 = 100 × [혼합비율 × 종목 점수 + (1 − 혼합비율) × 섹터 코사인 유사도]. 종목 점수 = min(1, 0.55 × 정규화된 최소 비중 중복 + 0.45 × 1.45 × 자카드 종목 중복). 기본 비율: 종목 50% / 섹터 50% (아래에서 조절 가능). 교육용 비교이며 투자 자문이 아닙니다.",
         'explore.superDesc': "집중 투자 성향을 비교할 수 있도록 대형 인덱스 중심 운용사와 구분했습니다.",
@@ -2757,7 +2758,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'faq.delay.q': "현재 보유 종목과 왜 다를 수 있나요?",
         'faq.delay.a': "13F는 분기 말 기준으로 작성하고 통상 45일 이내에 제출해요. 분기가 끝난 뒤 매매한 종목은 해당 공시에 반영되지 않아요.",
         'faq.match.q': "매칭 점수는 어떻게 계산하나요?",
-        'faq.match.a': "기본값은 종목과 비중의 겹침 50%, 섹터 구성의 유사도 50%예요. 매칭 화면에서 비율을 바꿀 수 있어요. 퀵 매칭은 5종목을 각각 20%로 계산하고, GOOG·GOOGL은 합산하고 CLSK·IREN·BTDR은 디지털 인프라로 분류해요. 재미 점수는 매칭에 영향을 주지 않아요.",
+        'faq.match.a': "기본값은 종목과 비중의 겹침 50%, 섹터 구성의 유사도 50%예요. 매칭 화면에서 비율을 바꿀 수 있어요. 퀵 매칭은 3~7개 종목을 같은 비중으로 계산하고, GOOG·GOOGL은 합산하고 CLSK·IREN·BTDR은 디지털 인프라로 분류해요. 재미 점수는 매칭에 영향을 주지 않아요.",
         'faq.etf.q': "ETF도 비교할 수 있나요?",
         'faq.etf.a': "네. 내 포트폴리오에서는 지원하는 ETF를 예시 구성 종목으로 풀어 비교할 수 있어요. 퀵 매칭에서는 ETF 하나를 한 종목으로 비교해요.",
         'faq.privacy.q': "내 포트폴리오는 어디에 저장되나요?",
@@ -3042,9 +3043,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return rows;
     }
 
+    const QUICK_MIN = 3, QUICK_RECOMMENDED = 5, QUICK_MAX = 7;
+    function quickLabel() {
+      const n = matchPositions().length;
+      return t('quick.equal').replace('{n}', n).replace('{w}', Number((100/n).toFixed(1)));
+    }
+
     function quickRows(tickers, catalog) {
-      if (tickers.length !== 5 || new Set(tickers).size !== 5 || tickers.some(t => !catalog.has(t))) return null;
-      return tickers.map(ticker => ({...catalog.get(ticker), quickMatch: true, weight: 20}));
+      if (tickers.length < QUICK_MIN || tickers.length > QUICK_MAX || new Set(tickers).size !== tickers.length || tickers.some(t => !catalog.has(t))) return null;
+      return tickers.map(ticker => ({...catalog.get(ticker), quickMatch: true, weight: 100 / tickers.length}));
     }
 
     function isQuickMatch() {
@@ -3572,7 +3579,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const myTickerMap = companyWeights(effective.tickerWeights);
       const mySectorMap = {...effective.sectorWeights};
       if (isQuickMatch()) {
-        const unknown = matchPositions().filter(p=>p.unknownSector).length * 20;
+        const unknown = matchPositions().filter(p=>p.unknownSector).reduce((sum,p)=>sum+p.weight,0);
         if (unknown) mySectorMap.Other = Math.max(0,(mySectorMap.Other || 0)-unknown);
       }
       const myTickers = Object.keys(myTickerMap);
@@ -5097,7 +5104,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const quick = isQuickMatch();
       document.getElementById('quick-open').textContent = t(quick ? 'quick.edit' : 'quick.start');
       document.getElementById('quick-status').textContent = quick
-        ? t('quick.equal') + ' · ' + matchPositions().map(p => p.ticker + (p.manual?'*':'')).join(', ') +
+        ? quickLabel() + ' · ' + matchPositions().map(p => p.ticker + (p.manual?'*':'')).join(', ') +
           (matchPositions().some(p=>p.unknownSector) ? (state.lang==='ko' ? ' · * 직접 입력(미검증) · 미분류 종목은 섹터 비교 제외' : ' · * Unverified input · Unknown sectors excluded from sector comparison') : '') : t('quick.hint');
       document.getElementById('compare-mine-title').textContent = t(quick ? 'quick.title' : 'ret.myPortfolio');
       document.getElementById('quick-exit').hidden = !quick;
@@ -5604,7 +5611,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const topMatchesLine = top3.map(r => `${r.investor.name} ${r.overall.toFixed(0)}%`).join(' · ');
       const sharedLine = top3[0] && top3[0].sharedTickers.length > 0 ? top3[0].sharedTickers.slice(0, 6).join(', ') : (state.lang === 'ko' ? '없음' : 'None yet');
       return [
-        isQuickMatch() ? t('quick.equal') + ' · ' + myStats.items.map(p => p.ticker).join(', ') : myStats.items.some(isDemoPosition) ? (state.lang === 'ko' ? '예시 포트폴리오 · 데모' : 'DEMO · Example holdings') : '',
+        isQuickMatch() ? quickLabel() + ' · ' + myStats.items.map(p => p.ticker).join(', ') : myStats.items.some(isDemoPosition) ? (state.lang === 'ko' ? '예시 포트폴리오 · 데모' : 'DEMO · Example holdings') : '',
         state.lang === 'ko' ? `GuruMap 투자 유형 · ${persona.title}` : `GuruMap Investor Persona: ${persona.title}`,
         `${persona.tagline}`,
         state.lang === 'ko' ? `유사도 상위 투자자 · ${topMatchesLine}` : `Top Superinvestor Matches: ${topMatchesLine}`,
@@ -5815,15 +5822,17 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const values = profile
         ? profile.traits.map((key,i)=>traits[key]+profile.tilt[i]*(0.45+0.55*conviction/100))
         : [traits.focus,funds,thrill];
+      // Temper only the playful meters for smaller samples, never the match itself.
+      const strength = isQuickMatch() ? Math.min(1, Math.sqrt(holdings.length / QUICK_RECOMMENDED)) : 1;
       return {
         tier: roastTier(best.overall,ko),
         title: names ? names[ko?0:1] : pick('월가의 미스터리','Wall Street Mystery'),
-        best, joke, meters: labels.map((label,i)=>[label,Math.max(1,Math.min(99,Math.round(values[i])))]),
-        mode: isQuickMatch() ? t('quick.equal') : holdings.some(isDemoPosition) ? pick('예시 포트폴리오','Demo portfolio') : pick('내 포트폴리오','My portfolio'),
+        best, joke, meters: labels.map((label,i)=>[label,Math.max(1,Math.min(99,Math.round(50 + (values[i]-50)*strength)))]),
+        mode: isQuickMatch() ? quickLabel() : holdings.some(isDemoPosition) ? pick('예시 포트폴리오','Demo portfolio') : pick('내 포트폴리오','My portfolio'),
         match: best.overall > 0 ? best.investor.name + pick(' · 유사도 ', ' · Match ') + best.overall.toFixed(1)+'%' : pick('투자 거장 유사도 0%','No positive match · 0%'),
         note: pick('재미로 보는 점수 · 실제 성향이나 투자 위험 측정값이 아닙니다','Just for fun · Not a personality or risk assessment'),
         cta: pick('넌 누구랑 닮았어?', 'Who’s your match?'),
-        prompt: pick('종목 5개 고르고 나랑 비교해 봐!', 'Pick 5 stocks and compare with me!')
+        prompt: pick('딱 3종목이면 알아볼 수 있어!', 'Start with just 3 stocks!')
       };
     }
 
@@ -5968,7 +5977,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       // Top brand badge
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
-      roundRectPath(ctx, 54, 48, quick ? 260 : 190, 32, 16);
+      roundRectPath(ctx, 54, 48, quick ? 320 : 190, 32, 16);
       ctx.fill();
       ctx.fillStyle = '#60a5fa';
       ctx.beginPath();
@@ -5976,7 +5985,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.font = '700 13px Inter, system-ui, sans-serif';
-      ctx.fillText(quick ? 'GuruMap · ' + t('quick.equal') : myStats.items.some(isDemoPosition) ? 'GuruMap DNA · DEMO' : 'GuruMap DNA', 87, 69);
+      ctx.fillText(quick ? 'GuruMap · ' + quickLabel() : myStats.items.some(isDemoPosition) ? 'GuruMap DNA · DEMO' : 'GuruMap DNA', 87, 69, quick ? 278 : 145);
 
       // Left column: Persona Archetype Title
       ctx.fillStyle = '#93c5fd';
@@ -7719,8 +7728,17 @@ body:not(.feed-pending) #feed-startup { display:none; }
         }
       }
       function render() {
-        byId('count').textContent = picks.size + ' / 5';
-        byId('submit').disabled = picks.size !== 5;
+        const ko = state.lang === 'ko';
+        const hint = picks.size === QUICK_RECOMMENDED ? (ko?'추천 개수 달성!':'Recommended!')
+          : picks.size === QUICK_MAX ? (ko?'최대 선택 완료':'Maximum reached')
+          : picks.size < QUICK_MIN ? (ko?(QUICK_MIN-picks.size)+'개 더 선택':'Pick '+(QUICK_MIN-picks.size)+' more') : '';
+        byId('count').textContent = picks.size + ' / ' + QUICK_MAX + (hint?' · '+hint:'');
+        byId('progress').replaceChildren(...Array.from({length:QUICK_MAX}, (_,i)=>{
+          const dot = document.createElement('span');
+          dot.className='w-2.5 h-2.5 rounded-full '+(i<picks.size?'bg-emerald-500':'bg-slate-200 dark:bg-slate-700');
+          return dot;
+        }));
+        byId('submit').disabled = picks.size < QUICK_MIN || picks.size > QUICK_MAX;
         byId('chips').replaceChildren();
         const query = search.value.trim().toUpperCase();
         const scroll = list.scrollTop;
@@ -7729,10 +7747,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         if (!rows.length) list.textContent = t('quick.empty');
         function toggle(ticker) {
           if (picks.has(ticker)) picks.delete(ticker);
-          else if (picks.size < 5) picks.add(ticker);
+          else if (picks.size < QUICK_MAX) picks.add(ticker);
           if (search.value) { search.value = ''; limit=100; list.scrollTop = 0; }
           render();
-          if (picks.size === 5) byId('submit').focus();
+          if (picks.size === QUICK_MAX) byId('submit').focus();
         }
         for (const ticker of picks) {
           const chip = document.createElement('button');
@@ -7750,7 +7768,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           const add = document.createElement('button');
           add.type='button';
           add.className='w-full text-left py-3 px-2 text-sm font-bold text-orange-700 dark:text-orange-300';
-          add.disabled=picks.size>=5;
+          add.disabled=picks.size>=QUICK_MAX;
           add.textContent = '+ '+symbol+(state.lang==='ko'?' 직접 추가 · 미검증 / 섹터 미확인':' · Add manually · Unverified / sector unknown');
           add.onclick=()=>{
             catalog.set(symbol,{ticker:symbol,company:symbol,sector:'Other',manual:true,unknownSector:true});
@@ -7764,7 +7782,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           button.className = 'flex items-center w-full gap-2 py-3 px-2 text-left text-sm rounded-lg disabled:opacity-40 ' +
             (selected ? 'bg-indigo-100 text-indigo-900' : 'hover:bg-slate-100 dark:hover:bg-slate-800');
           button.setAttribute('aria-pressed', String(selected));
-          button.disabled = !selected && picks.size >= 5;
+          button.disabled = !selected && picks.size >= QUICK_MAX;
           button.onclick = () => toggle(h.ticker);
           const ticker = document.createElement('strong'), name = document.createElement('span');
           ticker.className = 'min-w-[4rem]';

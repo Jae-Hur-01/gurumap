@@ -180,13 +180,28 @@ vm.runInContext(appScript + `
 {
   const catalog = quickCatalog();
   const tickers = ['NVDA','TSLA','AAPL','AMD','VOO'];
-  assert.equal(quickRows(tickers.slice(1),catalog),null);
-  assert.equal(quickRows([...tickers,'MSFT'],catalog),null);
+  assert.equal(quickRows(tickers.slice(0,2),catalog),null);
+  assert.equal(quickRows([...tickers,'MSFT','INTC','KO'],catalog),null);
   assert.equal(quickRows([...tickers.slice(1),'AMD'],catalog),null);
   assert.equal(quickRows([...tickers.slice(1),'CUSIP:123'],catalog),null);
   state.portfolio = [{ticker:'KO',shares:2,currentPrice:55,avgCost:50,sector:'Consumer Staples'}];
   const saved = JSON.stringify(state.portfolio);
   state.activeTab = 'matcher';
+  for(const n of [3,4,5,6,7]) {
+    state.matchPreview=quickRows([...tickers,'MSFT','INTC'].slice(0,n),catalog);
+    for(const lang of ['en','ko']) {
+      state.lang=lang;
+      const results=computeSimilarityScores(), card=roastModel(results);
+      const weights=Object.values(results.effective.tickerWeights);
+      assert.equal(weights.length,n);
+      assert(weights.every(w=>Math.abs(w-100/n)<1e-8));
+      assert(card.mode.includes(n+(lang==='ko'?'개':'')+' × '+Number((100/n).toFixed(1))+'%'));
+      assert(card.prompt.includes('3'));
+      assert(buildPersonaSummaryText().includes(card.mode));
+      assert(card.meters.every(([,v])=>Number.isFinite(v)&&v>=1&&v<=99));
+      assert.equal(JSON.stringify(state.portfolio),saved);
+    }
+  }
   state.matchPreview = quickRows(tickers,catalog);
   for (const lang of ['en','ko']) {
     state.lang = lang;
@@ -198,7 +213,7 @@ vm.runInContext(appScript + `
       assert.equal(effective.unwrappedEtfs.length,0);
       assert(superResults.length && megaResults.length);
       assert(superResults.every(r=>Number.isFinite(r.overall)));
-      assert(buildPersonaSummaryText().includes(t('quick.equal')));
+      assert(buildPersonaSummaryText().includes(quickLabel()));
       assert.equal(getPortfolioStats().totalValue,110);
     }
   }
@@ -219,7 +234,7 @@ vm.runInContext(`
     const scores = computeSimilarityScores();
     const card = roastModel(scores);
     assert.equal(card.best.overall,scores.superResults[0].overall);
-    assert.equal(card.mode,t('quick.equal'));
+    assert.equal(card.mode,quickLabel());
     assert(roastModel(scores,1).joke.join(' ').includes(lang==='ko'?'반도체':'chips'));
     assert(card.meters.every(([,n])=>n>=0 && n<=100));
     assert(roastText(card).endsWith('https://jae-hur-01.github.io/gurumap/#quick-match'));
