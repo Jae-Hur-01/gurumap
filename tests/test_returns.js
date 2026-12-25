@@ -466,3 +466,13 @@ assert.match(html,/#share-next \{ grid-column:1 \/ -1;/);
 assert(!html.includes('Retry / 다시 시도'));
 assert(!html.includes('Loading data… /'));
 assert(!html.includes('Just explore '));
+
+vm.runInContext(`
+{
+  const rows=['000095014226003149','000119312526473371'].map(id=>({investorId:'oaktree',tier:'Form 4',dateISO:'2026-11-24',headline:'Brookfield Form 4',ticker:'FORM4',url:'https://www.sec.gov/Archives/edgar/data/1001085/'+id+'/ownership.xml'}));
+  const result=groupDuplicateNews([...rows,{...rows[1],dateISO:'2026-12-01'}]);
+  assert.equal(result.length,2);
+  assert.equal(result[0].relatedArticles[0].url,rows[1].url);
+  assert(I18N.ko['congress.notice'].includes('예시'));
+}
+`,quickContext);
