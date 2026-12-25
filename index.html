@@ -1166,6 +1166,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <option value="Energy">Energy</option>
               <option value="Industrials">Industrials</option>
               <option value="Real Estate">Real Estate</option>
+              <option value="Digital Infrastructure">Digital Infrastructure</option>
               <option value="Materials">Materials</option>
               <option value="Utilities">Utilities</option>
               <option value="Index ETF">Index ETF</option>
@@ -1472,6 +1473,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       'Energy': '#ea580c',
       'Industrials': '#4f46e5',
       'Real Estate': '#0d9488',
+      'Digital Infrastructure': '#0891b2',
       'Materials': '#65a30d',
       'Utilities': '#0284c7',
       'Other': '#64748b'
@@ -1492,6 +1494,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
       '29273V100': 'ET', '55336V100': 'MPLX'
     });
 
+    // GuruMap activity groups for comparisons. Preserve the source feed's SIC and tickers.
+    function comparisonSector(ticker, sector) {
+      if (['CLSK','IREN','BTDR','CNTY','UAN'].includes(ticker)) return TICKER_META[ticker][1];
+      return sector;
+    }
+
     function resolveFilingHolding(h) {
       const raw = String(h.ticker || '').trim().toUpperCase();
       const id = String(h.cusip || raw.replace(/^CUSIP:/, '')).trim().toUpperCase();
@@ -1499,14 +1507,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const ticker = missing && Object.hasOwn(ISSUE_TICKERS, id) ? ISSUE_TICKERS[id] : raw;
       const meta = Object.hasOwn(TICKER_META, ticker) ? TICKER_META[ticker] : null;
       const sector = !h.sector || h.sector === 'Other' ? meta?.[1] || 'Other' : h.sector;
-      return { ...h, ticker, sector, company: ticker !== raw && meta ? meta[0] : h.company };
+      return { ...h, ticker, sector: comparisonSector(ticker, sector), company: ticker !== raw && meta ? meta[0] : h.company };
     }
 
     const TICKER_META = {
       'SHAZ': ['SharonAI Holdings', 'Technology'],
-      'CLSK': ['CleanSpark', 'Financials'],
-      'IREN': ['IREN', 'Financials'],
-      'BTDR': ['Bitdeer Technologies Group', 'Financials'],
+      'CLSK': ['CleanSpark', 'Digital Infrastructure'],
+      'IREN': ['IREN', 'Digital Infrastructure'],
+      'BTDR': ['Bitdeer Technologies Group', 'Digital Infrastructure'],
       'FRMI': ['Fermi', 'Real Estate'],
       'SOXL': ['Direxion Daily Semiconductor Bull 3X ETF', 'Technology'],
       'SNDK': ['SanDisk', 'Technology'],
@@ -1818,7 +1826,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       'TME': ['Tencent Music Ent.', 'Communication Services'],
       'IEP': ['Icahn Enterprises', 'Financials'],
       'CVI': ['CVR Energy Inc.', 'Energy'],
-      'UAN': ['CVR Partners LP', 'Energy'],
+      'CNTY': ['Century Casinos', 'Consumer Discretionary'],
+      'UAN': ['CVR Partners LP', 'Materials'],
       'CTRI': ['Centuri Holdings', 'Industrials'],
       'IFF': ['Intl. Flavors & Fragrances', 'Materials'],
       'EXE': ['Expand Energy Corp.', 'Energy'],
@@ -2418,7 +2427,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'faq.delay.q': "Why might holdings have changed?",
         'faq.delay.a': "A 13F shows quarter-end holdings and is generally due within 45 days. Trades after that date are outside the snapshot.",
         'faq.match.q': "How does matching work?",
-        'faq.match.a': "By default, holdings overlap and sector similarity each count for half. Adjust the slider in Match. Quick Match gives five picks 20% each. Roast scores are just for fun and never affect the match.",
+        'faq.match.a': "By default, holdings overlap and sector similarity each count for half. Adjust the slider in Match. Quick Match gives five picks 20% each. Matching combines GOOG and GOOGL and groups CLSK, IREN and BTDR as digital infrastructure. Roast scores never affect the match.",
         'faq.etf.q': "Can I compare ETFs?",
         'faq.etf.a': "Yes. In your portfolio you can expand supported ETFs into illustrative holdings. Quick Match compares each ETF as a single ticker.",
         'faq.privacy.q': "Where is my portfolio stored?",
@@ -2723,7 +2732,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'faq.delay.q': "현재 보유 종목과 왜 다를 수 있나요?",
         'faq.delay.a': "13F는 분기 말 기준으로 작성하고 통상 45일 이내에 제출해요. 분기가 끝난 뒤 매매한 종목은 해당 공시에 반영되지 않아요.",
         'faq.match.q': "매칭 점수는 어떻게 계산하나요?",
-        'faq.match.a': "기본값은 종목과 비중의 겹침 50%, 섹터 구성의 유사도 50%예요. 매칭 화면에서 비율을 바꿀 수 있어요. 퀵 매칭은 5종목을 각각 20%로 계산하고, 매운맛 재미 점수는 매칭에 영향을 주지 않아요.",
+        'faq.match.a': "기본값은 종목과 비중의 겹침 50%, 섹터 구성의 유사도 50%예요. 매칭 화면에서 비율을 바꿀 수 있어요. 퀵 매칭은 5종목을 각각 20%로 계산하고, GOOG·GOOGL은 합산하고 CLSK·IREN·BTDR은 디지털 인프라로 분류해요. 재미 점수는 매칭에 영향을 주지 않아요.",
         'faq.etf.q': "ETF도 비교할 수 있나요?",
         'faq.etf.a': "네. 내 포트폴리오에서는 지원하는 ETF를 예시 구성 종목으로 풀어 비교할 수 있어요. 퀵 매칭에서는 ETF 하나를 한 종목으로 비교해요.",
         'faq.privacy.q': "내 포트폴리오는 어디에 저장되나요?",
@@ -2850,7 +2859,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function tSector(sector) {
       if (state.lang !== 'ko') return sector;
-      return ({Technology:'기술',Financials:'금융','Inverse ETF':'인버스 ETF','Consumer Staples':'필수소비재','Consumer Discretionary':'경기소비재','Communication Services':'커뮤니케이션',Energy:'에너지',Industrials:'산업재',Healthcare:'헬스케어','Health Care':'헬스케어','Real Estate':'부동산',Materials:'소재',Utilities:'유틸리티','Index ETF':'지수 ETF',Other:'기타',Cash:'현금'})[sector] || sector;
+      return ({Technology:'기술',Financials:'금융','Inverse ETF':'인버스 ETF','Consumer Staples':'필수소비재','Consumer Discretionary':'경기소비재','Communication Services':'커뮤니케이션',Energy:'에너지',Industrials:'산업재',Healthcare:'헬스케어','Health Care':'헬스케어','Real Estate':'부동산','Digital Infrastructure':'디지털 인프라',Materials:'소재',Utilities:'유틸리티','Index ETF':'지수 ETF',Other:'기타',Cash:'현금'})[sector] || sector;
     }
 
     const shortSector = s => state.lang === 'ko' ? tSector(s) : s
@@ -3351,7 +3360,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const sec = sectorMap[t] || 'Other';
         invSectorMap[sec] = (invSectorMap[sec] || 0) + weightMap[t];
       });
-      return { invTickerMap: weightMap, invSectorMap, appliedCount, appliedReasons };
+      return { invTickerMap: companyWeights(weightMap), invSectorMap, appliedCount, appliedReasons };
     }
 
     // ==================== PORTFOLIO & SIMILARITY CALCULATIONS ====================
@@ -3415,7 +3424,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           });
         } else {
           tickerWeights[item.ticker] = (tickerWeights[item.ticker] || 0) + item.weight;
-          const sec = item.sector || 'Other';
+          const sec = comparisonSector(item.ticker,item.sector) || 'Other';
           sectorWeights[sec] = (sectorWeights[sec] || 0) + item.weight;
           totalWeight += item.weight;
         }
@@ -3512,11 +3521,30 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return ko ? '공통 종목 ' + count + '개: ' + shown + extra + ' · 섹터 유사도 ' + sector : count + ' shared: ' + shown + extra + ' · Sector similarity ' + sector;
     }
 
+    function companyWeights(weights) {
+      const result = {...weights};
+      if ('GOOG' in result || 'GOOGL' in result) {
+        result['GOOG/GOOGL'] = (result.GOOG || 0) + (result.GOOGL || 0);
+        delete result.GOOG;
+        delete result.GOOGL;
+      }
+      return result;
+    }
+
+    function companyPositions(items) {
+      const classes = items.filter(h=>['GOOG','GOOGL'].includes(h.ticker));
+      if (!classes.length) return items;
+      return [...items.filter(h=>!classes.includes(h)), {
+        ticker:'GOOG/GOOGL', sector:'Communication Services',
+        weight:classes.reduce((sum,h)=>sum+h.weight,0)
+      }];
+    }
+
     function computeSimilarityScores() {
       // Quick picks have weights only, never synthetic prices or purchase quantities.
       const myStats = isQuickMatch() ? {items: matchPositions()} : getPortfolioStats(matchPositions());
       const effective = getEffectivePortfolioExposure(myStats);
-      const myTickerMap = effective.tickerWeights;
+      const myTickerMap = companyWeights(effective.tickerWeights);
       const mySectorMap = {...effective.sectorWeights};
       if (isQuickMatch()) {
         const unknown = matchPositions().filter(p=>p.unknownSector).length * 20;
@@ -5288,8 +5316,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
 
       const borderCol = isDarkMode() ? '#0f172a' : '#ffffff';
-      const mineSlice = buildTopSliceData(myStats.items);
-      const guruSlice = buildTopSliceData(compared.investor.holdings);
+      const mineSlice = buildTopSliceData(companyPositions(myStats.items));
+      const guruSlice = buildTopSliceData(companyPositions(compared.investor.holdings));
 
       const ctxMine = document.getElementById('compare-donut-mine').getContext('2d');
       if (compareDonutMineChart) { compareDonutMineChart.destroy(); compareDonutMineChart = null; }
