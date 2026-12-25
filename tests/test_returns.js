@@ -354,3 +354,26 @@ vm.runInContext(`
 }
 `,quickContext);
 console.log('13 portraits, persona jokes, deterministic scores and tier boundaries passed');
+
+for (const lang of ['en','ko']) {
+  loc.state.lang=lang;
+  assert.strictEqual(loc.t('match.scopeAll'),lang==='ko'?'전체 (6)':'All (6)');
+  assert(!/[<>]/.test(loc.t('media.bannerTitle')+loc.t('media.banner')));
+  assert(!loc.t('share.next').includes('↻'));
+}
+assert.match(html,/<strong data-i18n="media.bannerTitle">/);
+assert.match(html,/id="share-next"[^>]*>\s*<svg[^>]*aria-hidden="true"/);
+vm.runInContext(`
+{
+  for(const lang of ['en','ko']){
+    state.lang=lang;
+    assert(t('match.scopeAll').includes('('+ALL_ENTITIES.length+')'));
+    for(const inv of MEDIA_FUN){
+      const badge=getEntityStatusBadgeHtml(inv,true);
+      assert(badge.includes('whitespace-normal') && !badge.includes('whitespace-nowrap'));
+      assert(badge.includes(escapeHtml(lang==='ko'?inv.badgeKo:inv.badgeEn)));
+    }
+  }
+}
+`,quickContext);
+console.log('Media banner, wrapping badges, match count and refresh icon passed');
