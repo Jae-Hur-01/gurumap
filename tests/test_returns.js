@@ -208,3 +208,27 @@ vm.runInContext(appScript + `
 }
 `,quickContext);
 console.log('Quick Match selection, weights, sharing and saved portfolio tests passed');
+
+vm.runInContext(`
+{
+  const saved = JSON.stringify(state.portfolio);
+  state.activeTab = 'matcher';
+  state.matchPreview = quickRows(['NVDA','AMD','INTC','AAPL','TSLA'],quickCatalog());
+  for (const lang of ['ko','en']) {
+    state.lang = lang;
+    const scores = computeSimilarityScores();
+    const card = roastModel(scores);
+    assert.equal(card.best.overall,scores.superResults[0].overall);
+    assert.equal(card.mode,t('quick.equal'));
+    assert(card.joke.join(' ').includes(lang==='ko'?'반도체':'chips'));
+    assert(card.meters.every(([,n])=>n>=0 && n<=100));
+    assert(roastText(card).endsWith('https://jae-hur-01.github.io/gurumap/#quick-match'));
+    assert(!roastText(card).includes('NVDA'));
+  }
+  state.matchPreview = null;
+  assert.equal(JSON.stringify(state.portfolio),saved);
+  state.portfolio = [];
+  assert.equal(roastModel(computeSimilarityScores()),null);
+}
+`,quickContext);
+console.log('Bilingual roast card tests passed');
