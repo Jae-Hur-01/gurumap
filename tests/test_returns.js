@@ -441,3 +441,21 @@ vm.runInContext(`
   }
 }
 `,quickContext);
+
+vm.runInContext(`
+{
+  for(const [ticker,expected] of Object.entries({CNTY:'Consumer Discretionary',UAN:'Materials',BTDR:'Digital Infrastructure',CLSK:'Digital Infrastructure',IREN:'Digital Infrastructure'}))
+    assert.equal(resolveFilingHolding({ticker,sector:'Industrials'}).sector,expected);
+  const holdings=makeHoldings([['GOOG',30],['GOOGL',70]]);
+  assert.equal(companyPositions(holdings)[0].weight,100);
+  assert.equal(holdings.length,2);
+  const saved=SUPERINVESTORS[0].holdings;
+  SUPERINVESTORS[0].holdings=holdings;
+  state.matchPreview=quickRows(['GOOG','GOOGL','MSFT','KO','AAPL'],quickCatalog());
+  const r=computeSimilarityScores().superResults.find(r=>r.investor===SUPERINVESTORS[0]);
+  assert.equal(r.sharedTickers.length,1);
+  assert.equal(r.myTickerMap['GOOG/GOOGL'],40);
+  assert.equal(r.invTickerMap['GOOG/GOOGL'],100);
+  SUPERINVESTORS[0].holdings=saved;
+}
+`,quickContext);
