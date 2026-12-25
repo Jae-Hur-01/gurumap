@@ -236,11 +236,11 @@ console.log('Bilingual roast card tests passed');
 vm.runInContext(`
 {
   const lines = Object.values(roastLines).flat();
-  assert.equal(lines.length,40);
+  assert.equal(lines.length,42);
   for (const lang of ['ko','en']) {
     state.lang=lang;
     const i=lang==='ko'?0:1;
-    assert.equal(new Set(lines.map(pair=>pair[i].join(' '))).size,40);
+    assert.equal(new Set(lines.map(pair=>pair[i].join(' '))).size,42);
     assert(lines.every(pair=>pair[i].length===2 && pair[i].every(line=>line.trim())));
     for (const [ticker,key] of Object.entries({SOXL:'soxl',TSLA:'tesla',NVDA:'nvda',AAPL:'apple',SCHD:'income'})) {
       state.portfolio=[{ticker,shares:1,currentPrice:10,avgCost:10,sector:'Technology'}];
@@ -256,7 +256,7 @@ vm.runInContext(`
   }
 }
 `,quickContext);
-console.log('40 roast pairs, ticker selection and stable scores passed');
+console.log('42 roast pairs, ticker selection and stable scores passed');
 
 vm.runInContext(`
 {
@@ -298,3 +298,32 @@ vm.runInContext(`
   console.log('SEC snapshot and custom entries passed',stocks.size-1);
 }
 `,quickContext);
+
+const salp = require('../data/holdings.json').investors.situational;
+assert.equal(require('../config/entities.json').superinvestors.find(x=>x.id==='situational').cik,'0002045724');
+assert.equal(salp.cik,'0002045724');
+if (salp.accessionNumber==='0000935836-26-000610') {
+  assert.equal(salp.optionsExcluded,18);
+  assert.equal(salp.holdings.length,5);
+  assert.equal(salp.holdings.reduce((n,h)=>n+h.valueUSD,0),532680878);
+  assert(Math.abs(salp.holdings.reduce((n,h)=>n+h.weight,0)-100)<0.00001);
+  assert(!salp.holdings.some(h=>['BE','NBIS','SNDK'].includes(h.ticker)));
+}
+vm.runInContext(`
+{
+  const inv=SUPERINVESTORS.find(x=>x.id==='situational');
+  assert(FILING_ENTITIES.includes(inv));
+  assert.equal(inv.style,'Tech');
+  state.activeTab='matcher';
+  state.matchPreview=quickRows(['SHAZ','CLSK','IREN','BTDR','FRMI'],quickCatalog());
+  for (const lang of ['en','ko']) {
+    state.lang=lang;
+    const card=roastModel(computeSimilarityScores());
+    assert.equal(card.best.investor.id,inv.id);
+    assert.equal(card.best.sharedTickers.length,5);
+    assert.equal(card.title,lang==='ko'?'특이점 선발대':'The Singularity Scout');
+    assert.equal(card.joke,roastLines.situational[0][lang==='ko'?0:1]);
+  }
+}
+`,quickContext);
+console.log('Situational Awareness filing, Quick Match and bilingual cards passed');
