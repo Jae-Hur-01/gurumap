@@ -402,21 +402,10 @@ def extract_recent_signals(
 
 
 
-TRUMP_MARKET_RSS = (
-    "https://news.google.com/rss/search?"
-    "q=%22Donald+Trump%22+(stock+OR+market+OR+tariff+OR+trade+OR+DJT+OR+Nvidia)"
-    "&hl=en-US&gl=US&ceid=US:en"
-)
-CRAMER_MARKET_RSS = (
-    "https://news.google.com/rss/search?"
-    "q=%22Jim+Cramer%22+(%22Investing+Club%22+OR+%22Charitable+Trust%22+OR+stock+OR+market+OR+CNBC)"
-    "&hl=en-US&gl=US&ceid=US:en"
-)
-JEON_INGU_RSS = (
-    "https://news.google.com/rss/search?"
-    "q=%22%EC%A0%84%EC%9D%B8%EA%B5%AC%22+(%EC%A3%BC%EC%8B%9D+OR+%EB%AF%B8%EA%B5%AD%EC%A3%BC%EC%8B%9D+OR+%EA%B2%BD%EC%A0%9C%EC%97%B0%EA%B5%AC%EC%86%8C)"
-    "&hl=ko&gl=KR&ceid=KR:ko"
-)
+if __package__:
+    from .fetch_media import THEMES, theme_url, matches_theme
+else:
+    from fetch_media import THEMES, theme_url, matches_theme
 
 
 def _fetch_media_rss_news(
@@ -441,6 +430,8 @@ def _fetch_media_rss_news(
         link = (item.findtext("link") or "").strip()
         pub = (item.findtext("pubDate") or "").strip()
         if not title or not link:
+            continue
+        if entity_id in THEMES and not matches_theme(entity_id, title):
             continue
         if not pub:
             continue
@@ -582,52 +573,9 @@ def fetch_investor_news(ent: dict, cutoff_date: dt.date, user_agent: str) -> lis
     return deduplicate_news([row for row in rows if investor_news_matches(row, ent)])[:MAX_NEWS_PER_ENTITY]
 
 
-def fetch_trump_market_news(cutoff_date: dt.date, user_agent: str, max_items: int = 3) -> list[dict]:
-    """Fetch recent neutral market/policy/trade headlines mentioning Donald Trump via Google News RSS."""
-    return _fetch_media_rss_news(
-        rss_url=TRUMP_MARKET_RSS,
-        entity_id="trump",
-        ticker="POLICY",
-        source_label="Google News RSS · Media",
-        impact_note="Market / policy / trade headline (not 13F)",
-        cutoff_date=cutoff_date,
-        user_agent=user_agent,
-        max_items=max_items,
-    )
-
-
-def fetch_jim_cramer_news(cutoff_date: dt.date, user_agent: str, max_items: int = 3) -> list[dict]:
-    """Fetch recent Jim Cramer / Investing Club market headlines via Google News RSS."""
-    return _fetch_media_rss_news(
-        rss_url=CRAMER_MARKET_RSS,
-        entity_id="jim_cramer",
-        ticker="MEDIA",
-        source_label="Google News RSS · Jim Cramer",
-        impact_note="Media commentary / Investing Club mention (not 13F)",
-        cutoff_date=cutoff_date,
-        user_agent=user_agent,
-        max_items=max_items,
-    )
-
-
-def fetch_jeon_ingu_news(cutoff_date: dt.date, user_agent: str, max_items: int = 3) -> list[dict]:
-    """Fetch recent Korean Google News RSS headlines mentioning Jeon In-gu (전인구)."""
-    return _fetch_media_rss_news(
-        rss_url=JEON_INGU_RSS,
-        entity_id="jeon_ingu",
-        ticker="KR-MEDIA",
-        source_label="Google News KR · 전인구",
-        impact_note="Media commentary / US stock discussion (not 13F)",
-        cutoff_date=cutoff_date,
-        user_agent=user_agent,
-        max_items=max_items,
-        is_korean=True,
-    )
-
-
 MAX_INVESTOR_NEWS = 50
 MAX_MEDIA_SIGNALS = 15
-MEDIA_ENTITY_IDS = {'trump', 'jim_cramer', 'jeon_ingu'}
+MEDIA_ENTITY_IDS = set(THEMES)
 MAX_NEWS_PER_ENTITY = 5
 
 
@@ -696,6 +644,7 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
     registry = {ent["id"]: ent for ent in load_superinvestors()}
     media = deduplicate_news([
         x for x in merged if x.get("category") == "media"
+        and x.get("investorId") not in {"jim_cramer","trump","jeon_ingu"}
         and (x.get("investorId") not in registry
              or investor_news_matches(x, registry[x["investorId"]]))
     ])
@@ -758,13 +707,11 @@ def main() -> int:
         time.sleep(REQUEST_DELAY_SEC)
 
     # Fetch recent Media & Fun RSS feeds (neutral media feeds, capped in merge_signals)
-    for label, fn in (
-        ("Donald Trump market RSS", fetch_trump_market_news),
-        ("Jim Cramer market RSS", fetch_jim_cramer_news),
-        ("Jeon In-gu KR RSS", fetch_jeon_ingu_news),
-    ):
+    for key, (_, label, ticker) in THEMES.items():
         try:
-            media_items = fn(cutoff, user_agent, max_items=3)
+            media_items = _fetch_media_rss_news(theme_url(key), key, ticker, label,
+                "Theme coverage · Not holdings", cutoff, user_agent, max_items=3,
+                is_korean=key == "kr_retail")
             if media_items:
                 fetched.extend(media_items)
                 successes += 1
