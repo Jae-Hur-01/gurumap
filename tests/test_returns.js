@@ -232,3 +232,28 @@ vm.runInContext(`
 }
 `,quickContext);
 console.log('Bilingual roast card tests passed');
+
+vm.runInContext(`
+{
+  const lines = Object.values(roastLines).flat();
+  assert.equal(lines.length,40);
+  for (const lang of ['ko','en']) {
+    state.lang=lang;
+    const i=lang==='ko'?0:1;
+    assert.equal(new Set(lines.map(pair=>pair[i].join(' '))).size,40);
+    assert(lines.every(pair=>pair[i].length===2 && pair[i].every(line=>line.trim())));
+    for (const [ticker,key] of Object.entries({SOXL:'soxl',TSLA:'tesla',NVDA:'nvda',AAPL:'apple',SCHD:'income'})) {
+      state.portfolio=[{ticker,shares:1,currentPrice:10,avgCost:10,sector:'Technology'}];
+      const scores=computeSimilarityScores();
+      const first=roastModel(scores);
+      assert.equal(first.joke,roastLines[key][0][i]);
+      const next=roastModel(scores,1);
+      assert.notEqual(first.joke,next.joke);
+      assert.deepEqual(first.meters,next.meters);
+      assert.equal(first.match,next.match);
+      assert(roastText(next).includes(next.joke.join('\\n')));
+    }
+  }
+}
+`,quickContext);
+console.log('40 roast pairs, ticker selection and stable scores passed');
