@@ -275,7 +275,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-slate-400">
       <div class="flex items-center gap-1.5">
         <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-        <span id="banner-disclaimer-text" class="min-w-0 whitespace-normal break-words"><span id="banner-quarter-text">Loading 13F…</span> · Congressional portfolios are samples. Not investment advice.</span>
+        <div class="min-w-0">
+          <span id="banner-disclaimer-text" class="min-w-0 whitespace-normal break-words"><span id="banner-quarter-text">Loading 13F…</span> · Congressional portfolios are samples. Not investment advice.</span>
+          <p data-i18n="gov.notice">GuruMap is independent, has no government affiliation and does not represent any government or political entity.</p><div class="flex flex-wrap gap-x-4 text-xs font-semibold text-blue-700 dark:text-blue-300"><a class="underline underline-offset-2 py-1" href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener noreferrer" data-i18n="gov.sec">SEC EDGAR</a><a class="underline underline-offset-2 py-1" href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener noreferrer" data-i18n="gov.house">U.S. House</a><a class="underline underline-offset-2 py-1" href="https://efdsearch.senate.gov/search/home/" target="_blank" rel="noopener noreferrer" data-i18n="gov.senate">U.S. Senate</a></div>
+        </div>
       </div>
       <div class="hidden lg:flex items-center gap-1.5 info-popover-wrap relative shrink-0">
         <button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:border-blue-400 transition-colors">
@@ -332,6 +335,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <i data-lucide="landmark" class="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0 mt-0.5"></i>
         <div class="leading-relaxed">
           <span data-i18n="congress.notice"></span>
+          <div class="flex flex-wrap gap-x-4 text-xs font-semibold text-blue-700 dark:text-blue-300"><a class="underline underline-offset-2 py-1" href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener noreferrer" data-i18n="gov.house">U.S. House</a><a class="underline underline-offset-2 py-1" href="https://efdsearch.senate.gov/search/home/" target="_blank" rel="noopener noreferrer" data-i18n="gov.senate">U.S. Senate</a></div>
         </div>
       </div>
 
@@ -704,7 +708,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 <span id="signals-feed-updated" class="hidden text-[10px] text-slate-400 dark:text-slate-500 whitespace-nowrap"></span>
               </div>
               <details class="compact-details"><summary class="compact-details-summary text-xs text-slate-500 dark:text-slate-400" data-i18n="compact.newsInfo"></summary><div class="compact-details-content"><p data-i18n="sig.subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 max-w-2xl">
-                Tracks official 13F-HR, Schedule 13D, Schedule 13G, Form 4, and Congressional PTR disclosures separately from Media News. Media items never overwrite baseline 13F data.
+                Selected SEC filings and media news are labeled separately. Congressional portfolio examples use sample data.
               </p></div></details>
             </div>
           </div>
@@ -1381,6 +1385,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
         </div>
         <div id="guide-faq" hidden class="divide-y divide-slate-200 dark:divide-slate-700">
+          <section class="py-3 text-sm space-y-2">
+            <h3 class="font-bold" data-i18n="gov.heading">Official government sources</h3>
+            <p data-i18n="gov.notice">GuruMap is independent, has no government affiliation and does not represent any government or political entity.</p><div class="flex flex-wrap gap-x-4 text-xs font-semibold text-blue-700 dark:text-blue-300"><a class="underline underline-offset-2 py-1" href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener noreferrer" data-i18n="gov.sec">SEC EDGAR</a><a class="underline underline-offset-2 py-1" href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener noreferrer" data-i18n="gov.house">U.S. House</a><a class="underline underline-offset-2 py-1" href="https://efdsearch.senate.gov/search/home/" target="_blank" rel="noopener noreferrer" data-i18n="gov.senate">U.S. Senate</a></div>
+            <p data-i18n="gov.about"></p>
+          </section>
           <details class="group">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-900 dark:text-white"><span data-i18n="faq.data.q"></span><i aria-hidden="true" data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-indigo-500 group-open:rotate-180"></i></summary>
             <p data-i18n="faq.data.a" class="pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
@@ -2230,8 +2239,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const isSenate = (investor.firm || '').toLowerCase().includes('senate');
         return {
           url: isSenate
-            ? 'https://efdsearch.senate.gov/search/'
-            : 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure',
+            ? 'https://efdsearch.senate.gov/search/home/'
+            : 'https://disclosures-clerk.house.gov/FinancialDisclosure',
           label: 'PTR search',
           isSample: false,
           title: 'Open official Congress STOCK Act PTR disclosure search'
@@ -2271,6 +2280,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.formula': "Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.",
         'explore.superDesc': "Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.",
         'explore.megaDesc': "Large asset managers, sovereign funds & quant shops — often mirror broad market weights rather than single-idea bets.",
+        'gov.notice': 'GuruMap is independent, has no government affiliation and does not represent any government or political entity.',
+        'gov.heading': 'Official government sources',
+        'gov.sec': 'SEC EDGAR',
+        'gov.house': 'U.S. House',
+        'gov.senate': 'U.S. Senate',
+        'gov.about': 'Search EDGAR for securities filings and the House and Senate portals for financial disclosures. GuruMap creates the comparisons and sample portfolios.',
         'congress.notice': 'Sample data · Congressional trades are illustrative, not actual holdings. Reports can lag by 45 days. Estimates use the midpoint of reported ranges and may include spouses and options.',
         'explore.congressDesc': "STOCK Act PTR disclosures (NOT 13F): range-only midpoint estimates, up to 45-day lag, spouse filings & Options/LEAPS tags.",
         'holding.weight': "Portfolio Weight",
@@ -2424,7 +2439,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'compact.newsInfo': 'About this feed',
         'compact.legend': 'Filing types',
         'compact.formula': 'Match formula · Not investment advice',
-        'sig.subtitle': 'Tracks official 13F-HR, Schedule 13D, Schedule 13G, Form 4, and Congressional PTR disclosures separately from Media News. Media items never overwrite baseline 13F data.',
+        'sig.subtitle': 'Selected SEC filings and media news are labeled separately. Congressional portfolio examples use sample data.',
         'sig.verified': 'SOURCE LINKS',
         'sig.groupAll': 'All',
         'sig.groupFilings': 'Official Filings',
@@ -2448,10 +2463,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.sideBySide': 'Side-by-Side: My Portfolio vs.',
         'match.managerOnly': 'Manager-Only',
         'match.mineOnly': 'Unique to Me',
-        'explore.congressTitle': 'Congress Traders (STOCK Act)',
+        'explore.congressTitle': 'Congress · Sample portfolios',
         'explore.megaTitle': 'Mega Funds Explorer',
         'explore.superTitle': 'Superinvestors Explorer',
-        'explore.congressCount': '{congressCount} Congressional Filers',
+        'explore.congressCount': '{congressCount} samples',
         'explore.megaCount': '{megaCount} Institutional Giants',
         'explore.superCount': '{superCount} Managers',
         'guide.intro': "Intro",
@@ -2577,6 +2592,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.formula': "유사도 = 100 × [혼합비율 × 종목 점수 + (1 − 혼합비율) × 섹터 코사인 유사도]. 종목 점수 = min(1, 0.55 × 정규화된 최소 비중 중복 + 0.45 × 1.45 × 자카드 종목 중복). 기본 비율: 종목 50% / 섹터 50% (아래에서 조절 가능). 교육용 비교이며 투자 자문이 아닙니다.",
         'explore.superDesc': "집중 투자 성향을 비교할 수 있도록 대형 인덱스 중심 운용사와 구분했습니다.",
         'explore.megaDesc': "대형 자산운용사, 국부펀드 및 퀀트 운용사입니다.",
+        'gov.notice': 'GuruMap은 독립 서비스로 정부 기관과 제휴 관계가 없으며, 정부나 정치 단체를 대표하지 않습니다.',
+        'gov.heading': '정부 공식 출처',
+        'gov.sec': '미 SEC 전자공시',
+        'gov.house': '미 하원 재산공시',
+        'gov.senate': '미 상원 재산공시',
+        'gov.about': 'SEC 공시는 EDGAR에서, 의원의 재산·거래 공시는 하원과 상원 사이트에서 확인하세요. 비교 결과와 샘플 포트폴리오는 GuruMap이 구성합니다.',
         'congress.notice': '샘플 데이터 · 미 의회 거래 공시 형식을 따른 예시이며 실제 보유 내역이나 13F 공시가 아닙니다. 최대 45일의 시차가 있고, 금액 범위의 중간값으로 비중을 추정합니다. 배우자 거래와 옵션도 포함될 수 있습니다.',
         'explore.congressDesc': "STOCK Act 거래 공시(13F 아님): 금액 범위의 중간값 추정, 최대 45일 시차, 배우자 및 옵션 표시.",
         'holding.weight': "포트폴리오 비중",
@@ -2730,7 +2751,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'compact.newsInfo': '뉴스 안내',
         'compact.legend': '공시 유형',
         'compact.formula': '유사도 산식 · 투자 자문 아님',
-        'sig.subtitle': '공식 13F-HR, Schedule 13D, Schedule 13G, Form 4, 미 의회 PTR 공시를 미디어 뉴스와 구분해 추적합니다. 미디어 보도는 기본 13F 데이터를 덮어쓰지 않습니다.',
+        'sig.subtitle': 'SEC 공시와 언론 보도를 구분해 표시합니다. 의원 포트폴리오는 샘플 데이터입니다.',
         'sig.verified': '출처 링크',
         'sig.groupAll': '전체',
         'sig.groupFilings': '공식 공시',
@@ -2754,10 +2775,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.sideBySide': '나란히 비교: 내 포트폴리오 vs.',
         'match.managerOnly': '비교 대상만 보유',
         'match.mineOnly': '나만 보유',
-        'explore.congressTitle': '미 의회 거래 공시 (STOCK Act)',
+        'explore.congressTitle': '미 의회 · 샘플 포트폴리오',
         'explore.megaTitle': '메가 펀드 둘러보기',
         'explore.superTitle': '슈퍼투자자 둘러보기',
-        'explore.congressCount': '의원 {congressCount}명',
+        'explore.congressCount': '샘플 {congressCount}개',
         'explore.megaCount': '기관 {megaCount}개',
         'explore.superCount': '운용 주체 {superCount}개',
         'guide.intro': "소개",
@@ -3170,11 +3191,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
       rentech:     { url: sec13fUrl('0001037389'), labelKey: 'source.sec13f', title: 'Renaissance Technologies LLC (CIK 0001037389)' },
       nbim:        { url: 'https://www.nbim.no/en/investments/all-investments/', labelKey: 'source.nbim', title: 'Norges Bank Investment Management — Official Holdings' },
       // Congress — official House Clerk & Senate eFD disclosure portals
-      pelosi:      { url: 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
-      crenshaw:    { url: 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
-      mccaul:      { url: 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
-      khanna:      { url: 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
-      tuberville:  { url: 'https://efdsearch.senate.gov/search/', labelKey: 'source.ptr', title: 'U.S. Senate Electronic Financial Disclosures (eFD)' },
+      pelosi:      { url: 'https://disclosures-clerk.house.gov/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
+      crenshaw:    { url: 'https://disclosures-clerk.house.gov/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
+      mccaul:      { url: 'https://disclosures-clerk.house.gov/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
+      khanna:      { url: 'https://disclosures-clerk.house.gov/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
+      tuberville:  { url: 'https://efdsearch.senate.gov/search/home/', labelKey: 'source.ptr', title: 'U.S. Senate Electronic Financial Disclosures (eFD)' },
     };
 
     // Embedded fallback status/notes synced with config/entities.json
