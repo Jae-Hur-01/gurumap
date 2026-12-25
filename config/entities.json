@@ -103,6 +103,15 @@
       "verificationStatus": "unverified"
     },
     {
+      "id": "situational",
+      "name": "Leopold Aschenbrenner",
+      "firm": "Situational Awareness LP",
+      "cik": "0002045724",
+      "status": "active",
+      "note": "",
+      "verificationStatus": "unverified"
+    },
+    {
       "id": "thirdpoint",
       "name": "Dan Loeb",
       "firm": "Third Point",
