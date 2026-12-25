@@ -1,176 +1,96 @@
 {
-  "updatedAt": "2026-12-24T09:57:22Z",
-  "asOfDate": "2026-12-24",
-  "isStarter": false,
-  "note": "Illustrative equal-weight public media mention baskets — NOT SEC 13F filings or verified personal holdings.",
+  "updatedAt": "2026-12-25T16:00:00Z",
+  "asOfDate": "2026-12-25",
+  "isStarter": true,
+  "note": "Starter examples from linked coverage. Titles paraphrased. Equal weights, not trading rankings.",
   "entities": {
-    "jim_cramer": {
-      "source": "Public news RSS mentions (not 13F)",
-      "articleCount": 100,
-      "mentionCount": 27,
+    "america_first": {
+      "source": "America First",
+      "articleCount": 1,
+      "mentionCount": 2,
       "preservedPrevious": false,
       "holdings": [
         {
-          "ticker": "MU",
-          "weight": 10.0,
-          "mentions": 9
-        },
-        {
-          "ticker": "AMD",
-          "weight": 10.0,
-          "mentions": 3
-        },
-        {
-          "ticker": "AMZN",
-          "weight": 10.0,
-          "mentions": 3
-        },
-        {
-          "ticker": "IBM",
-          "weight": 10.0,
-          "mentions": 2
-        },
-        {
-          "ticker": "ANET",
-          "weight": 10.0,
-          "mentions": 2
-        },
-        {
-          "ticker": "NVDA",
-          "weight": 10.0,
-          "mentions": 2
-        },
-        {
-          "ticker": "CRWD",
-          "weight": 10.0,
-          "mentions": 2
-        },
-        {
-          "ticker": "PANW",
-          "weight": 10.0,
-          "mentions": 2
-        },
-        {
-          "ticker": "MRK",
-          "weight": 10.0,
+          "ticker": "F",
+          "weight": 50.0,
           "mentions": 1
         },
         {
-          "ticker": "HOOD",
-          "weight": 10.0,
+          "ticker": "GM",
+          "weight": 50.0,
           "mentions": 1
         }
       ],
       "sampleHeadlines": [
         {
-          "title": "Cramer's lightning round: 'I want to own the stock of Merck' - CNBC",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNX1huQUVoVjNRQXdQRVJQU3VpRHQzWkU1UGw2WnIyR28wbGJiTlgtZjBwQ1h2Rm9Ed0M4TzM5cUxMTGVWOUVxNmdqaUpyU3BOdUIxaEZPZWFMVHkyY2FLY1ZBc0dpQ2h4ODlxVEhJSHoxbS1BZDdxbm1lN2tPVlQ2ZUlKbGIyWG02aXR1NXo0YjltcXp3MU5LeNIBngFBVV95cUxPQWVtRGl0Ry1kbFJ1YnpiR3diRXBqUURSalh1bDVlSGVNS2xEVXFJY1RQTlJ6bVBabHQ1M3BTT0otVmFTZUh3bjFvb3lUVzh0djJPTVU3VFJ1TXhrT2thSjJVc1I2MlFMcW1sbXNydk9ncjNNOHVRMURUckdTZVE3RGNHem1ZZzcwVjZoRmVnd0Q5dk0wU1IyUGZoeTZDZw?oc=5"
-        },
-        {
-          "title": "Cramer's lightning round: Buy IBM - CNBC",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8xSl9NblgxSWQxYXN1bXh5bVEzWlpKMDA5UklMVlBqY25sRm1Bc1E4aVlTMUxYYk1XYkhiVXptd1RMTUtzU0tqUS03MUk2MGVXdGJROTBQLXJmZWRiV1ZQbVh3MHQyTUN0MWMwdVRnVGFJYTI1Vzln0gF8QVVfeXFMTlJtYTBINzB2QUxrNFV4WmpmUXJWMlRzMkdTZllGc1ByTkNadDBXNjJOR0RqZ2I0WW1ja243OEF5dXpJWHRSMUVVcldrRTVjc0FPdHdKWjctZU0zOFlqblJ6Qk1Rb05RRkZ2YzBBZkozeFFldnFxeDRBUzZRMA?oc=5"
-        },
-        {
-          "title": "Jim Cramer on what investors should make of the gains in Cisco and Arista Networks - CNBC",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPcnBibE1nQzNoYTZtemZ1SWp4OHZLLXNuTmNDRDgzNE5mbkhOMXlyeE9PTE1IYUlZY2hBN0V3ZEVJZ1hXcnA4cXdJU2l6WkcwTnlHMkljM2V1UDl1NjlOdXRGREdEUWFicWVJX3hjNHR4cGVwbDVKTW9yUnJXYzM0SEhEWmptVmVrUmsxbzUyc0VWdXdyRFd1N3BXWlVrTmM1MHU5RndPc0dmbHNLMGZKdGJOMUxTelp1RnJHeFl2TVprRlE?oc=5"
+          "title": "Trade office review of manufacturing in Mexico raises risks for GM and Ford",
+          "url": "https://finance.yahoo.com/economy/policy/articles/trump-trade-office-finds-mexico-120257497.html"
         }
-      ]
+      ],
+      "asOfDate": "2026-12-25"
     },
-    "jeon_ingu": {
-      "source": "Public media mention themes (not personal holdings)",
-      "articleCount": 63,
-      "mentionCount": 0,
-      "preservedPrevious": true,
+    "wall_street_tv": {
+      "source": "Wall Street TV",
+      "articleCount": 2,
+      "mentionCount": 2,
+      "preservedPrevious": false,
+      "holdings": [
+        {
+          "ticker": "TSLA",
+          "weight": 50.0,
+          "mentions": 1
+        },
+        {
+          "ticker": "NVDA",
+          "weight": 50.0,
+          "mentions": 1
+        }
+      ],
+      "sampleHeadlines": [
+        {
+          "title": "Tesla and SpaceX talks in focus - Fox Business",
+          "url": "https://www.foxbusiness.com/economy/week-review-fed-hikes-rates-tesla-spacex-talks-collapse-shutdown-averted"
+        },
+        {
+          "title": "Nvidia quarterly earnings - Fox Business",
+          "url": "https://www.foxbusiness.com/markets/nvidia-releases-quarterly-earnings-after-jensen-huangs-resignation-ceo"
+        }
+      ],
+      "asOfDate": "2026-12-25"
+    },
+    "kr_retail": {
+      "source": "서학개미 인기주",
+      "articleCount": 2,
+      "mentionCount": 4,
+      "preservedPrevious": false,
       "holdings": [
         {
           "ticker": "NVDA",
-          "weight": 16.7,
-          "mentions": 0
+          "weight": 33.4,
+          "mentions": 2
         },
         {
-          "ticker": "MSFT",
-          "weight": 16.7,
-          "mentions": 0
-        },
-        {
-          "ticker": "GOOGL",
-          "weight": 16.7,
-          "mentions": 0
-        },
-        {
-          "ticker": "AAPL",
-          "weight": 16.7,
-          "mentions": 0
-        },
-        {
-          "ticker": "AMZN",
-          "weight": 16.6,
-          "mentions": 0
+          "ticker": "SOXL",
+          "weight": 33.3,
+          "mentions": 1
         },
         {
           "ticker": "TSLA",
-          "weight": 16.6,
-          "mentions": 0
-        }
-      ],
-      "sampleHeadlines": []
-    },
-    "trump": {
-      "source": "Public media reporting summary (not raw OGE filing)",
-      "articleCount": 100,
-      "mentionCount": 67,
-      "preservedPrevious": false,
-      "holdings": [
-        {
-          "ticker": "NVDA",
-          "weight": 14.2,
-          "mentions": 58
-        },
-        {
-          "ticker": "DJT",
-          "weight": 14.3,
-          "mentions": 3
-        },
-        {
-          "ticker": "META",
-          "weight": 14.3,
-          "mentions": 2
-        },
-        {
-          "ticker": "AAPL",
-          "weight": 14.3,
-          "mentions": 1
-        },
-        {
-          "ticker": "INTC",
-          "weight": 14.3,
-          "mentions": 1
-        },
-        {
-          "ticker": "HD",
-          "weight": 14.3,
-          "mentions": 1
-        },
-        {
-          "ticker": "PLTR",
-          "weight": 14.3,
+          "weight": 33.3,
           "mentions": 1
         }
       ],
       "sampleHeadlines": [
         {
-          "title": "After Nvidia scandal, Trump must sign, veto or ignore AI chip export restrictions - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOa2hCTXVSTTg0bzN2cXJPVnhOX2pxeUExWVVlMW5GNWowYlpiWWI3dklZcWFEVG9GRTZRY0xXTUpGcGk5dUNyaFE4QW1CZ1ZtWDY0Q25wTEtvZGJ6ZWVYTHNGN3JlTGNfd0NSZ3RvNjQ4eXh3eGtRcDY1SzZaZ2VSc1NvXzNVZTRubndMQUxZcFU3N1VKNVFlZXFzRVVjRFBwSUQzOTREVml4cG5RT01xX0RMSEtkNlhtMEZrbkcyT1VFbWtHQU9Hd2Z6QjY?oc=5"
+          "title": "서학개미 순매수 속슬과 엔비디아",
+          "url": "https://www.yna.co.kr/view/AKR20261218137400008"
         },
         {
-          "title": "Donald Trump Disclosed a 42% Stake in Trump Media. Today It’s Sliding 6% Toward $2 as DJT Extends an 83% Plunge This Year - The Globe and Mail",
-          "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxQeDdfaFdWZ1VrNWxLR3B4dlBvME9XUDF5Zlc1ajFQVDQ4YVBfWVpJZnZtUHdGZWxhanhEWHROb2dQcWF3MC1EekZienpaVVZjdGw1NnpDYkh6cFB1NUtsZTEyd01pdnhkRjdkVnp4dzBnUG5nWXFuTmlRZ3JSTE1QdFo2Yy1FbW92RGlJNkFmeUZHMkFrOXlGVjJHbGM0Rk9aaFdSTGVwUmZVSGxaM3ItdzdLSmw2QW5MTUVUVEtoWGtDb3RicTd1b0M5c09jM2VXZHJPMy1aX3V4TU5HWkpfRGtDWUd0UTJ5Rnc5ZUtGQ1RfYXF0a0RvcDZDMnVWZkstaWhIblMxYmIzWld1akJIQmpZODNIc3JTQ2xQYmgyTjZjclo0dGU0?oc=5"
-        },
-        {
-          "title": "Donald Trump's Investment Team Bought Nvidia Stock at Least 29 Times This Year Ahead of the President's Intervention to Get Jensen Huang Reinstated as CEO - The",
-          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNWXRENjVvenY0VFBSODJsTUlZR3FPNUJHaUlMZ3RIdUZxOVhrWkZGQkw2NGFVOWJXX0tzRzYzOUhWMjJvVDdKZzdFcHI5bFk3RllsX3N6OGFvOG1kc2EzU2lWZmhMRnB3NkNIbWJXX24wMHU5NUlka0hpN3pFY1FIM1I1TVhnQzRWMkhyZnF6UVU3OEExWUxIdVFTREpzbHZ0N0paMjB3NHFaRmZWRGIydWtMenQ4RUVWNm1GQ0lHa3BWQVNOMHZvejBmR0s0Y2JOSXc3cHFDa2NJR2dOdjhkX3NLSG92YW1RdGc?oc=5"
+          "title": "서학개미 테슬라와 엔비디아 보유 규모",
+          "url": "https://www.fnnews.com/news/202612021812214327"
         }
-      ]
+      ],
+      "asOfDate": "2026-12-25"
     }
   }
 }
