@@ -2327,7 +2327,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'source.media': 'Sample article ↗',
         'badge.funNot13f': 'Just for Fun · Not 13F',
         'media.bannerTitle': 'Just for Fun · NOT SEC 13F Filings:',
-        'media.banner': 'Equal weights. Policy and retail baskets use up to 10 tickers from 30 days of headlines or linked starter examples. Mad Money uses a dated broadcast. No affiliation or endorsement.',
+        'media.banner': 'Equal weights. Policy and retail baskets use up to 10 tickers from 30 days of headlines or linked starter examples. Mad Money uses episode titles and summaries or a dated starter episode. No affiliation or endorsement.',
         'explore.searchPh': 'Search name, firm, or ticker (e.g. AAPL)...',
         'explore.badgeCaption': 'Badge shows live similarity % vs. My Portfolio',
         'explore.sortLabel': 'Sort',
@@ -2633,7 +2633,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'source.media': '예시 기사 ↗',
         'badge.funNot13f': '재미용 · 공시 아님',
         'media.bannerTitle': '재미용 · 공식 13F 공시 아님:',
-        'media.banner': '정책·서학개미는 최근 30일 기사 제목의 언급 상위 최대 10종목 또는 초기 예시, 크레이머는 명시한 방송 회차 기준입니다. 모두 균등 비중이며 인물·기관과 제휴 관계가 없습니다.',
+        'media.banner': '정책·서학개미는 최근 30일 기사 제목의 언급 상위 최대 10종목 또는 초기 예시, 크레이머는 방송 제목·소개문 또는 초기 방송 회차 기준입니다. 모두 균등 비중이며 인물·기관과 제휴 관계가 없습니다.',
         'explore.searchPh': '이름, 운용사, 티커 검색 (예: AAPL)...',
         'explore.badgeCaption': '배지는 내 포트폴리오와의 실시간 일치율(%)입니다',
         'explore.sortLabel': '정렬',
@@ -3951,7 +3951,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const src = getEntitySource(investor);
         if (src && src.url) {
           srcLinkEl.href = src.url;
-          srcLinkEl.textContent = investor.id==='wall_street_tv' ? (state.lang==='ko'?'방송 원본 ↗':'Episode ↗') : src.label;
+          srcLinkEl.textContent = investor.episodeList ? (state.lang==='ko'?'방송 목록 ↗':'Episodes ↗') : investor.id==='wall_street_tv' ? (state.lang==='ko'?'방송 원본 ↗':'Episode ↗') : src.label;
           srcLinkEl.title = src.title || src.label;
           srcLinkEl.classList.remove('hidden');
         } else {
@@ -8037,7 +8037,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
             .filter(h => h && h.ticker && Number(h.weight) > 0)
             .map(h => [String(h.ticker).trim().toUpperCase(), Number(h.weight), 0, false]);
           if (rows.length > 0) {
-            if (entId==='wall_street_tv' && payload.basis!=='mad-money-20261202') return;
+            if (entId==='wall_street_tv') {
+              if (!['mad-money-rss','mad-money-20261202'].includes(payload.basis)) return;
+              if (payload.basis==='mad-money-rss') {
+                target.summary = 'Mad Money · Top 10 by episode count in titles and summaries over 30 days, equal weight regardless of opinion · '+payload.asOfDate;
+                target.summaryKo = '매드 머니 · 최근 30일 방송 제목·소개문에 등장한 회차 수 상위 최대 10종목, 호평·혹평 관계없이 균등 비중 · '+payload.asOfDate;
+                target.episodeList = true;
+              }
+            }
             target.holdings = makeHoldings(rows);
             if (payload.source) target.filingNote = payload.source;
             target.mediaMentions = Number(payload.mentionCount) || 0;
