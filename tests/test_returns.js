@@ -377,3 +377,38 @@ vm.runInContext(`
 }
 `,quickContext);
 console.log('Media banner, wrapping badges, match count and refresh icon passed');
+
+const guideMarkup=html.slice(html.indexOf('id="welcome-modal"'),html.indexOf('id="share-card-modal"'));
+const guideKeys=[...guideMarkup.matchAll(/data-i18n="((?:guide|faq|next)\.[^"]+)"/g)].map(m=>m[1]);
+assert.equal((guideMarkup.match(/<details /g)||[]).length,7);
+assert.equal(guideKeys.filter(k=>k.startsWith('faq.')).length,14);
+assert.equal(guideKeys.filter(k=>k.endsWith('.title')).length,4);
+for (const lang of ['ko','en']) {
+  loc.state.lang=lang;
+  for(const key of guideKeys){
+    assert(loc.t(key).trim() && loc.t(key)!==key,key);
+  }
+  assert.equal(loc.t('next.arena.title'),'GuruMap Arena');
+  assert.match(loc.t('next.status'),/검토 중|Under consideration/);
+}
+const controls=[...guideMarkup.matchAll(/data-guide="(\w+)" aria-controls="([^"]+)"/g)];
+assert.deepEqual(controls.map(m=>m[1]),['intro','faq','next']);
+const pages={};
+const buttons=controls.map(([,guide,id])=>{
+  assert(guideMarkup.includes('id="'+id+'"'));
+  pages[id]={};
+  return {dataset:{guide},getAttribute:()=>id,setAttribute(key,val){this[key]=val;}};
+});
+const dialog={querySelectorAll:()=>buttons,firstElementChild:{scrollTop:300}};
+const guideCtx={document:{getElementById:id=>pages[id]}};
+vm.runInNewContext(html.slice(html.indexOf('    function showGuide('),html.indexOf('    function openWelcomeModal(')),guideCtx);
+for(const page of ['faq','next','intro']){
+  guideCtx.showGuide(dialog,page);
+  assert.equal(dialog.firstElementChild.scrollTop,0);
+  for(const btn of buttons){
+    const active=btn.dataset.guide===page;
+    assert.equal(btn['aria-pressed'],String(active));
+    assert.equal(pages[btn.getAttribute()].hidden,!active);
+  }
+}
+console.log('Guide sections, seven bilingual FAQs and four roadmap ideas passed');
