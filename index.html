@@ -313,7 +313,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
         <div class="flex-1 space-y-1">
           <div class="leading-relaxed">
-            <strong data-i18n="media.bannerTitle">Just for Fun · NOT SEC 13F Filings:</strong> <span data-i18n="media.banner">These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—separate from institutional filings. Not financial advice or verified personal holdings.</span>
+            <strong data-i18n="media.bannerTitle">Just for Fun · NOT SEC 13F Filings:</strong> <span data-i18n="media.banner">Up to 10 tickers by headline mentions over 30 days, weighted equally. Starter examples use a sample of stories. Not financial advice or verified personal holdings.</span>
           </div>
           <div id="media-sync-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100/90 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 border border-amber-300/70 dark:border-amber-700/60 tabular-nums"></div>
         </div>
@@ -722,9 +722,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
             <span data-i18n="sig.mediaSubLabel" class="text-[10px] font-semibold text-amber-700 dark:text-amber-300 uppercase tracking-wide">Media Source:</span>
             <div class="inline-flex flex-wrap items-center bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/50 p-1 rounded-xl text-[11px] font-semibold gap-0.5">
               <button data-sig-media-ent="all" data-i18n="common.all" class="sig-media-ent-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-amber-800 dark:text-amber-200 shadow-sm whitespace-nowrap">All</button>
-              <button data-sig-media-ent="trump" class="sig-media-ent-btn px-2.5 py-1 rounded-lg text-amber-700/80 dark:text-amber-300/80 hover:text-amber-900 dark:hover:text-amber-100 whitespace-nowrap">Donald Trump</button>
-              <button data-sig-media-ent="jim_cramer" class="sig-media-ent-btn px-2.5 py-1 rounded-lg text-amber-700/80 dark:text-amber-300/80 hover:text-amber-900 dark:hover:text-amber-100 whitespace-nowrap">Jim Cramer</button>
-              <button data-sig-media-ent="jeon_ingu" data-i18n="sig.mediaJeon" class="sig-media-ent-btn px-2.5 py-1 rounded-lg text-amber-700/80 dark:text-amber-300/80 hover:text-amber-900 dark:hover:text-amber-100 whitespace-nowrap">Jeon In-gu</button>
+              <button data-sig-media-ent="america_first" data-i18n="theme.america_first" class="sig-media-ent-btn px-2.5 py-1 rounded-lg text-amber-700/80 dark:text-amber-300/80 hover:text-amber-900 dark:hover:text-amber-100 whitespace-nowrap">America First</button>
+              <button data-sig-media-ent="wall_street_tv" data-i18n="theme.wall_street_tv" class="sig-media-ent-btn px-2.5 py-1 rounded-lg text-amber-700/80 dark:text-amber-300/80 hover:text-amber-900 dark:hover:text-amber-100 whitespace-nowrap">Wall Street TV</button>
+              <button data-sig-media-ent="kr_retail" data-i18n="theme.kr_retail" class="sig-media-ent-btn px-2.5 py-1 rounded-lg text-amber-700/80 dark:text-amber-300/80 hover:text-amber-900 dark:hover:text-amber-100 whitespace-nowrap">Korean Retail Picks</button>
             </div>
           </div>
 
@@ -1641,6 +1641,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       'CVNA': ['Carvana Co.', 'Consumer Discretionary'],
       'CPRI': ['Capri Holdings Ltd.', 'Consumer Discretionary'],
       'PHM': ['PulteGroup Inc.', 'Consumer Discretionary'],
+      'F': ['Ford Motor Company','Consumer Discretionary'],
       'GM': ['General Motors Co.', 'Consumer Discretionary'],
       'GRMN': ['Garmin Ltd.', 'Consumer Discretionary'],
       'LULU': ['Lululemon Athletica', 'Consumer Discretionary'],
@@ -2064,80 +2065,26 @@ body:not(.feed-pending) #feed-startup { display:none; }
     // ==================== 2 MEDIA & FUN ILLUSTRATIVE BASKETS (NOT 13F) ====================
     const MEDIA_FUN = [
       {
-        id: 'trump',
-        category: 'media',
-        name: 'Donald Trump',
-        firm: 'US President · Public Media Summary',
-        style: 'Policy · Media',
-        accent: '#1d4ed8',
-        aum: 'Equal-Wt',
-        filingNote: 'Media summary (NOT raw OGE filing or 13F)',
-        badgeEn: 'Media Summary · Not 13F/Congress Filing',
-        badgeKo: '언론 공개 요약 · 공시 원문 아님',
-        summary: 'Neutral summary of major US equities publicly reported in major news coverage (illustrative equal weights — NOT raw OGE filings, exact share counts, or investment advice).',
-        summaryKo: '주요 언론에 공개 보도된 대표 미국 상장 종목 요약 (임의 균등 비중 — OGE 공시 원문, 정확한 보유 수량 또는 투자 자문이 아닙니다).',
-        holdings: makeHoldings([
-          ['DJT',10.0,0,false],
-          ['NVDA',10.0,0,false],
-          ['AAPL',10.0,0,false],
-          ['MSFT',10.0,0,false],
-          ['GOOGL',10.0,0,false],
-          ['AMZN',10.0,0,false],
-          ['INTC',10.0,0,false],
-          ['TSLA',10.0,0,false],
-          ['VOO',10.0,0,false],
-          ['VIG',10.0,0,false]
-        ])
+        id: 'america_first', category: 'media', name: 'America First', nameEn: 'America First', nameKo: '미국 우선주의',
+        firm: 'US trade policy', firmEn: 'US trade policy', firmKo: '미국 통상 정책', style: 'Policy · Media', accent: '#1d4ed8',
+        aum: 'Equal-Wt', badgeEn: 'Headline mentions', badgeKo: '기사 언급 기준',
+        summary: 'Companies in US tariff, trade and reshoring headlines. Inclusion does not imply a benefit.', summaryKo: '미국 관세·무역·생산기지 이전 기사에 등장한 기업이에요. 정책 수혜를 뜻하지 않아요.',
+        holdings: makeHoldings([["F", 50.0, 0, false], ["GM", 50.0, 0, false]])
       },
       {
-        id: 'jim_cramer',
-        category: 'media',
-        name: 'Jim Cramer',
-        firm: 'CNBC Investing Club · Media',
-        style: 'Media · Core',
-        accent: '#d97706',
-        aum: 'Equal-Wt',
-        filingNote: 'Public media basket (NOT an SEC 13F filing)',
-        badgeEn: 'Not 13F · Media',
-        badgeKo: '공시 아님 · 방송 공개',
-        summary: 'Based on publicly discussed CNBC Investing Club Charitable Trust holdings (illustrative equal weights — NOT an SEC 13F filing, for entertainment/comparison only).',
-        summaryKo: 'CNBC Investing Club 자선신탁 관련 공개 언급 종목 기준 (임의 균등 비중 — 공식 13F 공시가 아닌 참고·재미용).',
-        holdings: makeHoldings([
-          ['NVDA',10.0,0,false],
-          ['AMD',10.0,0,false],
-          ['AMZN',10.0,0,false],
-          ['GOOGL',10.0,0,false],
-          ['META',10.0,0,false],
-          ['MSFT',10.0,0,false],
-          ['AAPL',10.0,0,false],
-          ['AVGO',10.0,0,false],
-          ['CRWD',10.0,0,false],
-          ['LLY',10.0,0,false]
-        ])
+        id: 'wall_street_tv', category: 'media', name: 'Wall Street TV', nameEn: 'Wall Street TV', nameKo: '미국 경제방송 화제주',
+        firm: 'Business news', firmEn: 'Business news', firmKo: '경제방송 보도', style: 'Media · Core', accent: '#be185d',
+        aum: 'Equal-Wt', badgeEn: 'Headline mentions', badgeKo: '기사 언급 기준',
+        summary: 'Stocks in CNBC, Fox Business and Bloomberg market headlines. Mentions are not recommendations.', summaryKo: 'CNBC·폭스비즈니스·블룸버그 증시 기사에 등장한 종목이에요. 방송사의 추천을 뜻하지 않아요.',
+        holdings: makeHoldings([["TSLA", 50.0, 0, false], ["NVDA", 50.0, 0, false]])
       },
       {
-        id: 'jeon_ingu',
-        category: 'media',
-        name: 'Jeon In-gu',
-        nameKo: '전인구',
-        firm: '전인구경제연구소 · YouTube',
-        style: 'Theme · Fun',
-        accent: '#ea580c',
-        aum: 'Equal-Wt',
-        filingNote: 'Illustrative media theme basket (NOT verified holdings)',
-        badgeEn: 'Just for Fun · Theme',
-        badgeKo: '재미용 · 언급 테마',
-        summary: 'Illustrative basket of major US tech/AI themes publicly discussed on media channels — NOT verified personal holdings or an official filing. Entertainment & comparison only.',
-        summaryKo: '공개 방송에서 자주 다루는 주요 미국 빅테크·AI 테마 기반 예시 바스켓 — 실제 개인 보유 내역이나 공식 공시가 아닌 재미·비교용입니다.',
-        holdings: makeHoldings([
-          ['NVDA',16.7,0,false],
-          ['MSFT',16.7,0,false],
-          ['GOOGL',16.7,0,false],
-          ['AAPL',16.7,0,false],
-          ['AMZN',16.6,0,false],
-          ['TSLA',16.6,0,false]
-        ])
-      }
+        id: 'kr_retail', category: 'media', name: 'Korean Retail Picks', nameEn: 'Korean Retail Picks', nameKo: '서학개미 인기주',
+        firm: 'Korean financial news', firmEn: 'Korean financial news', firmKo: '국내 투자자 동향', style: 'Theme · Fun', accent: '#047857',
+        aum: 'Equal-Wt', badgeEn: 'Headline mentions', badgeKo: '기사 언급 기준',
+        summary: 'US tickers in Korean retail buying and holdings headlines. Not a net buying or ownership ranking.', summaryKo: '서학개미 매수·보유 관련 국내 기사 제목에 등장한 미국 종목이에요. 실제 순매수액이나 보유액 순위가 아니에요.',
+        holdings: makeHoldings([["NVDA", 33.4, 0, false], ["SOXL", 33.3, 0, false], ["TSLA", 33.3, 0, false]])
+      },
     ];
 
     [...SUPERINVESTORS, ...MEGAFUNDS, ...CONGRESS, ...MEDIA_FUN].forEach(e => { e.initials = initialsFromName(e.name); });
@@ -2344,10 +2291,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'cat.congress': 'Congress ({congressCount})',
         'cat.media': 'Media & Fun ({mediaCount})',
         'ret.catMedia': 'Media',
-        'source.media': 'CNBC Investing Club ↗',
+        'source.media': 'Sample article ↗',
         'badge.funNot13f': 'Just for Fun · Not 13F',
         'media.bannerTitle': 'Just for Fun · NOT SEC 13F Filings:',
-        'media.banner': 'These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—separate from institutional filings. Not financial advice or verified personal holdings.',
+        'media.banner': 'Up to 10 tickers by headline mentions over 30 days, weighted equally. Starter examples use a sample of stories. Not financial advice or verified personal holdings.',
         'explore.searchPh': 'Search name, firm, or ticker (e.g. AAPL)...',
         'explore.badgeCaption': 'Badge shows live similarity % vs. My Portfolio',
         'explore.sortLabel': 'Sort',
@@ -2439,7 +2386,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.groupInvestor': 'Investor News',
         'sig.groupMedia': 'Media & Fun',
         'sig.mediaBadge': 'Media',
-        'sig.mediaJeon': 'Jeon In-gu',
+        'theme.america_first': 'America First',
+        'theme.wall_street_tv': 'Wall Street TV',
+        'theme.kr_retail': 'Korean Retail Picks',
         'sig.mediaSubLabel': 'Media Source:',
         'sig.allTiers': 'All Tiers',
         'sig.official': 'Official Filings',
@@ -2647,10 +2596,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'cat.congress': '미 의회 ({congressCount})',
         'cat.media': '미디어·재미 ({mediaCount})',
         'ret.catMedia': '미디어',
-        'source.media': 'CNBC Investing Club ↗',
+        'source.media': '예시 기사 ↗',
         'badge.funNot13f': '재미용 · 공시 아님',
         'media.bannerTitle': '재미용 · 공식 13F 공시 아님:',
-        'media.banner': '공개 방송·미디어에서 자주 언급되는 테마를 참고·비교용 균등 비중 바스켓으로 구성했습니다. 기관 공시 데이터와 구분되며, 투자 자문이나 실제 개인 보유 내역이 아닙니다.',
+        'media.banner': '최근 30일간 관련 기사 제목에서 식별한 종목 중 언급 빈도가 높은 최대 10개를 균등 비중으로 비교합니다. 기본 예시는 일부 기사 기준입니다. 기관 공시 데이터와 구분되며, 투자 자문이나 실제 개인 보유 내역이 아닙니다.',
         'explore.searchPh': '이름, 운용사, 티커 검색 (예: AAPL)...',
         'explore.badgeCaption': '배지는 내 포트폴리오와의 실시간 일치율(%)입니다',
         'explore.sortLabel': '정렬',
@@ -2742,7 +2691,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.groupInvestor': '투자자 뉴스',
         'sig.groupMedia': '미디어 & 재미',
         'sig.mediaBadge': '미디어',
-        'sig.mediaJeon': '전인구',
+        'theme.america_first': '미국 우선주의',
+        'theme.wall_street_tv': '미국 경제방송 화제주',
+        'theme.kr_retail': '서학개미 인기주',
         'sig.mediaSubLabel': '미디어 출처:',
         'sig.allTiers': '전체 등급',
         'sig.official': '공식 공시',
@@ -2919,6 +2870,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function applyStaticI18n() {
+      for (const theme of MEDIA_FUN) {
+        theme.name = state.lang === 'ko' ? theme.nameKo : theme.nameEn;
+        theme.firm = state.lang === 'ko' ? theme.firmKo : theme.firmEn;
+        theme.aum = state.lang === 'ko' ? '균등 비중' : 'Equal-Wt';
+      }
       document.documentElement.lang = state.lang;
       const feed = document.getElementById('signals-feed-updated');
       if (feed?.dataset.dateLabel) feed.textContent = (state.lang === 'ko' ? '뉴스 갱신 · ' : 'Feed updated: ') + feed.dataset.dateLabel;
@@ -2966,7 +2922,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       selectedSuperId: 'berkshire',
       selectedMegaId: 'fidelity',
       selectedCongressId: 'pelosi',
-      selectedMediaId: 'jim_cramer',
+      selectedMediaId: 'wall_street_tv',
       explorerViewMode: 'pie',
       selectedHoldingTicker: null,
       explorerSort: 'weight-desc',
@@ -2980,7 +2936,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       battleTargetMode: 'match', // 'match' | 'top'
       battleSelectedId: null,
       signalsFilterGroup: 'all', // 'all' | 'filing' | 'media'
-      signalsFilterMediaEntity: 'all', // 'all' | 'trump' | 'jim_cramer' | 'jeon_ingu'
+      signalsFilterMediaEntity: 'all', // 'all' | 'america_first' | 'wall_street_tv' | 'kr_retail'
       signalsFilterTier: 'all', // 'all' | 'official' | 'news'
       signalsFilterCategory: 'all', // 'all' | 'superinvestor' | 'megafund'
       signalsFilterAction: 'all', // 'all' | 'buy' | 'sell' | 'rumor'
@@ -3158,8 +3114,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
       mccaul:      { url: 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
       khanna:      { url: 'https://disclosures-clerk.house.gov/PublicDisclosure/FinancialDisclosure', labelKey: 'source.ptr', title: 'U.S. House Clerk Financial Disclosure Portal' },
       tuberville:  { url: 'https://efdsearch.senate.gov/search/', labelKey: 'source.ptr', title: 'U.S. Senate Electronic Financial Disclosures (eFD)' },
-      // Media & Fun (2) — illustrative entertainment baskets (NOT 13F)
-      jim_cramer:  { url: 'https://www.cnbc.com/investingclub/', labelKey: 'source.media', title: 'CNBC Investing Club (Public media reference — NOT 13F)' },
     };
 
     // Embedded fallback status/notes synced with config/entities.json
@@ -3197,6 +3151,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function getEntitySource(investor) {
       if (!investor) return null;
+      if (investor.category==='media') {
+        const url=safeHttpsUrl(investor.sourceUrl);
+        return url ? {url,label:t('source.media'),title:investor.name} : null;
+      }
       const meta = ENTITY_SOURCES[investor.id];
       const fallbackLabel = meta ? t(meta.labelKey) : (investor.category === 'congress' ? t('source.ptr') : t('source.sec13f'));
       if (safeHttpsUrl(investor.sourceUrl)) {
@@ -3755,8 +3713,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const meta = state.mediaHoldingsMeta;
         if (isMedia && meta && meta.asOfDate) {
           const label = state.lang === 'ko'
-            ? `자동 갱신 ${meta.asOfDate}${meta.isStarter ? ' (기본)' : ''}`
-            : `Auto-synced ${meta.asOfDate}${meta.isStarter ? ' (starter)' : ''}`;
+            ? `자료 기준 ${meta.asOfDate}${meta.isStarter ? ' (기본)' : ''}`
+            : `Snapshot ${meta.asOfDate}${meta.isStarter ? ' (starter)' : ''}`;
           mediaSyncBadge.textContent = label;
           mediaSyncBadge.classList.remove('hidden');
         } else {
@@ -3891,7 +3849,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             }">
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <div class="flex items-center gap-2 min-w-0">
-                  <div class="w-7 h-7 rounded-lg text-white font-bold text-[10px] flex items-center justify-center shrink-0" style="background:${inv.accent}">${inv.initials}</div>
+                  <div class="w-7 h-7 rounded-lg text-white font-bold text-[10px] flex items-center justify-center shrink-0" style="background:${inv.accent}">${inv.category==='media'?getEditorialPortraitSVG(inv):inv.initials}</div>
                   <div class="min-w-0">
                     <div class="text-[11px] font-bold text-slate-900 dark:text-white truncate">${escapeHtml(inv.name)}</div>
                     <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(inv.firm)}</div>
@@ -3930,7 +3888,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('explorer-investor-name').textContent = investor.name;
       document.getElementById('explorer-investor-firm').textContent =
         investor.category === 'media'
-          ? `${investor.firm} · ${investor.filingNote}`
+          ? [investor.firm, investor.mediaAsOf, investor.preserved ? (state.lang==='ko'?'직전 구성 유지':'Prior basket retained') : ''].filter(Boolean).join(' · ')
           : investor.category === 'congress'
             ? `${investor.firm} · ${state.lang === 'ko' ? 'PTR 거래 범위 공시 · 실보유 비중 아님' : 'PTR Transaction Ranges · Not Exact Holdings'}`
             : `${investor.firm} · ${investor.aum}${investor.valueUnitValidation?.status === "suspected_thousands" ? (state.lang === "ko" ? " (공시 단위 오류 의심)" : " (suspected filing unit discrepancy)") : ""} ${state.lang === 'ko' ? (investor.verificationStatus === 'xml_parsed' ? '공시 비옵션 평가액' : '미검증 평가액') : (investor.verificationStatus === 'xml_parsed' ? 'Reported non-option value' : 'Unverified value')}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}${investor.reportDate ? ` · ${state.lang === 'ko' ? '보유 기준일' : 'Holdings as of'} ${investor.reportDate}` : ''}`;
@@ -3948,6 +3906,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
           srcLinkEl.classList.add('hidden');
         }
       }
+      document.querySelector('[data-i18n="explore.holdingsBreakdown"]').textContent = investor.category === 'media'
+        ? (state.lang==='ko'?'테마 구성 종목':'Theme constituents') : t('explore.holdingsBreakdown');
       const statusBadgeEl = document.getElementById('explorer-status-badge');
       if (statusBadgeEl) {
         const badgeHtml = getEntityStatusBadgeHtml(investor, false);
@@ -4380,6 +4340,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function holdingsBasis(investor, ko) {
+      if (investor.category==='media') return ko ? '기사 언급 종목 · 균등 비중' : 'Headline mentions · equal weights';
       if (investor.verificationStatus === 'sec_table') {
         return ko ? 'SEC 13F 공시표 · 옵션 제외 현물 비중' : 'SEC 13F table · equity weights excluding options';
       }
@@ -4786,11 +4747,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     // ==================== RENDER: LIVE SIGNALS TAB ====================
     function getSignalMediaEntity(s, inv) {
       const explicit = String(s.entity_id || s.investorId || '').toLowerCase();
-      if (['trump', 'jim_cramer', 'jeon_ingu'].includes(explicit)) return explicit;
-      const hay = `${s.headline || ''} ${s.title || ''} ${s.title_ko || ''} ${s.source || ''}`.toLowerCase();
-      if (/\b(trump|djt)\b|트럼프/.test(hay)) return 'trump';
-      if (/cramer|charitable trust|investing club|크레이머/.test(hay)) return 'jim_cramer';
-      if (/전인구|jeon in-gu|jeon ingu/.test(hay)) return 'jeon_ingu';
+      if (['america_first', 'wall_street_tv', 'kr_retail'].includes(explicit)) return explicit;
       return inv && inv.category === 'media' ? inv.id : '';
     }
 
@@ -4828,7 +4785,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'Quarterly 13F-HR': '분기 보유 내역 공시 (13F-HR)',
         'Amended 13F-HR/A': '정정 공시 (13F-HR/A)',
         'Market / policy / trade headline (not 13F)': '시장·정책·무역 뉴스 (13F 아님)',
-        'Media commentary / Investing Club mention (not 13F)': '미디어·인베스팅 클럽 언급 (13F 아님)',
+        'Theme coverage · Not holdings': '테마 관련 보도 · 보유 내역 아님',
         'Media commentary / US stock discussion (not 13F)': '미디어·미국 주식 해설 (13F 아님)',
         'Full exit (~15M sh)': '전량 매도 (약 1,500만 주)'
       })[note] || note;
@@ -4922,7 +4879,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const inv = getEntityById(s.investorId);
         const sigGroup = getSignalCategory(s, inv);
         if (state.signalsFilterGroup === 'filing' && sigGroup !== 'filing') return false;
-        const isEntertainment = ['trump', 'jim_cramer', 'jeon_ingu'].includes(String(s.entity_id || s.investorId || '').toLowerCase()) || inv.category === 'media';
+        const isEntertainment = ['america_first', 'wall_street_tv', 'kr_retail'].includes(String(s.entity_id || s.investorId || '').toLowerCase()) || inv.category === 'media';
         if (state.signalsFilterGroup === 'investor' && (sigGroup !== 'media' || isEntertainment)) return false;
         if (state.signalsFilterGroup === 'media') {
           if (sigGroup !== 'media' || !isEntertainment) return false;
@@ -4967,7 +4924,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             <div ${canInspect ? 'role="button" tabindex="0"' : ''} data-inv-id="${inv.id}" data-ticker="${escapeHtml(s.ticker)}" class="${canInspect ? 'signal-card cursor-pointer' : 'signal-static-card'} text-left bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500/70 shadow-sm p-4 transition-all group focus:outline-none focus:ring-2 focus:ring-blue-500/40">
               <div class="flex items-start justify-between gap-2 mb-2.5">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-9 h-9 rounded-xl text-white text-[11px] font-bold flex items-center justify-center shrink-0" style="background:${inv.accent}">${inv.initials}</div>
+                  <div class="w-9 h-9 rounded-xl text-white text-[11px] font-bold flex items-center justify-center shrink-0" style="background:${inv.accent}">${inv.category==='media'?getEditorialPortraitSVG(inv):inv.initials}</div>
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml((s.relatedIds || [inv.id]).map(id => getEntityById(id)?.name || id).join(" · "))}</span>
@@ -5512,94 +5469,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       if (portraits[id]) return portraits[id].trim();
 
-      // Original stylized SVG caricatures for Media & Fun (NOT 13F)
-      if (id === 'trump') {
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-          <defs>
-            <linearGradient id="g-trump" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1d4ed8"/>
-              <stop offset="100%" stop-color="#1e3a8a"/>
-            </linearGradient>
-          </defs>
-          <rect width="120" height="120" fill="url(#g-trump)"/>
-          <circle cx="96" cy="24" r="28" fill="#dbeafe" opacity="0.14"/>
-          <path d="M22 120 C24 92 40 83 60 83 C80 83 96 92 98 120 Z" fill="#0f172a"/>
-          <path d="M48 84 L60 105 L72 84 Z" fill="#f8fafc"/>
-          <path d="M56 86 L64 86 L63 118 L57 118 Z" fill="#dc2626"/>
-          <rect x="74" y="96" width="8" height="5" rx="1" fill="#e2e8f0"/>
-          <rect x="74" y="96" width="3.5" height="2.6" fill="#2563eb"/>
-          <line x1="77.5" y1="97.3" x2="82" y2="97.3" stroke="#dc2626" stroke-width="1"/>
-          <line x1="74" y1="99.6" x2="82" y2="99.6" stroke="#dc2626" stroke-width="1"/>
-          <ellipse cx="60" cy="53" rx="22" ry="24" fill="#f4c29d"/>
-          <ellipse cx="38" cy="54" rx="3.8" ry="5.5" fill="#e8b28c"/>
-          <ellipse cx="82" cy="54" rx="3.8" ry="5.5" fill="#e8b28c"/>
-          <path d="M36 47 C34 26 50 18 68 20 C80 21 86 28 84 44 C78 34 65 32 50 36 C43 38 39 42 36 47 Z" fill="#eab308"/>
-          <path d="M39 36 C49 23 70 22 80 31 C68 27 52 29 39 36 Z" fill="#facc15" opacity="0.8"/>
-          <path d="M44 45 Q50 43 56 45" fill="none" stroke="#a16207" stroke-width="2" stroke-linecap="round"/>
-          <path d="M64 45 Q70 43 76 45" fill="none" stroke="#a16207" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="50.5" cy="51" r="2.1" fill="#0f172a"/>
-          <circle cx="69.5" cy="51" r="2.1" fill="#0f172a"/>
-          <path d="M52 64 Q60 67 68 64" fill="none" stroke="#9a5c46" stroke-width="2" stroke-linecap="round"/>
-        </svg>`;
-      }
-      if (id === 'jim_cramer') {
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-          <defs>
-            <linearGradient id="g-cramer" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f59e0b"/>
-              <stop offset="100%" stop-color="#b45309"/>
-            </linearGradient>
-          </defs>
-          <rect width="120" height="120" fill="url(#g-cramer)"/>
-          <circle cx="96" cy="24" r="28" fill="#fef3c7" opacity="0.18"/>
-          <rect x="0" y="92" width="120" height="28" fill="#78350f" opacity="0.28"/>
-          <path d="M22 120 C24 93 40 84 60 84 C80 84 96 93 98 120 Z" fill="#e2e8f0"/>
-          <path d="M48 85 L60 104 L72 85 Z" fill="#94a3b8"/>
-          <path d="M56 87 L64 87 L62 118 L58 118 Z" fill="#dc2626"/>
-          <ellipse cx="60" cy="52" rx="22" ry="25" fill="#f3c6a8"/>
-          <ellipse cx="38" cy="53" rx="4" ry="6" fill="#eab595"/>
-          <ellipse cx="82" cy="53" rx="4" ry="6" fill="#eab595"/>
-          <path d="M38 48 C37 40 40 36 43 35 L42 50 Z" fill="#cbd5e1"/>
-          <path d="M82 48 C83 40 80 36 77 35 L78 50 Z" fill="#cbd5e1"/>
-          <rect x="44" y="45" width="13" height="9" rx="3" fill="#ffffff" fill-opacity="0.35" stroke="#1e293b" stroke-width="2.2"/>
-          <rect x="63" y="45" width="13" height="9" rx="3" fill="#ffffff" fill-opacity="0.35" stroke="#1e293b" stroke-width="2.2"/>
-          <line x1="57" y1="49" x2="63" y2="49" stroke="#1e293b" stroke-width="2.2"/>
-          <circle cx="50.5" cy="49.5" r="2.1" fill="#0f172a"/>
-          <circle cx="69.5" cy="49.5" r="2.1" fill="#0f172a"/>
-          <path d="M44 41 Q50 38 56 41" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
-          <path d="M64 41 Q70 38 76 41" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
-          <path d="M49 62 Q60 72 71 62" fill="#ffffff" stroke="#9a5c46" stroke-width="2" stroke-linecap="round"/>
-          <path d="M42 63 C46 75 74 75 78 63 C74 70 46 70 42 63 Z" fill="#cbd5e1" opacity="0.55"/>
-          <rect x="78" y="88" width="28" height="14" rx="7" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
-          <text x="92" y="98" text-anchor="middle" fill="#92400e" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="7.5">TV</text>
-        </svg>`;
-      }
-      if (id === 'jeon_ingu') {
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-          <defs>
-            <linearGradient id="g-jeoning" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fb923c"/>
-              <stop offset="100%" stop-color="#9a3412"/>
-            </linearGradient>
-          </defs>
-          <rect width="120" height="120" fill="url(#g-jeoning)"/>
-          <circle cx="24" cy="24" r="30" fill="#ffedd5" opacity="0.16"/>
-          <path d="M24 120 C26 94 42 84 60 84 C78 84 94 94 96 120 Z" fill="#1e293b"/>
-          <path d="M48 84 L60 103 L72 84 Z" fill="#f8fafc"/>
-          <ellipse cx="60" cy="53" rx="21" ry="23" fill="#f6cfb2"/>
-          <ellipse cx="39" cy="54" rx="3.8" ry="5.5" fill="#eabfa0"/>
-          <ellipse cx="81" cy="54" rx="3.8" ry="5.5" fill="#eabfa0"/>
-          <path d="M38 48 C37 29 48 22 61 22 C74 22 83 30 82 48 C76 37 64 34 51 37 C45 39 41 42 38 48 Z" fill="#1e293b"/>
-          <circle cx="51" cy="51" r="7.5" fill="#ffffff" fill-opacity="0.3" stroke="#0f172a" stroke-width="2.1"/>
-          <circle cx="69" cy="51" r="7.5" fill="#ffffff" fill-opacity="0.3" stroke="#0f172a" stroke-width="2.1"/>
-          <line x1="58.5" y1="51" x2="61.5" y2="51" stroke="#0f172a" stroke-width="2.1"/>
-          <circle cx="51" cy="51" r="2.1" fill="#0f172a"/>
-          <circle cx="69" cy="51" r="2.1" fill="#0f172a"/>
-          <path d="M51 64 Q60 70 69 64" fill="none" stroke="#9a5c46" stroke-width="2.2" stroke-linecap="round"/>
-          <rect x="78" y="79" width="12" height="20" rx="6" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/>
-          <line x1="84" y1="99" x2="84" y2="112" stroke="#e2e8f0" stroke-width="2.5"/>
-          <line x1="76" y1="112" x2="92" y2="112" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>`;
+      if (entity?.category === 'media') {
+        const paths = {
+          america_first:'M20 48L60 24 100 48Z M28 92H92 M20 100H100 M36 57V83 M60 57V83 M84 57V83',
+          wall_street_tv:'M20 30H100V86H20Z M46 98H74 M34 69L50 53 63 64 86 42',
+          kr_retail:'M20 94H100 M32 78V62 M54 78V48 M76 78V32 M88 16V40 M76 28H100'
+        };
+        return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="${accent}"/><path d="${paths[id]}" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       }
 
       // Stylish editorial monogram emblem for remaining superinvestors & Mega Funds
@@ -8003,7 +7879,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       if (sigRes.status === 'fulfilled' && sigRes.value && Array.isArray(sigRes.value.signals)) {
         const data = sigRes.value;
-        const valid = data.signals.filter(sig => sig && sig.investorId && getEntityById(sig.investorId));
+        const valid = data.signals.filter(sig => sig && ALL_ENTITIES.some(e => e.id === sig.investorId));
         if (Array.isArray(valid)) {
           POST_13F_SIGNALS = sortSignalsNewestFirst(valid);
           const navBadge = document.getElementById('nav-signals-count');
@@ -8097,7 +7973,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
             if (payload.source) target.filingNote = payload.source;
             target.mediaMentions = Number(payload.mentionCount) || 0;
             target.mediaArticles = Number(payload.articleCount) || 0;
-            target.mediaAsOf = mediaRes.value.asOfDate || '';
+            target.mediaAsOf = payload.asOfDate || mediaRes.value.asOfDate || '';
+            target.sourceUrl = payload.sampleHeadlines?.[0]?.url || "";
+            target.preserved = !!payload.preservedPrevious;
             mediaUpdated++;
           }
         });
