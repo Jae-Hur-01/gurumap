@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-25T07:14:51Z",
+  "updatedAt": "2026-12-25T10:52:56Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
-      "id": "scion-news-2026-12-25-9cb7909fae95f38446c2",
+      "id": "scion-news-2026-12-25-193e22c6ea57d8a9cead",
       "investorId": "scion",
       "entity_id": "scion",
       "category": "media",
@@ -11,16 +11,16 @@
       "action": "MEDIA",
       "tier": "News",
       "deltaWeight": 0,
-      "headline": "Michael Burry Just Bought Broadcom Stock and Got Out of Nvidia. Here's What I Think About Broadcom. - The Motley Fool",
-      "source": "The Motley Fool",
-      "publishedAt": "2026-12-25T06:11:02+00:00",
+      "headline": "Michael Burry Just Bought Broadcom Stock and Got Out of Nvidia. Here's What I Think About Broadcom. - Nasdaq",
+      "source": "Nasdaq",
+      "publishedAt": "2026-12-25T06:31:00+00:00",
       "relativeDate": "Dec 25, 2026",
       "dateISO": "2026-12-25",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbjF5WXNTQ3JabGpIalVLaHpDVWtLWGh1VWVtT1UyMWpwQUZTVTR6Q1ZONnVja2xQaGFqSHNqNGQ4YUtTX1Q4dEFCNGFKbnZyekhnTHM1RWtSaGxvX3M3dWxONUN5Q0pIRi1jTVZBQ0I3aGdvR2psb09NVWh5Z1FjM0hhY19MdGROT2k3NGRnWWlzTWZuYlNZMkV5Um9ReFVocU1OZy1vRnVSZFRKdnJBTC1EODNrcnQ1ZEo4NG9fbmpmeFRUUU52SnFkWW1QdGEySnJnMHd6aw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPMFNWVWVrWmRKZjExQUlYN1A3NVNjSTJQeUtqcjVQTjNxV2dkSnhvZVNQa0YxYm1RVDVNR00xUUJGT0F1Tkllc19vbGUyU1VwRFVqR3ZoM1hSbXJOYkJPTUVnYW0xSms4MnhFT19FWW5ObERvb3hVakNfVVNkNmJ4QUFIV0tEcms0ZzFReVZqSjRGdmxWNlZQN05zNlAybFlLTG9MUGhlQXczTVYySkc1a01HUEVvMFU?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "마이클 버리, 브로드컴 주식 매수하고 엔비디아 처분… 브로드컴에 대한 생각 - The Motley Fool",
+      "title_ko": "마이클 버리, 브로드컴 주식 매수하고 엔비디아는 매도... 브로드컴에 대한 생각 - 나스닥",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
