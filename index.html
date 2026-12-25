@@ -204,7 +204,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <button data-tab="explore" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap" role="tab" aria-selected="true">
             <i data-lucide="compass" class="w-4 h-4 shrink-0"></i>
             <span data-i18n="nav.explore">Explore</span>
-            <span id="nav-explore-count" class="inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 tabular-nums">31</span>
+            <span id="nav-explore-count" class="inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 tabular-nums"></span>
           </button>
           <button data-tab="portfolio" class="nav-tab flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" role="tab" aria-selected="false">
             <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
@@ -312,8 +312,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       <div id="media-fun-banner" class="hidden rounded-2xl border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/75 dark:bg-amber-950/30 px-4 py-3 text-[11px] text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
         <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
         <div class="flex-1 space-y-1">
-          <div class="leading-relaxed" data-i18n="media.banner">
-            <strong>Just for Fun · NOT SEC 13F Filings:</strong> These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—separate from institutional filings. Not financial advice or verified personal holdings.
+          <div class="leading-relaxed">
+            <strong data-i18n="media.bannerTitle">Just for Fun · NOT SEC 13F Filings:</strong> <span data-i18n="media.banner">These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—separate from institutional filings. Not financial advice or verified personal holdings.</span>
           </div>
           <div id="media-sync-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100/90 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 border border-amber-300/70 dark:border-amber-700/60 tabular-nums"></div>
         </div>
@@ -370,7 +370,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 <span id="explorer-investor-style" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">—</span>
                 <span id="explorer-entity-cat-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 uppercase tracking-wide">—</span>
                 <a id="explorer-source-link" href="https://www.sec.gov/edgar/searchedgar/companysearch" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/40 dark:text-emerald-300 dark:hover:bg-emerald-900/60 border border-emerald-200/70 dark:border-emerald-800/60 transition-colors whitespace-nowrap">View SEC 13F Filings ↗</a>
-                <span id="explorer-status-badge" class="hidden"></span>
+                <span id="explorer-status-badge" class="hidden min-w-0 max-w-full"></span>
               </div>
               <p id="explorer-investor-firm" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">—</p>
             </div>
@@ -877,7 +877,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <button data-match-scope="megafund" data-i18n="ret.catMega" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Mega Funds</button>
           <button data-match-scope="congress" data-i18n="ret.catCongress" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Congress</button>
           <button data-match-scope="media" data-i18n="ret.catMedia" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Media</button>
-          <button data-match-scope="all" data-i18n="match.scopeAll" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">All (31)</button>
+          <button data-match-scope="all" data-i18n="match.scopeAll" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">All</button>
         </div>
       </div>
 
@@ -1110,7 +1110,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       <button type="button" data-tab="explore" class="mob-nav-tab relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors text-blue-600 dark:text-blue-400" role="tab" aria-selected="true">
         <span class="relative inline-flex items-center justify-center">
           <i data-lucide="compass" class="w-5 h-5"></i>
-          <span id="mob-nav-explore-count" class="absolute -top-1.5 -right-3.5 px-1 min-w-[16px] h-3.5 rounded-full text-[9px] font-bold leading-none flex items-center justify-center bg-blue-600 text-white tabular-nums">31</span>
+          <span id="mob-nav-explore-count" class="absolute -top-1.5 -right-3.5 px-1 min-w-[16px] h-3.5 rounded-full text-[9px] font-bold leading-none flex items-center justify-center bg-blue-600 text-white tabular-nums"></span>
         </span>
         <span data-i18n="nav.explore" class="truncate max-w-full px-0.5">Explore</span>
       </button>
@@ -1371,7 +1371,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <div class="flex gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
           <button id="share-classic" type="button" data-i18n="share.classic">Classic</button>
           <button id="share-roast" type="button" data-i18n="share.roast">🌶️ Roast</button>
-          <button id="share-next" hidden type="button" class="px-2 text-sm font-bold text-orange-700 dark:text-orange-300" data-i18n="share.next">↻ Next roast</button>
+          <button id="share-next" hidden type="button" class="px-2 text-sm font-bold text-orange-700 dark:text-orange-300">
+            <svg aria-hidden="true" class="inline-block align-middle" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M21 10a9 9 0 1 0-2 8"/></svg>
+            <span data-i18n="share.next">Next roast</span>
+          </button>
         </div>
         <div class="rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 shadow-sm bg-slate-950 flex items-center justify-center">
           <canvas id="persona-share-canvas" width="960" height="540" class="w-full h-auto block"></canvas>
@@ -2279,7 +2282,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'ret.catMedia': 'Media',
         'source.media': 'CNBC Investing Club ↗',
         'badge.funNot13f': 'Just for Fun · Not 13F',
-        'media.banner': '<strong>Just for Fun · NOT SEC 13F Filings:</strong> These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—separate from institutional filings. Not financial advice or verified personal holdings.',
+        'media.bannerTitle': 'Just for Fun · NOT SEC 13F Filings:',
+        'media.banner': 'These illustrative equal-weight baskets reflect publicly discussed media themes for entertainment and comparison only—separate from institutional filings. Not financial advice or verified personal holdings.',
         'explore.searchPh': 'Search name, firm, or ticker (e.g. AAPL)...',
         'explore.badgeCaption': 'Badge shows live similarity % vs. My Portfolio',
         'explore.sortLabel': 'Sort',
@@ -2403,7 +2407,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'welcome.dontShow': "Don't show again",
         'share.classic': "Classic",
         'share.roast': "🌶️ Roast",
-        'share.next': "↻ Next roast",
+        'share.next': "Next roast",
         'share.local': "Generated on this device",
         'share.copy': "Copy text",
         'share.save': "Save PNG",
@@ -2447,7 +2451,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.adjusted': 'ADJUSTED',
         'match.newsNote': 'Unverified news never replaces 13F data.',
         'match.etfActiveNote': '· ETF look-through active',
-        'match.scopeAll': 'All (31)',
+        'match.scopeAll': 'All ({entityCount})',
         'match.clickRowHint': 'Click any row to compare side-by-side below',
         'match.sectorCompTitle': 'Sector Weight Comparison (%)',
         'match.sectorCompSub': 'Grouped bar comparison used to compute sector cosine similarity.',
@@ -2553,7 +2557,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'ret.catMedia': '미디어',
         'source.media': 'CNBC Investing Club ↗',
         'badge.funNot13f': '재미용 · 공시 아님',
-        'media.banner': '<strong>재미용 · 공식 13F 공시 아님:</strong> 공개 방송·미디어에서 자주 언급되는 테마를 참고·비교용 균등 비중 바스켓으로 구성했습니다. 기관 공시 데이터와 구분되며, 투자 자문이나 실제 개인 보유 내역이 아닙니다.',
+        'media.bannerTitle': '재미용 · 공식 13F 공시 아님:',
+        'media.banner': '공개 방송·미디어에서 자주 언급되는 테마를 참고·비교용 균등 비중 바스켓으로 구성했습니다. 기관 공시 데이터와 구분되며, 투자 자문이나 실제 개인 보유 내역이 아닙니다.',
         'explore.searchPh': '이름, 운용사, 티커 검색 (예: AAPL)...',
         'explore.badgeCaption': '배지는 내 포트폴리오와의 실시간 일치율(%)입니다',
         'explore.sortLabel': '정렬',
@@ -2677,7 +2682,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'welcome.dontShow': '다시 보지 않기',
         'share.classic': "일반",
         'share.roast': "🌶️ 매운맛",
-        'share.next': "↻ 다른 멘트",
+        'share.next': "다른 멘트",
         'share.local': "기기에서 생성한 카드입니다",
         'share.copy': "텍스트 복사",
         'share.save': "PNG 저장",
@@ -2721,7 +2726,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.adjusted': '반영됨',
         'match.newsNote': '미확인 뉴스는 13F 기본 데이터를 덮어쓰지 않습니다.',
         'match.etfActiveNote': '· ETF 분해 적용 중',
-        'match.scopeAll': '전체 (31)',
+        'match.scopeAll': '전체 ({entityCount})',
         'match.clickRowHint': '행을 클릭하면 아래에서 나란히 비교할 수 있어요',
         'match.sectorCompTitle': '섹터 비중 비교 (%)',
         'match.sectorCompSub': '섹터 코사인 유사도 계산에 사용되는 그룹 막대 비교입니다.',
@@ -3055,7 +3060,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const label = state.lang === 'ko'
           ? (investor.badgeKo || t('badge.funNot13f'))
           : (investor.badgeEn || t('badge.funNot13f'));
-        return `<span title="${escapeHtml(t('badge.funNot13f'))}" class="inline-flex items-center ${pad} rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800/60 whitespace-nowrap">${escapeHtml(label)}</span>`;
+        return `<span title="${escapeHtml(t('badge.funNot13f'))}" class="inline-flex items-center ${pad} rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800/60 max-w-full whitespace-normal break-words leading-snug">${escapeHtml(label)}</span>`;
       }
       if (investor.stale) {
         const tip = investor.staleReason || note || 'Latest 13F filing looks stale or switched to 13F-NT.';
@@ -3779,7 +3784,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 }">${t('explore.matchBadge', { pct: sim.overall.toFixed(0) })}</span>
               </div>
               <div class="flex items-center justify-between gap-1 text-[10px] text-slate-500 dark:text-slate-400">
-                <div class="flex items-center gap-1 min-w-0 overflow-hidden">
+                <div class="flex flex-wrap items-center gap-1 min-w-0">
                   <span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(tStyle(inv.style))}</span>
                   ${getEntityStatusBadgeHtml(inv, true)}
                 </div>
@@ -5783,7 +5788,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       type('GuruMap',64,94,46,cream);
       type('INVESTOR DNA   /   ROAST',64,147,24,orange);
       ctx.textAlign='right'; type(m.mode,1016,91,30,muted,580,600); ctx.textAlign='left';
-      type(m.title,60,256,82,cream,712,900);
+      type(m.title,60,256,82,cream,676,900);
       type(m.match,65,328,37,lime,700);
       type(m.tier,65,392,36,cream,710,700);
       if (m.best.overall>0) {
@@ -5818,7 +5823,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('share-next').hidden = mode !== 'roast';
       const seq = ++renderSequence;
       cardMode = mode;
-      const canvas = document.getElementById('persona-share-canvas');
+      // Keep the last complete preview visible while the next set of portraits decodes.
+      const preview = document.getElementById('persona-share-canvas');
+      const canvas = preview.cloneNode(false);
       const save = document.getElementById('btn-download-persona-png');
       const copy = document.getElementById('btn-copy-persona-text');
       const spicy = mode === 'roast';
@@ -5842,14 +5849,16 @@ body:not(.feed-pending) #feed-startup { display:none; }
         drawRoast(canvas.getContext('2d'),m,avatar);
       } else {
         cardCopy = buildPersonaSummaryText();
-        await drawPersonaShareCard(seq);
+        await drawPersonaShareCard(seq,canvas);
       }
-      if (seq===renderSequence) save.disabled = copy.disabled = false;
+      if (seq!==renderSequence) return false;
+      preview.replaceWith(canvas);
+      save.disabled = copy.disabled = false;
+      return true;
     }
 
-    async function drawPersonaShareCard(seq) {
+    async function drawPersonaShareCard(seq,canvas) {
       const quick = isQuickMatch();
-      const canvas = document.getElementById('persona-share-canvas');
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
       const { superResults, megaResults, myStats, effective } = computeSimilarityScores();
@@ -6484,12 +6493,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
       });
     }
 
-    function openShareCardModal() {
+    async function openShareCardModal() {
       if (!matchPositions().length) {
         showToast(state.lang === 'ko' ? '종목을 추가하거나 퀵 매칭을 시작해 주세요.' : 'Add holdings or start Quick Match.', 'info');
         return;
       }
-      renderShare('classic');
+      if (!await renderShare('classic')) return;
       const modal = document.getElementById('share-card-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -6538,7 +6547,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       renderFeedFreshness();
       syncQuarterLabels();
       applyStaticI18n();
-      const totalEntCount = SUPERINVESTORS.length + MEGAFUNDS.length + CONGRESS.length + MEDIA_FUN.length;
+      const totalEntCount = ALL_ENTITIES.length;
       document.getElementById('nav-explore-count').textContent = totalEntCount;
       document.getElementById('nav-portfolio-count').textContent = state.portfolio.length;
       document.getElementById('nav-signals-count').textContent = uniqueSignalCount();
