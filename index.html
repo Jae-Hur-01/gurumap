@@ -220,7 +220,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <div class="leading-tight">
             <div class="flex items-center gap-1.5 sm:gap-2">
               <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">GuruMap</span>
-              <span id="header-quarter-badge" class="inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/60">13F · verification pending</span>
+              <span id="header-quarter-badge" class="inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/60">13F · Loading…</span>
             </div>
             <p data-i18n="header.subtitle" class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">13 Superinvestors · 10 Mega · 5 Congress · 3 Fun</p>
           </div>
@@ -275,7 +275,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-slate-400">
       <div class="flex items-center gap-1.5">
         <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-        <span id="banner-disclaimer-text" class="min-w-0 whitespace-normal break-words"><span id="banner-quarter-text">Verification pending</span> · Source links alone do not verify holdings. Not investment advice.</span>
+        <span id="banner-disclaimer-text" class="min-w-0 whitespace-normal break-words"><span id="banner-quarter-text">Loading 13F…</span> · Congressional portfolios are samples. Not investment advice.</span>
       </div>
       <div class="hidden lg:flex items-center gap-1.5 info-popover-wrap relative shrink-0">
         <button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:border-blue-400 transition-colors">
@@ -2134,8 +2134,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
     [...SUPERINVESTORS, ...MEGAFUNDS, ...CONGRESS, ...MEDIA_FUN].forEach(e => { e.initials = initialsFromName(e.name); });
     FILING_ENTITIES.forEach(inv => {
       inv.verificationStatus = 'unverified';
-      inv.summary = 'Embedded fallback snapshot; SEC verification pending.';
-      inv.summaryKo = '내장 폴백 스냅샷 · SEC 검증 대기.';
+      inv.summary = 'Fallback snapshot · SEC data unavailable.';
+      inv.summaryKo = '내장 예시 · SEC 데이터 사용 불가.';
       inv.holdings.forEach(h => { h.qChange = null; h.isNew = false; });
     });
     const ALL_ENTITIES = [...SUPERINVESTORS, ...MEGAFUNDS, ...CONGRESS, ...MEDIA_FUN];
@@ -2271,7 +2271,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.formula': "Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.",
         'explore.superDesc': "Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.",
         'explore.megaDesc': "Large asset managers, sovereign funds & quant shops — often mirror broad market weights rather than single-idea bets.",
-        'congress.notice': 'Illustrative congressional transaction reports, not 13F holdings. Reports can lag by 45 days. Estimates use the midpoint of reported ranges and may include spouses and options.',
+        'congress.notice': 'Sample data · Congressional trades are illustrative, not actual holdings. Reports can lag by 45 days. Estimates use the midpoint of reported ranges and may include spouses and options.',
         'explore.congressDesc': "STOCK Act PTR disclosures (NOT 13F): range-only midpoint estimates, up to 45-day lag, spouse filings & Options/LEAPS tags.",
         'holding.weight': "Portfolio Weight",
         'holding.estimated': "Estimated Weight (Midpoint)",
@@ -2327,7 +2327,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'ret.coverage': '{pct}% priced',
         'ret.yourHoldings': 'Your current holdings',
         'ret.yourHoldingsLt': 'Your holdings (Look-through)',
-        'banner.disclaimer': '{q}: SEC XML status is shown per entity. Other baskets and PTR ranges are illustrative; source links alone do not verify holdings. Not investment advice.',
+        'banner.disclaimer': '{q}. Filing periods vary by manager. Congressional portfolios are samples. Not investment advice.',
         'banner.focus': 'Concentrated Conviction vs. Market Weights',
         'banner.focusBody': 'Mega funds (BlackRock, Vanguard, NBIM) manage trillions and largely mirror broad market indexes. Superinvestors run concentrated, high-conviction bets that reveal distinct investment philosophies.',
         'banner.whySeparate': 'Why separate Gurus & Mega Funds?',
@@ -2577,7 +2577,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.formula': "유사도 = 100 × [혼합비율 × 종목 점수 + (1 − 혼합비율) × 섹터 코사인 유사도]. 종목 점수 = min(1, 0.55 × 정규화된 최소 비중 중복 + 0.45 × 1.45 × 자카드 종목 중복). 기본 비율: 종목 50% / 섹터 50% (아래에서 조절 가능). 교육용 비교이며 투자 자문이 아닙니다.",
         'explore.superDesc': "집중 투자 성향을 비교할 수 있도록 대형 인덱스 중심 운용사와 구분했습니다.",
         'explore.megaDesc': "대형 자산운용사, 국부펀드 및 퀀트 운용사입니다.",
-        'congress.notice': '미 의회 거래 공시를 바탕으로 만든 예시이며 실제 보유 내역이나 13F 공시가 아닙니다. 최대 45일의 시차가 있고, 금액 범위의 중간값으로 비중을 추정합니다. 배우자 거래와 옵션도 포함될 수 있습니다.',
+        'congress.notice': '샘플 데이터 · 미 의회 거래 공시 형식을 따른 예시이며 실제 보유 내역이나 13F 공시가 아닙니다. 최대 45일의 시차가 있고, 금액 범위의 중간값으로 비중을 추정합니다. 배우자 거래와 옵션도 포함될 수 있습니다.',
         'explore.congressDesc': "STOCK Act 거래 공시(13F 아님): 금액 범위의 중간값 추정, 최대 45일 시차, 배우자 및 옵션 표시.",
         'holding.weight': "포트폴리오 비중",
         'holding.estimated': "추정 비중 (중간값)",
@@ -2633,7 +2633,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'ret.coverage': '{pct}% 가격 반영',
         'ret.yourHoldings': '현재 보유 종목 기준',
         'ret.yourHoldingsLt': 'ETF 분해 비중 기준',
-        'banner.disclaimer': '{q}: 엔티티별 SEC XML 상태를 표시합니다. 기타 바스켓과 PTR 범위는 예시이며 링크만으로 검증되지 않습니다. 투자 자문 아님',
+        'banner.disclaimer': '{q} · 운용사별 기준일은 다를 수 있습니다. 미 의회 포트폴리오는 예시입니다. 투자 자문 아님',
         'banner.focus': '집중 투자와 시장 비중의 차이',
         'banner.focusBody': '블랙록, 뱅가드, 노르웨이 국부펀드 같은 대형 운용사는 시장 전반에 폭넓게 투자합니다. 반면 소수 종목에 집중하는 투자자의 포트폴리오에는 개인의 투자 철학이 더 뚜렷하게 드러납니다.',
         'banner.whySeparate': '왜 거장과 메가 펀드를 분리했나요?',
@@ -2949,7 +2949,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         }
       }
       const disc = document.getElementById('banner-disclaimer-text');
-      const curQ = (document.getElementById('header-quarter-badge')?.textContent || 'Q3 2026').replace(/\s*·\s*(Live|13F)$/i, '').trim();
+      const curQ = filingPeriodText(getLatestQuarterLabel(FILING_ENTITIES), state.lang);
       if (disc) {
         disc.innerHTML = t('banner.disclaimer', { q: `<span id="banner-quarter-text">${escapeHtml(curQ)}</span>` });
       }
@@ -3196,6 +3196,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ? (investor.badgeKo || t('badge.funNot13f'))
           : (investor.badgeEn || t('badge.funNot13f'));
         return `<span title="${escapeHtml(t('badge.funNot13f'))}" class="inline-flex items-center ${pad} rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800/60 max-w-full whitespace-normal break-words leading-snug">${escapeHtml(label)}</span>`;
+      }
+      if (investor.category === 'congress') {
+        return `<span class="inline-flex ${pad} rounded-full font-bold bg-amber-100 text-amber-900">${state.lang==='ko'?'샘플':'Sample'}</span>`;
       }
       if (investor.stale) {
         const tip = investor.staleReason || note || 'Latest 13F filing looks stale or switched to 13F-NT.';
@@ -3972,7 +3975,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             ? `${investor.firm} · ${state.lang === 'ko' ? 'PTR 거래 범위 공시 · 실보유 비중 아님' : 'PTR Transaction Ranges · Not Exact Holdings'}`
             : `${investor.firm} · ${investor.aum}${investor.valueUnitValidation?.status === "suspected_thousands" ? (state.lang === "ko" ? " (공시 단위 오류 의심)" : " (suspected filing unit discrepancy)") : ""} ${state.lang === 'ko' ? (investor.verificationStatus === 'xml_parsed' ? '공시 비옵션 평가액' : '미검증 평가액') : (investor.verificationStatus === 'xml_parsed' ? 'Reported non-option value' : 'Unverified value')}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}${investor.reportDate ? ` · ${state.lang === 'ko' ? '보유 기준일' : 'Holdings as of'} ${investor.reportDate}` : ''}`;
       document.getElementById('explorer-investor-style').textContent = tStyle(investor.style);
-      document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'media' ? t('badge.funNot13f') : investor.category === 'congress' ? (state.lang === 'ko' ? '미 의회 · STOCK Act' : 'Congress · STOCK Act') : investor.category === 'megafund' ? (state.lang === 'ko' ? '메가 펀드' : 'Mega Fund') : (state.lang === 'ko' ? '슈퍼투자자' : 'Superinvestor');
+      document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'media' ? t('badge.funNot13f') : investor.category === 'congress' ? (state.lang === 'ko' ? '미 의회 · 샘플' : 'Congress · Sample') : investor.category === 'megafund' ? (state.lang === 'ko' ? '메가 펀드' : 'Mega Fund') : (state.lang === 'ko' ? '슈퍼투자자' : 'Superinvestor');
       const srcLinkEl = document.getElementById('explorer-source-link');
       if (srcLinkEl) {
         const src = getEntitySource(investor);
@@ -4430,7 +4433,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (investor.verificationStatus === 'unverified' || investor.category === 'superinvestor') {
         return ko ? '미검증 보유 내역' : 'Unverified snapshot';
       }
-      if (investor.category === 'congress') return ko ? '거래 공시 범위 기반 추정치' : 'Estimated from PTR ranges';
+      if (investor.category === 'congress') return ko ? '샘플 · 거래 금액 범위 기반 추정치' : 'Sample · estimated from PTR ranges';
       return ko ? '예시 포트폴리오' : 'Illustrative basket';
     }
 
@@ -5282,7 +5285,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('match-breakdown').textContent = explanation.summary;
       document.getElementById('match-driver').textContent = explanation.detail;
       document.getElementById('compare-target-name').textContent = compared.investor.name;
-      document.getElementById('compare-target-cat-badge').textContent = compared.investor.category === 'media' ? t('badge.funNot13f') : compared.investor.category === 'congress' ? 'Congress · STOCK Act' : compared.investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
+      document.getElementById('compare-target-cat-badge').textContent = compared.investor.category === 'media' ? t('badge.funNot13f') : compared.investor.category === 'congress' ? (state.lang==='ko'?'미 의회 · 샘플':'Congress · Sample') : compared.investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
       document.getElementById('compare-donut-guru-label').textContent = compared.investor.name;
 
       document.getElementById('shared-tickers-count').textContent = compared.sharedTickers.length;
@@ -7948,11 +7951,22 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return best ? best.label : null;
     }
 
+    // SEC Form 13F FAQ, filing deadline table. Never infer a deadline for an unlisted quarter.
+    function filingPeriodText(label, lang) {
+      const ko = lang === 'ko';
+      const m = /^Q([1-4]) (\d{4})$/.exec(label || '');
+      if (!m) return ko ? '13F 기준일 확인 불가' : '13F date unavailable';
+      const end = m[2]+'-'+['03-31','06-30','09-30','12-31'][Number(m[1])-1];
+      const due = {'Q3 2026':'2026-11-16','Q4 2026':'2027-02-16','Q1 2027':'2027-05-17','Q2 2027':'2027-08-16','Q3 2027':'2027-11-15','Q4 2027':'2028-02-14'}[label];
+      return (ko ? '최신 13F 기준일 ' : 'Latest 13F period end ')+end+
+        (due ? (ko ? ' · 공시 마감 ' : ' · Filing deadline ')+due : '');
+    }
+
     function syncQuarterLabels(label) {
       const resolved = label || getLatestQuarterLabel(FILING_ENTITIES);
       if (!resolved) {
         const el = document.getElementById('header-quarter-badge');
-        if (el) el.textContent = '13F · verification pending';
+        if (el) el.textContent = state.lang==='ko'?'13F · 자료 없음':'13F · Unavailable';
         return;
       }
       const badgeEl = document.getElementById('header-quarter-badge');
