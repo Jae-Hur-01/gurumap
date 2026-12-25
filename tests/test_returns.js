@@ -257,3 +257,20 @@ vm.runInContext(`
 }
 `,quickContext);
 console.log('40 roast pairs, ticker selection and stable scores passed');
+
+vm.runInContext(`
+{
+  const catalog = quickCatalog();
+  for (const id of 'SOXL SNDK WDC STX MU TQQQ SQQQ SOXS UPRO SPXL SPXS NVDL TSLL QLD SCHD VYM HDV SPYD JEPI JEPQ DVY NVDA AMD AVGO INTC TSM ASML QCOM SMH SOXX ARM MRVL AMAT LRCX KLAC'.split(' ')) {
+    assert.equal(quickSearch(catalog,id.toLowerCase())[0]?.ticker,id);
+  }
+  for (const q of ['샌디스크','SanDisk',' sndk ']) assert.equal(quickSearch(catalog,q)[0].ticker,'SNDK');
+  assert.equal(quickSearch(catalog,'속슬')[0].ticker,'SOXL');
+  state.activeTab='matcher';
+  state.lang='en';
+  state.matchPreview=quickRows(['SOXL','SNDK','WDC','MU','STX'],catalog);
+  assert(state.matchPreview.every(h=>h.weight===20));
+  assert.equal(roastModel(computeSimilarityScores()).joke,roastLines.soxl[0][1]);
+}
+`,quickContext);
+console.log('Quick Match extended catalog and SOXL card passed');
