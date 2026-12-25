@@ -1777,7 +1777,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
 
-    // ==================== 35 SUPERINVESTORS ====================
+    // ==================== SUPERINVESTORS ====================
     const SUPERINVESTORS = [
       { id: 'berkshire', category: 'superinvestor', name: 'Berkshire Hathaway', firm: 'Institutional 13F · Legacy Buffett', style: 'Value', accent: '#0f766e', aum: '$304.2B',
         summary: 'Institutional Q3 2026 13F ($304.2B reported US long equities — separate from personal estates). Greg Abel CEO since Jan 2026; Howard Buffett Chairman since Sep 2026. Warren Buffett passed away Dec 1, 2026.',
@@ -1806,9 +1806,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
       { id: 'icahn', category: 'superinvestor', name: 'Carl Icahn', firm: 'Icahn Enterprises', style: 'Activist', accent: '#dc2626', aum: '$9.43B',
         summary: 'Q3 2026 13F-HR ($9.43B, filed Nov 13): IEP depositary units (47.2%), CVI (38.5%), UAN (5.5%), CTRI & IFF; exited JBLU & AEP.',
         holdings: makeHoldings([['IEP',47.2,0],['CVI',38.5,0],['UAN',5.5,0],['CTRI',3.0,0],['IFF',2.6,0],['CZR',1.6,0],['SD',1.6,0]]) },
-      { id: 'oaktree', category: 'superinvestor', name: 'Brookfield Corp.', firm: 'Combined 13F (includes Oaktree)', style: 'Value', accent: '#047857', aum: 'N/A',
-        summary: 'Brookfield combination report; awaiting verified holdings.',
-        holdings: [] },
       { id: 'baupost', category: 'superinvestor', name: 'Seth Klarman', firm: 'Baupost Group', style: 'Value', accent: '#334155', aum: '$5.05B',
         summary: 'Q3 2026 13F-HR ($5.05B, 21 holdings): AMZN (18.5%), ELV (9.8%), QSR (9.5%), GPC, FERG, GOOG & WCC.',
         holdings: makeHoldings([['AMZN',18.5,0],['ELV',9.8,0],['QSR',9.5,0],['GPC',7.7,0],['FERG',6.9,0],['GOOG',6.4,0],['WCC',5.1,0],['V',5.0,0],['UNP',4.3,0],['AON',3.7,0],['CME',3.6,0]]) },
@@ -1820,7 +1817,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
         holdings: makeHoldings([['META',10.3,100,true],['UNM',9.2,100,true],['NVDA',8.5,100,true],['MSFT',7.0,0],['TSM',6.5,0],['GOOGL',5.0,-42.0],['CORZ',4.2,0],['V',3.8,0]]) }
     ];
 
-    // ==================== 10 MEGA FUNDS ====================
+    // ==================== MEGA FUNDS ====================
+    // Keep the existing feed ID for holdings, filings and news across category changes.
+    const BROOKFIELD = { id: 'oaktree', category: 'megafund', name: 'Brookfield Corp.', firm: 'Combined 13F (includes Oaktree)', style: 'Value', accent: '#047857', aum: 'N/A',
+        summary: 'Brookfield combination report; awaiting verified holdings.',
+        holdings: [] };
+    const FILING_ENTITIES = [...SUPERINVESTORS, BROOKFIELD];
     const MEGAFUNDS = [
       { id: 'blackrock', category: 'megafund', name: 'BlackRock', firm: 'BlackRock Institutional', style: 'Index', accent: '#0f172a', aum: '$4.8T',
         summary: 'World’s largest asset manager; equity book closely mirrors global cap-weighted market indices.',
@@ -1851,7 +1853,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         holdings: makeHoldings([['PLTR',11.8,6.4],['NVO',10.6,2.8],['NVDA',9.4,-3.2],['MSFT',8.8,1.5],['META',8.2,2.1],['GOOGL',7.6,-1.4],['GILD',7.4,4.2],['VRTX',7.2,3.1],['PFE',6.8,5.0],['TSLA',6.6,-2.5],['KO',7.8,0.8],['ABBV',7.8,1.9]]) },
       { id: 'nbim', category: 'megafund', name: 'Norges Bank (NBIM)', firm: 'Norway Sovereign Wealth Fund', style: 'Index', accent: '#0f766e', aum: '$1.7T',
         summary: 'Sovereign wealth fund holding a slice of nearly every listed US leader in near-market proportions.',
-        holdings: makeHoldings([['MSFT',14.2,0.4],['AAPL',13.4,-0.3],['NVDA',12.8,1.5],['AMZN',8.6,0.9],['GOOGL',6.2,0.3],['META',5.9,1.2],['AVGO',4.8,2.4],['TSLA',4.3,0.8],['LLY',4.4,0.5],['BRK.B',4.2,0.1],['TSM',4.1,1.6],['JPM',3.9,0.2],['V',3.4,0.1],['UNH',3.3,-0.2],['XOM',3.2,-0.4],['COST',3.3,0.6]]) }
+        holdings: makeHoldings([['MSFT',14.2,0.4],['AAPL',13.4,-0.3],['NVDA',12.8,1.5],['AMZN',8.6,0.9],['GOOGL',6.2,0.3],['META',5.9,1.2],['AVGO',4.8,2.4],['TSLA',4.3,0.8],['LLY',4.4,0.5],['BRK.B',4.2,0.1],['TSM',4.1,1.6],['JPM',3.9,0.2],['V',3.4,0.1],['UNH',3.3,-0.2],['XOM',3.2,-0.4],['COST',3.3,0.6]]) },
+      BROOKFIELD
     ];
 
     // ==================== 5 BIPARTISAN CONGRESS TRADERS (STOCK ACT PTR) ====================
@@ -1995,7 +1998,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     ];
 
     [...SUPERINVESTORS, ...MEGAFUNDS, ...CONGRESS, ...MEDIA_FUN].forEach(e => { e.initials = initialsFromName(e.name); });
-    SUPERINVESTORS.forEach(inv => {
+    FILING_ENTITIES.forEach(inv => {
       inv.verificationStatus = 'unverified';
       inv.summary = 'Embedded fallback snapshot; SEC verification pending.';
       inv.summaryKo = '내장 폴백 스냅샷 · SEC 검증 대기.';
@@ -5760,7 +5763,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     function computeEntityPeriodReturn(inv, invSectorMap, period) {
       const rd = state.returnsData;
       if (rd?.isEstimate !== false || inv.status === 'archived' ||
-          (inv.category === 'superinvestor' && inv.verificationStatus !== 'xml_parsed')) {
+          ((inv.category === 'superinvestor' || inv.id === 'oaktree') && inv.verificationStatus !== 'xml_parsed')) {
         return { ret: null, coveragePct: 0 };
       }
       let total = 0, priced = 0, weighted = 0;
@@ -7342,7 +7345,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function syncQuarterLabels(label) {
-      const resolved = label || getLatestQuarterLabel(SUPERINVESTORS);
+      const resolved = label || getLatestQuarterLabel(FILING_ENTITIES);
       if (!resolved) {
         const el = document.getElementById('header-quarter-badge');
         if (el) el.textContent = '13F · verification pending';
@@ -7370,7 +7373,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       clearTimeout(timeout);
       const validFeeds = sigRes.status === 'fulfilled' && Array.isArray(sigRes.value?.signals)
-        && holdRes.status === 'fulfilled' && SUPERINVESTORS.every(inv => Array.isArray(holdRes.value?.investors?.[inv.id]?.holdings))
+        && holdRes.status === 'fulfilled' && FILING_ENTITIES.every(inv => Array.isArray(holdRes.value?.investors?.[inv.id]?.holdings))
         && cfgRes.status === 'fulfilled' && Array.isArray(cfgRes.value?.superinvestors)
         && mediaRes.status === 'fulfilled' && MEDIA_FUN.every(inv => Array.isArray(mediaRes.value?.entities?.[inv.id]?.holdings) && mediaRes.value.entities[inv.id].holdings.some(h => h && h.ticker && Number(h.weight)>0));
       if (!validFeeds) throw new Error('Incomplete data feeds');
@@ -7427,7 +7430,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (holdRes.status === 'fulfilled' && holdRes.value && holdRes.value.investors && typeof holdRes.value.investors === 'object') {
         const invMap = holdRes.value.investors;
         let syncedCount = 0;
-        SUPERINVESTORS.forEach(inv => {
+        FILING_ENTITIES.forEach(inv => {
           const remote = invMap[inv.id];
           if (!remote || !Array.isArray(remote.holdings)) return;
           inv.verificationStatus = remote.verificationStatus || 'unverified';
