@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T23:22:44Z",
+  "updatedAt": "2026-12-25T01:10:43Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -252,6 +252,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "트럼프, 취임 첫해 증권 거래 21,000건 공개",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "icahn-news-2026-12-24-be43bca3b7f35a656617",
+      "investorId": "icahn",
+      "entity_id": "icahn",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Wall Street raider Carl Icahn's fortune falls to $932 million from $26 billion - Billionaires.Africa",
+      "source": "Billionaires.Africa",
+      "publishedAt": "2026-12-24T03:30:50+00:00",
+      "relativeDate": "Dec 24, 2026",
+      "dateISO": "2026-12-24",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNWlKNG40VmF6VE1SZ2tPSVBrbWF1cmIyWENwMHYtSWR0Mk05aHpyYnVVemhQMWJhOHljNWU2U1JoZEF6REY0TUh0ZFM4VFZmM2lOZ3lBU1lGcWhqYUI2djBUSXctRTZ0RVVCbzFxbU9IdE9JMnQ4Ym45aGxMdmtRdlMtbmt3bF9kQjQzVXNsSmUweFJBbDY4Tndtd1IyckVNNllwRzNtTWRhSUhzNllDRjRNdEtfTWhqMUtj?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "월스트리트의 기업사냥꾼 칼 아이칸의 자산, 260억 달러에서 9억 3,200만 달러로 급감 - 빌리어네어스 아프리카",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1214,27 +1235,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "스탠리 드러켄밀러, 아직 엔비디아 재매수 안 해… 하지만 이 고성장 AI 대형 투자처의 지분을 새로 취득했다 - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "duquesne-news-2026-12-20-65586efb53587f6849e6",
-      "investorId": "duquesne",
-      "entity_id": "duquesne",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Stanley Druckenmiller buys into SpaceX and returns to Palantir in Q3 filing - Crypto Briefing",
-      "source": "Crypto Briefing",
-      "publishedAt": "2026-12-20T10:52:35+00:00",
-      "relativeDate": "Dec 20, 2026",
-      "dateISO": "2026-12-20",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5wbVpDRWlQUTZpbEFNRHUxT1gwaHlLNmhwQ3lBeGNfRW9QeWhKeXZSb2JKM0ZfV0o4b1M1TjVYYmZEMnh2LUZBb25ON2tiMVVCWEdHblhHWFRQQUdNM0JUd29pNXhvTFNQM19jMC0yWW85MUJ4a3VJel9raw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "스탠리 드러켄밀러, 3분기 공시서 스페이스X 매수하고 팔란티어 재매수 - 크립토 브리핑",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
