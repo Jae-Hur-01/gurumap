@@ -6,6 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GuruMap - 13F Portfolio Comparator</title>
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#2563eb">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -155,6 +156,11 @@
 }
 </style>
 <style>
+.popup-lang {display:inline-flex; align-items:center; flex:none; border:1px solid #94a3b866; border-radius:12px; font-size:11px; font-weight:700; color:#64748b}
+.popup-lang button {width:36px; height:36px; border-radius:11px}
+.popup-lang [aria-pressed=true] {background:#dbeafe;color:#1d4ed8}
+.dark .popup-lang {color:#cbd5e1}
+.dark .popup-lang [aria-pressed=true] {background:#1e3a5f;color:#93c5fd}
 #share-card-modal { box-sizing:border-box; width:100%; max-width:100dvw; }
 .theme-art { display:block; width:100%; height:100%; border-radius:50%; }
 div:has(> .theme-art) { border-radius:50%; overflow:hidden; }
@@ -210,9 +216,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       <div class="flex items-center justify-between h-16 gap-2 sm:gap-3">
         <!-- Brand -->
         <div class="flex items-center gap-2.5 shrink-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-sm shadow-blue-500/25">
-            <i data-lucide="layout-grid" class="w-5 h-5 text-white"></i>
-          </div>
+          <img src="./icons/icon-192.png" alt="GuruMap" class="w-9 h-9 rounded-xl">
           <div class="leading-tight">
             <div class="flex items-center gap-1.5 sm:gap-2">
               <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">GuruMap</span>
@@ -1301,7 +1305,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
     <div class="flex flex-col max-h-[88dvh] gap-3 p-5">
       <div class="flex items-center justify-between">
         <h2 id="quick-title" class="font-extrabold text-xl" data-i18n="quick.title">Quick Match</h2>
-        <button id="quick-close" type="button" class="text-sm px-2 py-1" data-i18n="quick.cancel">Cancel</button>
+        <div class="flex items-center gap-1 shrink-0 ml-auto">
+          <div class="popup-lang" role="group"></div>
+          <button id="quick-close" type="button" class="text-sm px-2 py-1" data-i18n="quick.cancel">Cancel</button>
+        </div>
       </div>
       <p class="text-sm text-slate-600 dark:text-slate-300" data-i18n="quick.help"></p>
       <div class="flex items-center gap-3 shrink-0">
@@ -1319,17 +1326,20 @@ body:not(.feed-pending) #feed-startup { display:none; }
   <div id="welcome-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="GuruMap">
     <div class="relative w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xl overflow-y-auto max-h-[calc(100dvh-2rem)]">
       <div class="h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600"></div>
-      <button id="welcome-modal-close" type="button" class="absolute top-4 right-4 p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Close welcome modal">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
       <div class="p-6 sm:p-7 space-y-5">
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2 flex-wrap">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-sm shadow-blue-500/25">
             <i data-lucide="layout-grid" class="w-5 h-5 text-white"></i>
           </div>
           <span class="font-bold text-sm tracking-tight text-slate-900 dark:text-white">GuruMap</span>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">DEMO</span>
+          <div class="flex items-center gap-1 shrink-0 ml-auto">
+          <div class="popup-lang" role="group"></div>
+          <button id="welcome-modal-close" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Close welcome modal">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
         </div>
+      </div>
 
         <div class="flex gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold">
           <button type="button" data-guide="intro" aria-controls="guide-intro" aria-pressed="true" class="flex-1 min-h-[40px] rounded-lg text-slate-600 dark:text-slate-300 aria-pressed:bg-indigo-600 aria-pressed:!text-white" data-i18n="guide.intro">Intro</button>
@@ -1452,9 +1462,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
             <p data-i18n="share.subtitle" class="text-[11px] text-slate-500 dark:text-slate-400">Save as PNG or copy your match summary to share</p>
           </div>
         </div>
-        <button id="btn-close-share-modal" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-white">
+        <div class="flex items-center gap-1 shrink-0 ml-auto">
+          <div class="popup-lang" role="group"></div>
+          <button id="btn-close-share-modal" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-white">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
+        </div>
       </div>
       <div class="p-4 space-y-3">
         <div class="share-formats flex gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
@@ -2919,6 +2932,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
       });
+      document.querySelectorAll('.popup-lang').forEach(group => {
+        group.setAttribute('aria-label', state.lang==='ko'?'언어':'Language');
+        for (const button of group.children) button.setAttribute('aria-pressed',String(button.lang===state.lang));
+      });
+      for (const id of ['welcome-modal-close','btn-close-share-modal']) {
+        document.getElementById(id)?.setAttribute('aria-label',t('guide.close'));
+      }
       const enEl = document.getElementById('lang-label-en');
       const koEl = document.getElementById('lang-label-ko');
       if (enEl && koEl) {
@@ -2941,8 +2961,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (!I18N[lang]) return;
       state.lang = lang;
       try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
-      applyStaticI18n();
       renderAll();
+      document.getElementById('quick-dialog')?.dispatchEvent(new Event('languagechange'));
+      const modal = document.getElementById('share-card-modal');
+      if (modal && !modal.classList.contains('hidden')) renderShare(cardMode, roastOffset);
     }
 
     let state = {
@@ -6638,6 +6660,17 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     // ==================== EVENT WIRING ====================
     function bindEvents() {
+      document.querySelectorAll('.popup-lang').forEach(group => {
+        for (const lang of ['en','ko']) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.lang = lang;
+          button.textContent = lang.toUpperCase();
+          button.setAttribute('aria-label',lang==='ko'?'한국어':'English');
+          button.onclick = () => { if (state.lang!==lang) setLanguage(lang); };
+          group.appendChild(button);
+        }
+      });
       document.querySelectorAll('.nav-tab, .mob-nav-tab').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
@@ -7711,6 +7744,20 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const byId = id => document.getElementById('quick-' + id);
       const dialog = byId('dialog'), search = byId('search'), list = byId('list');
       let picks, catalog, fromWelcome, directory, limit;
+      let sourceDate;
+      function updateSource() {
+        const ko = state.lang==='ko';
+        byId('source').textContent = sourceDate === undefined
+          ? (ko?'미국 종목 목록 불러오는 중…':'Loading US directory…')
+          : sourceDate ? 'SEC · '+sourceDate+(ko?' · 목록에 없으면 티커 직접 입력':' · Enter a missing ticker manually')
+          : (ko?'기본 목록 · 티커 직접 입력 가능':'Basic list · Manual entry available');
+      }
+      dialog.addEventListener('languagechange', () => {
+        if (!dialog.open) return;
+        search.setAttribute('aria-label',t('quick.search'));
+        updateSource();
+        render();
+      });
       async function loadDirectory(target) {
         try {
           directory ||= fetch('./data/us-tickers.json').then(r=>{
@@ -7720,11 +7767,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
           const data = await directory;
           if (catalog!==target) return;
           extendQuickCatalog(target,data.rows);
-          byId('source').textContent = 'SEC · '+data.date+(state.lang==='ko'?' · 목록에 없으면 티커 직접 입력':' · Enter a missing ticker manually');
+          sourceDate=data.date; updateSource();
           render();
         } catch {
           directory = null;
-          if (catalog===target) byId('source').textContent = state.lang==='ko'?'기본 목록 · 티커 직접 입력 가능':'Basic list · Manual entry available';
+          if (catalog===target) { sourceDate=null; updateSource(); }
         }
       }
       function render() {
@@ -7809,7 +7856,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         catalog = quickCatalog();
         limit=100;
         if (isQuickMatch()) for (const h of matchPositions()) catalog.set(h.ticker,h);
-        byId('source').textContent=state.lang==='ko'?'미국 종목 목록 불러오는 중…':'Loading US directory…';
+        sourceDate=undefined; updateSource();
         loadDirectory(catalog);
         picks = new Set(isQuickMatch() ? matchPositions().map(h => h.ticker) : []);
         search.value = '';
