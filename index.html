@@ -1093,7 +1093,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       </div>
     </section>
     <footer class="mt-10 pt-5 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-      <span>© 2026 GuruMap · SEC 13F · US Congress Disclosures</span>
+      <span data-i18n="footer.sources">© 2026 GuruMap · SEC 13F · US Congress Disclosures</span>
       <a href="./privacy.html" data-i18n="footer.privacy" class="hover:text-blue-600 dark:hover:text-blue-400 underline-offset-2 hover:underline transition-colors font-medium">Privacy Policy</a>
     </footer>
   </main>
@@ -1825,33 +1825,43 @@ body:not(.feed-pending) #feed-startup { display:none; }
     const FILING_ENTITIES = [...SUPERINVESTORS, BROOKFIELD];
     const MEGAFUNDS = [
       { id: 'blackrock', category: 'megafund', name: 'BlackRock', firm: 'BlackRock Institutional', style: 'Index', accent: '#0f172a', aum: '$4.8T',
+        summaryKo: '세계적인 자산운용사로, 주식 구성은 시가총액 가중 지수와 유사합니다.',
         summary: 'World’s largest asset manager; equity book closely mirrors global cap-weighted market indices.',
         holdings: makeHoldings([['NVDA',14.2,1.2],['AAPL',13.6,-0.8],['MSFT',13.0,0.5],['AMZN',8.4,1.4],['META',6.2,2.1],['GOOGL',5.4,-0.4],['AVGO',4.8,3.2],['TSLA',4.6,1.9],['BRK.B',4.2,0.2],['LLY',4.0,0.8],['JPM',3.8,0.6],['XOM',3.2,-0.5],['UNH',3.1,0.4],['V',3.0,0.3],['PG',2.8,0.1],['COST',2.9,0.7],['HD',2.8,0.2]]) },
       { id: 'vanguard', category: 'megafund', name: 'Vanguard Group', firm: 'The Vanguard Group', style: 'Index', accent: '#991b1b', aum: '$5.2T',
+        summaryKo: '낮은 비용의 인덱스 펀드로 S&P 500과 미국 전체 시장의 시가총액 비중을 추종합니다.',
         summary: 'Ultra-low-cost index giant mirroring S&P 500 and total US stock market capitalization weights.',
         holdings: makeHoldings([['AAPL',13.8,-0.5],['NVDA',13.5,1.6],['MSFT',13.1,0.4],['AMZN',8.2,1.1],['META',6.0,1.8],['GOOGL',5.5,-0.2],['BRK.B',4.5,0.3],['AVGO',4.6,2.9],['TSLA',4.5,1.5],['LLY',4.2,0.6],['JPM',3.9,0.4],['UNH',3.3,0.2],['V',3.2,0.1],['XOM',3.1,-0.6],['WMT',3.0,0.9],['PG',2.8,0],['MA',2.8,0.3]]) },
       { id: 'statestreet', category: 'megafund', name: 'State Street', firm: 'State Street Global Advisors', style: 'Index', accent: '#1e3a8a', aum: '$2.4T',
+        summaryKo: 'SPY 등 SPDR ETF를 운용하며 미국 초대형주 지수와 유사한 비중을 보입니다.',
         summary: 'Issuer of SPDR ETFs including SPY; heavily aligned with mega-cap US equity benchmark weights.',
         holdings: makeHoldings([['AAPL',14.0,-0.4],['MSFT',13.2,0.3],['NVDA',12.9,1.8],['AMZN',8.1,1.0],['META',5.8,2.0],['GOOGL',5.3,-0.3],['AVGO',4.5,2.4],['TSLA',4.4,1.2],['BRK.B',4.3,0.1],['LLY',4.1,0.7],['JPM',3.9,0.5],['XOM',3.3,-0.4],['UNH',3.2,0.3],['V',3.1,0.2],['MA',2.9,0.4],['HD',3.0,0.1],['PG',4.0,0]]) },
       { id: 'fidelity', category: 'megafund', name: 'Fidelity (FMR)', firm: 'Fidelity Investments', style: 'Active Core', accent: '#15803d', aum: '$1.5T',
+        summaryKo: '지수 추종과 성장주 투자를 병행하며 반도체, 클라우드, 헬스케어에 주목합니다.',
         summary: 'Blends passive index sleeves with active growth franchises tilted toward semis, cloud, and healthcare.',
         holdings: makeHoldings([['NVDA',16.4,3.8],['MSFT',14.2,1.2],['AAPL',11.0,-1.5],['AMZN',9.8,2.4],['META',7.5,3.1],['GOOGL',6.2,0.8],['AVGO',5.4,4.2],['LLY',5.0,1.6],['TSM',4.8,6.5],['UNH',4.1,-0.8],['V',3.9,0.5],['MA',3.8,0.9],['BRK.B',3.9,0.2],['NFLX',4.0,2.8]]) },
       { id: 'jpmorgan_am', category: 'megafund', name: 'JPMorgan AM', firm: 'JPMorgan Asset Management', style: 'Active Core', accent: '#1e40af', aum: '$1.2T',
+        summaryKo: '대형 우량주를 중심으로 AI, 금융, 헬스케어에 투자합니다.',
         summary: 'Institutional core equity manager favoring large-cap quality, AI leaders, financials, and healthcare.',
         holdings: makeHoldings([['MSFT',14.5,1.0],['NVDA',13.8,2.4],['AAPL',11.6,-0.9],['AMZN',9.2,1.8],['META',6.8,2.5],['LLY',6.1,1.4],['AVGO',5.5,3.6],['GOOGL',5.4,0.4],['MA',4.8,1.1],['UNH',4.6,-0.5],['ABBV',4.4,1.9],['NXPI',4.2,0.8],['V',4.5,0.6],['LOW',4.6,1.2]]) },
       { id: 'troweprice', category: 'megafund', name: 'T. Rowe Price', firm: 'T. Rowe Price Associates', style: 'Growth', accent: '#0369a1', aum: '$840B',
+        summaryKo: '클라우드 소프트웨어, AI 반도체, 헬스케어 혁신 기업에 장기 투자합니다.',
         summary: 'Long-term active growth house tilted strongly toward cloud software, AI chips, and innovative healthcare.',
         holdings: makeHoldings([['NVDA',15.8,2.6],['MSFT',14.6,0.9],['AAPL',10.2,-2.1],['AMZN',10.0,1.8],['META',7.8,2.9],['GOOGL',6.5,0.6],['LLY',6.2,1.5],['AVGO',5.1,4.0],['NFLX',4.8,3.2],['NOW',4.6,2.4],['ISRG',4.5,1.8],['V',4.9,0.4],['TMO',5.0,0.9]]) },
       { id: 'bridgewater', category: 'megafund', name: 'Bridgewater', firm: 'Bridgewater Associates', style: 'Macro', accent: '#334155', aum: '$19.8B',
+        summaryKo: '글로벌 거시경제 흐름을 바탕으로 광범위한 ETF와 필수소비재, 대형 기술주를 조합합니다.',
         summary: 'Global macro institutional flagship combining broad ETF hedges with defensive staples and mega-cap tech.',
         holdings: makeHoldings([['SPY',16.2,2.4],['IVV',12.4,1.8],['GOOGL',9.6,3.1],['NVDA',8.5,-1.5],['META',7.4,2.8],['PG',7.2,0.4],['JNJ',6.8,0.2],['WMT',6.6,1.9],['COST',6.4,-0.8],['KO',6.3,0],['PEP',6.2,0.5],['AMZN',6.4,100,true]]) },
       { id: 'citadel', category: 'megafund', name: 'Citadel Advisors', firm: 'Citadel LLC', style: 'Quant/Multi', accent: '#0284c7', aum: '$65.4B',
+        summaryKo: '여러 전략을 병행하며 대형 기술주, 경기민감주, 옵션을 활용해 포지션을 조정합니다.',
         summary: 'Multi-strategy pod shop with rapid turnover across liquid mega-cap tech, options hedges, and cyclicals.',
         holdings: makeHoldings([['NVDA',12.5,5.4],['MSFT',11.2,-1.8],['AAPL',10.4,2.1],['AMZN',9.6,3.2],['META',8.8,-2.4],['SPY',8.4,1.5],['QQQ',7.8,4.0],['GOOGL',7.2,0.9],['AVGO',6.8,6.1],['TSLA',6.2,-3.1],['AMD',5.6,2.8],['JPM',5.5,1.2]]) },
       { id: 'rentech', category: 'megafund', name: 'Renaissance Tech', firm: 'Renaissance Technologies', style: 'Quant/Multi', accent: '#6d28d9', aum: '$68.2B',
+        summaryKo: '수많은 통계 신호를 활용해 분산 투자하는 퀀트 운용사입니다.',
         summary: 'Pure systematic quantitative equity portfolio diversified across thousands of statistical signals.',
         holdings: makeHoldings([['PLTR',11.8,6.4],['NVO',10.6,2.8],['NVDA',9.4,-3.2],['MSFT',8.8,1.5],['META',8.2,2.1],['GOOGL',7.6,-1.4],['GILD',7.4,4.2],['VRTX',7.2,3.1],['PFE',6.8,5.0],['TSLA',6.6,-2.5],['KO',7.8,0.8],['ABBV',7.8,1.9]]) },
       { id: 'nbim', category: 'megafund', name: 'Norges Bank (NBIM)', firm: 'Norway Sovereign Wealth Fund', style: 'Index', accent: '#0f766e', aum: '$1.7T',
+        summaryKo: '미국 주요 상장 기업에 시장 비중과 비슷하게 분산 투자하는 노르웨이 국부펀드입니다.',
         summary: 'Sovereign wealth fund holding a slice of nearly every listed US leader in near-market proportions.',
         holdings: makeHoldings([['MSFT',14.2,0.4],['AAPL',13.4,-0.3],['NVDA',12.8,1.5],['AMZN',8.6,0.9],['GOOGL',6.2,0.3],['META',5.9,1.2],['AVGO',4.8,2.4],['TSLA',4.3,0.8],['LLY',4.4,0.5],['BRK.B',4.2,0.1],['TSM',4.1,1.6],['JPM',3.9,0.2],['V',3.4,0.1],['UNH',3.3,-0.2],['XOM',3.2,-0.4],['COST',3.3,0.6]]) },
       BROOKFIELD
@@ -1861,6 +1871,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     const CONGRESS = [
       { id: 'pelosi', category: 'congress', name: 'Nancy Pelosi', firm: 'House (D-CA) · incl. Paul Pelosi', style: 'Dem · Tech', accent: '#6d28d9', aum: 'Est. $14M+',
         filingNote: 'STOCK Act PTR (Jan 23, 2026 official House PDF)',
+        summaryKo: '2026년 1월 하원 거래 공시에는 GOOGL, AMZN, NVDA, VST, TEM의 콜옵션 행사가 각각 50계약(5,000주)씩 기록됐습니다.',
         summary: 'Official Jan 2026 House PTR reports exercised call options (50 contracts / 5,000 shares each) in GOOGL, AMZN, NVDA, VST & TEM.',
         holdings: makeHoldings([
           ['GOOGL',26.0,100,true,{range:'$500K–$1M',options:true,spouse:true}],
@@ -1872,6 +1883,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         ]) },
       { id: 'crenshaw', category: 'congress', name: 'Dan Crenshaw', firm: 'House (R-TX) · STOCK Act PTR', style: 'Rep · Growth', accent: '#b91c1c', aum: 'Est. $377K',
         filingNote: 'STOCK Act PTR (Jun 2026 disclosure ranges)',
+        summaryKo: '공개한 직접 매매 내역에는 대형 기술주(GOOGL, META, AAPL, AMZN)와 시장 지수 ETF가 포함됩니다.',
         summary: 'Disclosed self-directed trades spanning mega-cap tech (GOOGL, META, AAPL, AMZN) and broad index ETFs.',
         holdings: makeHoldings([
           ['SPY',26.0,0,false,{range:'$1K–$15K'}],
@@ -1882,6 +1894,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         ]) },
       { id: 'tuberville', category: 'congress', name: 'Tommy Tuberville', firm: 'Senate (R-AL) · STOCK Act PTR', style: 'Rep · Active', accent: '#991b1b', aum: 'Est. $3.4M',
         filingNote: 'STOCK Act PTR (Range midpoint estimate)',
+        summaryKo: '산업재, 방산, 금융, 기술주 거래를 자주 신고한 상원의원입니다.',
         summary: 'High-frequency Senate trader active across industrials, defense, financials, and tech equity disclosures.',
         holdings: makeHoldings([
           ['FCX',19.0,8.2,false,{range:'$250K–$500K'}],
@@ -1893,6 +1906,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         ]) },
       { id: 'mccaul', category: 'congress', name: 'Michael McCaul', firm: 'House (R-TX) · incl. Spouse', style: 'Rep · Core', accent: '#c2410c', aum: 'Est. $18M+',
         filingNote: 'STOCK Act PTR (Spouse-managed accounts)',
+        summaryKo: '하원 신고 거래 규모가 큰 편이며, 주로 배우자 계좌를 통해 미국 대형 우량주에 분산 투자합니다.',
         summary: 'One of the largest House filing totals, predominantly diversified US blue-chip equities reported via spouse accounts.',
         holdings: makeHoldings([
           ['MSFT',19.0,2.4,false,{range:'$500K–$1M',spouse:true}],
@@ -1905,6 +1919,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         ]) },
       { id: 'khanna', category: 'congress', name: 'Ro Khanna', firm: 'House (D-CA) · Family Trust', style: 'Dem · Core', accent: '#0369a1', aum: 'Est. $4.2M',
         filingNote: 'STOCK Act PTR (Diversified family trust)',
+        summaryKo: '가족 신탁 공시에는 대형 기술주, 헬스케어, 금융 등 다양한 업종이 포함됩니다.',
         summary: 'Broadly diversified family trust filings across large-cap technology, healthcare, financials, and consumer leaders.',
         holdings: makeHoldings([
           ['MSFT',18.0,0,false,{range:'$100K–$250K',spouse:true}],
@@ -2141,6 +2156,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.rankCongress': "Congress Traders Ranked ({n} · STOCK Act)",
         'match.rankAll': "All Ranked ({n})",
         'header.subtitle': '{superCount} Superinvestors · {megaCount} Mega · {congressCount} Congress · {mediaCount} Fun',
+        'footer.sources': '© 2026 GuruMap · SEC 13F · US Congress Disclosures',
         'footer.privacy': 'Privacy Policy',
         'nav.explore': 'Explore',
         'nav.portfolio': 'My Portfolio',
@@ -2396,6 +2412,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.rankCongress': "미 의회 순위 ({n} · STOCK Act)",
         'match.rankAll': "전체 순위 ({n})",
         'header.subtitle': '슈퍼투자자 {superCount} · 메가 펀드 {megaCount} · 의회 {congressCount} · 미디어 {mediaCount}',
+        'footer.sources': '© 2026 GuruMap · SEC 13F · 미 의회 거래 공시',
         'footer.privacy': '개인정보처리방침',
         'nav.explore': '탐색',
         'nav.portfolio': '내 포트폴리오',
@@ -4085,6 +4102,17 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
     }
 
+    function holdingsBasis(investor, ko) {
+      if (investor.verificationStatus === 'xml_parsed') {
+        return ko ? 'SEC XML 분석 · 롱 포지션 기준 비중' : 'SEC XML parsed · long-only weights';
+      }
+      if (investor.verificationStatus === 'unverified' || investor.category === 'superinvestor') {
+        return ko ? '미검증 보유 내역' : 'Unverified snapshot';
+      }
+      if (investor.category === 'congress') return ko ? '거래 공시 범위 기반 추정치' : 'Estimated from PTR ranges';
+      return ko ? '예시 포트폴리오' : 'Illustrative basket';
+    }
+
     function renderExplorerTable(investor, myStats) {
       const holdings = [...investor.holdings];
       document.querySelector('option[value="weight-desc"]').textContent = state.lang === 'ko' ? '비중 (높은 순)' : 'Weight (High → Low)';
@@ -4109,7 +4137,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const visible = expanded ? available : available.slice(0, 16);
       const ko = state.lang === 'ko';
       const subtitle = document.getElementById('explorer-table-subtitle');
-      subtitle.textContent = `${investor.firm} · ${ko ? `전체 ${total}개 중 ${visible.length}개 표시` : `Showing ${visible.length} of ${total} holdings`} · ${investor.category === "superinvestor" ? (investor.verificationStatus === "xml_parsed" ? "SEC XML parsed · long-only weights" : "Unverified snapshot") : "Illustrative basket"}`;
+      subtitle.textContent = `${investor.firm} · ${ko ? `전체 ${total}개 중 ${visible.length}개 표시` : `Showing ${visible.length} of ${total} holdings`} · ${holdingsBasis(investor, ko)}`;
       if (available.length < total) subtitle.textContent += ko ? ' · 일부 종목 미수집' : ' · Partial snapshot';
       if (available.length > 16) {
         const toggle = document.createElement('button');
@@ -4492,8 +4520,19 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     let signalsPageLimit = 20;
     let signalsPageFilter = '';
+    function visibleSignals(rows, limit) {
+      return rows.slice(0, rows.length - limit <= 5 ? rows.length : limit);
+    }
+
+    function form4Reference(row) {
+      if (row.tier !== 'Form 4') return '';
+      const id = String(row.url || '').match(/^https:\/\/(?:www\.)?sec\.gov\/Archives\/edgar\/data\/\d+\/(\d{10})(\d{2})(\d{6})\//i);
+      return id ? id.slice(1).join('-') : '';
+    }
+
     function koreanNewsTitle(row) {
       let title = String(row.title_ko || row.headline_ko || '');
+      title = title.replace(/버크셔\s*[하해]서웨이/g, '버크셔 해서웨이');
       const original = row.headline || row.title || '';
       if (/\bCapital One\b/i.test(original)) title = title.replace(/캐피[털탈]\s*오네/g, '캐피털 원');
       if (/\bBrookfield Corp\b/i.test(original)) title = title.replace(/브룩필드 코퍼레이트/g, '브룩필드 코퍼레이션');
@@ -4619,7 +4658,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }).sort((a, b) => getSignalTimestamp(b) - getSignalTimestamp(a)));
       const filterKey = JSON.stringify([state.signalsFilterGroup,state.signalsFilterMediaEntity,state.signalsFilterTier,state.signalsFilterCategory,state.signalsFilterAction]);
       if (filterKey !== signalsPageFilter) { signalsPageFilter = filterKey; signalsPageLimit = 20; }
-      const visible = filtered.slice(0, signalsPageLimit);
+      const visible = visibleSignals(filtered, signalsPageLimit);
       const more = document.getElementById('signals-load-more');
       more.hidden = visible.length >= filtered.length;
       more.textContent = (state.lang === 'ko' ? '더 보기' : 'Load more') + ' (' + visible.length + '/' + filtered.length + ')';
@@ -4643,6 +4682,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               : 'bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300';
           const ext = getSignalExternalLink(s, inv);
           const isMediaCard = getSignalCategory(s, inv) === 'media';
+          const accession = isMediaCard ? '' : form4Reference(s);
           return `
             <div ${canInspect ? 'role="button" tabindex="0"' : ''} data-inv-id="${inv.id}" data-ticker="${escapeHtml(s.ticker)}" class="${canInspect ? 'signal-card cursor-pointer' : 'signal-static-card'} text-left bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500/70 shadow-sm p-4 transition-all group focus:outline-none focus:ring-2 focus:ring-blue-500/40">
               <div class="flex items-start justify-between gap-2 mb-2.5">
@@ -4654,7 +4694,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                       <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${escapeHtml(inv.category === 'media' ? (state.lang === 'ko' ? '미디어' : 'Media') : inv.category === 'congress' ? t('sig.catCongress') : inv.category === 'megafund' ? t('sig.catMega') : t('sig.catGuru'))}</span>
                     </div>
                     <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(inv.firm)} · ${escapeHtml(state.lang === 'ko' && s.dateISO || s.relativeDate)}</div>
-                    ${!isMediaCard && /\/Archives\/edgar\/data\/\d+\/\d{18}\//i.test(s.url || "") ? `<div class="text-[10px] text-slate-500 break-all">SEC #${escapeHtml(s.url.match(/\/Archives\/edgar\/data\/\d+\/(\d{18})\//i)[1])}</div>` : ""}
+                    ${!isMediaCard && !accession && /\/Archives\/edgar\/data\/\d+\/\d{18}\//i.test(s.url || "") ? `<div class="text-[10px] text-slate-500 break-all">SEC #${escapeHtml(s.url.match(/\/Archives\/edgar\/data\/\d+\/(\d{18})\//i)[1])}</div>` : ""}
                   </div>
                 </div>
                 ${isMediaCard
@@ -4674,6 +4714,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                   : s.action
                 )}</span>`}
                 <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${escapeHtml(signalImpact(s))}</span>
+                ${accession ? `<span class="text-xs font-semibold text-blue-700 dark:text-blue-300 break-all">${state.lang === 'ko' ? 'SEC 접수번호' : 'SEC accession'} · ${escapeHtml(accession)}</span>` : ''}
               </div>
 
               ${(() => {
