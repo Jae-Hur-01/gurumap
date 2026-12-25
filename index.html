@@ -3428,35 +3428,32 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return { tickerWeights, sectorWeights, unwrappedEtfs };
     }
 
-    function derivePersonaArchetype(myStats, effSectorWeights, topSuper, topMega) {
-      const tech = effSectorWeights['Technology'] || 0;
-      const comm = effSectorWeights['Communication Services'] || 0;
-      const fin = effSectorWeights['Financials'] || 0;
-      const hc = effSectorWeights['Healthcare'] || 0;
-      const staples = effSectorWeights['Consumer Staples'] || 0;
-      const count = myStats.items.length;
-      const ko = state.lang === 'ko';
+    const classicProfiles = {
+      berkshire:['장기 가치투자형','Long-Term Value'],
+      pershing:['집중 행동주의형','Concentrated Activism'],
+      scion:['역발상 투자형','Contrarian Investing'],
+      thiel:['혁신·역발상형','Contrarian Innovation'],
+      ark:['혁신 성장투자형','Disruptive Growth'],
+      duquesne:['글로벌 매크로형','Global Macro'],
+      appaloosa:['기회 포착형','Opportunistic Investing'],
+      himalaya:['장기 복리투자형','Long-Term Compounding'],
+      icahn:['기업 지배구조 개선형','Governance Activism'],
+      baupost:['안전마진 추구형','Margin of Safety'],
+      tigerglobal:['기술 성장투자형','Tech Growth'],
+      situational:['AI 인프라 집중형','AI Infrastructure'],
+      thirdpoint:['이벤트 중심 행동주의형','Event-Driven Activism']
+    };
 
-      if (count === 0) return ko ? { title: '분석 준비 중', tagline: '종목을 추가해 내 투자 유형을 확인하세요.' } : { title: 'Blank Canvas Builder', tagline: 'Add a few tickers to discover your investor DNA.' };
-      if (topMega && topMega.overall >= 72 && ((!myStats.items[0]?.quickMatch && state.unwrapETFs) || myStats.items.some(i => ['VOO','SPY','VTI','QQQ'].includes(i.ticker)))) {
-        return ko ? { title: '시장 지수형', tagline: '주요 지수의 대형주와 비중이 비슷합니다.' } : { title: 'Broad Market Indexer', tagline: 'Anchored in resilient mega-cap market leaders.' };
-      }
-      if (tech + comm >= 55 && count <= 10) {
-        return ko ? { title: '기술주 집중형', tagline: '기술과 커뮤니케이션 종목에 집중합니다.' } : { title: 'Concentrated Tech Conviction', tagline: 'High-conviction tilt toward AI, semis & platforms.' };
-      }
-      if (topSuper && topSuper.investor.style === 'Quality') {
-        return ko ? { title: '우량주 중심형', tagline: '우량주 투자자의 종목 구성과 비슷합니다.' } : { title: 'Quality Compounder', tagline: 'Wide-moat franchises built for steady compounding.' };
-      }
-      if (topSuper && topSuper.investor.style === 'Value') {
-        return ko ? { title: '가치투자형', tagline: '가치투자자의 포트폴리오와 비슷합니다.' } : { title: 'Disciplined Value Hunter', tagline: 'Patient pricing discipline with a margin of safety.' };
-      }
-      if (topSuper && topSuper.investor.style === 'Growth') {
-        return ko ? { title: '성장주 중심형', tagline: '성장주 투자자의 종목 구성과 비슷합니다.' } : { title: 'Disruptive Growth Seeker', tagline: 'Leaning into secular innovation and high-beta leaders.' };
-      }
-      if (fin + staples + hc >= 45) {
-        return ko ? { title: '방어주 중심형', tagline: '금융, 필수소비재, 헬스케어 비중이 높습니다.' } : { title: 'Defensive Core Strategist', tagline: 'Balanced resilience across cash-flow & dividend pillars.' };
-      }
-      return ko ? { title: '혼합 투자형', tagline: '여러 투자 유형의 특성이 함께 나타납니다.' } : { title: 'Opportunistic All-Weather', tagline: 'Thoughtful blend across growth, value & sector leaders.' };
+    function derivePersonaArchetype(myStats, _sectors, topSuper) {
+      const ko = state.lang === 'ko';
+      const profile = myStats.items.length && topSuper?.overall > 0 && classicProfiles[topSuper.investor.id];
+      if (!profile) return ko
+        ? {title:'유형 미정', tagline:'비교할 공통점이 부족해요.'}
+        : {title:'No clear match', tagline:'Too little overlap to assign a style.'};
+      const pct = topSuper.overall.toFixed(1)+'%';
+      return {title:profile[ko?0:1], tagline:ko
+        ? `가장 가까운 유형 · 유사도 ${pct} · ${roastTier(topSuper.overall,true)}`
+        : `Closest style · ${pct} match · ${roastTier(topSuper.overall,false)}`};
     }
 
     function computeCosineSimilarity(vecA, vecB) {
@@ -5938,7 +5935,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const taglineY = 168 + (lines.length - 1) * (titleFontSize + 6) + 34;
       ctx.fillStyle = 'rgba(226, 232, 240, 0.86)';
       ctx.font = '500 17px Inter, system-ui, sans-serif';
-      ctx.fillText(persona.tagline, 54, taglineY);
+      ctx.fillText(persona.tagline, 54, taglineY, 552);
 
       // Subtle mode pill
       if ((!quick && state.unwrapETFs) || state.includeSignalsInMatch) {

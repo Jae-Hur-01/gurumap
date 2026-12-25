@@ -428,3 +428,16 @@ vm.runInContext(`
 }
 `,quickContext);
 console.log('Theme names, illustrations, feeds and news filters passed');
+
+vm.runInContext(`
+{
+  for(const lang of ['en','ko']){
+    state.lang=lang;
+    const cards=SUPERINVESTORS.map(investor=>derivePersonaArchetype({items:[{}]}, {Financials:100},{investor,overall:38.2}));
+    assert.equal(new Set(cards.map(c=>c.title)).size,13);
+    assert(cards.every(c=>c.tagline.includes('38.2%')));
+    assert(cards[SUPERINVESTORS.findIndex(x=>x.id==='situational')].title.includes('AI'));
+    assert(!derivePersonaArchetype({items:[{}]}, {}, {overall:0}).title.includes('AI'));
+  }
+}
+`,quickContext);
