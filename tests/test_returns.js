@@ -422,7 +422,7 @@ vm.runInContext(`
     assert.equal(getSignalMediaEntity({investorId:theme.id},theme),theme.id);
     assert.equal(theme.nameKo,I18N.ko['theme.'+theme.id]);
     assert.equal(theme.nameEn,I18N.en['theme.'+theme.id]);
-    assert(getEditorialPortraitSVG(theme).includes('<path'));
+    assert(getEditorialPortraitSVG(theme).includes('data:image/webp;base64,'));
   }
   assert.equal(getSignalMediaEntity({headline:'Trump tariffs'},SUPERINVESTORS[0]),'');
 }
@@ -476,3 +476,25 @@ vm.runInContext(`
   assert(I18N.ko['congress.notice'].includes('예시'));
 }
 `,quickContext);
+
+const themeButtons=Array.from(html.matchAll(/data-sig-media-ent="([^"]+)" data-i18n="(theme\.[^"]+)"/g),([,id,key])=>({id,getAttribute:()=>key}));
+assert.equal(themeButtons.length,3);
+quickContext.document={documentElement:{},getElementById:()=>null,querySelectorAll:sel=>sel==='[data-i18n]'?themeButtons:[]};
+quickContext.themeButtons=themeButtons;
+vm.runInContext(`
+{
+  for(const lang of ['ko','en','ko']){
+    state.lang=lang;
+    applyStaticI18n();
+    const names=lang==='ko'?['🇺🇸 트럼프 정책 관련주','📺 짐 크레이머 언급주','🇰🇷 서학개미 인기주']:['🇺🇸 Trump Policy Watch','📺 Jim Cramer Watch','🇰🇷 Korean Retail Picks'];
+    MEDIA_FUN.forEach((theme,i)=>{
+      assert.equal(theme.name,names[i]);
+      assert.equal(themeButtons.find(b=>b.id===theme.id).textContent,names[i]);
+      for(const compact of [true,false])assert(getEntityStatusBadgeHtml(theme,compact).includes(lang==='ko'?'재미용 · 공시 아님 · 실제 보유/추천 아님':'For fun · Not a filing, actual holdings or recommendations'));
+      assert.equal(getEntityById(theme.id).name,names[i]);
+      assert(getEditorialPortraitSVG(theme).includes('theme-art'));
+    });
+  }
+}
+`,quickContext);
+console.log('Bilingual theme switch, notices, art and filters passed');
