@@ -2,7 +2,7 @@
   "updatedAt": "2026-12-25T16:00:00Z",
   "asOfDate": "2026-12-25",
   "isStarter": true,
-  "note": "Linked policy and retail examples plus a dated Mad Money segment. Equal weights, not recommendations.",
+  "note": "Linked policy and retail examples plus rolling Mad Money episode mentions. Equal weights, not recommendations.",
   "entities": {
     "america_first": {
       "source": "Trump Policy Watch",
@@ -30,43 +30,160 @@
       "asOfDate": "2026-12-25"
     },
     "wall_street_tv": {
-      "basis": "mad-money-20261202",
-      "asOfDate": "2026-12-02",
-      "source": "Mad Money · Berkshire segment",
-      "articleCount": 0,
-      "mentionCount": 5,
+      "basis": "mad-money-rss",
+      "asOfDate": "2026-12-25",
+      "source": "CNBC · Mad Money",
+      "articleCount": 10,
+      "mentionCount": 13,
       "preservedPrevious": false,
       "holdings": [
         {
-          "ticker": "AAPL",
-          "weight": 20.0,
+          "ticker": "NVDA",
+          "weight": 10.0,
+          "mentions": 4
+        },
+        {
+          "ticker": "PAYX",
+          "weight": 10.0,
           "mentions": 1
         },
         {
-          "ticker": "AXP",
-          "weight": 20.0,
+          "ticker": "ANET",
+          "weight": 10.0,
           "mentions": 1
         },
         {
-          "ticker": "KO",
-          "weight": 20.0,
+          "ticker": "CSCO",
+          "weight": 10.0,
           "mentions": 1
         },
         {
-          "ticker": "GOOGL",
-          "weight": 20.0,
+          "ticker": "SOXX",
+          "weight": 10.0,
           "mentions": 1
         },
         {
-          "ticker": "BAC",
-          "weight": 20.0,
+          "ticker": "AMZN",
+          "weight": 10.0,
+          "mentions": 1
+        },
+        {
+          "ticker": "LYFT",
+          "weight": 10.0,
+          "mentions": 1
+        },
+        {
+          "ticker": "UBER",
+          "weight": 10.0,
+          "mentions": 1
+        },
+        {
+          "ticker": "ORCL",
+          "weight": 10.0,
+          "mentions": 1
+        },
+        {
+          "ticker": "SBUX",
+          "weight": 10.0,
           "mentions": 1
         }
       ],
       "sampleHeadlines": [
         {
-          "title": "Mad Money · 2026-12-02",
-          "url": "https://www.youtube.com/watch?v=9rPLGSpSa-k"
+          "title": "Stocks to Gift Young Investors & Cramer’s Exclusive with Paychex",
+          "date": "2026-12-22",
+          "tickers": [
+            "PAYX"
+          ],
+          "url": "https://podcasts.apple.com/us/podcast/mad-money-w-jim-cramer/id147247199"
+        },
+        {
+          "title": "Cramer on ANET & CSCO, Solar Energy, and Off the Charts with Jessica Inskip",
+          "date": "2026-12-21",
+          "tickers": [
+            "ANET",
+            "CSCO",
+            "NVDA",
+            "SOXX"
+          ],
+          "url": "https://podcasts.apple.com/us/podcast/mad-money-w-jim-cramer/id147247199"
+        },
+        {
+          "title": "Cramer on Nvidia, Amazon's Breakout Potential, & the Challenges Facing Rideshare Companies",
+          "date": "2026-12-17",
+          "tickers": [
+            "AMZN",
+            "LYFT",
+            "NVDA",
+            "UBER"
+          ],
+          "url": "https://podcasts.apple.com/us/podcast/mad-money-w-jim-cramer/id147247199"
+        },
+        {
+          "title": "Cramer's Exclusives with Starbucks & Macy's, Plus Cramer’s Take on Oracle's Earnings Beat",
+          "date": "2026-12-15",
+          "tickers": [
+            "ORCL",
+            "SBUX"
+          ],
+          "url": "https://podcasts.apple.com/us/podcast/mad-money-w-jim-cramer/id147247199"
+        },
+        {
+          "title": "Cramer's Exclusive With Cloudflare & His Take on SpaceX vs. Tesla",
+          "date": "2026-12-14",
+          "tickers": [
+            "NET",
+            "TSLA"
+          ],
+          "url": "https://podcasts.apple.com/us/podcast/mad-money-w-jim-cramer/id147247199"
+        },
+        {
+          "title": "Cramer’s Exclusives with Lowe’s, Costco & Helen of Troy",
+          "date": "2026-12-10",
+          "tickers": [
+            "COST"
+          ],
+          "url": "https://podcasts.apple.com/us/podcast/mad-money-w-jim-cramer/id147247199"
+        },
+        {
+          "title": "Cramer’s CEO Exclusives with Marvell Technology, Affirm & KeyCorp",
+          "date": "2026-12-08",
+          "tickers": [
+            "MRVL"
+          ],
+          "url": "https://podcasts.apple.com/us/podcast/mad-money-w-jim-cramer/id147247199"
+        },
+        {
+          "title": "Warren Buffett Lessons, CrowdStrike & Snowflake Earnings",
+          "date": "2026-12-02",
+          "tickers": [
+            "AAPL",
+            "AXP",
+            "BAC",
+            "BRK.B",
+            "CRWD",
+            "GOOGL",
+            "KO",
+            "SNOW"
+          ],
+          "url": "https://podcasts.apple.com/us/podcast/mad-money-w-jim-cramer/id147247199"
+        },
+        {
+          "title": "AI Stocks, Dell’s Giving Tuesday Gift and 23-Hour Trading",
+          "date": "2026-12-01",
+          "tickers": [
+            "NFLX",
+            "NVDA"
+          ],
+          "url": "https://podcasts.apple.com/us/podcast/mad-money-w-jim-cramer/id147247199"
+        },
+        {
+          "title": "Anthropic’s AI Signal, November Winners & Rubrik CEO Bipul Sinha",
+          "date": "2026-11-30",
+          "tickers": [
+            "NVDA"
+          ],
+          "url": "https://podcasts.apple.com/us/podcast/mad-money-w-jim-cramer/id147247199"
         }
       ]
     },

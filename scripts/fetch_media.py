@@ -1,4 +1,8 @@
 """Build equal-weight themes from public news headlines, never personal holdings."""
+from email.utils import parsedate_to_datetime
+from html import unescape
+from http.client import IncompleteRead
+from zoneinfo import ZoneInfo
 from urllib.parse import urlencode
 import datetime as dt
 import json
@@ -334,8 +338,64 @@ def scan_entity(
     }
 
 
+MAD_FEED = "https://feeds.simplecast.com/TkQfZXMD"
+MAD_SHOW = "https://podcasts.apple.com/us/podcast/mad-money-w-jim-cramer/id147247199"
+
+
+def mad_money(xml, today):
+    channel = ET.fromstring(xml).find("channel")
+    if channel is None or channel.findtext("title") != "Mad Money w/ Jim Cramer":
+        raise ValueError("Unexpected Mad Money feed")
+    episodes = {}
+    names = [(name, symbol) for name, symbol in EN_NAME_TO_TICKER
+             if symbol not in {"TGT", "V", "BKNG", "OXY", "CAT", "F", "GM", "INTC", "MU"}]
+    names += [("paychex","PAYX"), ("cisco","CSCO"), ("lyft","LYFT"),
+              ("micron technology","MU"), ("ford motor","F"), ("general motors","GM")]
+    for item in channel.findall("item"):
+        try:
+            date = parsedate_to_datetime(item.findtext("pubDate") or "").astimezone(ZoneInfo("America/New_York")).date()
+        except (ValueError, TypeError, OverflowError):
+            continue
+        if not 0 <= (today - date).days < 30:
+            continue
+        title = (item.findtext("title") or "").strip()
+        if not title:
+            continue
+        desc = re.sub("<[^>]*>", " ", item.findtext("description") or "")
+        copy = title + " " + unescape(desc).split("Mad Money Disclaimer")[0]
+        symbols = {sym for name,sym in names if re.search(r"\b"+re.escape(name)+r"\b",copy,re.I)}
+        symbols.update(_normalize_ticker(s) for s in re.findall(r"\b[A-Z]{3,5}\b",copy)
+                       if s in (EN_SAFE_TICKERS - {"CAT","COP","HON","LIN"}) | {"CSCO","PAYX","LYFT"})
+        if symbols:
+            episodes[title.casefold()] = max(episodes.get(title.casefold(), (dt.date.min,)), (date,title,sorted(symbols)))
+    counts, sources = Counter(), []
+    for date,title,symbols in sorted(episodes.values(),reverse=True):
+        counts.update(symbols)
+        sources.append(dict(title=title[:180], date=date.isoformat(), tickers=symbols, url=MAD_SHOW))
+    if len(counts)<5 or len(sources)<2:
+        raise ValueError("Insufficient Mad Money coverage")
+    holdings = build_equal_weight_holdings(counts, 10)
+    return dict(basis="mad-money-rss", asOfDate=today.isoformat(), source="CNBC · Mad Money",
+                articleCount=len(sources), mentionCount=sum(h["mentions"] for h in holdings),
+                preservedPrevious=False, holdings=holdings, sampleHeadlines=sources)
+
+
+def refresh_mad_money(previous, today):
+    try:
+        with urllib.request.urlopen(MAD_FEED, timeout=30) as response:
+            result = mad_money(response.read(16_000_000), today)
+        if previous and previous.get("sampleHeadlines") and result["sampleHeadlines"][0]["date"] < previous["sampleHeadlines"][0].get("date", previous.get("asOfDate","")):
+            raise ValueError("Older feed")
+        return result
+    except (OSError, ET.ParseError, ValueError, IncompleteRead) as exc:
+        print(f"::warning::Mad Money retained: {exc}")
+        if previous and previous.get("holdings") and previous.get("basis") in ("mad-money-rss","mad-money-20261202"):
+            return dict(previous, preservedPrevious=True)
+        return dict(build_theme("wall_street_tv", [], None, ""), preservedPrevious=True)
+
+
 def build_theme(key, items, previous, date):
-    # Only manually reviewed episode segments can supply tickers. RSS is news-only.
+    # Reviewed fallback only. General news RSS never supplies broadcast mentions.
     if key == "wall_street_tv":
         return {
             "basis": "mad-money-20261202", "asOfDate": "2026-12-02",
@@ -367,7 +427,7 @@ def main() -> None:
     entities = {}
     for key, (_, label, _) in THEMES.items():
         if key == "wall_street_tv":
-            entities[key] = build_theme(key, [], None, today)
+            entities[key] = refresh_mad_money(prev_entities.get(key), dt.date.fromisoformat(today))
             continue
         try:
             items = fetch_rss_items(theme_url(key))
@@ -375,7 +435,7 @@ def main() -> None:
             print(f"{key}: {exc}", file=sys.stderr)
             items = []
         entities[key] = build_theme(key, items, prev_entities.get(key), today)
-    if all(x.get("preservedPrevious") for k,x in entities.items() if k!="wall_street_tv"):
+    if all(x.get("preservedPrevious") for x in entities.values()):
         print("No fresh themes, retaining the prior snapshot")
         return
     payload = dict(updatedAt=now_iso, asOfDate=today, isStarter=False,

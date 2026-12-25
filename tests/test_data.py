@@ -339,3 +339,26 @@ class ThemeTests(unittest.TestCase):
         row=m.build_theme('wall_street_tv',[{'title':'Jim Cramer on Tesla and Nvidia - Mad Money'}],None,'')
         self.assertEqual({h['ticker'] for h in row['holdings']},{'AAPL','AXP','KO','GOOGL','BAC'})
         self.assertEqual(row['asOfDate'],'2026-12-02')
+
+class BroadcastTests(unittest.TestCase):
+    def test_rolling(self):
+        import fetch_media as m
+        xml = '<rss><channel><title>Mad Money w/ Jim Cramer</title>'
+        for day, title in [('24 Dec','Paychex Nvidia NVDA'),('24 Dec','Paychex Nvidia NVDA'),
+                           ('20 Dec','Nvidia Cisco Tesla Amazon'),('24 Nov','Apple Microsoft')]:
+            xml += f'<item><title>{title}</title><pubDate>{day} 2026 21:00:00 +0000</pubDate></item>'
+        r=m.mad_money(xml+'</channel></rss>',m.dt.date(2026,12,25))
+        self.assertEqual(r['articleCount'],2)
+        self.assertEqual(r['holdings'][0],dict(ticker='NVDA',mentions=2,weight=20))
+        self.assertEqual(r['holdings'][1]['ticker'],'PAYX')
+        self.assertEqual(len(r['holdings']),5)
+
+    def test_preserve(self):
+        import fetch_media as m
+        from unittest.mock import patch
+        old=dict(basis='mad-money-rss',holdings=[dict(ticker='NVDA')],asOfDate='2026-12-18')
+        with patch.object(m.urllib.request,'urlopen',side_effect=TimeoutError()):
+            self.assertEqual(m.refresh_mad_money(old,m.dt.date(2026,12,25)),dict(old,preservedPrevious=True))
+        for xml in ['<rss/>','<rss><channel><title>Mad Money w/ Jim Cramer</title></channel></rss>']:
+            with self.assertRaises(ValueError):
+                m.mad_money(xml,m.dt.date(2026,12,25))
