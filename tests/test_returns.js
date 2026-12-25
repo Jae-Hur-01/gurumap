@@ -71,6 +71,22 @@ assert.strictEqual(loc.t('match.managerOnly'),'비교 대상만 보유');
 loc.ALL_ENTITIES.push(6);loc.SUPERINVESTORS.push(6);
 assert.strictEqual(loc.t('welcome.ctaExplore'),'6개 대상 둘러보기');
 assert.ok(loc.t('header.subtitle').includes('슈퍼투자자 3'));
+// A category move changes two tab counts but leaves the total unchanged.
+for (const lang of ['en','ko']) {
+  loc.state.lang = lang;
+  const pools = {super: loc.SUPERINVESTORS, mega: loc.MEGAFUNDS, congress: loc.CONGRESS, media: loc.MEDIA_FUN};
+  const checkTabs = () => {
+    for (const [key, rows] of Object.entries(pools)) {
+      const label = loc.t('cat.' + key);
+      assert.ok(label.endsWith('(' + rows.length + ')'), lang + ' ' + label);
+      assert.ok(html.includes('data-i18n="cat.' + key + '"'));
+    }
+  };
+  checkTabs();
+  pools.mega.push(pools.super.pop());
+  checkTabs();
+  pools.super.push(pools.mega.pop());
+}
 console.log('Localization parity and dynamic count tests passed');
 
 const fresh = {};
