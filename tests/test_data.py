@@ -228,10 +228,10 @@ class InvestorNewsTests(unittest.TestCase):
     def test_investor_and_entertainment_separate_caps(self):
         import fetch_signals as f
         rows = [{"id":str(i),"investorId":"investor"+str(i),"headline":"Investment "+str(i),"tier":"News","dateISO":"2026-12-24"} for i in range(70)]
-        rows += [{"id":"trump"+str(i),"investorId":"trump","headline":"Market "+str(i),"tier":"News","dateISO":"2026-12-24"} for i in range(10)]
+        rows += [{"id":"america_first"+str(i),"investorId":"america_first","headline":"Market "+str(i),"tier":"News","dateISO":"2026-12-24"} for i in range(10)]
         result = f.merge_signals([],rows)
-        self.assertEqual(sum(x["investorId"]=="trump" for x in result),5)
-        self.assertEqual(sum(x["investorId"]!="trump" for x in result),50)
+        self.assertEqual(sum(x["investorId"]=="america_first" for x in result),5)
+        self.assertEqual(sum(x["investorId"]!="america_first" for x in result),50)
 
 
 class TranslationReliabilityTests(unittest.TestCase):
@@ -310,3 +310,24 @@ class GeminiTranslationTests(unittest.TestCase):
         with patch.dict(f.os.environ, {"GEMINI_API_KEY":"test"}), patch("urllib.request.urlopen", side_effect=OSError("offline")):
             self.assertEqual(f.enrich_gemini_headlines(rows),0)
         self.assertEqual(rows[0]["title_ko"],"기존 번역")
+
+class ThemeTests(unittest.TestCase):
+    def test_theme_sources_and_fallback(self):
+        import fetch_media as m, fetch_signals as f
+        self.assertEqual(set(m.THEMES), f.MEDIA_ENTITY_IDS)
+        samples = {
+            'america_first':'Tariffs hit Ford and General Motors - Reuters',
+            'wall_street_tv':'Tesla and Apple earnings - CNBC',
+            'kr_retail':'서학개미 순매수 엔비디아·속슬 - 경제신문'
+        }
+        for key,title in samples.items():
+            items=[{'title':title}, {'title':title}, {'title':'Apple earnings - Other'}]
+            entry=m.build_theme(key,items,None,'2026-12-25')
+            self.assertEqual(entry['articleCount'],1)
+            self.assertEqual(entry['mentionCount'],2)
+            self.assertEqual(sum(h['weight'] for h in entry['holdings']),100)
+            retained=m.build_theme(key,[],entry,'2026-12-26')
+            self.assertTrue(retained['preservedPrevious'])
+            self.assertEqual(retained['asOfDate'],'2026-12-25')
+        self.assertEqual({h['ticker'] for h in entry['holdings']},{'NVDA','SOXL'})
+        self.assertFalse(m.matches_theme('kr_retail','서학개미 환율 걱정'))

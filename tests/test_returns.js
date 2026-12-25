@@ -412,3 +412,19 @@ for(const page of ['faq','next','intro']){
   }
 }
 console.log('Guide sections, seven bilingual FAQs and four roadmap ideas passed');
+
+quickContext.themeFeed=require('../data/media_holdings.json').entities;
+vm.runInContext(`
+{
+  assert.deepEqual(MEDIA_FUN.map(x=>x.id).sort(),['america_first','kr_retail','wall_street_tv']);
+  for(const theme of MEDIA_FUN){
+    assert(themeFeed[theme.id].holdings.length>=2);
+    assert.equal(getSignalMediaEntity({investorId:theme.id},theme),theme.id);
+    assert.equal(theme.nameKo,I18N.ko['theme.'+theme.id]);
+    assert.equal(theme.nameEn,I18N.en['theme.'+theme.id]);
+    assert(getEditorialPortraitSVG(theme).includes('<path'));
+  }
+  assert.equal(getSignalMediaEntity({headline:'Trump tariffs'},SUPERINVESTORS[0]),'');
+}
+`,quickContext);
+console.log('Theme names, illustrations, feeds and news filters passed');
