@@ -2,10 +2,10 @@
   "updatedAt": "2026-12-25T16:00:00Z",
   "asOfDate": "2026-12-25",
   "isStarter": true,
-  "note": "Starter examples from linked coverage. Titles paraphrased. Equal weights, not trading rankings.",
+  "note": "Linked policy and retail examples plus a dated Mad Money segment. Equal weights, not recommendations.",
   "entities": {
     "america_first": {
-      "source": "America First",
+      "source": "Trump Policy Watch",
       "articleCount": 1,
       "mentionCount": 2,
       "preservedPrevious": false,
@@ -23,40 +23,52 @@
       ],
       "sampleHeadlines": [
         {
-          "title": "Trade office review of manufacturing in Mexico raises risks for GM and Ford",
-          "url": "https://finance.yahoo.com/economy/policy/articles/trump-trade-office-finds-mexico-120257497.html"
+          "title": "Trump tariff talks with Canada and implications for GM and Ford",
+          "url": "https://finance.yahoo.com/economy/policy/articles/carney-says-tariff-deal-near-063919524.html"
         }
       ],
       "asOfDate": "2026-12-25"
     },
     "wall_street_tv": {
-      "source": "Wall Street TV",
-      "articleCount": 2,
-      "mentionCount": 2,
+      "basis": "mad-money-20261202",
+      "asOfDate": "2026-12-02",
+      "source": "Mad Money · Berkshire segment",
+      "articleCount": 0,
+      "mentionCount": 5,
       "preservedPrevious": false,
       "holdings": [
         {
-          "ticker": "TSLA",
-          "weight": 50.0,
+          "ticker": "AAPL",
+          "weight": 20.0,
           "mentions": 1
         },
         {
-          "ticker": "NVDA",
-          "weight": 50.0,
+          "ticker": "AXP",
+          "weight": 20.0,
+          "mentions": 1
+        },
+        {
+          "ticker": "KO",
+          "weight": 20.0,
+          "mentions": 1
+        },
+        {
+          "ticker": "GOOGL",
+          "weight": 20.0,
+          "mentions": 1
+        },
+        {
+          "ticker": "BAC",
+          "weight": 20.0,
           "mentions": 1
         }
       ],
       "sampleHeadlines": [
         {
-          "title": "Tesla and SpaceX talks in focus - Fox Business",
-          "url": "https://www.foxbusiness.com/economy/week-review-fed-hikes-rates-tesla-spacex-talks-collapse-shutdown-averted"
-        },
-        {
-          "title": "Nvidia quarterly earnings - Fox Business",
-          "url": "https://www.foxbusiness.com/markets/nvidia-releases-quarterly-earnings-after-jensen-huangs-resignation-ceo"
+          "title": "Mad Money · 2026-12-02",
+          "url": "https://www.youtube.com/watch?v=9rPLGSpSa-k"
         }
-      ],
-      "asOfDate": "2026-12-25"
+      ]
     },
     "kr_retail": {
       "source": "서학개미 인기주",
