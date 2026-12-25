@@ -1285,6 +1285,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <div id="quick-chips" class="flex flex-wrap gap-1"></div>
       </div>
       <input type="search" id="quick-search" data-i18n-placeholder="quick.search" class="w-full shrink-0 p-3 text-base bg-slate-100 dark:bg-slate-800 rounded-xl" autocomplete="off" autocapitalize="characters" />
+      <p id="quick-source" class="text-xs text-slate-500 dark:text-slate-400"></p>
       <div id="quick-list" class="min-h-0 h-[38dvh] overflow-y-auto overscroll-contain divide-y divide-slate-100 dark:divide-slate-800"></div>
       <button id="quick-submit" type="button" disabled class="w-full shrink-0 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white disabled:opacity-40" data-i18n="quick.submit"></button>
     </div>
@@ -2874,6 +2875,21 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return rows.filter(p => !isDemoPosition(p));
     }
 
+    function quickSymbol(input, listed = false) {
+      const symbol = input.trim().toUpperCase().replace(/^BRK-([AB])$/, 'BRK.$1');
+      return /^[A-Z][A-Z0-9]*([.-][A-Z0-9]+)*$/.test(symbol) && symbol.length<=10 &&
+        (listed && symbol==='CASH' || !['OTHER','UNMAPPED','CASH','USD','MEDIA'].includes(symbol)) ? symbol : '';
+    }
+
+    function extendQuickCatalog(stocks, rows) {
+      for (const [raw,company,exchange] of rows) {
+        const ticker = quickSymbol(raw,true);
+        if (ticker && !stocks.has(ticker) && typeof company==='string' && company) {
+          stocks.set(ticker,{ticker,company,exchange,sector:'Other',unknownSector:true});
+        }
+      }
+    }
+
     function quickCatalog() {
       const stocks = new Map();
       const add = (ticker, company, sector) => {
@@ -2888,7 +2904,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function quickSearch(catalog, input) {
-      const query = input.trim().toUpperCase();
+      const query = quickSymbol(input) || input.trim().toUpperCase();
       const aliases = {SOXL:'속슬 쏙슬 반도체', SNDK:'샌디스크', WDC:'웨스턴디지털', SOXS:'속스 반도체'};
       const rows = [...catalog.values()].filter(h => h.ticker.includes(query) ||
         h.company.toUpperCase().includes(query) || aliases[h.ticker]?.includes(query));
@@ -3408,7 +3424,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const myStats = isQuickMatch() ? {items: matchPositions()} : getPortfolioStats(matchPositions());
       const effective = getEffectivePortfolioExposure(myStats);
       const myTickerMap = effective.tickerWeights;
-      const mySectorMap = effective.sectorWeights;
+      const mySectorMap = {...effective.sectorWeights};
+      if (isQuickMatch()) {
+        const unknown = matchPositions().filter(p=>p.unknownSector).length * 20;
+        if (unknown) mySectorMap.Other = Math.max(0,(mySectorMap.Other || 0)-unknown);
+      }
       const myTickers = Object.keys(myTickerMap);
       const wTicker = state.blendTickerWeight;
       const wSector = 1 - wTicker;
@@ -4913,7 +4933,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const quick = isQuickMatch();
       document.getElementById('quick-open').textContent = t(quick ? 'quick.edit' : 'quick.start');
       document.getElementById('quick-status').textContent = quick
-        ? t('quick.equal') + ' · ' + matchPositions().map(p => p.ticker).join(', ') : t('quick.hint');
+        ? t('quick.equal') + ' · ' + matchPositions().map(p => p.ticker + (p.manual?'*':'')).join(', ') +
+          (matchPositions().some(p=>p.unknownSector) ? (state.lang==='ko' ? ' · * 직접 입력(미검증) · 미분류 종목은 섹터 비교 제외' : ' · * Unverified input · Unknown sectors excluded from sector comparison') : '') : t('quick.hint');
       document.getElementById('compare-mine-title').textContent = t(quick ? 'quick.title' : 'ret.myPortfolio');
       document.getElementById('quick-exit').hidden = !quick;
       document.querySelector('[data-i18n="match.sideBySide"]').textContent = quick ? t('quick.title') + ' vs.' : t('match.sideBySide');
@@ -7690,7 +7711,23 @@ body:not(.feed-pending) #feed-startup { display:none; }
     function bindQuickMatch() {
       const byId = id => document.getElementById('quick-' + id);
       const dialog = byId('dialog'), search = byId('search'), list = byId('list');
-      let picks, catalog, fromWelcome;
+      let picks, catalog, fromWelcome, directory, limit;
+      async function loadDirectory(target) {
+        try {
+          directory ||= fetch('./data/us-tickers.json').then(r=>{
+            if (!r.ok) throw Error('Directory unavailable');
+            return r.json();
+          });
+          const data = await directory;
+          if (catalog!==target) return;
+          extendQuickCatalog(target,data.rows);
+          byId('source').textContent = 'SEC · '+data.date+(state.lang==='ko'?' · 목록에 없으면 티커 직접 입력':' · Enter a missing ticker manually');
+          render();
+        } catch {
+          directory = null;
+          if (catalog===target) byId('source').textContent = state.lang==='ko'?'기본 목록 · 티커 직접 입력 가능':'Basic list · Manual entry available';
+        }
+      }
       function render() {
         byId('count').textContent = picks.size + ' / 5';
         byId('submit').disabled = picks.size !== 5;
@@ -7703,7 +7740,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         function toggle(ticker) {
           if (picks.has(ticker)) picks.delete(ticker);
           else if (picks.size < 5) picks.add(ticker);
-          if (search.value) { search.value = ''; list.scrollTop = 0; }
+          if (search.value) { search.value = ''; limit=100; list.scrollTop = 0; }
           render();
           if (picks.size === 5) byId('submit').focus();
         }
@@ -7716,7 +7753,22 @@ body:not(.feed-pending) #feed-startup { display:none; }
           byId('chips').appendChild(chip);
         }
         const fragment = document.createDocumentFragment();
-        for (const h of rows) {
+        const symbol = quickSymbol(query);
+        const manual = symbol && !catalog.has(symbol);
+        if (manual) {
+          list.textContent = '';
+          const add = document.createElement('button');
+          add.type='button';
+          add.className='w-full text-left py-3 px-2 text-sm font-bold text-orange-700 dark:text-orange-300';
+          add.disabled=picks.size>=5;
+          add.textContent = '+ '+symbol+(state.lang==='ko'?' 직접 추가 · 미검증 / 섹터 미확인':' · Add manually · Unverified / sector unknown');
+          add.onclick=()=>{
+            catalog.set(symbol,{ticker:symbol,company:symbol,sector:'Other',manual:true,unknownSector:true});
+            toggle(symbol);
+          };
+          fragment.appendChild(add);
+        }
+        for (const h of rows.slice(0,limit)) {
           const selected = picks.has(h.ticker);
           const button = document.createElement('button');
           button.className = 'flex items-center w-full gap-2 py-3 px-2 text-left text-sm rounded-lg disabled:opacity-40 ' +
@@ -7728,9 +7780,17 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ticker.className = 'min-w-[4rem]';
           ticker.textContent = h.ticker;
           name.className = 'flex-1 truncate text-xs';
-          name.textContent = h.company;
+          name.textContent = h.manual ? (state.lang==="ko"?"직접 입력 · 미검증":"Manual · unverified") : [h.company,h.exchange].filter(Boolean).join(" · ");
           button.append(ticker, name, selected ? '✓' : '+');
           fragment.appendChild(button);
+        }
+        if (rows.length>limit) {
+          const more=document.createElement('button');
+          more.type='button';
+          more.className='w-full py-3 text-sm font-bold';
+          more.textContent=(state.lang==='ko'?'더 보기':'Show more')+' ('+limit+'/'+rows.length+')';
+          more.onclick=()=>{limit+=100;render();};
+          fragment.appendChild(more);
         }
         list.appendChild(fragment);
         list.scrollTop = scroll;
@@ -7739,6 +7799,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         fromWelcome = welcome;
         if (welcome) closeWelcomeModal();
         catalog = quickCatalog();
+        limit=100;
+        if (isQuickMatch()) for (const h of matchPositions()) catalog.set(h.ticker,h);
+        byId('source').textContent=state.lang==='ko'?'미국 종목 목록 불러오는 중…':'Loading US directory…';
+        loadDirectory(catalog);
         picks = new Set(isQuickMatch() ? matchPositions().map(h => h.ticker) : []);
         search.value = '';
         search.setAttribute('aria-label', t('quick.search'));
@@ -7750,7 +7814,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       byId('open').onclick = () => open(false);
       byId('close').onclick = () => dialog.close();
       dialog.onclose = () => { if (fromWelcome) openWelcomeModal(); };
-      search.oninput = () => { render(); list.scrollTop = 0; };
+      search.oninput = () => { limit=100; render(); list.scrollTop = 0; };
       byId('exit').onclick = () => {
         state.comparedInvestorId = null;
         switchTab('matcher');
