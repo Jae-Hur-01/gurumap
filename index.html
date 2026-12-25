@@ -1370,6 +1370,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <div class="flex gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
           <button id="share-classic" type="button" data-i18n="share.classic">Classic</button>
           <button id="share-roast" type="button" data-i18n="share.roast">🌶️ Roast</button>
+          <button id="share-next" hidden type="button" class="px-2 text-sm font-bold text-orange-700 dark:text-orange-300" data-i18n="share.next">↻ Next roast</button>
         </div>
         <div class="rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 shadow-sm bg-slate-950 flex items-center justify-center">
           <canvas id="persona-share-canvas" width="960" height="540" class="w-full h-auto block"></canvas>
@@ -2369,6 +2370,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'welcome.dontShow': "Don't show again",
         'share.classic': "Classic",
         'share.roast': "🌶️ Roast",
+        'share.next': "↻ Next roast",
         'share.local': "Generated on this device",
         'share.copy': "Copy text",
         'share.save': "Save PNG",
@@ -2642,6 +2644,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'welcome.dontShow': '다시 보지 않기',
         'share.classic': "일반",
         'share.roast': "🌶️ 매운맛",
+        'share.next': "↻ 다른 멘트",
         'share.local': "기기에서 생성한 카드입니다",
         'share.copy': "텍스트 복사",
         'share.save': "PNG 저장",
@@ -5688,7 +5691,73 @@ body:not(.feed-pending) #feed-startup { display:none; }
       thirdpoint:['이사회 저승사자','The Boardroom Rebel']
     };
 
-    function roastModel(result) {
+    const roastLines = {
+      lev: [
+        [["놀이공원 갈 돈을 아꼈다.", "계좌에 롤러코스터를 들였다."], ["Saved on theme park tickets.", "My portfolio came with a roller coaster."]],
+        [["놀이기구 안전바는 확인하고", "계좌엔 브레이크도 안 달았다."], ["I check the lap bar.", "My portfolio has no brakes."]],
+        [["복리는 기다리기 싫고", "심박수는 당장 두 배로."], ["Compounding takes years.", "My pulse doubles instantly."]],
+      ],
+      chips: [
+        [["분산투자 한다며?", "반도체 회사별로 나눴잖아."], ["Of course I diversified.", "I bought several brands of chips."]],
+        [["반도체 불황에 대비해서", "다른 반도체도 샀다."], ["Hedged my chip stocks", "with more chip stocks."]],
+        [["반도체 공장 정전 소식에", "우리 집 불부터 꺼 봤다."], ["Chip factory lost power.", "I turned off my lights to help."]],
+      ],
+      single: [
+        [["종목 하나에 이 정도 정성이면", "주주보다 가족에 가깝다."], ["At this point I’m not a shareholder.", "I’m practically family."]],
+        [["계란을 한 바구니에 담고", "그걸로 저글링 중이다."], ["All eggs in one basket.", "Now I’m juggling it."]],
+        [["내 포트폴리오 소개는", "한 호흡이면 끝난다."], ["My portfolio tour", "fits in one breath."]],
+      ],
+      funds: [
+        [["종목 고르기 귀찮아서", "종목 골라주는 애들을 골랐다."], ["Picking stocks sounded exhausting.", "So I picked the people who pick them."]],
+        [["펀드매니저한테 맡겨 놓고", "5분마다 업무 보고 받는다."], ["Hired a fund manager.", "Demand updates every 5 min."]],
+        [["자동 운전에 맡겨 놓고", "옆에서 핸들 같이 돌린다."], ["Investing on autopilot.", "Still grabbing the wheel."]],
+      ],
+      tech: [
+        [["내 포트폴리오의 최대 리스크?", "와이파이 끊기는 날."], ["My entire investment thesis", "needs a stable Wi-Fi connection."]],
+        [["기술주는 미래를 보는데", "나는 분봉을 본다."], ["Tech looks decades ahead.", "I watch one-minute candles."]],
+        [["클라우드에 투자하고", "먹구름만 봐도 긴장한다."], ["I invested in the cloud.", "Now I fear rain."]],
+      ],
+      many: [
+        [["ETF 수수료가 아까워서", "직접 ETF가 되기로 했다."], ["Why pay an ETF fee", "when I can become the ETF?"]],
+        [["종목 이름 다 부르다 보니", "벌써 장이 끝났다."], ["Finished roll call.", "Market’s closed."]],
+        [["실적 발표 일정이", "내 약속보다 많다."], ["More earnings calls", "than calls from friends."]],
+      ],
+      general: [
+        [["장기투자 하기로 결심했다.", "일단 5분 뒤에 다시 보자."], ["I’m in it for the long haul.", "See you in five minutes for a price check."]],
+        [["매수 이유는 세 줄.", "물린 이유는 논문 한 편."], ["Three lines on why I bought.", "A thesis on why I’m stuck."]],
+        [["차트 그만 보려고 폰 껐다.", "이제 컴퓨터로 본다."], ["Quit checking my phone.", "Switched to desktop."]],
+        [["투자 원칙은 딱 하나.", "내일부터 원칙 지키기."], ["One investing rule.", "Follow the rules tomorrow."]],
+        [["장기투자 시작한 지", "벌써 12분이나 됐다."], ["Long-term investor", "for 12 whole minutes."]],
+        [["매수 버튼 누르자마자", "반대 의견이 눈에 들어온다."], ["Bought the stock.", "Now I see the bear case."]],
+        [["내 목표는 경제적 자유.", "일단 알림부터 날 놔줘."], ["Seeking financial freedom.", "Still chained to alerts."]],
+      ],
+      soxl: [
+        [["시드머니를 시체머니로", "바꾸는 연금술 수강 중."], ["Studying alchemy.", "Turning seed money into mulch."]],
+        [["반도체는 나노 단위.", "내 멘탈은 원자 단위."], ["Tiny chips.", "Even tinier nerves."]],
+        [["반도체 한 번 흔들리면", "내 영혼은 세 번 나간다."], ["Chips sneeze once.", "My soul leaves three times."]],
+      ],
+      tesla: [
+        [["재무제표 읽기 전에", "일론 트윗부터 정독한다."], ["Before the earnings report,", "I read Elon’s replies."]],
+        [["차는 자율주행인데", "계좌는 내가 밀고 있다."], ["The car drives itself.", "I push the portfolio."]],
+        [["전기차에 투자했더니", "내가 먼저 방전됐다."], ["I invested in EVs.", "I ran out of juice first."]],
+      ],
+      nvda: [
+        [["젠슨 황이 기침하면", "내 계좌가 몸살 난다."], ["Jensen sneezes.", "My portfolio calls in sick."]],
+        [["가죽 재킷 입은 아저씨가", "우리 집 경제부 장관이다."], ["Our finance minister", "wears a leather jacket."]],
+        [["그래픽카드는 없는데", "인생 해상도가 걸려 있다."], ["I don’t own a GPU.", "My future renders on one."]],
+      ],
+      apple: [
+        [["아이폰은 할부로 사고", "애플 주식은 일시불로 샀다."], ["Phone on installments.", "Shares paid in full."]],
+        [["신제품 발표 때마다", "남의 폰이 낡아 보이길 빈다."], ["Every launch, I pray", "your phone looks old."]],
+        [["사과 하나 골랐을 뿐인데", "매일 팀 쿡 안부가 궁금하다."], ["One bite of Apple.", "Now I worry about Tim Cook."]],
+      ],
+      income: [
+        [["배당으로 커피 사려고", "카페 차릴 돈을 넣었다."], ["Invested a whole café", "to earn a cup of coffee."]],
+        [["배당금 들어오는 날만", "건물주 말투가 나온다."], ["On dividend day", "I talk like a landlord."]],
+        [["월급날은 헷갈려도", "배당락일은 외운다."], ["Forgot my payday.", "Memorized the ex-date."]],
+      ],
+    };
+    function roastModel(result, offset = 0) {
       const {superResults, myStats, effective} = result;
       const best = superResults[0];
       if (!myStats.items.length || !best) return null;
@@ -5703,19 +5772,22 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const funds = holdings.reduce((n,p)=>n+(ETF_LOOKTHROUGH[p.ticker] || /\bETF\b/i.test(p.company || '') ? p.weight : 0),0);
       const leverage = share(/^(SOXL|TQQQ|SQQQ|SOXS|UPRO|SPXL|SPXS|NVDL|TSLL|QLD)$/);
       const tech = effective.sectorWeights.Technology || 0;
-      const joke = leverage >= 20
-        ? pick(['놀이공원 갈 돈을 아꼈다.','계좌에 롤러코스터를 들였다.'],['Saved on theme park tickets.','My portfolio came with a roller coaster.'])
-        : chips >= 60
-        ? pick(['분산투자 한다며?','반도체 회사별로 나눴잖아.'],['Of course I diversified.','I bought several brands of chips.'])
-        : largest >= 65
-        ? pick(['종목 하나에 이 정도 정성이면','주주보다 가족에 가깝다.'],['At this point I’m not a shareholder.','I’m practically family.'])
-        : funds >= 60
-        ? pick(['종목 고르기 귀찮아서','종목 골라주는 애들을 골랐다.'],['Picking stocks sounded exhausting.','So I picked the people who pick them.'])
-        : tech >= 60
-        ? pick(['내 포트폴리오의 최대 리스크?','와이파이 끊기는 날.'],['My entire investment thesis','needs a stable Wi-Fi connection.'])
-        : holdings.length >= 15
-        ? pick(['ETF 수수료가 아까워서','직접 ETF가 되기로 했다.'],['Why pay an ETF fee','when I can become the ETF?'])
-        : pick(['장기투자 하기로 결심했다.','일단 5분 뒤에 다시 보자.'],['I’m in it for the long haul.','See you in five minutes for a price check.']);
+      const categories = [];
+      if (share(/^SOXL$/)>=20) categories.push('soxl');
+      if (share(/^NVDA$/)>=40) categories.push('nvda');
+      if (chips>=60) categories.push('chips');
+      if (share(/^TSLA$/)>=20) categories.push('tesla');
+      if (!categories.includes('nvda') && share(/^NVDA$/)>=20) categories.push('nvda');
+      if (share(/^AAPL$/)>=20) categories.push('apple');
+      if (share(/^(SCHD|VYM|HDV|SPYD|JEPI|JEPQ|DVY)$/)>=20) categories.push('income');
+      if (leverage>=20) categories.push('lev');
+      if (largest>=65) categories.push('single');
+      if (funds>=60) categories.push('funds');
+      if (tech>=60) categories.push('tech');
+      if (holdings.length>=15) categories.push('many');
+      categories.push('general');
+      const choices = categories.flatMap(key=>roastLines[key]);
+      const joke = choices[offset % choices.length][ko?0:1];
       const names = best.overall > 0 && roastNames[best.investor.id];
       const labels = pick(['야수의 심장','새로고침 중독','ETF 사장님 기질'],['Nerves of steel','Refresh addiction','Fund manager energy']);
       // Playful proxies only. Never feed these values back into similarity or risk analysis.
@@ -5782,7 +5854,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     let cardMode = 'classic', renderSequence = 0, cardCopy = '';
-    async function renderShare(mode) {
+    let roastOffset = 0;
+    async function renderShare(mode, offset = 0) {
+      roastOffset = offset;
+      document.getElementById('share-next').hidden = mode !== 'roast';
       const seq = ++renderSequence;
       cardMode = mode;
       const canvas = document.getElementById('persona-share-canvas');
@@ -5801,7 +5876,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       canvas.style.maxHeight = spicy ? '58dvh' : 'none';
       canvas.style.width = spicy ? 'min(100%,46.4dvh)' : '100%';
       if (spicy) {
-        const m = roastModel(computeSimilarityScores());
+        const m = roastModel(computeSimilarityScores(),offset);
         if (!m) return;
         cardCopy = roastText(m);
         const avatar = await loadAvatarImage(m.best.investor);
@@ -7449,6 +7524,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         renderRankingsTab();
       });
 
+      document.getElementById('share-next').onclick = () => renderShare('roast',roastOffset+1);
       for (const mode of ['classic','roast']) document.getElementById('share-'+mode).onclick = () => renderShare(mode);
       document.getElementById('btn-open-share-card').addEventListener('click', openShareCardModal);
       document.getElementById('btn-close-share-modal').addEventListener('click', closeShareCardModal);
