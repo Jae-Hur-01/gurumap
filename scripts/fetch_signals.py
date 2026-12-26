@@ -3,7 +3,7 @@
 Fetch recent SEC EDGAR filings for GuruMap's 13 Superinvestors, merge them
 cleanly into data/signals.json without wiping existing verified seed items,
 and automatically translate new/untranslated headlines into Korean (title_ko)
-using deep-translator ($0 cost, cached & fault-tolerant).
+and Korean retail headlines into English (title_en) with local Argos.
 """
 
 from __future__ import annotations
@@ -206,6 +206,57 @@ def filing_korean_title(item: dict):
     name, form, period = match.groups()
     verb = "공시 기록 확인" if "EDGAR record includes" in title else "공시 제출"
     return f"{name} — SEC {form} {verb} (보고 기간 종료일: {period})"
+
+
+def translate_retail_title(title: str) -> str | None:
+    """Protect numeric values, including Korean won units, during local translation."""
+    from argostranslate import translate
+    values = []
+    def protect(match):
+        value = match.group()
+        if match.group(2):
+            from decimal import Decimal
+            scale = {"조": 12, "억": 8, "만": 4}
+            number = Decimal(match.group(1).replace(",", ""))
+            exponent = scale[match.group(2)] + (3 if "천" in value else 0)
+            value = f"KRW {number * 10**exponent:,f}"
+        values.append(value)
+        return f" GMNUM{len(values)} "
+
+    title = title.replace("서학개미", "미국 주식에 투자하는 한국 개인 투자자")
+    masked = re.sub(r"([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:천\s*)?([조억만])\s*원|[0-9]+(?:[.,][0-9]+)*%?", protect, title)
+    output = translate.translate(masked, "ko", "en").strip()
+    tokens = re.findall(r"GMNUM\s*(\d+)", output, re.I)
+    plain = re.sub(r"GMNUM\s*\d+", "", output, flags=re.I)
+    if (sorted(tokens) != sorted(str(i+1) for i in range(len(values)))
+            or re.search(r"[가-힣0-9]", plain) or not re.search(r"[A-Za-z]", plain)):
+        return None
+    return re.sub(r"GMNUM\s*(\d+)", lambda m: values[int(m[1])-1], output, flags=re.I)
+
+
+def enrich_retail_english(rows: list[dict]) -> int:
+    if os.environ.get("GURUMAP_LOCAL_TRANSLATION") != "1":
+        return 0
+    added = 0
+    for row in rows:
+        if (row.get("investorId") or row.get("entity_id")) != "kr_retail" or row.get("title_en"):
+            continue
+        title = (row.get("headline") or row.get("title") or "").strip()
+        if not re.search("[가-힣]", title):
+            continue
+        if row.get("source"):
+            title = title.removesuffix(" - " + row["source"])
+        try:
+            result = translate_retail_title(title)
+        except Exception as exc:
+            print(f"[warn] Korean retail translation failed: {exc}", file=sys.stderr)
+            continue
+        if result:
+            row.update(title_en=result, titleEnProvider="argos-ko-en")
+            added += 1
+        else:
+            print(f"[warn] Rejected unsafe retail translation: {row.get('id')}", file=sys.stderr)
+    return added
 
 
 def enrich_korean_translations(existing: list[dict], merged: list[dict]) -> int:
@@ -765,16 +816,18 @@ def main() -> int:
 
     if successes == 0 and existing_signals:
         translated = enrich_korean_translations(existing_signals, existing_signals)
+        translated += enrich_retail_english(existing_signals)
         if translated > 0:
             existing_doc["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             SIGNALS_PATH.write_text(json.dumps(existing_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            print(f"[updated] Translated {translated} existing signal(s) into Korean.")
+            print(f"[updated] Translated {translated} existing signal(s).")
         else:
             print("[info] No EDGAR endpoints reachable; preserving existing data/signals.json unchanged.")
         return 0
 
     merged = merge_signals(existing_signals, fetched)
     translated = enrich_korean_translations(existing_signals, merged)
+    translated += enrich_retail_english(merged)
     updated_doc = {
         "updatedAt": existing_doc.get("updatedAt", ""),
         "source": "source-linked filings and media; not independently verified",
@@ -785,7 +838,7 @@ def main() -> int:
         updated_doc["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         SIGNALS_PATH.parent.mkdir(parents=True, exist_ok=True)
         SIGNALS_PATH.write_text(json.dumps(updated_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"[updated] Wrote {len(merged)} signals ({translated} newly translated to KO) to {SIGNALS_PATH}")
+        print(f"[updated] Wrote {len(merged)} signals ({translated} new translations) to {SIGNALS_PATH}")
     else:
         print(f"[unchanged] No new filings beyond existing {len(existing_signals)} signals.")
 
