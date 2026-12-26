@@ -1,0 +1,17 @@
+name: Render mobile cards
+on:
+  pull_request:
+    paths:
+      - 'tests/expansion.cjs'
+      - '.github/workflows/card-preview.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm install --no-save playwright-core@1.55.1
+      - run: |
+          python3 -m http.server 8140 --bind 127.0.0.1 &
+          node tests/expansion.cjs
