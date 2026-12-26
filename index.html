@@ -1369,7 +1369,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         </div>
 
         <div class="space-y-2.5 pt-1">
-          <button id="welcome-quick" type="button" data-i18n="welcome.roast" class="w-full py-3 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700">Quick Match · Pick 3–7 stocks</button>
+          <button id="welcome-quick" type="button" class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 w-full px-3 py-3 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700">
+            <span data-i18n="welcome.roast">🌶️ Roast my picks</span>
+            <span data-i18n="welcome.roastRecommended" class="whitespace-nowrap rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] leading-4 text-indigo-900">Start here!</span>
+          </button>
           <button id="welcome-cta-match" type="button" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-indigo-700 dark:text-indigo-300 hover:underline flex items-center justify-center gap-2">
             <span data-i18n="welcome.ctaMatch">See my Buffett-style demo match</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -2279,6 +2282,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'quick.search': "Search ticker or company",
         'quick.empty': "No matching tickers",
         'welcome.roast': '🌶️ Roast my picks',
+        'welcome.roastRecommended': 'Start here!',
         'share.friend': 'Share with friends',
         'share.details': 'View match details',
         'quick.submit': "🌶️ Show my roast",
@@ -2594,6 +2598,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'quick.search': "티커 또는 영문 회사명 검색",
         'quick.empty': "일치하는 종목이 없어요",
         'welcome.roast': '🌶️ 내 투자 성향 팩폭 받기',
+        'welcome.roastRecommended': '처음이라면 추천!',
         'share.friend': '친구에게 공유',
         'share.details': '상세 매칭 결과 보기',
         'quick.submit': "🌶️ 매운맛 카드 보기",
