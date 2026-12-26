@@ -3279,10 +3279,19 @@ body:not(.feed-pending) #feed-startup { display:none; }
       pershing: { status: 'active', note: 'Pershing Square Inc. (NYSE: PS) consolidated filer' },
     };
 
+    function filingTrustLabel(investor) {
+      const ko = state.lang === 'ko';
+      if (filingMatch({investor})) return ko ? 'SEC 13F · 공시 순위' : 'SEC 13F · Ranked';
+      if (investor.status === 'archived') return ko ? '참고 · 과거 공시' : 'Reference · Archived';
+      if (investor.stale) return ko ? '참고 · 갱신 지연' : 'Reference · Stale';
+      if (investor.valueUnitValidation?.status === 'suspected_thousands')
+        return ko ? '참고 · 공시 단위 확인 중' : 'Reference · Units under review';
+      return ko ? '참고 · 미검증' : 'Reference · Unverified';
+    }
+
     function getEntityStatusBadgeHtml(investor, compact = false) {
       if (!investor) return '';
       const reg = ENTITY_META_REGISTRY[investor.id] || {};
-      const status = investor.status || reg.status || 'active';
       const note = investor.note || reg.note || '';
       const filerLabel = investor.filerLabel || reg.filerLabel || '';
       const pad = compact ? 'px-1.5 py-0.2 text-[9px]' : 'px-2 py-0.5 text-[10px]';
@@ -3295,17 +3304,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (investor.category === 'congress') {
         return `<span class="inline-flex ${pad} rounded-full font-bold bg-amber-100 text-amber-900">${state.lang==='ko'?'샘플':'Sample'}</span>`;
       }
-      if (investor.stale) {
-        const tip = investor.staleReason || note || 'Latest 13F filing looks stale or switched to 13F-NT.';
-        return `<span title="${escapeHtml(tip)}" class="inline-flex items-center ${pad} rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800/60 whitespace-nowrap">${escapeHtml(t('status.stale'))}</span>`;
-      }
-      if (status === 'archived') {
-        return `<span title="${escapeHtml(note)}" class="inline-flex items-center ${pad} rounded-full font-semibold bg-slate-200/80 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-300/70 dark:border-slate-700 whitespace-nowrap">${escapeHtml(t('status.archived'))}</span>`;
-      }
-      if (filerLabel && /brookfield/i.test(filerLabel)) {
-        return `<span title="${escapeHtml(note)}" class="inline-flex items-center ${pad} rounded-full font-semibold bg-sky-50 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60 whitespace-nowrap">${escapeHtml(t('status.brookfield'))}</span>`;
-      }
-      return '';
+      const tone = filingMatch({investor}) ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900';
+      const tip = [filerLabel, investor.staleReason || note].filter(Boolean).join(' · ');
+      return `<span title="${escapeHtml(tip)}" class="inline-flex items-center ${pad} rounded-full font-semibold ${tone}">${escapeHtml(filingTrustLabel(investor))}</span>`;
+
     }
 
     function getEntitySource(investor) {
@@ -5407,7 +5409,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                         : isMega ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'
                         : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                     }">${isMedia ? (state.lang === 'ko' ? r.investor.badgeKo : r.investor.badgeEn) : isCongress ? (state.lang === 'ko' ? '미 의회 · 샘플' : 'Congress · Sample') : isMega ? (state.lang === 'ko' ? '메가 펀드' : 'Mega') : tStyle(r.investor.style)}</span>
-                    ${!filing && !isMedia && !isCongress ? `<span class="text-[10px] font-semibold rounded px-2 bg-amber-100 text-amber-900">${state.lang==='ko'?'참고용':'Reference'}</span>` : ''}
+                    ${!isMedia && !isCongress ? getEntityStatusBadgeHtml(r.investor, true) : ''}
                     ${isCompared ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">${state.lang === "ko" ? "비교 중" : "COMPARING"}</span>` : ''}
                   </div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(r.investor.firm)} · ${state.lang === "ko" ? "공통 종목 " + r.sharedTickers.length + "개" : r.sharedTickers.length + " shared"}${state.includeSignalsInMatch && r.appliedSignalsCount > 0 ? ` · <span class="text-blue-600 dark:text-blue-400 font-semibold">Adj. (${r.appliedSignalsCount} sig)</span>` : ''}</div>
@@ -5449,7 +5451,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('match-driver').textContent = explanation.detail;
       document.getElementById('compare-target-name').textContent = compared.investor.name;
       document.getElementById('compare-target-cat-badge').textContent = compared.investor.category === 'media' ? t('badge.funNot13f') : compared.investor.category === 'congress' ? (state.lang==='ko'?'미 의회 · 샘플':'Congress · Sample') : compared.investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
-      if (!filingMatch(compared)) document.getElementById('compare-target-cat-badge').textContent += state.lang === 'ko' ? ' · 참고용' : ' · Reference';
+      if (['megafund','superinvestor'].includes(compared.investor.category)) document.getElementById('compare-target-cat-badge').textContent += ' · ' + filingTrustLabel(compared.investor);
       document.getElementById('compare-donut-guru-label').textContent = compared.investor.name;
 
       document.getElementById('shared-tickers-count').textContent = compared.sharedTickers.length;
