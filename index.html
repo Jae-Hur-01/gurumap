@@ -834,7 +834,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             </div>
             <div class="text-right shrink-0">
               <div id="hero-super-score" class="text-3xl sm:text-4xl font-extrabold tabular-nums">—%</div>
-              <div class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold mt-0.5"> <span data-i18n="nav.matchShort">Match</span></div>
+              <div class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold mt-0.5"> <span data-i18n="match.overallScore">Overall match</span></div>
             </div>
           </div>
         </button>
@@ -857,7 +857,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             </div>
             <div class="text-right shrink-0">
               <div id="hero-mega-score" class="text-3xl sm:text-4xl font-extrabold tabular-nums">—%</div>
-              <div class="text-[10px] uppercase tracking-wider text-teal-200 font-semibold mt-0.5"> <span data-i18n="nav.matchShort">Match</span></div>
+              <div class="text-[10px] uppercase tracking-wider text-teal-200 font-semibold mt-0.5"> <span data-i18n="match.overallScore">Overall match</span></div>
             </div>
           </div>
         </button>
@@ -2396,6 +2396,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'nav.returns': 'Returns',
         'nav.match': 'Similarity Match',
         'nav.matchShort': 'Match',
+        'match.overallScore': 'Overall match',
         'nav.intro': 'Intro',
         'ret.title': 'Hypothetical Basket Returns',
         'ret.disclosure': 'Est. · Current holdings backtest — weights reflect current disclosed holdings held across the trailing window rather than historical trade timing.',
@@ -2721,6 +2722,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'nav.signalsShort': '뉴스·동향',
         'nav.match': '유사도 매칭',
         'nav.matchShort': '매칭',
+        'match.overallScore': '종합 유사도',
         'nav.intro': '소개',
         'ret.title': '가상 포트폴리오 수익률',
         'ret.disclosure': '추정치 · 현재 보유 종목 기준 백테스트 — 과거 매매 시점이 아닌 현재 공시 비중을 기간 동안 유지한 가정입니다.',
@@ -3315,6 +3317,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (investor.stale) return ko ? '참고 · 갱신 지연' : 'Reference · Stale';
       if (investor.valueUnitValidation?.status === 'suspected_thousands')
         return ko ? '참고 · 공시 단위 확인 중' : 'Reference · Units under review';
+      if (investor.id === 'fidelity') return ko ? '평가액 미검증' : 'Unverified value';
       return ko ? '참고 · 미검증' : 'Reference · Unverified';
     }
 
@@ -5220,6 +5223,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function koreanNewsTitle(row) {
       let title = String(row.title_ko || row.headline_ko || '');
+      title = title.replace(/조로스/g, '소로스');
       title = title.replace(/드[라러루]켄\s*밀러/g, '드러켄밀러');
       title = title.replace(/버크셔\s*[하해]서웨이/g, '버크셔 해서웨이');
       const original = row.headline || row.title || '';
