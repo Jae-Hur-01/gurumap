@@ -889,7 +889,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       <div id="match-formula-note" class="min-w-0 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3.5 py-2 leading-relaxed">
         <details><summary class="cursor-pointer py-1 text-xs text-slate-500 dark:text-slate-400" data-i18n="compact.formula">How is my match score calculated?</summary><div class="compact-details-content">
         <p data-i18n="match.meaning" class="mb-1 text-xs text-slate-700 dark:text-slate-200">The score combines holdings and sector weights. It does not measure the percentage of identical holdings.</p>
-          <span data-i18n="match.formula">Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.</span></div></details>
+          <span data-i18n="match.formula">Default 35% holdings, 35% sectors, 30% themes. Holdings = min(1, 0.55 × shared minimum weights + 0.45 × 1.45 × Jaccard). Sectors and themes use cosine similarity. Each stock splits its weight equally across known themes. Style DNA = 45% sectors + 55% themes. Below 50% theme coverage on either side, DNA uses sectors and the slider divides 100% instead of 70%.</span></div></details>
       </div>
 
       <!-- Experimental Post-13F Signals Toggle -->
@@ -926,7 +926,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <i data-lucide="sliders-horizontal" class="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0"></i>
           <div>
             <h4 data-i18n="match.formulaBlend" class="text-xs font-bold text-slate-900 dark:text-white">Similarity Formula Blend</h4>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400"><span data-i18n="match.blendHelp">Weight between exact ticker overlap and sector-weight cosine similarity.</span><span id="matcher-etf-note" data-i18n="match.etfActiveNote" class="hidden ml-1.5 font-semibold text-indigo-600 dark:text-indigo-400">· ETF look-through active</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400"><span data-i18n="match.blendHelp">Split the weight remaining after themes between holdings and sectors.</span><span id="matcher-etf-note" data-i18n="match.etfActiveNote" class="hidden ml-1.5 font-semibold text-indigo-600 dark:text-indigo-400">· ETF look-through active</span></p>
           </div>
         </div>
         <div class="flex items-center gap-3 min-w-[250px] sm:min-w-[290px]">
@@ -2355,10 +2355,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.heroSuper': "Most Similar Superinvestor",
         'match.heroMega': "Closest Institutional Benchmark",
         'match.deltaHelp': "Applies estimated deltas from recent filings without overwriting official 13F baseline holdings.",
-        'match.blendHelp': "Weight between exact ticker overlap and sector-weight cosine similarity.",
+        'match.blendHelp': "Split the weight remaining after themes between holdings and sectors.",
         'welcome.disclaimer': "Verified public reports where linked · Not investment advice.",
         'match.search': "Filter ranking list...",
-        'match.meaning': 'The score combines holdings and sector weights. Two portfolios can score above zero even without a shared stock.',
+        'match.meaning': "Similar sector or theme weights can raise your match even with no shared stocks.",
         'quick.title': "Quick Match",
         'quick.start': "Quick Match · Pick 3–7 stocks",
         'quick.hint': "No prices or quantities needed",
@@ -2376,7 +2376,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'quick.basis': "Quick Match uses your picks. Explore uses My Portfolio.",
         'quick.equal': "Quick Match · {n} × {w}%",
         'quick.remove': "Remove",
-        'match.formula': "Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.",
+        'match.formula': "Default 35% holdings, 35% sectors, 30% themes. Holdings = min(1, 0.55 × shared minimum weights + 0.45 × 1.45 × Jaccard). Sectors and themes use cosine similarity. Each stock splits its weight equally across known themes. Style DNA = 45% sectors + 55% themes. Below 50% theme coverage on either side, DNA uses sectors and the slider divides 100% instead of 70%.",
         'explore.superDesc': "Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.",
         'explore.megaDesc': "Large asset managers, sovereign funds & quant shops — often mirror broad market weights rather than single-idea bets.",
         'gov.notice': 'GuruMap is independent, has no government affiliation and does not represent any government or political entity.',
@@ -2582,7 +2582,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'faq.delay.q': "Why might holdings have changed?",
         'faq.delay.a': "A 13F shows quarter-end holdings and is generally due within 45 days. Trades after that date are outside the snapshot.",
         'faq.match.q': "How does matching work?",
-        'faq.match.a': "By default, holdings overlap and sector similarity each count for half. Adjust the slider in Match. Quick Match gives 3–7 picks equal weight. Matching combines GOOG and GOOGL and groups CLSK, IREN and BTDR as digital infrastructure. Roast scores never affect the match.",
+        'faq.match.a': "Default weights are 35% holdings, 35% sectors and 30% themes. Below 50% theme coverage on either side, holdings and sectors each count for half. Adjust the slider in Match. Quick Match gives 3–7 picks equal weight. Matching combines GOOG and GOOGL and groups CLSK, IREN and BTDR as digital infrastructure. Roast scores never affect the match.",
         'faq.etf.q': "Can I compare ETFs?",
         'faq.etf.a': "Yes. In your portfolio you can expand supported ETFs into illustrative holdings. Quick Match compares each ETF as a single ticker.",
         'faq.privacy.q': "Where is my portfolio stored?",
@@ -2680,10 +2680,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.heroSuper': "가장 유사한 슈퍼투자자",
         'match.heroMega': "가장 유사한 기관",
         'match.deltaHelp': "검증된 기준일 이후 비중 변동만 반영하며 기존 13F 보유 내역은 유지합니다.",
-        'match.blendHelp': "종목 중복과 섹터 비중 코사인 유사도의 반영 비율입니다.",
+        'match.blendHelp': "테마 반영 후 남은 비중을 종목과 섹터에 배분해요.",
         'welcome.disclaimer': "출처 링크는 독립 검증을 의미하지 않습니다 · 투자 자문 아님",
         'match.search': "순위 목록 검색...",
-        'match.meaning': '유사도는 공통 종목의 수와 비중, 섹터별 비중을 종합한 점수입니다. 공통 종목이 없어도 섹터 구성이 비슷하면 점수가 나올 수 있어요.',
+        'match.meaning': "공통 종목이 없어도 섹터나 테마 비중이 비슷하면 점수가 나올 수 있어요.",
         'quick.title': "퀵 매칭",
         'quick.start': "퀵 매칭 · 관심 종목 3~7개 선택",
         'quick.hint': "가격이나 수량 입력 없이 바로 비교하세요",
@@ -2701,7 +2701,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'quick.basis': "선택한 종목 기준 · 탐색은 내 포폴 기준",
         'quick.equal': "퀵 매칭 · {n}개 × {w}%",
         'quick.remove': "선택 해제",
-        'match.formula': "유사도 = 100 × [혼합비율 × 종목 점수 + (1 − 혼합비율) × 섹터 코사인 유사도]. 종목 점수 = min(1, 0.55 × 정규화된 최소 비중 중복 + 0.45 × 1.45 × 자카드 종목 중복). 기본 비율: 종목 50% / 섹터 50% (아래에서 조절 가능). 교육용 비교이며 투자 자문이 아닙니다.",
+        'match.formula': "기본 종목 35% · 섹터 35% · 테마 30%. 종목 점수 = min(1, 0.55 × 공통 종목 최소 비중 합 + 0.45 × 1.45 × 자카드 지수). 섹터와 테마는 코사인 유사도로 비교하며 종목 비중은 해당 테마에 균등 배분합니다. 스타일 DNA는 섹터 45% + 테마 55%. 한쪽이라도 테마 분류 비중이 50% 미만이면 DNA는 섹터만 사용하며 슬라이더로 70% 대신 100%를 배분합니다.",
         'explore.superDesc': "집중 투자 성향을 비교할 수 있도록 대형 인덱스 중심 운용사와 구분했습니다.",
         'explore.megaDesc': "대형 자산운용사, 국부펀드 및 퀀트 운용사입니다.",
         'gov.notice': 'GuruMap은 독립 서비스로 정부 기관과 제휴 관계가 없으며, 정부나 정치 단체를 대표하지 않습니다.',
@@ -2907,7 +2907,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'faq.delay.q': "현재 보유 종목과 왜 다를 수 있나요?",
         'faq.delay.a': "13F는 분기 말 기준으로 작성하고 통상 45일 이내에 제출해요. 분기가 끝난 뒤 매매한 종목은 해당 공시에 반영되지 않아요.",
         'faq.match.q': "매칭 점수는 어떻게 계산하나요?",
-        'faq.match.a': "기본값은 종목과 비중의 겹침 50%, 섹터 구성의 유사도 50%예요. 매칭 화면에서 비율을 바꿀 수 있어요. 퀵 매칭은 3~7개 종목을 같은 비중으로 계산하고, GOOG·GOOGL은 합산하고 CLSK·IREN·BTDR은 디지털 인프라로 분류해요. 재미 점수는 매칭에 영향을 주지 않아요.",
+        'faq.match.a': "기본은 종목 35%, 섹터 35%, 테마 30%예요. 한쪽이라도 테마 분류 비중이 50% 미만이면 종목과 섹터를 절반씩 반영해요. 매칭 화면에서 비율을 바꿀 수 있어요. 퀵 매칭은 3~7개 종목을 같은 비중으로 계산하고, GOOG·GOOGL은 합산하고 CLSK·IREN·BTDR은 디지털 인프라로 분류해요. 재미 점수는 매칭에 영향을 주지 않아요.",
         'faq.etf.q': "ETF도 비교할 수 있나요?",
         'faq.etf.a': "네. 내 포트폴리오에서는 지원하는 ETF를 예시 구성 종목으로 풀어 비교할 수 있어요. 퀵 매칭에서는 ETF 하나를 한 종목으로 비교해요.",
         'faq.privacy.q': "내 포트폴리오는 어디에 저장되나요?",
@@ -3719,20 +3719,18 @@ body:not(.feed-pending) #feed-startup { display:none; }
         summary: ko ? '종목을 추가하면 유사도를 계산할 수 있어요.' : 'Add holdings to calculate your match.',
         detail: ''
       };
-      const w = Math.round(tickerWeight * 100);
-      const score = result.overall.toFixed(1);
-      const stocks = result.tickerOverlapPct.toFixed(1);
-      const sectors = result.sectorCosinePct.toFixed(1);
-      const summary = ko
-        ? `유사도 ${score}% · 종목 점수 ${stocks}점 (반영 ${w}%) · 섹터 점수 ${sectors}점 (반영 ${100-w}%)`
-        : `Match ${score}% · Holdings ${stocks}/100 (${w}% weight) · Sectors ${sectors}/100 (${100-w}% weight)`;
+      const themed = result.themePct != null;
+      const available = themed ? 70 : 100;
+      const w = Math.round(tickerWeight * available);
+      const summary = [
+        (ko?'유사도 ':'Match ') + result.overall.toFixed(1)+'%',
+        (ko?'종목 ':'Holdings ') + result.tickerOverlapPct+' × '+w+'%',
+        (ko?'섹터 ':'Sectors ') + result.sectorCosinePct+' × '+(available-w)+'%',
+        themed ? (ko?'테마 ':'Themes ') + result.themePct+' × 30%' : (ko?'테마 정보 부족':'Limited theme coverage')
+      ].join(' · ');
       let detail;
-      if (w === 0) {
-        detail = ko ? '섹터 비중만 비교하는 설정입니다.' : 'Only sector weights contribute at this setting.';
-      } else if (!result.sharedTickers.length) {
-        detail = result.overall > 0
-          ? (ko ? '공통 종목이 없어 섹터 구성만 점수에 반영됐어요.' : 'No shared tickers. The score comes entirely from sector similarity.')
-          : (ko ? '공통 종목이 없습니다.' : 'No shared tickers.');
+      if (!result.sharedTickers.length) {
+        detail = ko ? '공통 종목이 없습니다.' : 'No shared stocks.';
       } else {
         const overlap = t => Math.min(result.myTickerMap[t], result.invTickerMap[t]);
         const top = result.sharedTickers.reduce((a,b) => overlap(b) > overlap(a) ? b : a);
@@ -3799,7 +3797,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
       const myTickers = Object.keys(myTickerMap);
       const wTicker = state.blendTickerWeight;
-      const wSector = 1 - wTicker;
+      const myThemes = themeExposure(myTickerMap);
 
       function scoreMaps(invTickerMap, invSectorMap) {
         const invTickers = Object.keys(invTickerMap).filter(t => invTickerMap[t] > 0.01 && t !== "OTHER" && !t.startsWith("CUSIP:"));
@@ -3815,8 +3813,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ? 0
           : Math.min(1, 0.55 * (minWeightOverlap / 100) + 0.45 * (jaccard * 1.45));
         const sectorCosine = computeCosineSimilarity(mySectorMap, invSectorMap);
-        const overall = (wTicker * tickerOverlapScore + wSector * sectorCosine) * 100;
-        return { overall, tickerOverlapScore, sectorCosine, sharedTickers, investorOnly, mineOnly };
+        const otherThemes = themeExposure(invTickerMap);
+        const useThemes = Math.min(myThemes.covered,otherThemes.covered) >= 50;
+        const theme = useThemes ? computeCosineSimilarity(myThemes.vector,otherThemes.vector) : 0;
+        const themeWeight = useThemes ? 0.3 : 0;
+        const overall = 100 * ((1-themeWeight)*(wTicker*tickerOverlapScore + (1-wTicker)*sectorCosine) + themeWeight*theme);
+        const styleDNA = useThemes ? 0.45*sectorCosine + 0.55*theme : sectorCosine;
+        return { overall, styleDNA, useThemes, theme, tickerOverlapScore, sectorCosine, sharedTickers, investorOnly, mineOnly };
       }
 
       const allResults = ALL_ENTITIES.map(inv => {
@@ -3835,6 +3838,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         return {
           investor: inv,
           overall: Math.round(activeScore.overall * 10) / 10,
+          styleDNA: Math.round(activeScore.styleDNA*1000)/10,
+          themePct: activeScore.useThemes ? Math.round(activeScore.theme*1000)/10 : null,
           baselineOverall: Math.round(baseScore.overall * 10) / 10,
           deltaVsBaseline,
           appliedSignalsCount: active.appliedCount || 0,
