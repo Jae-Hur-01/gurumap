@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T07:02:30Z",
+  "updatedAt": "2026-12-26T10:42:57Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -41,9 +41,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxNYUFZODY2OS02dHMxaGRoNVM4WjZ6ODhqM25QNzlTZXlhRmlHM2RYSHR6YTdoczZSS29wWUlHczNNM3JaLXJOaXhNcGJPZjJSbWl0Zmxxd2RWQ0kzS1dBSFRFQVQ5aFZGSW9Ja0NFWnYzZV9vc0JGYkJBQlFJN29reXJjNGYzY0FtaDlHUnA0aTVRRmVYSUlkUGZjOGphXzhIZHBoV3BUSDhETU1SV19fU0lRVmFOZ2p3TTNmMldWclU1NTd5a05PNXZyNV9JUXFwNXZfbkhXVE1yaHNkV1FURlpyMjVyY0hkUExnajJwTVFtX0FReGpnamoyeV9hZXU1NW1PQm1wMVdXQUZ1dUQycnBCcXAtS1VYbWMzVldlNjBVeWNJQ1pfYVV5QnV5UjRtTmRvZUF6RW9CMGtCX2owRlRKZEV2OHB5cG9v?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "스탠리 드라켄밀러, 2000년 3월에 60억 달러어치 기술주 매수해 6주 만에 30억 달러 손실. 2026년에는 AI 주식 하락 전 AMD와 알파벳 지분 전량 매각하며 '나는…'이라고 밝혀",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "ark-news-2026-12-25-ddc54842e0c9dc3525a8",
@@ -62,9 +60,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORjZrMHRTbzd3Y2tfY2x5NU5pbHdFM3cxZzVjbHpzMWYySTR1UmZEM0V4RFJHTU9FY0x4a0FfUHVlc2NscHNKSFhyLW9Bd2VCUGxwNEhZMFM4Znc5YTJweHNvOXRSVWFweWpyQV95TENYaXgwb1FzMGVBSVVVaUZhbDM2RzlXNjFJSXZqTUlrVDNMclNqYThBUHUwX292ZGJW?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "캐시 우드, 아처 에비에이션 4거래일 연속 매수. ACHR에 10만 달러를 가진 65세 투자자에게 이것이 의미하는 것 - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "thiel-news-2026-12-25-4f60d5c931f969474d3d",
@@ -83,9 +79,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNeTFpekpoSEtKZlA0SUNiUjN5R2dkekF3VUV5TmdsZHlDSmNKdmp1UzdSSFRmYzBqYWZuRUhQTEtEYml5MlVSb19PSUdWTzFNWUtnOU4xbUswaGJEeWE5Z21jUmtuMFVhSjEzNW1GSEpJZ3FERUtwTURPejZfU1MyYlZBWWhRSG9MbnpuMEx4OWNEb1d5b245UHJXYU9LUlB5bkIwYXBVelowZUhwNG16VlZaM2dkSjJOeEJTU1Jhdw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "피터 틸, 5주 전 팔란티어 주식 1억 2,200만 달러 매수... 5,500만 달러 수익",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "berkshire-news-2026-12-25-70af98f87882eca2e5bf",
@@ -125,9 +119,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcXg4NWxucDdrZkhfSU54SHpNNjlKT1lpWHdTbVJ1YUNtSjJSa1BMdkxTWnl6dTJjdjg1M3ZGcDlpVWpPZWxyU1ZvcktsU0dRaWtQM3pNdkh4aERXZWJnZlBaUmV0bUloaHIwY0hRQXgzTVdDN0hPUkZ2ZUJkOGwtcG1XblY0YlZ4b1ZlSmpQNlpIaEJzZzNoREVzSE5KMmFJdXNwMVVjaw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "아마존, 세스 클라먼의 최대 투자 종목: 9억 3,300만 달러 규모로 주식 포트폴리오의 18% 차지",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "ark-news-2026-12-25-41f0b9b8de2b3495094e",
@@ -314,9 +306,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRnBHUll3eVVaZUlORTE0SU5RX2s0NWhBV0szWExtZ2xVTGNEWmh6SXVDUUdmU1VLQ0VUd3pmaUJZZHFDZllNX1NWUVk2ZmkwbFBfTWpKY3BzS3lka2sydlpLdVBRTm5vRGs2THcxTkwtbDZIc0hoZndmQWR5dkJCektZX0h3UTA2QUZ0UW9NaTBFeDJ6bW5HS2QwRmo1Z2tZZWpMNk1HZ0YwQ2VIWmR4SEU0YXRzZw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "피터 틸, 팔란티어 주식 1억 2,200만 달러어치 평균 143.81달러에 매수 - scanx.trade",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "tigerglobal-news-2026-12-24-1d002957f27841b897cb",
@@ -399,7 +389,7 @@
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYlZyNW5sMWpjUXA4TEx6bXhZMmoyTnZzdnRvc2hQV3Q3TjRzYUoxdGN6cjVtMndPaXl4VHpOdHQySGs4WkgxVVdCRml1cUxGVzZJLXRpeGlZV3B3cXMyaHF5RjUzck96dnF4Q0VwNWZoWVFLc1dlODRzWnpNWjVkc2hRWFFMbmotM3ZTZ0ttQm5RMDZfaWFnNGl2UG9pQ2lu?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "은행주 약세장 속 버크셔 하서웨이 주식 매수해야 할까 - 야후 파이낸스",
+      "title_ko": "은행주 약세장 속 버크셔 해서웨이 주식 매수해야 할까 - 야후 파이낸스",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -440,9 +430,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQakF5V2s1RDJDVnVkMURVVEhlWUMtWVhBd2pxdXl3aXVXRFZUbE1DaEVFbXFIck84RTZQRS1Ud2pLMDcwRU5qYmFvSzZtOXNJVWYwSHg5c2NBVEI0azlXRnhxWVhKVnVRamEwY0FNS2x4b2hCOUNjQmxKRVY1N2hhU3FmX2xrMDhabkNKU3N6VnphUktwQXc?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "뉴욕 최고 거래: 빌 애크먼, 5,000만 달러에 타코닉 부동산 및 나대지 매입",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "ark-news-2026-12-24-f0781f129a334dfc4a18",
@@ -545,9 +533,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaU02LWExRGxLOXRCZl92R0hSb05kUHAzS3ZGS0t1RkR6Ry10VDA4S2pEVEpSR0k3YWJzVWlyQXRjbmdwcG5aQzMxdmEzbVZ0QzRsSWdGTnc1OFJzcDJaUmVMb1h0dXI5VXdDeXVBbHU0YnBiMG1jX2JtaHRlTDlBYzd5eWxjWkZzOVlKb0RsSnVPc2NjeWc?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "억만장자 빌 애크먼, 확실한 인공지능(AI) 주식 2개 종목에 42억 달러 투자 - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "pershing-news-2026-12-24-8708aa07042c6b98e840",
@@ -608,9 +594,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNWlKNG40VmF6VE1SZ2tPSVBrbWF1cmIyWENwMHYtSWR0Mk05aHpyYnVVemhQMWJhOHljNWU2U1JoZEF6REY0TUh0ZFM4VFZmM2lOZ3lBU1lGcWhqYUI2djBUSXctRTZ0RVVCbzFxbU9IdE9JMnQ4Ym45aGxMdmtRdlMtbmt3bF9kQjQzVXNsSmUweFJBbDY4Tndtd1IyckVNNllwRzNtTWRhSUhzNllDRjRNdEtfTWhqMUtj?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "월스트리트의 기업사냥꾼 칼 아이칸의 자산, 260억 달러에서 9억 3,200만 달러로 급감 - 빌리어네어스 아프리카",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "america_first-news-2026-12-24-c1a6b4f646aede22a1b1",
@@ -713,8 +697,27 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQnM2MVFjeVltaXJTUWppNkJoWTBBOXBvX1U5MFlEd3VpUk9xVVZianhldkZfeTM2ZjRKdkt0eHhZOThERXJEaFpEMjlWZmJrUnBJS3FLZkdyeENCSFdlSG9lSTBad1h5REt3N0lsc1N0TmtiWTF5SFdCOWx5bkhJNktIQjlCTHUxSlpzRDFRTENUWHBCYVBnLV8xM2hnN21XSEt4Sl9vWDY?oc=5",
       "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified"
+    },
+    {
+      "id": "oaktree-news-2026-12-23-7ce9125d114fde1833b5",
+      "investorId": "oaktree",
+      "entity_id": "oaktree",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "BNT: SEC Form 15-12G filed by Brookfield Wealth Solutions Ltd. - Quantisnow",
+      "source": "Quantisnow",
+      "publishedAt": "2026-12-23T21:46:23+00:00",
+      "relativeDate": "Dec 23, 2026",
+      "dateISO": "2026-12-23",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRHFQTG9zNkpKUmppc1JuZmRrYlZGaGlwajZMMDV4a2g3bHRvbWVlZmpZM0s0UlJOWWttUGpRNG1oRGw2Q2MxREZzdHoyQ3ZNUHJTeFdpUVRBNklsV3VtTkV4RzFVYklmQXo4T0x4ckJHcXlHUUFOcUdWV0FsTnZkdVFGTXlLWktnSnlyS0RhTEgtdHlwSWc4R25PZ3lHTXQz?oc=5",
+      "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "BN 10% 지분 보유자 브룩필드, 3,590,936주를 3,790만 달러에 매수 (주당 10.56달러)",
+      "title_ko": "BNT: Brookfield Wealth Solutions Ltd., SEC 공시 양식 15-12G 제출 - Quantisnow",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -736,27 +739,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "브룩필드(Brookfield Corp, BNPR-PM.TO) 대차대조표 - 야후 파이낸스 캐나다",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "oaktree-news-2026-12-23-ddb2bc8212ad61d80cac",
-      "investorId": "oaktree",
-      "entity_id": "oaktree",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Form 4 BROOKFIELD REAL ESTATE INCOME TRUST INC.: Brookfield Corp Ltd. (10% Owner) For: 21 December - Investing.com South Africa",
-      "source": "Investing.com South Africa",
-      "publishedAt": "2026-12-23T19:50:57+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQbUlOX3lRbkhNY2VVeGZ1TEltRk9XdVhIVUxBeThpbDRnNzVTUEdEZVFBWHBGMzNUVzRSZEdydGhiWklZdk9kLXVVb3RWdGx3cmc5M2k2N3hkMEJTYUNOQzFjR2ItNkpCNDhZTlNZQTI2LWVkU29YMGJfc2x4V1NybXlQTVVad3pYZVVFQVlIb3VQYjlGUnVaeHBXLXFQQV9jRnk2REtUT0FCLUpRdXBBWWZUWTRsaXY1YmV5ZEdaMjgxekxGUWZnUnZhUmdodEZVRFMtVjZONkFxdDRqaFF3MGhwZFEzV2M?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Form 4 브룩필드 리얼에스테이트 인컴 트러스트: 브룩필드 코퍼레이트 (10% 지분 소유자), 12월 21일자 - Investing.com 남아프리카공화국",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -928,6 +910,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "thirdpoint-news-2026-12-22-43b15c737076fef86b65",
+      "investorId": "thirdpoint",
+      "entity_id": "thirdpoint",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Dan Loeb and 4 Other Big Funds Bought Bank of America. It’s 29% Below Its High. Bargain or Trap? - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-22T19:22:20+00:00",
+      "relativeDate": "Dec 22, 2026",
+      "dateISO": "2026-12-22",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcERpN1JEU0szczVSbFZtNm0yQ2I0c29DSDdweERiWFF5RDFLS0VNMEhQajNrR1gwYkM1dlN2MC03RGtzUVp0T05wX0ltblc3NENKNGE2OHZCSmJKR1h3Q1YwY3ZmTk9tSlFIX0hQa0VUZlpRaDUwVGZjaTJIS1FySkhheVoteEx5TGVwWld4RUR4aU1QbW5PaWk4Z2dBTDhhTkgwc0VzcDNKcVJTM2VyN1lXWURjempj?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "댄 롭 및 대형 펀드 4곳, 뱅크오브아메리카 매수… 고점 대비 29% 하락, 저가 매수인가 함정인가? - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "thirdpoint-news-2026-12-22-59ea24c82255c8e14a50",
       "investorId": "thirdpoint",
       "entity_id": "thirdpoint",
@@ -944,30 +947,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeS1qN1otYkhObzY4SlNCOWM2T01aV19YMEpuTHp0Mi03Qi1rNWJUNXFtVjhmQ3pkTGtNUEIzMGVfYzJ2U0Z5al9NQVdpOHhuYjJ6SGMyb0pfeHhjWXZUVXo4WmtQZkFYQXd6a3NuS1BnNjk5ZEM3UHJzT2V3dGpSQlUtSFcyb19oY0hUdk9YZTR4TkhOTnF1aG1JYWdnaWh4dEE?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "억만장자 다니엘 롭의 서드 포인트, 워너 브라더스 디스커버리 주식 2,000만 주 전량 매각 및 4억 7,500만 달러 규모의 메타 지분 신규 인수 - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "thirdpoint-news-2026-12-22-104567a3234c8164ae1a",
-      "investorId": "thirdpoint",
-      "entity_id": "thirdpoint",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Dan Loeb and 4 Other Big Funds Bought Bank of America. It’s 29% Below Its High. Bargain or Trap? - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-22T16:24:54+00:00",
-      "relativeDate": "Dec 22, 2026",
-      "dateISO": "2026-12-22",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZEt4U1A1NUE0cFVnQlBScHRabmtJdGIwMUhxTC0wMGF2OGk2MmR0eFpwdFI2RHBCMldYYkRxbmJ2QzVBeWZsZmcxMF90M0tNSmVBenBET0YyRWtVQUNaeHdHYm9DX2UxVHhjekNmYmFTbE44QlZoczA1YXQ4dm5JWEh1TUI2eEkwZ1ZUM3F3?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "댄 롭과 다른 대형 펀드 4곳, 뱅크오브아메리카 매수… 고점 대비 29% 하락, 저가 매수인가 함정인가? - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "appaloosa-news-2026-12-22-e93ec0c315d52f90f7a4",
@@ -1007,9 +987,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOdlFMeWQwVHlkemZVcWxrc19JOUlFQ0RBU1ZrTXUwMzdCdFlranRKdGx1bW5BaWZQRmFIQnFuTkEtclNDSW43VUpURXJFRVZ0XzhlM3lPSkp5Z29fX1pzc0hkVV8tV2VsTWNrYlhNengwOXhTVmNJUzAtUVZIeTJyX1dmanZfX3BaMy1HQTFlaGwwSnFmdGdyZHZkWC1JcFpoY01GdVBrUkZ1YnZKWlV5cmliX3N4bVFXQmpfSENGdUdCQUNjTlE?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "미국 헤지펀드 억만장자 댄 롭, 스페이스X 지분 5배 늘려 1억 4,900만 달러 규모로 확대 - 빌리어네어스 아프리카",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "icahn-news-2026-12-22-f65de28a5bf852d5276e",
@@ -1028,9 +1006,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxPeEZwMXBOUlptYmVpaTRJU1gyOHNPbHRiM0dSZnRsZmFnQ3pERjF3RUJrTXRtZm9ZeG1ycERTVEFyTW5MYXhkTHZLZEh3Z2k5UExuTEN3cHljdENrc1F1aVFUQmYyVFN5X2d3QzlwWVFsZmpsT3lWWUo0NnFWYzk0REpkbVZyY3Y5Q3IycXo3dzhSUmpSc1poMVM3Nk1OeVlsUnRPeGxEajU3Q3lPWTFfb1RhZEpoVVg1ZFoxSDM5alF6ZUNvekw3N1pSNUE1dXJBLWZaQlB6R0kyLUFFQXV4bTEweE42RU5JUXdxM0FBRXlPcDU3REN6R1NlX1BxNUZJek9NMWwzdUkzRUlvNjZlblUwc0VaR1NCa0VubDBXRHNUVWxEbHV6VVp4V2k3NktKaEZLY2ljWnZvOTZGVmFtTWNibw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "칼 아이칸의 순자산, 자신의 회사가 그에게 10억 달러 이상을 배당한 해에 10억 달러 아래로 하락… 소득을 위해 1,000주를 매수한 72세의 사연",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "icahn-news-2026-12-22-68005ea5b42907f316d7",
@@ -1091,9 +1067,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYlhySDAtWmNQOEJNZmJqRlFLTF9YckM5VDlaamg1b2JYWDFOdlZaU3VvWE1wTWNMaXBka1hOT2VMRUhrR1ItcHFZd210a0VHaTBoTVk1cUZSNWc5XzRWb1ZkcjNobEtLUnYwRGkzejI5VktRTGhoM1B0MmFTTElDaFF5THZmcW93SFJLUlBoT0dnSXdEWGZaVGloTVRYdw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "억만장자 데이비드 테퍼, AI 칩 붐 이끄는 이 3개 기업에 4억 3,800만 달러 투자 - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "appaloosa-news-2026-12-22-0bb5d58632672fbd473f",
