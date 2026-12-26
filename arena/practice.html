@@ -13,6 +13,7 @@ button{font:inherit;color:inherit;cursor:pointer;font-weight:700;background:#152
 button:focus-visible{outline:3px solid #fff}button:disabled{opacity:.5;cursor:default}
 #tickers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
 #tickers button{padding:10px 3px}button span{display:block;font-size:11px;font-weight:500;color:#c0cdec}
+#tickers .stock-name{margin-top:3px;line-height:1.25;overflow-wrap:anywhere}
 button[aria-pressed=true]{background:#163d40;border-color:#7efacf;color:#87ffcf}
 button[aria-pressed=true] span{color:#afffdf}
 #trade{margin:12px 0;padding:12px;border:1px solid #354367;border-radius:13px}
@@ -57,7 +58,21 @@ svg{width:100%;display:block;overflow:visible;margin:14px 0}
 <a id="back" href="./"></a>
 <script>
 const el=id=>document.getElementById(id);
-const stocks=['NVDA','TSLA','SOXL','AAPL','MSFT','AMZN','GOOGL','KO','BAC','AXP','AMD','VOO'];
+const stockNames={
+ NVDA:['엔비디아','NVIDIA'],
+ TSLA:['테슬라','Tesla'],
+ SOXL:['Direxion 반도체 3배 ETF','Direxion Semiconductor 3× ETF'],
+ AAPL:['애플','Apple'],
+ MSFT:['마이크로소프트','Microsoft'],
+ AMZN:['아마존','Amazon'],
+ GOOGL:['알파벳 (구글)','Alphabet (Google)'],
+ KO:['코카콜라','Coca-Cola'],
+ BAC:['뱅크 오브 아메리카','Bank of America'],
+ AXP:['아메리칸 익스프레스','American Express'],
+ AMD:['어드밴스드 마이크로 디바이시스','Advanced Micro Devices'],
+ VOO:['뱅가드 S&P 500 ETF','Vanguard S&P 500 ETF']
+};
+const stocks=Object.keys(stockNames);
 const benchmark=['AAPL','AXP','KO','GOOGL','BAC'];
 let ko=!navigator.language.startsWith('en'),team=[],round=0,prices,historyA,historyB,headline,positions,lastTurn;
 const t=(a,b)=>ko?a:b;
@@ -151,7 +166,15 @@ function draw(){
  el('tickers').replaceChildren(...(positions?team:stocks).map(s=>{
   const btn=document.createElement('button'),selected=team.includes(s);
   btn.textContent=s;btn.setAttribute('aria-pressed',String(selected));btn.disabled=!!positions||(!selected&&team.length===3);
-  if(positions){const sub=document.createElement('span');sub.textContent=pct(prices[s]);btn.append(sub);btn.style.opacity=1}
+  const sub=document.createElement('span');
+  if(positions){
+   sub.textContent=pct(prices[s]);
+   btn.style.opacity=1;
+  }else{
+   sub.className='stock-name';
+   sub.textContent=t(...stockNames[s]);
+  }
+  btn.append(sub);
   btn.onclick=()=>{team=selected?team.filter(v=>v!==s):[...team,s];draw()};
   return btn;
  }));
