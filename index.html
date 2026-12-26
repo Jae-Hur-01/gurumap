@@ -904,13 +904,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <span data-i18n="match.includeSignals" class="text-xs font-bold text-slate-900 dark:text-white">Include recent post-13F signals (experimental)</span>
               <span id="signals-active-pill" data-i18n="match.adjusted" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">ADJUSTED</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400"><span data-i18n="match.deltaHelp">Applies estimated deltas from recent filings without overwriting official 13F baseline holdings.</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400"><span data-i18n="match.deltaHelp">Uses verified changes in weight since filing.</span></p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-3">
           <label id="wrap-include-news-sub" class="hidden inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 border border-amber-200/70 dark:border-amber-800/60 px-2.5 py-1 rounded-lg cursor-pointer">
             <input id="toggle-include-news" type="checkbox" class="accent-amber-600 rounded" />
-            <span data-i18n="match.includeNews">Include unconfirmed news (0.5x weight)</span>
+            <span data-i18n="match.includeNews">Verified news changes (half weight)</span>
           </label>
           <span data-i18n="match.newsNote" class="text-[10px] text-slate-400 dark:text-slate-500">Unverified news never replaces 13F data.</span>
           <button id="btn-open-share-card" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-sm shadow-blue-500/20 transition-all whitespace-nowrap">
@@ -2354,7 +2354,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       en: {
         'match.heroSuper': "Most Similar Superinvestor",
         'match.heroMega': "Closest Institutional Benchmark",
-        'match.deltaHelp': "Applies estimated deltas from recent filings without overwriting official 13F baseline holdings.",
+        'match.deltaHelp': "Uses verified changes in weight since filing.",
         'match.blendHelp': "Split the weight remaining after themes between holdings and sectors.",
         'welcome.disclaimer': "Verified public reports where linked · Not investment advice.",
         'match.search': "Filter ranking list...",
@@ -2558,7 +2558,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.official': 'Official Filings',
         'sig.news': 'News / Rumors',
         'match.includeSignals': 'Include recent post-13F signals (experimental)',
-        'match.includeNews': 'Include unconfirmed news (0.5x weight)',
+        'match.includeNews': 'Verified news changes (half weight)',
         'match.shareCard': 'Share Card',
         'match.formulaBlend': 'Similarity Formula Blend',
         'match.rankedTitle': 'Superinvestors Ranked',
@@ -2883,7 +2883,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.official': '공식 공시',
         'sig.news': '뉴스 / 루머',
         'match.includeSignals': '최근 13F 이후 시그널 반영 (실험적)',
-        'match.includeNews': '미확인 뉴스 포함 (0.5배 가중치)',
+        'match.includeNews': '검증된 뉴스 변동 포함 (0.5배 가중치)',
         'match.shareCard': '공유 카드',
         'match.formulaBlend': '유사도 산식 비율',
         'match.rankedTitle': '슈퍼투자자 유사도 순위',
@@ -3743,6 +3743,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return {summary, detail};
     }
 
+    function dnaLabel(r) {
+      if (!Number.isFinite(r?.styleDNA)) return '';
+      const label = r.themePct == null ? (state.lang==='ko'?'섹터 DNA':'Sector DNA') : (state.lang==='ko'?'스타일 DNA':'Style DNA');
+      return label+' '+r.styleDNA.toFixed(1)+'%';
+    }
     function formatMatchShared(result) {
       const ko = state.lang === 'ko';
       const count = result.sharedTickers.length;
@@ -5546,7 +5551,17 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const wS = 100 - wT;
       document.getElementById('blend-ticker-pct').textContent = `${wT}%`;
       document.getElementById('blend-sector-pct').textContent = `${wS}%`;
-      document.getElementById('toggle-include-signals').checked = state.includeSignalsInMatch;
+      const toggle = document.getElementById('toggle-include-signals');
+      const hasOfficial = FILING_ENTITIES.some(inv=>buildAdjustedHoldingsMap(inv,true,false).appliedCount>0);
+      const hasNews = FILING_ENTITIES.some(inv=>buildAdjustedHoldingsMap(inv,false,true).appliedCount>0);
+      toggle.disabled = !hasOfficial && !hasNews;
+      document.getElementById('toggle-include-news').disabled = !hasNews;
+      if (toggle.disabled) {
+        state.includeSignalsInMatch = state.includeNewsInMatch = false;
+        document.querySelector('[data-i18n="match.deltaHelp"]').textContent = state.lang==='ko'
+          ? '공시 이후 확인된 비중 변동이 없어요.' : 'No verified weight changes since filing.';
+      }
+      toggle.checked = state.includeSignalsInMatch;
       document.getElementById('toggle-include-news').checked = state.includeNewsInMatch;
       document.getElementById('signals-active-pill').classList.toggle('hidden', !state.includeSignalsInMatch);
       document.getElementById('wrap-include-news-sub').classList.toggle('hidden', !state.includeSignalsInMatch);
@@ -5563,7 +5578,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         document.getElementById('hero-super-score').textContent = `${topSuper.overall.toFixed(1)}%`;
         document.getElementById('hero-super-firm').textContent = `${topSuper.investor.firm} · ${tStyle(topSuper.investor.style)}${sd ? ' · ' + (topSuper.deltaVsBaseline > 0 ? '+' : '') + topSuper.deltaVsBaseline.toFixed(1) + '% vs 13F' : ''}`;
         document.getElementById('hero-super-shared').textContent = myStats.items.length > 0
-          ? formatMatchShared(topSuper)
+          ? dnaLabel(topSuper) + " · " + formatMatchShared(topSuper)
           : (state.lang === 'ko' ? '종목을 추가해 비교해 보세요' : 'Add stocks to compute match');
       }
       if (topMega) {
@@ -5576,7 +5591,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         document.getElementById('hero-mega-score').textContent = `${topMega.overall.toFixed(1)}%`;
         document.getElementById('hero-mega-firm').textContent = `${topMega.investor.firm} · ${tStyle(topMega.investor.style)}${md}`;
         document.getElementById('hero-mega-shared').textContent = myStats.items.length > 0
-          ? formatMatchShared(topMega)
+          ? dnaLabel(topMega) + " · " + formatMatchShared(topMega)
           : (state.lang === 'ko' ? '종목을 추가해 비교해 보세요' : 'Add stocks to compute match');
       }
 
@@ -6067,7 +6082,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return [
         isQuickMatch() ? quickLabel() + ' · ' + myStats.items.map(p => p.ticker).join(', ') : myStats.items.some(isDemoPosition) ? (state.lang === 'ko' ? '예시 포트폴리오 · 데모' : 'DEMO · Example holdings') : '',
         state.lang === 'ko' ? `GuruMap 투자 유형 · ${persona.title}` : `GuruMap Investor Persona: ${persona.title}`,
-        `${persona.tagline}`,
+        persona.tagline, dnaLabel(top3[0]),
         state.lang === 'ko' ? `유사도 상위 투자자 · ${topMatchesLine}` : `Top Superinvestor Matches: ${topMatchesLine}`,
         topMega ? `${state.lang === 'ko' ? '가장 비슷한 펀드 ·' : 'Closest Benchmark:'} ${topMega.investor.name} (${topMega.overall.toFixed(0)}%)` : '',
          `${state.lang === 'ko' ? '공통 종목 ·' : 'Shared Tickers:'} ${sharedLine}`,
@@ -6292,7 +6307,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function roastText(m) {
-      return [m.title, m.mode, m.match, m.tier, '', ...m.joke, '', m.note,
+      return [m.title, m.mode, m.match, m.tier, dnaLabel(m.best), '', ...m.joke, '', m.note,
         ...m.meters.map(([name,n])=>name+' '+n+'/100'), '', m.cta, m.prompt, 'GuruMap · '+challengeURL].join('\n');
     }
 
@@ -6316,7 +6331,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       ctx.textAlign='right'; type(m.mode,1016,91,30,muted,580,600); ctx.textAlign='left';
       type(m.title,60,256,82,cream,676,900);
       type(m.match,65,328,37,lime,700);
-      type(m.tier,65,392,36,cream,710,700);
+      type(m.tier,65,385,31,cream,690,700);
+      type(dnaLabel(m.best),65,425,30,lime,700,700);
       if (m.best.overall>0) {
         drawCircularImage(ctx,img,905,269,110,orange,7);
         if (!img) {
@@ -6441,6 +6457,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
       ctx.fillStyle = '#ffffff';
       ctx.font = '700 13px Inter, system-ui, sans-serif';
       ctx.fillText(quick ? 'GuruMap · ' + quickLabel() : myStats.items.some(isDemoPosition) ? 'GuruMap DNA · DEMO' : 'GuruMap DNA', 87, 69, quick ? 278 : 145);
+
+      ctx.font = '700 17px system-ui, sans-serif';
+      ctx.fillStyle = '#a7f3d0';
+      ctx.fillText(dnaLabel(top3[0]), 404, 70, 270);
 
       // Left column: Persona Archetype Title
       ctx.fillStyle = '#93c5fd';
