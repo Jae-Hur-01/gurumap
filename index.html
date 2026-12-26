@@ -2077,6 +2077,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     const BROOKFIELD = { id: 'oaktree', category: 'megafund', name: 'Brookfield Corp.', firm: 'Combined 13F (includes Oaktree)', style: 'Value', accent: '#047857', aum: 'N/A',
         summary: 'Brookfield combination report; awaiting verified holdings.',
         holdings: [] };
+    // Register additional managers only once matching SEC data is available.
     const FILING_ENTITIES = [...SUPERINVESTORS, BROOKFIELD];
     const MEGAFUNDS = [
       { id: 'blackrock', category: 'megafund', name: 'BlackRock', firm: 'BlackRock Institutional', style: 'Index', accent: '#0f172a', aum: '$4.8T',
@@ -8415,6 +8416,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         && cfgRes.status === 'fulfilled' && Array.isArray(cfgRes.value?.superinvestors)
         && mediaRes.status === 'fulfilled' && MEDIA_FUN.every(inv => Array.isArray(mediaRes.value?.entities?.[inv.id]?.holdings) && mediaRes.value.entities[inv.id].holdings.some(h => h && h.ticker && Number(h.weight)>0));
       if (!validFeeds) throw new Error('Incomplete data feeds');
+
       for (const [key, result] of [['holdings', holdRes], ['signals', sigRes], ['media', mediaRes]]) {
         feedFreshness[key] = result.status === 'fulfilled' && result.value ? result.value.updatedAt : null;
       }

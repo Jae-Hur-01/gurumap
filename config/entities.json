@@ -130,75 +130,93 @@
       "verificationStatus": "unverified"
     },
     {
-      "id": "coatue",
-      "name": "Philippe Laffont",
-      "firm": "Coatue Management",
-      "cik": "0001135730",
+      "id": "nps",
+      "name": "National Pension Service",
+      "nameKo": "국민연금공단",
+      "cik": "0001608046",
+      "firm": "National Pension Service",
+      "style": "Index",
       "status": "active",
-      "note": "",
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "gates",
+      "name": "Gates Foundation Trust",
+      "nameKo": "게이츠 재단 신탁",
+      "cik": "0001166559",
+      "firm": "Gates Foundation Trust",
+      "style": "Value",
+      "status": "active",
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "harvard",
+      "name": "Harvard Management",
+      "nameKo": "하버드 대학 기금",
+      "cik": "0001082621",
+      "firm": "Harvard Management Co Inc",
+      "style": "Growth",
+      "status": "active",
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "soros",
+      "name": "Soros Fund Management",
+      "nameKo": "소로스 펀드",
+      "cik": "0001029160",
+      "firm": "Soros Fund Management LLC",
+      "style": "Macro",
+      "status": "active",
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "bridgewater",
+      "name": "Bridgewater",
+      "nameKo": "브리지워터",
+      "cik": "0001350694",
+      "firm": "Bridgewater Associates LP",
+      "style": "Macro",
+      "status": "active",
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "rentech",
+      "name": "Renaissance Technologies",
+      "nameKo": "르네상스 테크놀로지스",
+      "cik": "0001037389",
+      "firm": "Renaissance Technologies LLC",
+      "style": "Quant/Multi",
+      "status": "active",
       "verificationStatus": "unverified"
     },
     {
       "id": "altimeter",
       "name": "Brad Gerstner",
-      "firm": "Altimeter Capital Management",
+      "nameKo": "브래드 거스트너",
       "cik": "0001541617",
+      "firm": "Altimeter Capital Management",
+      "style": "Tech",
       "status": "active",
-      "note": "",
       "verificationStatus": "unverified"
     },
     {
-      "id": "dalal",
-      "name": "Mohnish Pabrai",
-      "firm": "Dalal Street",
-      "cik": "0001549575",
+      "id": "coatue",
+      "name": "Philippe Laffont",
+      "nameKo": "필리프 라퐁",
+      "cik": "0001135730",
+      "firm": "Coatue Management LLC",
+      "style": "Tech",
       "status": "active",
-      "note": "",
-      "verificationStatus": "unverified"
-    },
-    {
-      "id": "fundsmith",
-      "name": "Terry Smith",
-      "firm": "Fundsmith",
-      "cik": "0001569205",
-      "status": "active",
-      "note": "",
-      "verificationStatus": "unverified"
-    },
-    {
-      "id": "dorsey",
-      "name": "Pat Dorsey",
-      "firm": "Dorsey Asset Management",
-      "cik": "0001671657",
-      "status": "active",
-      "note": "",
-      "verificationStatus": "unverified"
-    },
-    {
-      "id": "viking",
-      "name": "Andreas Halvorsen",
-      "firm": "Viking Global Investors",
-      "cik": "0001103804",
-      "status": "active",
-      "note": "",
       "verificationStatus": "unverified"
     },
     {
       "id": "tci",
       "name": "Chris Hohn",
-      "firm": "TCI Fund Management",
+      "nameKo": "크리스 혼",
       "cik": "0001647251",
+      "firm": "TCI Fund Management Ltd",
+      "style": "Activist",
       "status": "active",
-      "note": "",
-      "verificationStatus": "unverified"
-    },
-    {
-      "id": "valley",
-      "name": "Dev Kantesaria",
-      "firm": "Valley Forge Capital Management",
-      "cik": "0001697868",
-      "status": "active",
-      "note": "",
       "verificationStatus": "unverified"
     }
   ]
