@@ -14,8 +14,12 @@ def main():
             if not any(p.from_code == src and p.to_code == dst for p in package.get_installed_packages()):
                 model = next(p for p in available if p.from_code == src and p.to_code == dst)
                 package.install_from_path(model.download())
-            output = translate.translate(sample, src, dst)
-            if not re.search(expected, output):
+            if src == "ko":
+                from fetch_signals import translate_retail_title
+                output = translate_retail_title(sample)
+            else:
+                output = translate.translate(sample, src, dst)
+            if not output or not re.search(expected, output):
                 raise RuntimeError("Unexpected translation output")
             print(f"{src} -> {dst} smoke test: {output}")
         except Exception as exc:
