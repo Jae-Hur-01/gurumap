@@ -1298,7 +1298,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
   </div>
 
   <!-- ==================== MODAL: CONFIRM DELETE ==================== -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+  <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-sm p-5 space-y-4">
       <div class="flex items-start gap-3">
         <div class="p-2 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 shrink-0">
@@ -2415,7 +2415,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'port.syncPrices': 'Sync Prices',
         'port.syncDone': 'Updated {n} of {total} position{s} to latest close ({date})',
         'port.syncNone': 'No matching live prices found in returns.json yet.',
-        'port.clearConfirm': 'Clear all holdings from your portfolio? You can restore the default sample anytime.',
+        'port.clearConfirm': 'Delete all holdings from My Portfolio? This cannot be undone.',
         'port.clearedToast': 'All holdings cleared',
         'port.resetSample': 'Preview demo',
         'port.emptyTitle': 'Your portfolio is empty',
@@ -2737,7 +2737,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'port.syncPrices': '종가 반영',
         'port.syncDone': '{total}개 중 {n}개 종목을 최신 종가({date})로 반영했어요',
         'port.syncNone': 'returns.json에 일치하는 최신 종가 데이터가 아직 없어요.',
-        'port.clearConfirm': '보유 종목을 모두 삭제할까? 기본 샘플로 다시 복원할 수도 있어.',
+        'port.clearConfirm': '내 포폴의 모든 종목을 삭제할까요? 삭제한 내역은 되돌릴 수 없어요.',
         'port.clearedToast': '보유 종목을 모두 삭제했어',
         'port.resetSample': '데모 보기',
         'port.emptyTitle': '보유 종목이 비어 있어요',
@@ -6964,11 +6964,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       document.getElementById('btn-clear-portfolio').addEventListener('click', () => {
         if (state.portfolio.length === 0) return;
-        if (!window.confirm(t('port.clearConfirm'))) return;
-        state.portfolio = [];
-        savePortfolio();
-        renderAll();
-        showToast(t('port.clearedToast'), 'info');
+        openConfirmModal(t('port.clearAll'), t('port.clearConfirm'), () => {
+          state.portfolio = [];
+          savePortfolio();
+          renderAll();
+          showToast(t('port.clearedToast'), 'info');
+        }, t('port.clearAll'));
+        document.getElementById('btn-confirm-cancel').focus();
       });
 
       const emptyRestoreBtn = document.getElementById('empty-restore-btn');
