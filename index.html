@@ -174,6 +174,7 @@
 .popup-lang [aria-pressed=true] {background:#dbeafe;color:#1d4ed8}
 .dark .popup-lang {color:#cbd5e1}
 .dark .popup-lang [aria-pressed=true] {background:#1e3a5f;color:#93c5fd}
+#tab-matcher.empty-match > :not(#match-start) { display:none; }
 #share-card-modal { box-sizing:border-box; width:100%; max-width:100dvw; }
 html:lang(ko) :is(#welcome-modal, #investor-selector-grid, #matcher-rankings-list, #signals-feed-grid, #signals-media-subfilter, #explorer-investor-name) {
   word-break:keep-all;
@@ -805,10 +806,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     <!-- ==================== TAB: INVESTOR SIMILARITY MATCHER ==================== -->
     <section id="tab-matcher" class="tab-panel hidden space-y-5">
-      <div class="flex flex-wrap items-center gap-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 px-3 py-2">
+      <div id="match-start" class="flex flex-wrap items-center gap-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 px-3 py-2">
+        <h2 hidden id="empty-match-title" class="w-full text-lg font-bold"></h2>
         <button id="quick-open" type="button" class="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white hover:bg-indigo-700"></button>
         <span id="quick-status" class="flex-1 min-w-[160px] text-xs leading-relaxed text-indigo-900 dark:text-indigo-100"></span>
         <button type="button" hidden id="quick-exit" class="text-xs font-semibold underline text-indigo-700 dark:text-indigo-200" data-i18n="quick.exit">Exit Quick Match</button>
+        <button hidden type="button" id="empty-match-portfolio" class="w-full py-2 text-sm font-semibold underline"></button>
         <p id="quick-basis" hidden data-i18n="quick.basis" class="w-full text-xs leading-relaxed text-indigo-900 dark:text-indigo-100"></p>
       </div>
       <div id="match-demo" hidden class="rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-200 text-xs px-3 py-2">
@@ -4027,7 +4030,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                   sim.overall >= 50
                     ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
                     : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
-                }">${t('explore.matchBadge', { pct: sim.overall.toFixed(0) })}</span>
+                }">${myStats.items.length ? t('explore.matchBadge', { pct: sim.overall.toFixed(0) }) : '—'}</span>
               </div>
               <div class="flex items-center justify-between gap-1 text-[10px] text-slate-500 dark:text-slate-400">
                 <div class="flex flex-wrap items-center gap-1 min-w-0">
@@ -4089,7 +4092,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           statusBadgeEl.classList.add('hidden');
         }
       }
-      document.getElementById('inspector-match-badge').textContent = t("explore.matchBadge", {pct: invSim.overall.toFixed(1)});
+      document.getElementById('inspector-match-badge').textContent = !myStats.items.length ? '—' : t("explore.matchBadge", {pct: invSim.overall.toFixed(1)});
 
       if (!state.selectedHoldingTicker || !investor.holdings.some(h => h.ticker === state.selectedHoldingTicker)) {
         state.selectedHoldingTicker = investor.holdings[0]?.ticker || null;
@@ -4669,9 +4672,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
         if (mobMatchScore) mobMatchScore.textContent = `${topSuper.overall.toFixed(1)}%`;
       } else {
         document.getElementById('kpi-top-match-name').textContent = t('kpi.addStocks');
-        document.getElementById('kpi-top-match-score').textContent = t('kpi.matchSuffix', { pct: '0' });
+        document.getElementById('kpi-top-match-score').textContent = '—';
         if (mobMatchName) mobMatchName.textContent = t('kpi.addStocks');
-        if (mobMatchScore) mobMatchScore.textContent = '0%';
+        if (mobMatchScore) mobMatchScore.textContent = '—';
       }
 
       // ETF look-through effective exposure (computed before table so rows can show Unwrapped badges)
@@ -5237,6 +5240,17 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('quick-exit').hidden = !quick;
       document.getElementById('quick-basis').hidden = !quick;
       document.querySelector('[data-i18n="match.sideBySide"]').textContent = quick ? t('quick.title') + ' vs.' : t('match.sideBySide');
+      const empty = !matchPositions().length;
+      document.getElementById('tab-matcher').classList.toggle('empty-match', empty);
+      const heading = document.getElementById('empty-match-title');
+      const build = document.getElementById('empty-match-portfolio');
+      heading.hidden = build.hidden = !empty;
+      if (empty) {
+        heading.textContent = state.lang === 'ko' ? '나와 가장 닮은 투자자는?' : 'Who’s your closest match?';
+        build.textContent = t('welcome.ctaPort');
+        document.getElementById('quick-status').textContent = state.lang === 'ko' ? '관심 종목 3개부터 비교할 수 있어요.' : 'Start with just 3 stocks.';
+        return;
+      }
       const demo = matchPositions().some(isDemoPosition);
       document.getElementById('match-demo').hidden = !demo;
       document.getElementById('match-demo-text').textContent = state.lang === 'ko' ? '예시 종목으로 계산한 데모 결과입니다.' : 'Demo match based on example holdings.';
@@ -8029,6 +8043,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function bindWelcomeEvents() {
       bindQuickMatch();
+      document.getElementById('empty-match-portfolio').onclick = () => switchTab('portfolio');
       document.getElementById('match-demo-exit').addEventListener('click', () => switchTab('portfolio'));
       const btnOpen = document.getElementById('btn-open-welcome');
       const btnClose = document.getElementById('welcome-modal-close');
