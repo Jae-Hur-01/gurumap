@@ -1,0 +1,17 @@
+name: Check 13F coverage
+on:
+  pull_request:
+    paths:
+      - 'config/entities.json'
+      - '.github/workflows/verify-expansion.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/fetch_13f.py
+        env:
+          SEC_USER_AGENT: 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)'
+      - run: python3 scripts/validate_data.py
