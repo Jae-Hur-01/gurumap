@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T10:42:57Z",
+  "updatedAt": "2026-12-26T12:56:17Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -41,7 +41,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxNYUFZODY2OS02dHMxaGRoNVM4WjZ6ODhqM25QNzlTZXlhRmlHM2RYSHR6YTdoczZSS29wWUlHczNNM3JaLXJOaXhNcGJPZjJSbWl0Zmxxd2RWQ0kzS1dBSFRFQVQ5aFZGSW9Ja0NFWnYzZV9vc0JGYkJBQlFJN29reXJjNGYzY0FtaDlHUnA0aTVRRmVYSUlkUGZjOGphXzhIZHBoV3BUSDhETU1SV19fU0lRVmFOZ2p3TTNmMldWclU1NTd5a05PNXZyNV9JUXFwNXZfbkhXVE1yaHNkV1FURlpyMjVyY0hkUExnajJwTVFtX0FReGpnamoyeV9hZXU1NW1PQm1wMVdXQUZ1dUQycnBCcXAtS1VYbWMzVldlNjBVeWNJQ1pfYVV5QnV5UjRtTmRvZUF6RW9CMGtCX2owRlRKZEV2OHB5cG9v?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Stanley Druckenmiller Bought $6 Billion 의 기술 주식 월 2000 을 잃고 $3 Billion 을 6 주. 2026 년, 그는 AI Stocks Fell 전에 AMD와 알파벳을 판매하고 '나는 아니다"
     },
     {
       "id": "ark-news-2026-12-25-ddc54842e0c9dc3525a8",
@@ -60,7 +61,28 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORjZrMHRTbzd3Y2tfY2x5NU5pbHdFM3cxZzVjbHpzMWYySTR1UmZEM0V4RFJHTU9FY0x4a0FfUHVlc2NscHNKSFhyLW9Bd2VCUGxwNEhZMFM4Znc5YTJweHNvOXRSVWFweWpyQV95TENYaXgwb1FzMGVBSVVVaUZhbDM2RzlXNjFJSXZqTUlrVDNMclNqYThBUHUwX292ZGJW?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Cathie Wood Bought Archer Aviation 4 세션에서 행. 다음은 ACHR의 $100,000로 65 세의 의미 - Yahoo Finance"
+    },
+    {
+      "id": "duquesne-news-2026-12-25-6020447e73ab7baa8324",
+      "investorId": "duquesne",
+      "entity_id": "duquesne",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "SPCX Stock Dethrones Intel As Nvidia’s Biggest Holding — Druckenmiller Buys In And Tepper Ups His Stake Over 1,600% - Stocktwits",
+      "source": "Stocktwits",
+      "publishedAt": "2026-12-25T15:46:53+00:00",
+      "relativeDate": "Dec 25, 2026",
+      "dateISO": "2026-12-25",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQSlktdUdSOFJ2VHRhYWYxQjNpUGdEZXltLXpFeEpRcEFLTl85enBJcjBVUWRTdi16d0JDSVQxOWtMcTQzRkszRVBZWVZQRkdFR2RVQTA0amRPdTluVktKSE15TnZKWlVXUXl6ekNqcklwRmlGRkplSzVnTmE2RFE5dmt2VDFuY250TG9KN3lPWDJxa0dSbEEzZlRZMzdpOWZ3ZjUyNjNMZUFvY2x5ZzNmNm9wQnBLZEVtd2dwUlhEWFlPTGgzaDZQbGZSWGhhWEpUZEhNTEc1ZDlxNUhaamJWV3pxaUZ4OGc?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "SPCX Stock Dethrones Intel As Nvidia의 가장 큰 홀딩 - Druckenmiller는 1,600 % 이상 Tepper에서 구매합니다 - Stocktwits"
     },
     {
       "id": "thiel-news-2026-12-25-4f60d5c931f969474d3d",
@@ -79,7 +101,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNeTFpekpoSEtKZlA0SUNiUjN5R2dkekF3VUV5TmdsZHlDSmNKdmp1UzdSSFRmYzBqYWZuRUhQTEtEYml5MlVSb19PSUdWTzFNWUtnOU4xbUswaGJEeWE5Z21jUmtuMFVhSjEzNW1GSEpJZ3FERUtwTURPejZfU1MyYlZBWWhRSG9MbnpuMEx4OWNEb1d5b245UHJXYU9LUlB5bkIwYXBVelowZUhwNG16VlZaM2dkSjJOeEJTU1Jhdw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "피터 Thiel Bought $122 Million의 Palantir 주식 5 주 Ago. 그는 $55 Million - 24 / 7 월 세인트입니다."
     },
     {
       "id": "berkshire-news-2026-12-25-70af98f87882eca2e5bf",
@@ -119,7 +142,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcXg4NWxucDdrZkhfSU54SHpNNjlKT1lpWHdTbVJ1YUNtSjJSa1BMdkxTWnl6dTJjdjg1M3ZGcDlpVWpPZWxyU1ZvcktsU0dRaWtQM3pNdkh4aERXZWJnZlBaUmV0bUloaHIwY0hRQXgzTVdDN0hPUkZ2ZUJkOGwtcG1XblY0YlZ4b1ZlSmpQNlpIaEJzZzNoREVzSE5KMmFJdXNwMVVjaw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "아마존은 Seth Klarman의 가장 큰 위치입니다 : $933 Million, 그의 주식 포트폴리오의 18% - TIKR.com"
     },
     {
       "id": "ark-news-2026-12-25-41f0b9b8de2b3495094e",
@@ -430,7 +454,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQakF5V2s1RDJDVnVkMURVVEhlWUMtWVhBd2pxdXl3aXVXRFZUbE1DaEVFbXFIck84RTZQRS1Ud2pLMDcwRU5qYmFvSzZtOXNJVWYwSHg5c2NBVEI0azlXRnhxWVhKVnVRamEwY0FNS2x4b2hCOUNjQmxKRVY1N2hhU3FmX2xrMDhabkNKU3N6VnphUktwQXc?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "NYC의 최고 거래 : 빌 Ackman은 Taconic 속성을 구입, $50M에 대한 백신 많은 - 실제 거래"
     },
     {
       "id": "ark-news-2026-12-24-f0781f129a334dfc4a18",
@@ -533,7 +558,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaU02LWExRGxLOXRCZl92R0hSb05kUHAzS3ZGS0t1RkR6Ry10VDA4S2pEVEpSR0k3YWJzVWlyQXRjbmdwcG5aQzMxdmEzbVZ0QzRsSWdGTnc1OFJzcDJaUmVMb1h0dXI5VXdDeXVBbHU0YnBiMG1jX2JtaHRlTDlBYzd5eWxjWkZzOVlKb0RsSnVPc2NjeWc?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "억만 장자 빌 Ackman은 $4.2 Billion이 투자 2 No-Brainer 인공 지능 (AI) 주식 - Yahoo Finance"
     },
     {
       "id": "pershing-news-2026-12-24-8708aa07042c6b98e840",
@@ -594,7 +620,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNWlKNG40VmF6VE1SZ2tPSVBrbWF1cmIyWENwMHYtSWR0Mk05aHpyYnVVemhQMWJhOHljNWU2U1JoZEF6REY0TUh0ZFM4VFZmM2lOZ3lBU1lGcWhqYUI2djBUSXctRTZ0RVVCbzFxbU9IdE9JMnQ4Ym45aGxMdmtRdlMtbmt3bF9kQjQzVXNsSmUweFJBbDY4Tndtd1IyckVNNllwRzNtTWRhSUhzNllDRjRNdEtfTWhqMUtj?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Wall Street raider Carl Icahn의 재산은 $932 million에서 $26 billion로 떨어졌습니다. 주요 특징"
     },
     {
       "id": "america_first-news-2026-12-24-c1a6b4f646aede22a1b1",
@@ -947,7 +974,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeS1qN1otYkhObzY4SlNCOWM2T01aV19YMEpuTHp0Mi03Qi1rNWJUNXFtVjhmQ3pkTGtNUEIzMGVfYzJ2U0Z5al9NQVdpOHhuYjJ6SGMyb0pfeHhjWXZUVXo4WmtQZkFYQXd6a3NuS1BnNjk5ZEM3UHJzT2V3dGpSQlUtSFcyb19oY0hUdk9YZTR4TkhOTnF1aG1JYWdnaWh4dEE?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "억만 장자 Daniel Loeb의 세 번째 포인트는 모든 20 백만 명의 워너 브라더스를 판매했습니다. 발견 주식 및 $475 Million 메타 스테이크를 엽니 다 - Yahoo Finance"
     },
     {
       "id": "appaloosa-news-2026-12-22-e93ec0c315d52f90f7a4",
@@ -987,7 +1015,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOdlFMeWQwVHlkemZVcWxrc19JOUlFQ0RBU1ZrTXUwMzdCdFlranRKdGx1bW5BaWZQRmFIQnFuTkEtclNDSW43VUpURXJFRVZ0XzhlM3lPSkp5Z29fX1pzc0hkVV8tV2VsTWNrYlhNengwOXhTVmNJUzAtUVZIeTJyX1dmanZfX3BaMy1HQTFlaGwwSnFmdGdyZHZkWC1JcFpoY01GdVBrUkZ1YnZKWlV5cmliX3N4bVFXQmpfSENGdUdCQUNjTlE?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "미국 헤지 펀드 억만 장자 Dan Loeb는 SpaceX 지분을 $149 million로 들어갑니다 - 억만 장자. 주요 특징"
     },
     {
       "id": "icahn-news-2026-12-22-f65de28a5bf852d5276e",
@@ -1006,7 +1035,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxPeEZwMXBOUlptYmVpaTRJU1gyOHNPbHRiM0dSZnRsZmFnQ3pERjF3RUJrTXRtZm9ZeG1ycERTVEFyTW5MYXhkTHZLZEh3Z2k5UExuTEN3cHljdENrc1F1aVFUQmYyVFN5X2d3QzlwWVFsZmpsT3lWWUo0NnFWYzk0REpkbVZyY3Y5Q3IycXo3dzhSUmpSc1poMVM3Nk1OeVlsUnRPeGxEajU3Q3lPWTFfb1RhZEpoVVg1ZFoxSDM5alF6ZUNvekw3N1pSNUE1dXJBLWZaQlB6R0kyLUFFQXV4bTEweE42RU5JUXdxM0FBRXlPcDU3REN6R1NlX1BxNUZJek9NMWwzdUkzRUlvNjZlblUwc0VaR1NCa0VubDBXRHNUVWxEbHV6VVp4V2k3NktKaEZLY2ljWnZvOTZGVmFtTWNibw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Carl Icahn의 Net Worth Fell 아래 $1 Billion 올해의 그의 소유 회사들은 Payouts에서 $1 Billion보다 더 선언했습니다. 다음은 소득에 대한 1,000 단위를 버리지 않는 72 년 오래 된 것입니다."
     },
     {
       "id": "icahn-news-2026-12-22-68005ea5b42907f316d7",
@@ -1067,28 +1097,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYlhySDAtWmNQOEJNZmJqRlFLTF9YckM5VDlaamg1b2JYWDFOdlZaU3VvWE1wTWNMaXBka1hOT2VMRUhrR1ItcHFZd210a0VHaTBoTVk1cUZSNWc5XzRWb1ZkcjNobEtLUnYwRGkzejI5VktRTGhoM1B0MmFTTElDaFF5THZmcW93SFJLUlBoT0dnSXdEWGZaVGloTVRYdw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
-    },
-    {
-      "id": "appaloosa-news-2026-12-22-0bb5d58632672fbd473f",
-      "investorId": "appaloosa",
-      "entity_id": "appaloosa",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "SpaceX vs. Oracle: David Tepper Just Loaded Up on Both—Only One Has the 2027 Cash-Flow Math - AOL.ca",
-      "source": "AOL.ca",
-      "publishedAt": "2026-12-22T12:36:51+00:00",
-      "relativeDate": "Dec 22, 2026",
-      "dateISO": "2026-12-22",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBSQzVyNXhFam1DaklLUFJYdDRGM3c3WUJKZ1lwR2s3ZHFReFh3SjhsREdnc191T3VNcUkxU0RfaHFBNXVYbWtKRVRSaWFXdTUtaHRGN3dJQTZRODQ4aEVmVzh6el9HZW9RTjM2WW9EaWY1YS04WW8tdkJnV0w?oc=5",
-      "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "스페이스X 대 오라클: 데이비드 테퍼가 양쪽 모두에 대거 투자한 이유 — 2027년 현금흐름 계산이 나오는 곳은 단 한 곳 - AOL.ca",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "title_ko": "Billionaire David Tepper 이제 $438 Million가 AI 칩 붐 뒤에이 3 회사에서 타고 있습니다 - Yahoo Finance"
     },
     {
       "id": "edgar-berkshire-000119312526503585",
