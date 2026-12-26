@@ -362,3 +362,36 @@ class BroadcastTests(unittest.TestCase):
         for xml in ['<rss/>','<rss><channel><title>Mad Money w/ Jim Cramer</title></channel></rss>']:
             with self.assertRaises(ValueError):
                 m.mad_money(xml,m.dt.date(2026,12,25))
+
+
+class RetailEnglishTests(unittest.TestCase):
+    def test_retail_translation_and_cache(self):
+        import fetch_signals as f
+        from unittest.mock import Mock, patch
+        model = Mock(return_value="Korean investors bought GMNUM1 in shares")
+        row = dict(investorId="kr_retail", headline="서학개미 3천억원 순매수 - 연합뉴스", source="연합뉴스")
+        original = row.copy()
+        rows = [row, dict(row, investorId="berkshire"), dict(row, title_en="Reviewed title")]
+        with patch.dict(sys.modules, {"argostranslate": types.SimpleNamespace(translate=types.SimpleNamespace(translate=model))}), patch.dict(f.os.environ, GURUMAP_LOCAL_TRANSLATION="1"):
+            self.assertEqual(f.enrich_retail_english(rows), 1)
+            self.assertEqual(f.enrich_retail_english(rows), 0)
+        self.assertEqual(model.call_count, 1)
+        self.assertEqual(model.call_args.args[1:], ("ko", "en"))
+        self.assertNotIn("연합뉴스", model.call_args.args[0])
+        self.assertEqual(row["title_en"], "Korean investors bought KRW 300,000,000,000 in shares")
+        self.assertEqual(row["headline"], original["headline"])
+        self.assertNotIn("title_en", rows[1])
+        self.assertEqual(rows[2]["title_en"], "Reviewed title")
+
+    def test_failure_and_changed_numbers_are_retried(self):
+        import fetch_signals as f
+        from unittest.mock import Mock, patch
+        model = Mock(side_effect=[OSError("offline"), "Sales rose 100 times", "매수 GMNUM1", "Purchases rose GMNUM1-fold"])
+        row = dict(entity_id="kr_retail", headline="순매수 16배", title_ko="순매수 16배")
+        with patch.dict(sys.modules, {"argostranslate": types.SimpleNamespace(translate=types.SimpleNamespace(translate=model))}), patch.dict(f.os.environ, GURUMAP_LOCAL_TRANSLATION="1"):
+            for _ in range(3):
+                self.assertEqual(f.enrich_retail_english([row]), 0)
+                self.assertNotIn("title_en", row)
+                self.assertEqual(row["title_ko"], "순매수 16배")
+            self.assertEqual(f.enrich_retail_english([row]), 1)
+            self.assertEqual(row["title_en"], "Purchases rose 16-fold")
