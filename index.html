@@ -4963,6 +4963,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function koreanNewsTitle(row) {
       let title = String(row.title_ko || row.headline_ko || '');
+      title = title.replace(/드[라러루]켄\s*밀러/g, '드러켄밀러');
       title = title.replace(/버크셔\s*[하해]서웨이/g, '버크셔 해서웨이');
       const original = row.headline || row.title || '';
       if (/\bCapital One\b/i.test(original)) title = title.replace(/캐피[털탈]\s*오네/g, '캐피털 원');
@@ -4988,6 +4989,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
     function groupDuplicateNews(rows) {
       const output = [], keys = new Map(), topics = new Map();
       function topicKey(row, title) {
+        if (row.investorId === 'thiel' && /\b(?:palantir|pltr)\b/.test(title) &&
+            /\b(?:buys?|bought|buying)\s+122\s*(?:m|million)\b/.test(title)) return 'thiel-pltr-122m';
+        if (row.investorId === 'ark' && /\b(?:buys?(?: more)?|bought|loads? up on)\s+(?:tsmc|tsm|taiwan semiconductor)\b/.test(title) &&
+            /\b(?:cuts?|trims?)\s+anthropic\b/.test(title)) return 'ark-tsmc-anthropic';
         if (row.investorId === 'scion' && /\b(?:broadcom|avgo)\b/.test(title) &&
             /\b(?:buys?|bought|buying)\s+(?:shares (?:of|in) )?(?:broadcom|avgo)\b/.test(title)) return 'scion-broadcom-buy';
         if (row.investorId === 'berkshire' && /\bdelta air lines\b/.test(title) && /\bstake\b/.test(title)) return 'berkshire-delta-stake';
