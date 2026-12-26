@@ -2077,6 +2077,22 @@ body:not(.feed-pending) #feed-startup { display:none; }
     const BROOKFIELD = { id: 'oaktree', category: 'megafund', name: 'Brookfield Corp.', firm: 'Combined 13F (includes Oaktree)', style: 'Value', accent: '#047857', aum: 'N/A',
         summary: 'Brookfield combination report; awaiting verified holdings.',
         holdings: [] };
+    // Register additional managers only once matching SEC data is available.
+    const expansionStyles = {"coatue": "Tech", "altimeter": "Tech", "dalal": "Value", "fundsmith": "Value", "dorsey": "Value", "viking": "Growth", "tci": "Activist", "valley": "Value"};
+    function registerFilingManagers(registry, snapshots) {
+      for (const {id, name, firm, cik} of registry) {
+        const row = snapshots[id];
+        if (!Object.hasOwn(expansionStyles,id) || ALL_ENTITIES.some(e=>e.id===id)
+          || !row || row.cik !== cik || row.verificationStatus !== 'xml_parsed'
+          || !/^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\//.test(row.informationTableUrl)
+          || !Array.isArray(row.holdings) || !row.holdings.some(h=>h.ticker && h.weight>0)) continue;
+        const manager = {id, name, firm, category:'superinvestor', style:expansionStyles[id],
+          initials:initialsFromName(name), accent:'#0369a1', holdings:[]};
+        SUPERINVESTORS.push(manager);
+        FILING_ENTITIES.push(manager);
+        ALL_ENTITIES.push(manager);
+      }
+    }
     const FILING_ENTITIES = [...SUPERINVESTORS, BROOKFIELD];
     const MEGAFUNDS = [
       { id: 'blackrock', category: 'megafund', name: 'BlackRock', firm: 'BlackRock Institutional', style: 'Index', accent: '#0f172a', aum: '$4.8T',
@@ -3912,6 +3928,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     // Search aliases are independent of UI language and never replace display names.
     const investorAliases = {
+      coatue: ['필리프 라퐁', '코투'],
+      altimeter: ['브래드 거스트너', '알티미터'],
+      dalal: ['모니시 파브라이', '달랄 스트리트'],
+      fundsmith: ['테리 스미스', '펀드스미스'],
+      dorsey: ['팻 도시', '도시 자산운용'],
+      viking: ['안드레아스 할보르센', '바이킹 글로벌'],
+      tci: ['크리스 혼', '크리스토퍼 혼'],
+      valley: ['데브 칸테사리아', '밸리 포지'],
+
       berkshire: ['워런 버핏', '워렌 버핏', '버펫', '버크셔 해서웨이', '버크셔 하서웨이', 'Warren Buffett'],
       pershing: ['빌 애크먼', '빌 애크만', '빌 애크맨', '퍼싱 스퀘어'],
       scion: ['마이클 버리', '사이언 자산운용', '사이언 애셋'],
@@ -8415,6 +8440,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         && cfgRes.status === 'fulfilled' && Array.isArray(cfgRes.value?.superinvestors)
         && mediaRes.status === 'fulfilled' && MEDIA_FUN.every(inv => Array.isArray(mediaRes.value?.entities?.[inv.id]?.holdings) && mediaRes.value.entities[inv.id].holdings.some(h => h && h.ticker && Number(h.weight)>0));
       if (!validFeeds) throw new Error('Incomplete data feeds');
+      registerFilingManagers(cfgRes.value.superinvestors, holdRes.value.investors);
       for (const [key, result] of [['holdings', holdRes], ['signals', sigRes], ['media', mediaRes]]) {
         feedFreshness[key] = result.status === 'fulfilled' && result.value ? result.value.updatedAt : null;
       }
