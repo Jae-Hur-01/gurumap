@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T22:47:07Z",
+  "updatedAt": "2026-12-26T02:54:44Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -696,6 +696,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "oaktree-news-2026-12-23-6c4febbb488960ae33a6",
+      "investorId": "oaktree",
+      "entity_id": "oaktree",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Brookfield Corp (BNPR-PM.TO) Balance Sheet - Yahoo Finance - Yahoo! Finance Canada",
+      "source": "Yahoo! Finance Canada",
+      "publishedAt": "2026-12-23T20:49:45+00:00",
+      "relativeDate": "Dec 23, 2026",
+      "dateISO": "2026-12-23",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5YcEFpaDZCd1M0bmEtcjNXd3hMM3BhQ0dQWnhva1VHRGtoR2pWeFBab2NNY01UNEpLX1AxV3ExUDdpUnB4MEJTNFlyQlVrTU41UHJYbDJmUjFRcUh4eFl1X2VBTGlZeVlIQVAyRQ?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "브룩필드(Brookfield Corp, BNPR-PM.TO) 대차대조표 - 야후 파이낸스 캐나다",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "oaktree-news-2026-12-23-ddb2bc8212ad61d80cac",
       "investorId": "oaktree",
       "entity_id": "oaktree",
@@ -756,27 +777,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "피터 틸, 세스 클라먼 등 유명 투자자들, 아마존에 주식 포트폴리오의 14% 이상 투자 - TIKR.com",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "oaktree-news-2026-12-23-a8764ea979e8764bb99d",
-      "investorId": "oaktree",
-      "entity_id": "oaktree",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Brookfield Corp Acquires 122,824 BREIT Class I Shares at $10.27 - kalkine.com",
-      "source": "kalkine.com",
-      "publishedAt": "2026-12-23T17:22:06+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNXBkaFBUR05pWWxjVUxNaXdMTzZERkM1b0FFU3lTZE5oTmtHMFdfamRRaFJvTENIdEJ4YTgtb3pkVXREMXNqNEpLeDNjWGMwWkRFSUtTTkhPenU3eEJwQzNUX3BFRURqb3hqdmU4NV9yTDFPaGs5SWN6aEMxdGxZMUs2R0pJcW5GbFRDdjVoSlJGUi1Kd28yRDV3ZjlTX2cw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브룩필드 코퍼레이트, BREIT 클래스 I 주식 122,824주를 10.27달러에 인수 - kalkine.com",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
