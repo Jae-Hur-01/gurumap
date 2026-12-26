@@ -934,8 +934,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <input id="blend-slider" type="range" min="0" max="100" step="10" value="50" class="flex-1 h-1.5 rounded-lg cursor-pointer" />
           <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap tabular-nums"><span data-i18n="pos.sector">Sector</span> <span id="blend-sector-pct">50%</span></span>
         </div>
-        <!-- 3-Way Category Filter -->
-        <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 self-start lg:self-auto">
+        <!-- Match Category Filter -->
+        <div id="match-scope-filter" class="inline-flex max-w-full flex-wrap items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 self-start lg:self-auto">
           <button data-match-scope="superinvestor" data-i18n="ret.catSuper" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap">Superinvestors</button>
           <button data-match-scope="megafund" data-i18n="ret.catMega" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Mega Funds</button>
           <button data-match-scope="congress" data-i18n="ret.catCongress" class="match-scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Congress</button>
