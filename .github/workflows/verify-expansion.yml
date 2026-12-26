@@ -13,5 +13,5 @@ jobs:
       - uses: actions/checkout@v7
       - run: python3 scripts/fetch_13f.py
         env:
-          SEC_USER_AGENT: 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)'
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)' }}
       - run: python3 scripts/validate_data.py
