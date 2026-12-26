@@ -5456,19 +5456,29 @@ body:not(.feed-pending) #feed-startup { display:none; }
           const filing = filingMatch(r);
           const section = filing
             ? (state.lang === 'ko' ? 'SEC 13F 공시 기반 순위' : 'SEC 13F rankings')
-            : (state.lang === 'ko' ? '참고 순위 · 예시, 과거 공시, 미검증 자료' : 'Reference rankings · Samples, archived or unverified data');
+            : (state.lang === 'ko' ? '참고 순위 · 공시 기반 순위에서 제외' : 'Reference rankings · Excluded from SEC 13F rankings');
           const isCompared = r.investor.id === state.comparedInvestorId;
           const isMega = r.investor.category === 'megafund';
           const isCongress = r.investor.category === 'congress';
           const isMedia = r.investor.category === 'media';
           return `
             ${!index || filingMatch(displayRows[index-1]) !== filing
-              ? `<h4 class="px-4 py-2 text-xs font-bold ${filing ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">${section}</h4>` : ''}
+              ? filing
+                ? `<h4 class="px-4 py-2 text-xs font-bold bg-emerald-100 text-emerald-900">${section}</h4>`
+                : `<details id="reference-ranking-info" class="px-4 py-2 text-xs bg-amber-100 text-amber-900">
+                     <summary class="cursor-pointer font-bold">${section}</summary>
+                     <p class="mt-1 leading-relaxed">${state.lang === 'ko'
+                       ? '예시, 과거 공시, 금액 단위 확인 중인 공시 등은 따로 비교해요. 유사도는 종목과 비중, 섹터 구성을 비교하므로 총평가액이 없어도 계산할 수 있어요.'
+                       : 'Samples, past filings and filings with uncertain units are compared separately. Similarity uses holdings, weights and sectors, so it can be calculated without a total portfolio value.'}</p>
+                   </details>`
+              : ''}
             <button data-compare-id="${r.investor.id}" class="matcher-rank-row w-full text-left px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-colors ${
               isCompared ? 'bg-blue-50/70 dark:bg-blue-950/35' : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
             }">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="w-7 text-center text-xs font-extrabold tabular-nums ${rankNum === 1 ? 'text-amber-500' : 'text-slate-400'}">#${rankNum}</span>
+                ${filing
+                  ? `<span class="w-7 text-center text-xs font-extrabold tabular-nums ${rankNum === 1 ? 'text-amber-500' : 'text-slate-400'}">#${rankNum}</span>`
+                  : `<span class="shrink-0 w-7 text-center text-[10px] font-semibold leading-tight tabular-nums text-slate-500 dark:text-slate-400">${state.lang === 'ko' ? '참고' : 'Ref.'}<br>${rankNum}${state.lang === 'ko' ? '위' : ''}</span>`}
                 ${listAvatar(r.investor)}
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-1.5">
