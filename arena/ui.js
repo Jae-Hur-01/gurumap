@@ -45,6 +45,7 @@ function setup(){
 function render(){
   document.documentElement.lang=ko?'ko':'en';
   const copy={
+    live:['실제 종가 대결 · 2거래일~1개월','Market-close challenge · 2 trading days to 1 month'],
     practice:['⚡ 가격 입력 없이 7라운드 연습하기','⚡ Play 7 practice rounds · No prices needed'],
     lang:['EN','KO'],hero:['투자 대가를 이길 수 있을까?','Can you beat the gurus?'],
     intro:['3~7개 종목으로 친구나 대가의 상위 5종목과 대결하세요.','Pick 3–7 tickers and challenge a friend or a manager’s top five.'],
