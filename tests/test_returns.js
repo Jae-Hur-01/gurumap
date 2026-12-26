@@ -561,3 +561,24 @@ vm.runInContext(`
   assert(!ALL_ENTITIES.some(inv => investorNameMatches(inv, 'CTRI')));
 }
 `, quickContext);
+
+vm.runInContext(`
+{
+  const items = [
+    'Michael Burry Just Bought Broadcom Stock and Got Out of Nvidia',
+    'Michael Burry buys Broadcom',
+    'Michael Burry Bets Big on Broadcom Stock After Rival Exit',
+    'Michael Burry Ditched His Nvidia Calls and Bought Broadcom',
+    'Burry bets against Broadcom',
+    'Burry sells AVGO',
+    'Burry takes stake in Barratt',
+    'Burry Bets Big on AVGO after earnings'
+  ].map((headline, i) => ({headline, investorId:'scion', tier:'News', url:'https://example.org/'+i,
+    dateISO:i===7?'2026-12-12':i===0?'2026-12-25':'2026-12-24'}));
+  const groups = groupDuplicateNews(items);
+  assert.equal(groups.length,5);
+  assert.deepEqual(groups[0].relatedArticles.map(row=>row.url),items.slice(1,4).map(row=>row.url));
+  assert.equal(groups[4].url, items[7].url);
+  assert.equal(groupDuplicateNews(items.slice(0,4).reverse()).length,1);
+}
+`,quickContext);
