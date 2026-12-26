@@ -175,10 +175,15 @@
 .dark .popup-lang {color:#cbd5e1}
 .dark .popup-lang [aria-pressed=true] {background:#1e3a5f;color:#93c5fd}
 #share-card-modal { box-sizing:border-box; width:100%; max-width:100dvw; }
+html:lang(ko) :is(#welcome-modal, #investor-selector-grid, #matcher-rankings-list, #signals-feed-grid, #signals-media-subfilter, #explorer-investor-name) {
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+#signals-media-subfilter button.sig-media-ent-btn { white-space:normal; max-width:100%; }
+#welcome-modal [data-i18n="welcome.dontShow"] { white-space:nowrap; }
 .theme-art { display:block; width:100%; height:100%; border-radius:50%; }
 div:has(> .theme-art) { border-radius:50%; overflow:hidden; }
 #explorer-investor-name .theme-art { display:inline-block; width:2rem; height:2rem; vertical-align:middle; margin-right:6px; }
-#signals-media-subfilter .sig-media-ent-btn { white-space:normal; }
 #share-card-modal > div { min-width:0; width:min(100%,36rem); max-width:calc(100vw - 32px); }
 #share-card-modal * { box-sizing:border-box; min-width:0; max-width:100%; }
 #share-card-modal span, #share-card-modal p { overflow-wrap:anywhere; }
@@ -1478,12 +1483,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
           </div>
         </div>
 
-        <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
-          <label class="inline-flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 cursor-pointer select-none">
+        <div class="flex flex-wrap gap-2 items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+          <label class="inline-flex shrink-0 items-center gap-2 text-xs text-slate-500 dark:text-slate-400 cursor-pointer select-none">
             <input id="welcome-dont-show" type="checkbox" class="rounded accent-blue-600" />
             <span data-i18n="welcome.dontShow">Don't show again</span>
           </label>
-          <span class="text-[10px] text-slate-400 dark:text-slate-500"><span data-i18n="welcome.disclaimer">Verified public reports where linked · Not investment advice.</span></span>
+          <span class="flex-1 min-w-[140px] text-[10px] text-slate-400 dark:text-slate-500"><span data-i18n="welcome.disclaimer">Verified public reports where linked · Not investment advice.</span></span>
         </div>
       </div>
     </div>
@@ -2837,7 +2842,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'explore.superCount': '운용 주체 {superCount}개',
         'guide.intro': "소개",
         'guide.faq': "자주 묻는 질문",
-        'guide.next': "What’s Next",
+        'guide.next': "업데이트 예정",
         'guide.close': "닫기",
         'faq.data.q': "투자 대가의 실제 보유 종목인가요?",
         'faq.data.a': "투자자별 출처와 기준일을 확인하세요. 13F는 운용사가 신고한 내역으로, 개인 계좌 전체를 뜻하지 않아요. 매칭에는 옵션을 제외한 현물 주식을 사용해요. 미디어·재미 바스켓은 예시예요.",
@@ -5122,7 +5127,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                   <div class="w-9 h-9 rounded-xl text-white text-[11px] font-bold flex items-center justify-center shrink-0" style="background:${inv.accent}">${inv.category==='media'?getEditorialPortraitSVG(inv):inv.initials}</div>
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml((s.relatedIds || [inv.id]).map(id => getEntityById(id)?.name || id).join(" · "))}</span>
+                      <span class="text-sm font-bold text-slate-900 dark:text-white ${isMediaCard ? "break-words" : "truncate"}">${escapeHtml((s.relatedIds || [inv.id]).map(id => getEntityById(id)?.name || id).join(" · "))}</span>
                       <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${escapeHtml(inv.category === 'media' ? (state.lang === 'ko' ? '미디어' : 'Media') : inv.category === 'congress' ? t('sig.catCongress') : inv.category === 'megafund' ? t('sig.catMega') : t('sig.catGuru'))}</span>
                     </div>
                     <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(inv.firm)} · ${escapeHtml(state.lang === 'ko' && s.dateISO || s.relativeDate)}</div>
@@ -5980,7 +5985,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       bg.addColorStop(0,'#392054'); bg.addColorStop(.58,'#171127'); bg.addColorStop(1,'#100e21');
       ctx.fillStyle=bg; ctx.fillRect(0,0,1080,1350);
       type('GuruMap',64,94,46,cream);
-      type('INVESTOR DNA   /   ROAST',64,147,24,orange);
+      type(state.lang === 'ko' ? '투자 DNA   /   매운맛' : 'INVESTOR DNA   /   ROAST',64,147,24,orange);
       ctx.textAlign='right'; type(m.mode,1016,91,30,muted,580,600); ctx.textAlign='left';
       type(m.title,60,256,82,cream,676,900);
       type(m.match,65,328,37,lime,700);
@@ -6113,7 +6118,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       // Left column: Persona Archetype Title
       ctx.fillStyle = '#93c5fd';
       ctx.font = '700 12px Inter, system-ui, sans-serif';
-      ctx.fillText(state.lang === 'ko' ? '투자 유형' : 'INVESTOR ARCHETYPE', 54, 122);
+      ctx.fillText(state.lang === 'ko' ? '투자 DNA   /   일반' : 'INVESTOR ARCHETYPE', 54, 122);
 
       // Wrap title nicely if long so it never collides with hero portrait
       ctx.fillStyle = '#ffffff';
