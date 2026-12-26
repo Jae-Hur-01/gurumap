@@ -1597,6 +1597,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     const TICKER_META = {
+      'PAYX': ['Paychex Inc.', 'Industrials'],
+      'ANET': ['Arista Networks Inc.', 'Technology'],
+      'LYFT': ['Lyft Inc.', 'Industrials'],
       'SHAZ': ['SharonAI Holdings', 'Technology'],
       'CLSK': ['CleanSpark', 'Digital Infrastructure'],
       'IREN': ['IREN', 'Digital Infrastructure'],
@@ -1975,6 +1978,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     // Helper to expand compact holding specs: [ticker, weight, qChange, isNew?]
     // Automatically normalizes weights to 100.0%
+    function enrichMediaHolding(h, sectorCache) {
+      if (h.sector !== 'Other') return h;
+      const known = FILING_ENTITIES.flatMap(inv => inv.holdings).find(row =>
+        row.ticker === h.ticker && row.sector && row.sector !== 'Other');
+      const sector = known?.sector || sectorCache?.[h.ticker]?.sector;
+      if (!Object.hasOwn(SECTOR_COLORS, sector) || sector === 'Other') return h;
+      return {...h, sector, company: known?.company || h.company};
+    }
+
     function makeHoldings(rawList) {
       const sum = rawList.reduce((acc, r) => acc + r[1], 0);
       return rawList.map(([ticker, w, qChange = 0, isNew = false, extra = null]) => {
@@ -8312,7 +8324,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 target.episodeList = true;
               }
             }
-            target.holdings = makeHoldings(rows);
+            target.holdings = makeHoldings(rows).map(h => enrichMediaHolding(h, holdRes.value.sectorCache));
             if (payload.source) target.filingNote = payload.source;
             target.mediaMentions = Number(payload.mentionCount) || 0;
             target.mediaArticles = Number(payload.articleCount) || 0;
