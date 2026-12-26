@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T14:43:31Z",
+  "updatedAt": "2026-12-26T16:45:25Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -335,7 +335,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRnBHUll3eVVaZUlORTE0SU5RX2s0NWhBV0szWExtZ2xVTGNEWmh6SXVDUUdmU1VLQ0VUd3pmaUJZZHFDZllNX1NWUVk2ZmkwbFBfTWpKY3BzS3lka2sydlpLdVBRTm5vRGs2THcxTkwtbDZIc0hoZndmQWR5dkJCektZX0h3UTA2QUZ0UW9NaTBFeDJ6bW5HS2QwRmo1Z2tZZWpMNk1HZ0YwQ2VIWmR4SEU0YXRzZw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "피터 틸, 팔란티어 주식 $122M어치를 평균가 $143.81에 매수 - scanx.trade",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "tigerglobal-news-2026-12-24-1d002957f27841b897cb",
@@ -731,7 +733,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQnM2MVFjeVltaXJTUWppNkJoWTBBOXBvX1U5MFlEd3VpUk9xVVZianhldkZfeTM2ZjRKdkt0eHhZOThERXJEaFpEMjlWZmJrUnBJS3FLZkdyeENCSFdlSG9lSTBad1h5REt3N0lsc1N0TmtiWTF5SFdCOWx5bkhJNktIQjlCTHUxSlpzRDFRTENUWHBCYVBnLV8xM2hnN21XSEt4Sl9vWDY?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "BN 10% 지분 보유자인 브룩필드, 3,590,936주를 $37.9M에 $10.56어치 매수 - Quantisnow",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "situational-news-2026-12-23-cac63cb9c02a732c9671",
