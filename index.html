@@ -104,6 +104,23 @@
   </style>
 <style>
 @media (max-width: 767px) {
+  #positions-table, #portfolio-tbody { display:block; }
+  #positions-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #portfolio-tbody tr {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px;
+    margin:12px; padding:14px; border:1px solid #94a3b840; border-radius:14px;
+  }
+  #portfolio-tbody td { padding:0; min-width:0; text-align:left; overflow-wrap:anywhere; }
+  #portfolio-tbody td:first-child { grid-column:1 / -1; }
+  #portfolio-tbody td:first-child div { min-width:0; flex-wrap:wrap; }
+  #portfolio-tbody td:first-child > div { flex-wrap:nowrap; }
+  #portfolio-tbody td[data-label]::before {
+    content:attr(data-label); display:block; font-size:11px; font-weight:500; opacity:.75;
+  }
+  #portfolio-tbody td:nth-child(5) { font-size:16px; }
+  #portfolio-tbody td:last-child { display:flex; align-items:center; justify-content:flex-end; }
+  #portfolio-tbody button { min-width:40px; min-height:40px; display:grid; place-items:center; }
+  #portfolio-tbody button svg { width:16px; height:16px; }
   main { padding-top: 8px !important; }
   #source-info:not([open]) + main { padding-top: 0 !important; }
   #data-freshness { margin-bottom: 8px; column-gap: 10px; row-gap: 2px; font-size: 10px; line-height: 1.35; }
@@ -615,7 +632,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           </div>
         </div>
         <div class="overflow-x-auto custom-scrollbar">
-          <table class="w-full text-left border-collapse">
+          <table id="positions-table" class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-50/70 dark:bg-slate-800/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800">
                 <th data-i18n="th.tickerSector" class="px-5 py-3">Ticker / Sector</th>
@@ -4678,27 +4695,27 @@ body:not(.feed-pending) #feed-startup { display:none; }
                   </div>
                 </div>
               </td>
-              <td class="px-4 py-3 text-right tabular-nums text-slate-700 dark:text-slate-200 font-medium">${item.shares.toLocaleString('en-US', { maximumFractionDigits: 4 })}</td>
-              <td class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${fmtCurrency(item.avgCost)}</td>
-              <td class="px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}${`<div class="text-[10px] font-normal text-slate-500">${escapeHtml(positionPriceLabel(item))}</div>`}</td>
-              <td class="px-4 py-3 text-right tabular-nums font-bold text-slate-900 dark:text-white">${fmtCurrency(item.value)}</td>
-              <td class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${item.weight.toFixed(1)}%</td>
-              <td class="px-4 py-3 text-right">
+              <td data-label="${escapeHtml(t('th.shares'))}" class="px-4 py-3 text-right tabular-nums text-slate-700 dark:text-slate-200 font-medium">${item.shares.toLocaleString('en-US', { maximumFractionDigits: 4 })}</td>
+              <td data-label="${escapeHtml(t('th.avgCost'))}" class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${fmtCurrency(item.avgCost)}</td>
+              <td data-label="${escapeHtml(t('th.currPrice'))}" class="px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}${`<div class="text-[10px] font-normal text-slate-500">${escapeHtml(positionPriceLabel(item))}</div>`}</td>
+              <td data-label="${escapeHtml(t('th.value'))}" class="px-4 py-3 text-right tabular-nums font-bold text-slate-900 dark:text-white">${fmtCurrency(item.value)}</td>
+              <td data-label="${escapeHtml(t('th.weight'))}" class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${item.weight.toFixed(1)}%</td>
+              <td data-label="${escapeHtml(t('th.return'))}" class="px-4 py-3 text-right">
                 <div class="font-bold tabular-nums text-xs ${gPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${fmtCurrency(item.gainDollar, true)}</div>
                 <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums ${
                   gPos ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'
                 }">${fmtPct(item.gainPct, 2, true)}</span>
               </td>
-              <td class="px-4 py-3 text-center">
+              <td data-label="${escapeHtml(t('th.guruOverlap'))}" class="px-4 py-3 text-center">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                   guruCount > 0 ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                 }">${guruCount} / ${SUPERINVESTORS.length}</span>
               </td>
               <td class="px-4 py-3 text-right whitespace-nowrap">
-                <button data-edit-idx="${item.index}" class="btn-edit-pos p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors" title="Edit position">
+                <button data-edit-idx="${item.index}" class="btn-edit-pos p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors" title="${state.lang === 'ko' ? '종목 수정' : 'Edit position'}">
                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                 </button>
-                <button data-del-idx="${item.index}" class="btn-del-pos p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/30 transition-colors" title="Delete position">
+                <button data-del-idx="${item.index}" class="btn-del-pos p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/30 transition-colors" title="${state.lang === 'ko' ? '종목 삭제' : 'Delete position'}">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               </td>
