@@ -282,7 +282,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     <section id="tab-explorer" class="tab-panel space-y-5">
       <!-- Category Header Banner with Separation Explanation -->
       <div id="compact-explorer-header" class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm px-5 py-3.5">
-        <div class="flex items-start sm:items-center gap-3">
+        <div class="sr-only">
           <div id="explorer-category-icon" class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
             <i data-lucide="compass" class="w-4 h-4"></i>
           </div>
@@ -295,7 +295,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           </div>
         </div>
         <!-- Inline Category Switcher -->
-        <div id="compact-category-switcher" class="inline-flex flex-wrap items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 max-w-full self-start md:self-auto">
+        <div id="compact-category-switcher" class="inline-flex w-full justify-center flex-wrap items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 max-w-full self-start md:self-auto">
           <button id="exp-cat-super" data-i18n="cat.super" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm whitespace-nowrap">
             Superinvestors
           </button>
@@ -409,10 +409,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <div id="treemap-wrapper" class="relative w-full h-[360px] sm:h-[400px] hidden rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50">
             <svg id="treemap-svg" class="w-full h-full block"></svg>
           </div>
-          <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-3 flex items-center gap-1.5">
-            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i>
+          <details class="mt-2 text-xs text-slate-500 dark:text-slate-400"><summary class="cursor-pointer py-1" data-i18n="explore.chartHelp">Chart tips</summary>
+
             <span data-i18n="explore.hoverHint">Hover for quick stats. Click any tile or slice to inspect details on the right.</span>
-          </p>
+          </details>
         </div>
 
         <!-- Right: Holding Inspector Panel -->
@@ -464,7 +464,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     <!-- ==================== TAB: MY PORTFOLIO & GAIN/LOSS TRACKER ==================== -->
     <section id="tab-portfolio" class="tab-panel hidden space-y-5">
       <div id="sample-portfolio-notice" hidden role="note" class="px-3 py-2 rounded-lg border border-blue-200 bg-blue-50 text-xs leading-relaxed text-blue-800 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200"></div>
-      <p data-i18n="port.pricePlan" class="text-xs text-slate-500 dark:text-slate-400 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800">Prices are manually entered or imported from CSV. Automatic market price updates are planned for a future Pro tier.</p>
+      <p data-i18n="port.pricePlan" class="text-xs text-slate-500 dark:text-slate-400">Prices · Manual entry / CSV</p>
       <!-- Compact Mobile Summary Card (< 768px) -->
       <div class="md:hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 space-y-3">
         <div>
@@ -553,15 +553,18 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="flex items-start sm:items-center gap-3">
             <label class="relative inline-flex items-center cursor-pointer shrink-0">
-              <input id="toggle-unwrap-etfs" type="checkbox" class="sr-only peer" />
+              <input id="toggle-unwrap-etfs" aria-labelledby="unwrap-title" type="checkbox" class="sr-only peer" />
               <div id="unwrap-etfs-track" class="relative w-10 h-5 rounded-full bg-slate-300 dark:bg-slate-600 border border-slate-300/80 dark:border-slate-500/60 transition-colors peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-indigo-500/35 after:content-[''] after:absolute after:top-[1px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:shadow-sm after:transition-transform peer-checked:bg-indigo-600 peer-checked:border-indigo-600 peer-checked:after:translate-x-5"></div>
             </label>
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <span data-i18n="port.unwrapTitle" class="text-xs font-bold text-slate-900 dark:text-white">Unwrap ETFs (Look-through)</span>
+                <span id="unwrap-title" data-i18n="port.unwrapTitle" class="text-xs font-bold text-slate-900 dark:text-white">Unwrap ETFs (Look-through)</span>
                 <span id="etf-active-badge" data-i18n="port.activeBadge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">ACTIVE</span>
               </div>
-              <p id="etf-helper-text" data-i18n="port.etfHelper" class="text-[11px] text-slate-500 dark:text-slate-400">Expand VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX &amp; ARKK into underlying stocks for true sector &amp; similarity math.</p>
+              <details id="etf-info" class="text-xs text-slate-500 dark:text-slate-400">
+                <summary class="cursor-pointer py-1" data-i18n="port.etfInfo">Illustrative weights · Details</summary>
+                <p id="etf-helper-text"></p>
+              </details>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -593,7 +596,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 data-i18n="port.myPositions" class="text-base font-bold text-slate-900 dark:text-white">My Positions</h3>
-            <p data-i18n="port.myPositionsSub" class="text-xs text-slate-500 dark:text-slate-400">Add, edit, delete positions or import CSV files. Similarity updates live across all {entityCount} entities.</p>
+
           </div>
           <div class="flex flex-wrap items-center gap-2">
             
@@ -2387,7 +2390,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'explore.holdingsBreakdown': 'Holdings Breakdown',
         'explore.showing': 'Showing {shown} of {total}',
         'explore.hoverHint': 'Hover for quick stats. Click any tile or slice to inspect details on the right.',
-        'port.pricePlan': 'Prices are manually entered or imported from CSV. Automatic market price updates are planned for a future Pro tier.',
+        'port.pricePlan': 'Prices · Manual entry / CSV',
+        'explore.chartHelp': 'Chart tips',
+        'explore.notes': 'Portfolio notes',
+        'port.etfInfo': 'Illustrative weights · Details',
         'explore.matchBadge': '{pct}% match',
         'port.unwrapTitle': 'Unwrap ETFs (Look-through)',
         'port.effExpTitle': 'Effective Underlying Exposure (Top 12)',
@@ -2548,9 +2554,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'exp.thQtr': 'Qtr Change',
         'exp.thInMine': 'In My Portfolio',
         'port.activeBadge': 'ACTIVE',
-        'port.etfHelper': 'Expand VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX & ARKK into underlying stocks for true sector & similarity math.',
+        'port.etfHelper': 'Compare the underlying stocks of VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX and ARKK using illustrative weights.',
         'port.etfNote': 'Using illustrative ETF top-holding weights · Direct editable rows unchanged',
-        'port.myPositionsSub': 'Add, edit, delete positions or import CSV files. Similarity updates live across all {entityCount} entities.',
+
         'sig.allMoves': 'All Moves',
         'sig.buys': 'Buys',
         'sig.sells': 'Sells',
@@ -2705,7 +2711,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'explore.holdingsBreakdown': '보유 종목 상세',
         'explore.showing': '{total}개 중 {shown}개 표시',
         'explore.hoverHint': '마우스를 올리면 요약 정보가 표시됩니다. 타일이나 조각을 선택하면 상세 정보를 볼 수 있습니다.',
-        'port.pricePlan': '가격은 직접 입력 또는 CSV 가져오기를 기준으로 합니다. 자동 시세 연동은 향후 Pro 기능으로 제공할 계획입니다.',
+        'port.pricePlan': '가격 기준 · 직접 입력 / CSV',
+        'explore.chartHelp': '차트 사용법',
+        'explore.notes': '포트폴리오 설명',
+        'port.etfInfo': '예시 비중 · 자세히',
         'explore.matchBadge': '유사도 {pct}%',
         'port.unwrapTitle': 'ETF 분해 보기 (Look-through)',
         'port.effExpTitle': '실제 기초자산 노출 (상위 12)',
@@ -2866,9 +2875,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'exp.thQtr': '분기 변동',
         'exp.thInMine': '내 포폴 보유',
         'port.activeBadge': '활성',
-        'port.etfHelper': 'VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX, ARKK를 기초자산으로 분해해 실제 섹터 및 유사도를 계산합니다.',
+        'port.etfHelper': 'VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX, ARKK의 구성 종목을 예시 비중으로 반영해요.',
         'port.etfNote': 'ETF 상위 보유 비중 추정치 사용 · 직접 입력한 종목 행은 그대로 유지됨',
-        'port.myPositionsSub': '종목을 추가·수정·삭제하거나 CSV 파일을 가져오세요. {entityCount}개 투자자·바스켓과의 유사도가 실시간 갱신됩니다.',
+
         'sig.allMoves': '전체 동향',
         'sig.buys': '매수',
         'sig.sells': '매도',
@@ -4451,7 +4460,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
             `;
           })()}
 
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 italic leading-relaxed">"${escapeHtml((state.lang === 'ko' && investor.summaryKo) ? investor.summaryKo : investor.summary)}"</p>
+          <details class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" ${['media','congress'].includes(investor.category) ? 'open' : ''}>
+            <summary class="cursor-pointer py-1">${t('explore.notes')}</summary>
+            <p>${escapeHtml((state.lang === 'ko' && investor.summaryKo) ? investor.summaryKo : investor.summary)}</p>
+          </details>
         </div>
       `;
 
@@ -4729,12 +4741,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('etf-active-badge').classList.toggle('hidden', !state.unwrapETFs);
       const previewBtn = document.getElementById('btn-toggle-etf-preview');
       previewBtn.classList.toggle('hidden', !state.unwrapETFs || eff.unwrappedEtfs.length === 0);
-      document.getElementById('etf-preview-toggle-label').textContent = state.showEtfPreview ? 'Hide Effective Exposure' : 'Show Effective Exposure';
+      const koEtf = state.lang === 'ko';
+      document.getElementById('etf-preview-toggle-label').textContent = state.showEtfPreview
+        ? (koEtf ? '구성 종목 닫기' : 'Hide Effective Exposure')
+        : (koEtf ? '구성 종목 보기' : 'Show Effective Exposure');
       document.getElementById('etf-helper-text').textContent = state.unwrapETFs
         ? (eff.unwrappedEtfs.length > 0
-            ? `Unwrapped ${eff.unwrappedEtfs.map(e => `${e.ticker} (${e.weight.toFixed(1)}% → ${e.count} stocks)`).join(', ')} into underlying stocks (illustrative top-holding weights).`
-            : 'No supported ETFs in your portfolio yet — try "+ VOO" or "+ QQQ".')
-        : 'Expand VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX & ARKK into underlying stocks for true sector & similarity math.';
+            ? eff.unwrappedEtfs.map(e => `${e.ticker} (${e.weight.toFixed(1)}% → ${e.count}${koEtf ? '개 종목' : ' stocks'})`).join(', ')
+            : koEtf ? '지원되는 ETF가 없어요. VOO나 QQQ를 추가해 보세요.' : 'No supported ETFs in your portfolio yet — try "+ VOO" or "+ QQQ".')
+        : t('port.etfHelper');
 
       const previewPanel = document.getElementById('etf-lookthrough-panel');
       previewPanel.classList.toggle('hidden', !(state.unwrapETFs && state.showEtfPreview && eff.unwrappedEtfs.length > 0));
