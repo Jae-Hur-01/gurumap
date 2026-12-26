@@ -4089,7 +4089,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ? [investor.id==='wall_street_tv' ? (state.lang==='ko'?investor.summaryKo:investor.summary) : investor.firm, investor.id==='wall_street_tv'?'':investor.mediaAsOf, investor.preserved ? (state.lang==='ko'?'직전 구성 유지':'Prior basket retained') : ''].filter(Boolean).join(' · ')
           : investor.category === 'congress'
             ? `${investor.firm} · ${state.lang === 'ko' ? 'PTR 형식 예시 · 실제 거래 및 보유 내역 아님' : 'PTR sample · Not actual trades or holdings'}`
-            : `${investor.firm} · ${investor.aum}${investor.valueUnitValidation?.status === "suspected_thousands" ? (state.lang === "ko" ? " (공시 단위 오류 의심)" : " (suspected filing unit discrepancy)") : ""} ${state.lang === 'ko' ? (investor.verificationStatus === 'xml_parsed' ? '공시 비옵션 평가액' : '미검증 평가액') : (investor.verificationStatus === 'xml_parsed' ? 'Reported non-option value' : 'Unverified value')}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}${investor.reportDate ? ` · ${state.lang === 'ko' ? '보유 기준일' : 'Holdings as of'} ${investor.reportDate}` : ''}`;
+            : `${investor.firm} · ${investor.aum}${investor.valueUnitValidation?.status === "suspected_thousands" ? (state.lang === "ko" ? " (금액 단위 확인 필요)" : " (reported units under review)") : ""} ${state.lang === 'ko' ? (investor.verificationStatus === 'xml_parsed' ? '공시 비옵션 평가액' : '미검증 평가액') : (investor.verificationStatus === 'xml_parsed' ? 'Reported non-option value' : 'Unverified value')}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}${investor.reportDate ? ` · ${state.lang === 'ko' ? '보유 기준일' : 'Holdings as of'} ${investor.reportDate}` : ''}`;
       document.getElementById('explorer-investor-style').textContent = tStyle(investor.style);
       document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'media' ? t('badge.funNot13f') : investor.category === 'congress' ? (state.lang === 'ko' ? '미 의회 · 샘플' : 'Congress · Sample') : investor.category === 'megafund' ? (state.lang === 'ko' ? '메가 펀드' : 'Mega Fund') : (state.lang === 'ko' ? '슈퍼투자자' : 'Superinvestor');
       const srcLinkEl = document.getElementById('explorer-source-link');
@@ -8285,8 +8285,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
           inv.aum = unitSuspect ? 'N/A' : (remote.aum || 'N/A');
           inv.aumBillions = unitSuspect ? null : (remote.aumBillions ?? null);
           if (unitSuspect) {
-            inv.summary += ' Reported value withheld due to a suspected filing unit discrepancy.';
-            inv.summaryKo += ' 공시 금액 단위 오류가 의심되어 총액을 표시하지 않습니다.';
+            const {matchedPositions: n, comparedPositions: total} = inv.valueUnitValidation;
+            const evidence = Number.isInteger(n) && Number.isInteger(total) && total >= n && n > 0;
+            inv.summary += evidence
+              ? ` For ${n} of ${total} overlapping positions, other same-quarter filings imply about 1,000 times the reported value per share. Total withheld. Reference ranking only, using original weights.`
+              : 'Reported units need review. Total withheld. Reference ranking only.';
+            inv.summaryKo += evidence
+              ? ` 같은 분기 다른 공시와 비교한 ${total}개 종목 중 ${n}개의 주당 평가액이 다른 공시의 약 1,000분의 1입니다. 총액은 숨기고 원래 비중으로 참고 순위에만 표시합니다.`
+              : '금액 단위 확인이 필요해 총액을 숨기고 참고 순위에만 표시합니다.';
           }
           if (remote.quarter) inv.quarter = String(remote.quarter);
           if (remote.filedDate) inv.filedDate = String(remote.filedDate);
