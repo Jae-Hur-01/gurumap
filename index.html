@@ -1480,6 +1480,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         </div>
       </div>
       <div class="p-4 space-y-3">
+        <button id="share-details" hidden type="button" class="w-full py-2.5 px-2 rounded-xl border border-indigo-300 text-indigo-700 dark:text-indigo-200 text-sm font-bold" data-i18n="share.details">View match details</button>
         <div class="share-formats flex gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
           <button id="share-classic" type="button" data-i18n="share.classic">Classic</button>
           <button id="share-roast" type="button" data-i18n="share.roast">🌶️ Roast</button>
@@ -1491,12 +1492,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <div class="rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 shadow-sm bg-slate-950 flex items-center justify-center">
           <canvas id="persona-share-canvas" width="960" height="540" class="w-full h-auto block"></canvas>
         </div>
-        <div id="quick-card-actions" hidden>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button id="share-friend" type="button" class="py-2.5 px-2 rounded-xl bg-indigo-600 text-white text-sm font-bold" data-i18n="share.friend">Share with friends</button>
-            <button id="share-details" type="button" class="py-2.5 px-2 rounded-xl border border-indigo-300 text-indigo-700 dark:text-indigo-200 text-sm font-bold" data-i18n="share.details">View match details</button>
-          </div>
-        </div>
+        <button id="share-friend" hidden type="button" class="w-full py-2.5 px-2 rounded-xl bg-indigo-600 text-white text-sm font-bold" data-i18n="share.friend">Share with friends</button>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-[11px] text-slate-400 dark:text-slate-500" data-i18n="share.local">Generated on this device</span>
           <div class="share-actions flex items-center gap-2">
@@ -6637,7 +6633,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const selection = state.matchPreview;
       if (!await renderShare(quick ? 'roast' : 'classic')) return;
       if (quick && (!isQuickMatch() || selection !== state.matchPreview)) return;
-      document.getElementById('quick-card-actions').hidden = !quick;
+      document.getElementById('share-details').hidden = !quick;
+      document.getElementById('share-friend').hidden = !quick;
       const modal = document.getElementById('share-card-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
