@@ -2600,6 +2600,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.buys': 'Buys',
         'sig.sells': 'Sells',
         'sig.rumors': 'Rumors',
+        'sig.filteredCount': 'Showing {shown} of {total} filtered results',
         'sig.count': 'Showing {shown} of {total} signals',
         'sig.inspectPie': 'Inspect on Pie Map',
         'sig.showOrig': 'Original EN',
@@ -2922,6 +2923,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.buys': '매수',
         'sig.sells': '매도',
         'sig.rumors': '루머',
+        'sig.filteredCount': '필터 결과 {total}건 중 {shown}건 표시',
         'sig.count': '전체 {total}건 중 {shown}건 표시',
         'sig.inspectPie': '파이맵에서 보기',
         'sig.showOrig': '원문 보기',
@@ -5137,14 +5139,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
         if (state.signalsFilterAction === 'rumor' && s.action !== 'Rumor/Watch') return false;
         return true;
       }).sort((a, b) => getSignalTimestamp(b) - getSignalTimestamp(a)));
-      const filterKey = JSON.stringify([state.signalsFilterGroup,state.signalsFilterMediaEntity,state.signalsFilterTier,state.signalsFilterCategory,state.signalsFilterAction]);
+      const filters = [state.signalsFilterGroup, state.signalsFilterMediaEntity, state.signalsFilterTier, state.signalsFilterCategory, state.signalsFilterAction];
+      const filterKey = JSON.stringify(filters);
       if (filterKey !== signalsPageFilter) { signalsPageFilter = filterKey; signalsPageLimit = 20; }
       const visible = visibleSignals(filtered, signalsPageLimit);
       const more = document.getElementById('signals-load-more');
       more.hidden = visible.length >= filtered.length;
       more.textContent = (state.lang === 'ko' ? '더 보기' : 'Load more') + ' (' + visible.length + '/' + filtered.length + ')';
       more.onclick = () => { signalsPageLimit += 20; renderSignalsTab(); };
-      document.getElementById('signals-result-count').textContent = t('sig.count', { shown: visible.length, total: filtered.length });
+      document.getElementById('signals-result-count').textContent = t(filters.every(value => value === 'all') ? 'sig.count' : 'sig.filteredCount', { shown: visible.length, total: filtered.length });
       const grid = document.getElementById('signals-feed-grid');
       const empty = document.getElementById('signals-empty-state');
 
