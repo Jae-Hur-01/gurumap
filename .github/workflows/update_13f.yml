@@ -1,6 +1,9 @@
 name: Sync 13F Holdings XML
 
 on:
+  push:
+    branches: [main]
+    paths: ['config/entities.json']
   schedule:
     - cron: '0 14 * * 1'
   workflow_dispatch:
