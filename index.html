@@ -385,7 +385,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <!-- Scrollable Compact Selector Grid -->
         <div id="investor-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 max-h-[228px] overflow-y-auto custom-scrollbar pr-1"></div>
         <div id="explorer-empty-filter" class="hidden py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-          No managers match your search or style filter.
+          <span data-i18n="explore.empty">No portfolios match your search or filters.</span>
           <button id="btn-reset-explorer-filter" data-i18n="common.resetFilters" class="ml-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline">Reset filters</button>
         </div>
       </div>
@@ -799,7 +799,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       <div id="signals-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       <button id="signals-load-more" type="button" hidden class="w-full mt-4 rounded-xl border border-slate-300 dark:border-slate-700 py-3 text-sm font-semibold"></button>
       <div id="signals-empty-state" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 py-10 text-center text-xs text-slate-500 dark:text-slate-400">
-        No signals match the selected filters.
+        <span data-i18n="sig.emptyResults">No news or filings match these filters.</span>
         <button id="btn-reset-signals-filter" data-i18n="common.resetFilters" class="ml-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline">Reset filters</button>
       </div>
     </section>
@@ -2585,6 +2585,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'status.brookfield': 'Via Brookfield 13F',
         'status.stale': 'Check CIK / Stale',
         'common.all': 'All',
+        'explore.empty': 'No portfolios match your search or filters.',
+        'sig.emptyResults': 'No news or filings match these filters.',
         'common.resetFilters': 'Reset filters',
         'exp.sortColon': 'Sort:',
         'exp.thHolding': 'Holding',
@@ -2908,6 +2910,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'status.brookfield': 'Brookfield 통합 공시',
         'status.stale': 'CIK 점검 필요',
         'common.all': '전체',
+        'explore.empty': '검색어나 필터에 맞는 포트폴리오가 없어요.',
+        'sig.emptyResults': '선택한 조건에 맞는 뉴스나 공시가 없어요.',
         'common.resetFilters': '필터 초기화',
         'exp.sortColon': '정렬:',
         'exp.thHolding': '종목',
