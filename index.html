@@ -3663,6 +3663,42 @@ body:not(.feed-pending) #feed-startup { display:none; }
         : `Closest style · ${pct} match · ${roastTier(topSuper.overall,false)}`};
     }
 
+    // Split each position equally across its known themes.
+    const themeMembers = {
+      ai: 'NVDA AMD AVGO MSFT GOOG/GOOGL META PLTR ARM MRVL ORCL CRWV NBIS SHAZ',
+      chips: 'NVDA AMD AVGO INTC MU TSM ASML AMAT LRCX KLAC QCOM ARM MRVL SMH SOXX SOXL SNDK',
+      compute: 'CRWV NBIS IREN CLSK BTDR FRMI SHAZ EQIX DLR ANET VRT ORCL',
+      power: 'VST CEG GEV NEE SO DUK ETN VRT PWR XLU',
+      platforms: 'AAPL MSFT GOOG/GOOGL META AMZN NFLX',
+      cloud: 'MSFT AMZN GOOG/GOOGL ORCL CRM SNOW NOW DDOG NET',
+      income: 'SCHD VYM DVY HDV O T VZ KO PG JNJ PEP MO PM',
+      value: 'BRK.B BRK-B BAC AXP KO CVX OXY VTV IWD',
+      health: 'LLY NVO JNJ UNH ABBV PFE MRK TMO ABT ISRG AMGN XLV',
+      finance: 'JPM BAC WFC GS MS C AXP V MA SCHW BLK MCO SPGI XLF',
+      consumer: 'WMT COST KO PEP SBUX MCD PG TGT HD NKE',
+      mobility: 'TSLA RIVN GM F UBER LYFT',
+      energy: 'XOM CVX COP OXY SLB LNG CQP XLE',
+      broad: 'VOO SPY IVV VTI SPLG ITOT'
+    };
+    const themesByTicker = new Map();
+    for (const [theme, symbols] of Object.entries(themeMembers)) {
+      for (const symbol of symbols.split(' ')) {
+        if (!themesByTicker.has(symbol)) themesByTicker.set(symbol, []);
+        themesByTicker.get(symbol).push(theme);
+      }
+    }
+    function themeExposure(weights) {
+      const vector = {};
+      let covered = 0;
+      for (const [ticker, weight] of Object.entries(weights)) {
+        const tags = themesByTicker.get(ticker);
+        if (!tags || !(weight>0)) continue;
+        covered += weight;
+        for (const tag of tags) vector[tag] = (vector[tag] || 0) + weight / tags.length;
+      }
+      return {vector, covered};
+    }
+
     function computeCosineSimilarity(vecA, vecB) {
       const keys = new Set([...Object.keys(vecA), ...Object.keys(vecB)]);
       let dot = 0, normA = 0, normB = 0;
