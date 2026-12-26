@@ -2068,10 +2068,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     // ==================== 5 BIPARTISAN CONGRESS TRADERS (STOCK ACT PTR) ====================
     const CONGRESS = [
-      { id: 'pelosi', category: 'congress', name: 'Nancy Pelosi', firm: 'House (D-CA) · incl. Paul Pelosi', style: 'Dem · Tech', accent: '#6d28d9', aum: 'Est. $14M+',
-        filingNote: 'STOCK Act PTR (Jan 23, 2026 official House PDF)',
-        summaryKo: '2026년 1월 하원 거래 공시에는 GOOGL, AMZN, NVDA, VST, TEM의 콜옵션 행사가 각각 50계약(5,000주)씩 기록됐습니다.',
-        summary: 'Official Jan 2026 House PTR reports exercised call options (50 contracts / 5,000 shares each) in GOOGL, AMZN, NVDA, VST & TEM.',
+      { id: 'pelosi', category: 'congress', name: 'Nancy Pelosi', firm: 'House (D-CA) · incl. Paul Pelosi', style: 'Dem · Tech', accent: '#6d28d9', aum: 'Sample',
+        filingNote: 'Illustrative PTR sample',
+        summaryKo: '종목·금액 범위·비중은 비교용 예시입니다. 실제 거래는 의회 공시 사이트에서 직접 확인하세요.',
+        summary: 'The stocks, ranges and weights are illustrative. Use the congressional disclosure portal to check reported transactions.',
         holdings: makeHoldings([
           ['GOOGL',26.0,100,true,{range:'$500K–$1M',options:true,spouse:true}],
           ['AMZN',25.0,100,true,{range:'$500K–$1M',options:true,spouse:true}],
@@ -2080,10 +2080,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ['TEM',6.5,100,true,{range:'$50K–$100K',options:true,spouse:true}],
           ['AVGO',10.5,0,false,{range:'$1M–$5M',options:true,spouse:true}]
         ]) },
-      { id: 'crenshaw', category: 'congress', name: 'Dan Crenshaw', firm: 'House (R-TX) · STOCK Act PTR', style: 'Rep · Growth', accent: '#b91c1c', aum: 'Est. $377K',
-        filingNote: 'STOCK Act PTR (Jun 2026 disclosure ranges)',
-        summaryKo: '공개한 직접 매매 내역에는 대형 기술주(GOOGL, META, AAPL, AMZN)와 시장 지수 ETF가 포함됩니다.',
-        summary: 'Disclosed self-directed trades spanning mega-cap tech (GOOGL, META, AAPL, AMZN) and broad index ETFs.',
+      { id: 'crenshaw', category: 'congress', name: 'Dan Crenshaw', firm: 'House (R-TX) · STOCK Act PTR', style: 'Rep · Growth', accent: '#b91c1c', aum: 'Sample',
+        filingNote: 'Illustrative PTR sample',
+        summaryKo: '종목·금액 범위·비중은 비교용 예시입니다. 실제 거래는 의회 공시 사이트에서 직접 확인하세요.',
+        summary: 'The stocks, ranges and weights are illustrative. Use the congressional disclosure portal to check reported transactions.',
         holdings: makeHoldings([
           ['SPY',26.0,0,false,{range:'$1K–$15K'}],
           ['GOOGL',22.0,0,false,{range:'$1K–$15K'}],
@@ -2091,10 +2091,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ['META',18.0,0,false,{range:'$1K–$15K'}],
           ['AAPL',16.0,0,false,{range:'$1K–$15K'}]
         ]) },
-      { id: 'tuberville', category: 'congress', name: 'Tommy Tuberville', firm: 'Senate (R-AL) · STOCK Act PTR', style: 'Rep · Active', accent: '#991b1b', aum: 'Est. $3.4M',
-        filingNote: 'STOCK Act PTR (Range midpoint estimate)',
-        summaryKo: '산업재, 방산, 금융, 기술주 거래를 자주 신고한 상원의원입니다.',
-        summary: 'High-frequency Senate trader active across industrials, defense, financials, and tech equity disclosures.',
+      { id: 'tuberville', category: 'congress', name: 'Tommy Tuberville', firm: 'Senate (R-AL) · STOCK Act PTR', style: 'Rep · Active', accent: '#991b1b', aum: 'Sample',
+        filingNote: 'Illustrative PTR sample',
+        summaryKo: '종목·금액 범위·비중은 비교용 예시입니다. 실제 거래는 의회 공시 사이트에서 직접 확인하세요.',
+        summary: 'The stocks, ranges and weights are illustrative. Use the congressional disclosure portal to check reported transactions.',
         holdings: makeHoldings([
           ['FCX',19.0,8.2,false,{range:'$250K–$500K'}],
           ['HON',17.0,4.5,false,{range:'$100K–$250K'}],
@@ -2103,10 +2103,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ['XOM',17.0,3.2,false,{range:'$250K–$500K'}],
           ['BAC',16.0,0,false,{range:'$100K–$250K'}]
         ]) },
-      { id: 'mccaul', category: 'congress', name: 'Michael McCaul', firm: 'House (R-TX) · incl. Spouse', style: 'Rep · Core', accent: '#c2410c', aum: 'Est. $18M+',
-        filingNote: 'STOCK Act PTR (Spouse-managed accounts)',
-        summaryKo: '하원 신고 거래 규모가 큰 편이며, 주로 배우자 계좌를 통해 미국 대형 우량주에 분산 투자합니다.',
-        summary: 'One of the largest House filing totals, predominantly diversified US blue-chip equities reported via spouse accounts.',
+      { id: 'mccaul', category: 'congress', name: 'Michael McCaul', firm: 'House (R-TX) · incl. Spouse', style: 'Rep · Core', accent: '#c2410c', aum: 'Sample',
+        filingNote: 'Illustrative PTR sample',
+        summaryKo: '종목·금액 범위·비중은 비교용 예시입니다. 실제 거래는 의회 공시 사이트에서 직접 확인하세요.',
+        summary: 'The stocks, ranges and weights are illustrative. Use the congressional disclosure portal to check reported transactions.',
         holdings: makeHoldings([
           ['MSFT',19.0,2.4,false,{range:'$500K–$1M',spouse:true}],
           ['META',16.0,0,false,{range:'$500K–$1M',spouse:true}],
@@ -2116,10 +2116,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ['XOM',12.0,0,false,{range:'$250K–$500K',spouse:true}],
           ['V',12.0,0,false,{range:'$250K–$500K',spouse:true}]
         ]) },
-      { id: 'khanna', category: 'congress', name: 'Ro Khanna', firm: 'House (D-CA) · Family Trust', style: 'Dem · Core', accent: '#0369a1', aum: 'Est. $4.2M',
-        filingNote: 'STOCK Act PTR (Diversified family trust)',
-        summaryKo: '가족 신탁 공시에는 대형 기술주, 헬스케어, 금융 등 다양한 업종이 포함됩니다.',
-        summary: 'Broadly diversified family trust filings across large-cap technology, healthcare, financials, and consumer leaders.',
+      { id: 'khanna', category: 'congress', name: 'Ro Khanna', firm: 'House (D-CA) · Family Trust', style: 'Dem · Core', accent: '#0369a1', aum: 'Sample',
+        filingNote: 'Illustrative PTR sample',
+        summaryKo: '종목·금액 범위·비중은 비교용 예시입니다. 실제 거래는 의회 공시 사이트에서 직접 확인하세요.',
+        summary: 'The stocks, ranges and weights are illustrative. Use the congressional disclosure portal to check reported transactions.',
         holdings: makeHoldings([
           ['MSFT',18.0,0,false,{range:'$100K–$250K',spouse:true}],
           ['AAPL',16.0,0,false,{range:'$100K–$250K',spouse:true}],
@@ -2864,7 +2864,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'share.title': '투자자 페르소나 카드',
         'share.subtitle': 'PNG로 저장하거나 매칭 요약을 복사해 공유하세요',
         'source.sec13f': 'SEC 13F 공시 원문 ↗',
-        'source.ptr': '의회 PTR 공시 ↗',
+        'source.ptr': '의회 공시 검색 ↗',
         'source.nbim': 'NBIM 보유현황 ↗',
         'status.archived': '아카이브 · 최종 13F',
         'status.brookfield': 'Brookfield 통합 공시',
@@ -4004,7 +4004,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                   <span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(tStyle(inv.style))}</span>
                   ${getEntityStatusBadgeHtml(inv, true)}
                 </div>
-                <span class="font-semibold text-slate-600 dark:text-slate-300 tabular-nums shrink-0">${escapeHtml(inv.aum)}</span>
+                <span class="font-semibold text-slate-600 dark:text-slate-300 tabular-nums shrink-0">${inv.category === 'congress' ? '' : escapeHtml(inv.aum)}</span>
               </div>
             </button>
           `;
@@ -4030,7 +4030,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         investor.category === 'media'
           ? [investor.id==='wall_street_tv' ? (state.lang==='ko'?investor.summaryKo:investor.summary) : investor.firm, investor.id==='wall_street_tv'?'':investor.mediaAsOf, investor.preserved ? (state.lang==='ko'?'직전 구성 유지':'Prior basket retained') : ''].filter(Boolean).join(' · ')
           : investor.category === 'congress'
-            ? `${investor.firm} · ${state.lang === 'ko' ? 'PTR 거래 범위 공시 · 실보유 비중 아님' : 'PTR Transaction Ranges · Not Exact Holdings'}`
+            ? `${investor.firm} · ${state.lang === 'ko' ? 'PTR 형식 예시 · 실제 거래 및 보유 내역 아님' : 'PTR sample · Not actual trades or holdings'}`
             : `${investor.firm} · ${investor.aum}${investor.valueUnitValidation?.status === "suspected_thousands" ? (state.lang === "ko" ? " (공시 단위 오류 의심)" : " (suspected filing unit discrepancy)") : ""} ${state.lang === 'ko' ? (investor.verificationStatus === 'xml_parsed' ? '공시 비옵션 평가액' : '미검증 평가액') : (investor.verificationStatus === 'xml_parsed' ? 'Reported non-option value' : 'Unverified value')}${investor.filedDate ? ` · ${state.lang === 'ko' ? '공시' : 'Filed'} ${investor.filedDate}` : ''}${investor.quarter ? ` (${investor.quarter})` : ''}${investor.reportDate ? ` · ${state.lang === 'ko' ? '보유 기준일' : 'Holdings as of'} ${investor.reportDate}` : ''}`;
       document.getElementById('explorer-investor-style').textContent = tStyle(investor.style);
       document.getElementById('explorer-entity-cat-pill').textContent = investor.category === 'media' ? t('badge.funNot13f') : investor.category === 'congress' ? (state.lang === 'ko' ? '미 의회 · 샘플' : 'Congress · Sample') : investor.category === 'megafund' ? (state.lang === 'ko' ? '메가 펀드' : 'Mega Fund') : (state.lang === 'ko' ? '슈퍼투자자' : 'Superinvestor');
@@ -5319,7 +5319,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                         : isCongress ? 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300'
                         : isMega ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'
                         : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
-                    }">${isMedia ? (state.lang === 'ko' ? r.investor.badgeKo : r.investor.badgeEn) : isCongress ? (state.lang === 'ko' ? '미 의회 · PTR' : 'Congress · PTR') : isMega ? (state.lang === 'ko' ? '메가 펀드' : 'Mega') : tStyle(r.investor.style)}</span>
+                    }">${isMedia ? (state.lang === 'ko' ? r.investor.badgeKo : r.investor.badgeEn) : isCongress ? (state.lang === 'ko' ? '미 의회 · 샘플' : 'Congress · Sample') : isMega ? (state.lang === 'ko' ? '메가 펀드' : 'Mega') : tStyle(r.investor.style)}</span>
                     ${isCompared ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">${state.lang === "ko" ? "비교 중" : "COMPARING"}</span>` : ''}
                   </div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(r.investor.firm)} · ${state.lang === "ko" ? "공통 종목 " + r.sharedTickers.length + "개" : r.sharedTickers.length + " shared"}${state.includeSignalsInMatch && r.appliedSignalsCount > 0 ? ` · <span class="text-blue-600 dark:text-blue-400 font-semibold">Adj. (${r.appliedSignalsCount} sig)</span>` : ''}</div>
