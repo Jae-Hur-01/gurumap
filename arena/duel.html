@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GuruMap Arena · 1:1</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:620px;padding:20px 14px;background:#091024;color:#eef5ff;font:15px/1.55 system-ui,sans-serif;color-scheme:dark}
+a,strong{color:#8df8cd}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+section,article{background:#15223d;border:1px solid #394568;border-radius:20px;padding:18px;margin:14px 0}
+article{background:linear-gradient(120deg,#163655,#393069)}h1,h2{font-size:22px;margin:4px 0}p,li{color:#c6d2ed;overflow-wrap:anywhere}
+button,select,textarea{font:inherit;min-height:44px;padding:9px;border-radius:12px;border:1px solid #53658d;color:inherit;background:#12203b;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.5}select,textarea,.primary{width:100%}.primary{font-weight:700;background:#8df8cd;color:#0a1d32;margin:8px 0}
+#picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}button[aria-pressed=true]{background:#125349;color:#a4ffdc}
+output{display:block;color:#ffd889}ul{padding-left:18px}textarea{font-size:13px}
+</style>
+<header><a href="./">← Arena</a><button id="lang">EN</button></header>
+<article><strong>GuruMap Arena · 1:1</strong><h1 id="title"></h1><output id="warning"></output><p id="guide"></p></article>
+<section id="setup">
+<label id="period" for="term"></label><select id="term"></select>
+<div id="picks"></div><button class="primary" id="create"></button>
+</section>
+<section id="board" hidden>
+<h2 id="winner"></h2><p id="dates"></p>
+<p id="host"></p><p id="guest"></p>
+<button class="primary" id="advance"></button>
+<button id="share"></button>
+</section>
+<textarea readonly id="link" hidden rows="4" aria-label="Link"></textarea>
+<output id="message"></output>
+<button id="reset"></button>
+<section><h2 id="record"></h2><ul id="log"></ul><button id="clear"></button></section>
+<script src="./live-game.js"></script>
+<script src="./test-sessions.js"></script>
+<script src="./duel.js"></script>
+</html>

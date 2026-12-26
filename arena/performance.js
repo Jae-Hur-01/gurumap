@@ -2,20 +2,6 @@
 const market = typeof module === 'undefined' ? ArenaLive : require('./live-game.js');
 const sampleTeam = ['NVDA','TSLA','MSFT'].map(ticker => ({ticker,shares:10,avgCost:100}));
 
-function testSessions() {
-  const sessions = [];
-  for (let d = new Date('2026-11-17T00:00Z'); sessions.length < 26; d.setUTCDate(d.getUTCDate()+1)) {
-    const date = d.toISOString().slice(0,10);
-    if ([0,6].includes(d.getUTCDay()) || date === '2026-11-26') continue;
-    const closes = {};
-    for (const [index,symbol] of market.symbols.entries()) {
-      closes[symbol] = 100 + sessions.length * (index % 5 - 1) + (sessions.length % 3);
-    }
-    sessions.push({date,closes});
-  }
-  return sessions;
-}
-
 function performanceReport(sessions, rows, days, managers) {
   if (!Object.values(market.terms).includes(days) || sessions.length <= days) throw Error('history');
   const entry = sessions.at(-1-days), end = sessions.at(-1);
@@ -31,7 +17,7 @@ function performanceReport(sessions, rows, days, managers) {
     gain:covered.length && covered.every(p => Number.isFinite(+p.avgCost) && +p.avgCost > 0) ? value(end.closes)/paid-1 : null};
 }
 
-if (typeof module !== 'undefined') module.exports = {testSessions,performanceReport};
+if (typeof module !== 'undefined') module.exports = {testSessions:require('./test-sessions.js'),performanceReport};
 else {
   const el = id => document.getElementById(id);
   let ko = !navigator.language.startsWith('en'), request = 0;

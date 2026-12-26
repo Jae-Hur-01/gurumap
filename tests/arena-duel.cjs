@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const {parseDuel,duelScore} = require('../arena/duel.js');
+const bars = require('../arena/test-sessions.js')();
+const link = '#v1=0123456789abcdef01234567&term=two&host=AXP,VOO,AMD';
+assert.equal(parseDuel(link).guest,null);
+const match = parseDuel(link+'&guest=NVDA,TSLA,SOXL');
+assert.equal(duelScore(match.host,bars,0),0);
+assert.equal(duelScore(match.guest,bars,2),200);
+assert.throws(()=>parseDuel(link+'&guest=AXP,AXP,AMD'));
+assert.throws(()=>parseDuel(link.replace('two','forever')));
+assert.throws(()=>parseDuel(link.replace('VOO','FAKE')));
+assert.throws(()=>parseDuel('#bad'));
+console.log('Duel link validation and scores passed');

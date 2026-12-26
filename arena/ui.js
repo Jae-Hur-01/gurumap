@@ -46,6 +46,7 @@ function render(){
   document.documentElement.lang=ko?'ko':'en';
   const copy={
     performance:['Pro 수익률 비교 · 테스트','Pro performance · Test'],
+    duel:['친구와 1:1 대결 · 테스트','Friend duel · Test'],
     live:['실제 종가 대결 · 2거래일~1개월','Market-close challenge · 2 trading days to 1 month'],
     practice:['⚡ 가격 입력 없이 7라운드 연습하기','⚡ Play 7 practice rounds · No prices needed'],
     lang:['EN','KO'],hero:['투자 대가를 이길 수 있을까?','Can you beat the gurus?'],
