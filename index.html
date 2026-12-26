@@ -3942,6 +3942,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       // Filter pool
       const q = state.explorerSearch.trim().toLowerCase();
+      const symbol = q.toUpperCase();
+      const exactTicker = q && ALL_ENTITIES.some(entity =>
+        entity.holdings.some(h => h.ticker.toUpperCase() === symbol));
+      // Match company words from their start so "CTRI" cannot hit "Electric".
+      const companyMatches = name => name.toLowerCase().split(/[^a-z0-9가-힣]+/).some(word => word.startsWith(q))
+        || (/[^a-z0-9가-힣]/i.test(q) && name.toLowerCase().includes(q));
       document.getElementById('explorer-search-clear').classList.toggle('hidden', q.length === 0);
       const filtered = pool.filter(inv => {
         if (state.explorerStyle !== 'All') {
@@ -3956,7 +3962,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
           inv.name.toLowerCase().includes(q) ||
           inv.firm.toLowerCase().includes(q) ||
           inv.style.toLowerCase().includes(q) ||
-          inv.holdings.some(h => h.ticker.toLowerCase().includes(q) || h.company.toLowerCase().includes(q))
+          inv.holdings.some(h => exactTicker
+            ? h.ticker.toUpperCase() === symbol
+            : h.ticker.toLowerCase().startsWith(q) || companyMatches(h.company))
         );
       });
 
