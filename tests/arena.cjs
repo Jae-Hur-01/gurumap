@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const {picks,finish,score,invite}=require('../arena/game');
+const a=picks('aapl, msft NVDA');
+assert.equal(finish('2026-12-25','week'),'2027-01-01');
+assert.equal(finish('2028-01-31','month'),'2028-02-29');
+assert.equal(finish('2026-01-31','month'),'2026-02-28');
+assert.equal(score(a,{AAPL:[10,11],MSFT:[10,12],NVDA:[20,20]}),110000);
+assert.equal(score(['ABC'],{ABC:[2,0]}),0);
+for(const s of ['A B','A A b','A B C D E F G H','A B <script>'])assert.throws(()=>picks(s));
+for(const v of [0,NaN,-1,Infinity])assert.throws(()=>score(['A'],{A:[v,10]}));
+assert.throws(()=>invite('#start=2026-02-30&term=week&team=A,B,C'));
+assert.deepEqual(invite('#start=2026-12-25&term=week&team=A,B,C').team,['A','B','C']);
+console.log('Arena tests passed');
