@@ -383,7 +383,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         </div>
 
         <!-- Scrollable Compact Selector Grid -->
-        <div id="investor-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 max-h-[228px] overflow-y-auto custom-scrollbar pr-1"></div>
+        <div id="investor-selector-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 242px), 1fr))" class="grid gap-2.5 max-h-[228px] overflow-y-auto custom-scrollbar pr-1"></div>
         <div id="explorer-empty-filter" class="hidden py-6 text-center text-xs text-slate-500 dark:text-slate-400">
           <span data-i18n="explore.empty">No portfolios match your search or filters.</span>
           <button id="btn-reset-explorer-filter" data-i18n="common.resetFilters" class="ml-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline">Reset filters</button>
@@ -4108,7 +4108,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 <div class="flex items-center gap-2 min-w-0">
                   ${listAvatar(inv)}
                   <div class="min-w-0">
-                    <div class="text-[11px] font-bold text-slate-900 dark:text-white ${inv.category==="media"?"break-words":"truncate"}">${escapeHtml(inv.name)}</div>
+                    <div class="investor-name text-[11px] font-bold leading-snug text-slate-900 dark:text-white whitespace-normal break-words" style="text-wrap: balance">${escapeHtml(inv.name)}</div>
                     <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(inv.firm)}</div>
                   </div>
                 </div>
