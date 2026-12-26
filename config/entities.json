@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T14:16:00Z",
+  "updatedAt": "2026-12-26",
   "superinvestors": [
     {
       "id": "berkshire",
@@ -177,7 +177,8 @@
       "firm": "Bridgewater Associates LP",
       "style": "Macro",
       "status": "active",
-      "verificationStatus": "unverified"
+      "verificationStatus": "unverified",
+      "note": "Founded by Ray Dalio. Manager-level 13F."
     },
     {
       "id": "rentech",
@@ -187,7 +188,8 @@
       "firm": "Renaissance Technologies LLC",
       "style": "Quant/Multi",
       "status": "active",
-      "verificationStatus": "unverified"
+      "verificationStatus": "unverified",
+      "note": "Founded by the late Jim Simons. Manager-level 13F."
     },
     {
       "id": "altimeter",
