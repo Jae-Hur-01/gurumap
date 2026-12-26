@@ -13,34 +13,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="GuruMap">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -4364,7 +4341,61 @@ body:not(.feed-pending) #feed-startup { display:none; }
       refreshIcons();
     }
 
+    const chartSources = {
+      Chart: 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
+      d3: 'https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js'
+    };
+    const chartRequests = new Map();
+    const pendingCharts = new WeakMap();
+
+    function loadChartLibrary(name) {
+      if (!chartRequests.has(name)) {
+        const script = document.createElement('script');
+        script.src = chartSources[name];
+        const request = new Promise((resolve, reject) => {
+          script.onload = () => window[name] ? resolve() : reject();
+          script.onerror = reject;
+        }).catch(error => {
+          chartRequests.delete(name);
+          script.remove();
+          throw error;
+        });
+        chartRequests.set(name, request);
+        document.head.append(script);
+      }
+      return chartRequests.get(name);
+    }
+
+    // Each render replaces the pending callback so a late download uses the latest selection.
+    function chartReady(name, id, draw) {
+      const target = document.getElementById(id);
+      const previous = pendingCharts.get(target);
+      previous?.observer.disconnect();
+      previous?.retry.remove();
+      pendingCharts.delete(target);
+      if (window[name]) return true;
+
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'absolute inset-0 m-auto h-fit text-sm text-blue-600';
+      retry.textContent = state.lang === 'ko' ? '차트 다시 불러오기' : 'Retry chart';
+      retry.onclick = draw;
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        loadChartLibrary(name).then(() => {
+          if (pendingCharts.get(target)?.observer === observer && target.getClientRects().length) draw();
+        }, () => {
+          if (pendingCharts.get(target)?.observer === observer) target.parentElement.append(retry);
+        });
+      });
+      pendingCharts.set(target, { observer, retry });
+      observer.observe(target);
+      return false;
+    }
+
     function drawTreemap(investor) {
+      if (!chartReady('d3', 'treemap-svg', () => drawTreemap(investor))) return;
       const container = document.getElementById('treemap-wrapper');
       const svgEl = document.getElementById('treemap-svg');
       const width = Math.max(container.clientWidth, 300);
@@ -4491,6 +4522,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function drawInvestorDonut(investor) {
+      if (!chartReady('Chart', 'investor-donut-canvas', () => drawInvestorDonut(investor))) return;
       const ctx = document.getElementById('investor-donut-canvas').getContext('2d');
       if (investorDonutChart) { investorDonutChart.destroy(); investorDonutChart = null; }
 
@@ -5053,6 +5085,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function drawMyPortfolioCharts(myStats, eff = null) {
+      if (!chartReady('Chart', 'my-portfolio-donut', () => drawMyPortfolioCharts(myStats, eff))) return;
       const effData = eff || getEffectivePortfolioExposure(myStats);
       const ctxDonut = document.getElementById('my-portfolio-donut').getContext('2d');
       if (myPortfolioDonutChart) { myPortfolioDonutChart.destroy(); myPortfolioDonutChart = null; }
@@ -5772,6 +5805,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function drawComparisonCharts(myStats, compared) {
+      if (!chartReady('Chart', 'sector-compare-bar', () => drawComparisonCharts(myStats, compared))) return;
       const effComp = getEffectivePortfolioExposure(myStats);
       const allSectors = [...new Set([...Object.keys(effComp.sectorWeights), ...Object.keys(compared.invSectorMap)])]
         .sort((a, b) => ((effComp.sectorWeights[b] || 0) + (compared.invSectorMap[b] || 0)) - ((effComp.sectorWeights[a] || 0) + (compared.invSectorMap[a] || 0)));
@@ -7025,6 +7059,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const targetSeries = [targetEntry.ret];
       const spySeries = [spyEnd];
 
+      if (!chartReady('Chart', 'return-battle-chart', () => renderRankingsTab())) return;
       const ctx = document.getElementById('return-battle-chart').getContext('2d');
       if (returnBattleChart) { returnBattleChart.destroy(); returnBattleChart = null; }
 
