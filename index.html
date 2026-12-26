@@ -5080,8 +5080,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
             /\b(?:buys?|bought|buying)\s+122\s*(?:m|million)\b/.test(title)) return 'thiel-pltr-122m';
         if (row.investorId === 'ark' && /\b(?:buys?(?: more)?|bought|loads? up on)\s+(?:tsmc|tsm|taiwan semiconductor)\b/.test(title) &&
             /\b(?:cuts?|trims?)\s+anthropic\b/.test(title)) return 'ark-tsmc-anthropic';
-        if (row.investorId === 'scion' && /\b(?:broadcom|avgo)\b/.test(title) &&
-            /\b(?:buys?|bought|buying)\s+(?:shares (?:of|in) )?(?:broadcom|avgo)\b/.test(title)) return 'scion-broadcom-buy';
+        if (row.investorId === 'scion' &&
+            /\b(?:(?:buys?|bought|buying) (?:shares (?:of|in) )?|bets? big on )(?:broadcom|avgo)\b/.test(title)) return 'scion-broadcom-buy';
         if (row.investorId === 'berkshire' && /\bdelta air lines\b/.test(title) && /\bstake\b/.test(title)) return 'berkshire-delta-stake';
         if (row.investorId === 'pershing' && /\b(?:artificial intelligence|ai)\b/.test(title) && /\bstocks?\b/.test(title)) return 'pershing-ai-stocks';
         return '';
