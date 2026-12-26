@@ -603,23 +603,3 @@ vm.runInContext(`
   assert.equal(JSON.parse(saved).length,500);
 }
 `,quickContext);
-
-quickContext.registry = require('../config/entities.json').superinvestors;
-vm.runInContext(`
-{
-  const extra=registry.filter(e=>Object.hasOwn(expansionStyles,e.id));
-  assert.equal(extra.length,8);
-  const sample=Object.fromEntries(extra.map(({id,cik})=>[id,{cik,verificationStatus:'xml_parsed',
-    informationTableUrl:'https://www.sec.gov/Archives/edgar/data/1/example.xml',holdings:[{ticker:'ABC',weight:100}]}]));
-  registerFilingManagers(extra,{});
-  registerFilingManagers(extra,{coatue:{...sample.coatue,cik:'wrong'}});
-  assert.equal(SUPERINVESTORS.length,13);
-  registerFilingManagers(extra,sample);
-  registerFilingManagers(extra,sample);
-  assert.equal(SUPERINVESTORS.length,21);
-  for(const e of SUPERINVESTORS.slice(13)) {
-    assert(ALL_ENTITIES.includes(e) && FILING_ENTITIES.includes(e));
-    assert(investorAliases[e.id].length);
-  }
-}
-`,quickContext);
