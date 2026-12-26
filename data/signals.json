@@ -1,7 +1,27 @@
 {
-  "updatedAt": "2026-12-26T04:54:42Z",
+  "updatedAt": "2026-12-26T07:02:30Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
+    {
+      "id": "kr_retail-news-2026-12-26-825050e5fb83b9df0a4f",
+      "investorId": "kr_retail",
+      "entity_id": "kr_retail",
+      "category": "media",
+      "ticker": "KR-MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "앤트로픽 급등에 서학개미도 한주간 3천억원 순매수 - 연합뉴스TV",
+      "source": "연합뉴스TV",
+      "publishedAt": "2026-12-26T05:42:00+00:00",
+      "relativeDate": "Dec 26, 2026",
+      "dateISO": "2026-12-26",
+      "impactNote": "Theme coverage · Not holdings",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5qS29fVFZYOWhQZi00MFYyVEMwSUoycXpQT0tTUnl6OXUxRnlPa2ZKQTBRQ2J4R214SDBUWTZlYTdoVWVMQmxLYU1qb0lnMDhFaUZCZ1c3dVFhanhQYjFrMVFSeFdjWDg?oc=5",
+      "linkLabel": "Read article",
+      "title_ko": "앤트로픽 급등에 서학개미도 한주간 3천억원 순매수 - 연합뉴스TV",
+      "verificationStatus": "source_linked_not_independently_verified"
+    },
     {
       "id": "duquesne-news-2026-12-25-591d73e51e423f3ece8c",
       "investorId": "duquesne",
