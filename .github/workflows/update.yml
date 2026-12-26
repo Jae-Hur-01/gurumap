@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v7
@@ -53,4 +55,20 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/signals.json
           git commit -m "chore: update SEC EDGAR signals"
-          git push
+          # PR merges can advance the branch outside our data-write concurrency group.
+          branch="$GITHUB_REF_NAME"
+          for attempt in 1 2 3; do
+            git fetch origin "refs/heads/$branch"
+            if ! git diff --quiet HEAD^ FETCH_HEAD -- data/signals.json; then
+              echo "::error::Signals changed upstream. Regenerate from the latest checkout."
+              exit 1
+            fi
+            git rebase FETCH_HEAD
+            python scripts/validate_data.py
+            if git push origin "HEAD:refs/heads/$branch"; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep "$((attempt * 2))"; fi
+          done
+          echo "::error::Could not publish signals after three attempts."
+          exit 1
