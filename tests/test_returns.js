@@ -603,3 +603,13 @@ vm.runInContext(`
   assert.equal(JSON.parse(saved).length,500);
 }
 `,quickContext);
+
+vm.runInContext(`
+{
+  const exposure = themeExposure({NVDA:60, MSFT:30, UNKNOWN:10});
+  assert.equal(exposure.covered,90);
+  assert.equal(exposure.vector.ai,40);
+  assert.equal(Object.values(exposure.vector).reduce((sum,w)=>sum+w,0),90);
+  assert.equal(themeExposure(companyWeights({GOOG:40,GOOGL:60})).covered,100);
+}
+`,quickContext);
