@@ -7933,7 +7933,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     function bindQuickMatch() {
       const byId = id => document.getElementById('quick-' + id);
       const dialog = byId('dialog'), search = byId('search'), list = byId('list');
-      let picks, catalog, fromWelcome, directory, limit;
+      let picks, catalog, directory, limit;
       let sourceDate;
       function updateSource() {
         const ko = state.lang==='ko';
@@ -8041,7 +8041,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
         list.scrollTop = scroll;
       }
       function open(welcome) {
-        fromWelcome = welcome;
         if (welcome) closeWelcomeModal();
         catalog = quickCatalog();
         limit=100;
@@ -8058,7 +8057,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('welcome-quick').onclick = () => open(true);
       byId('open').onclick = () => open(false);
       byId('close').onclick = () => dialog.close();
-      dialog.onclose = () => { if (fromWelcome) openWelcomeModal(); };
+      // Escape and Android Back dismiss the picker without reopening the intro.
+      // Explicit Cancel also returns to the underlying tab.
       search.oninput = () => { limit=100; render(); list.scrollTop = 0; };
       byId('exit').onclick = () => {
         state.comparedInvestorId = null;
@@ -8067,7 +8067,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
       byId('submit').onclick = () => {
         const rows = quickRows([...picks], catalog);
         if (!rows) return;
-        fromWelcome = false;
         dialog.close();
         state.matchScope = 'superinvestor';
         state.comparedInvestorId = null;
@@ -8354,7 +8353,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
         hideWelcome = localStorage.getItem(WELCOME_HIDE_KEY) === '1';
       } catch (err) {}
       if (location.hash === '#quick-match') document.getElementById('quick-open').click();
-      else if (!hideWelcome) openWelcomeModal();
+      else if (!hideWelcome && performance.getEntriesByType?.('navigation')?.[0]?.type !== 'back_forward') openWelcomeModal();
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        const intro = document.getElementById('welcome-modal');
+        intro.classList.add('hidden');
+        intro.classList.remove('flex');
+      }
     });
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
