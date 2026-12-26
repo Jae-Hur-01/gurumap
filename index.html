@@ -182,6 +182,16 @@ html:lang(ko) :is(#welcome-modal, #investor-selector-grid, #matcher-rankings-lis
 }
 #signals-media-subfilter button.sig-media-ent-btn { white-space:normal; max-width:100%; }
 #welcome-modal [data-i18n="welcome.dontShow"] { white-space:nowrap; }
+.follow-card { position:relative; min-width:0; }
+.follow-card .investor-card { width:100%; height:100%; }
+.follow-star { position:absolute; top:2px; right:2px; width:40px; height:40px; font-size:21px; border-radius:12px; color:#64748b; }
+.dark .follow-star { color:#94a3b8; }
+.follow-star:hover { background:rgba(245,158,11,.12); }
+.follow-star[aria-pressed=true] { color:#d97706; }
+.dark .follow-star[aria-pressed=true] { color:#fbbf24; }
+.follow-filter { font-weight:600; border-radius:999px; padding:6px 10px; font-size:11px; white-space:nowrap; background:rgba(245,158,11,.09); color:#92400e; }
+.dark .follow-filter { color:#fcd34d; }
+.follow-filter[aria-pressed=true] { color:#422006; background:#fcd34d; }
 .theme-art { display:block; width:100%; height:100%; border-radius:50%; }
 div:has(> .theme-art) { border-radius:50%; overflow:hidden; }
 #explorer-investor-name .theme-art { display:inline-block; width:2rem; height:2rem; vertical-align:middle; margin-right:6px; }
@@ -367,6 +377,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
         <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-[11px] text-slate-500 dark:text-slate-400 px-0.5">
           <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+            <button type="button" class="follow-filter" id="explore-following"></button>
             <span id="explorer-filter-count" class="font-medium text-slate-600 dark:text-slate-300 tabular-nums">Showing 13 of 13</span>
             <span class="hidden sm:inline text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
             <span data-i18n="explore.badgeCaption" class="text-[10px] sm:text-[11px]">Badge shows live similarity % vs. My Portfolio</span>
@@ -748,6 +759,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <button data-sig-group="investor" data-i18n="sig.groupInvestor" class="sig-group-btn px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Investor News</button>
               <button data-sig-group="media" data-i18n="sig.groupMedia" class="sig-group-btn px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Media &amp; Fun</button>
             </div>
+            <button type="button" class="follow-filter" id="news-following"></button>
             <span id="signals-result-count" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">Showing 18 signals</span>
           </div>
 
@@ -3937,6 +3949,38 @@ body:not(.feed-pending) #feed-startup { display:none; }
         .some(name => normalizeInvestorName(name).includes(key));
     }
 
+    const followKey = 'gurumap.following.v1';
+    const followed = new Set();
+    let exploreFollowing = false, newsFollowing = false;
+
+    function loadFollowing() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(followKey) || '[]');
+        if (Array.isArray(saved)) {
+          for (const entity of ALL_ENTITIES) if (saved.includes(entity.id)) followed.add(entity.id);
+        }
+      } catch (_) { /* Browsing remains usable without persistent storage. */ }
+    }
+
+    function followFilter(id, active, count) {
+      const button = document.getElementById(id);
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = '★ ' + (state.lang === 'ko' ? '관심' : 'Following') + ' (' + count + ')';
+    }
+
+    function toggleFollow(id) {
+      if (followed.has(id)) followed.delete(id);
+      else followed.add(id);
+      try { localStorage.setItem(followKey, JSON.stringify([...followed])); }
+      catch (_) { showToast(state.lang === 'ko' ? '관심 목록은 이번 방문에만 유지돼요.' : 'Following saved for this visit only.', 'error'); }
+      if (!followed.size) newsFollowing = false;
+      if (!getCurrentExplorerPool().some(inv => followed.has(inv.id))) exploreFollowing = false;
+      renderExplorer();
+      const grid = document.getElementById('investor-selector-grid');
+      (Array.from(grid.querySelectorAll('[data-follow]')).find(el => el.dataset.follow === id)
+        || document.getElementById('explore-following')).focus({preventScroll:true});
+    }
+
     function renderExplorer() {
       const { allResults, myStats } = computeSimilarityScores();
       const scoreById = {};
@@ -4028,6 +4072,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       });
 
       // Filter pool
+      followFilter('explore-following', exploreFollowing, pool.filter(inv => followed.has(inv.id)).length);
       const q = state.explorerSearch.trim().toLowerCase();
       const symbol = q.toUpperCase();
       const exactTicker = q && ALL_ENTITIES.some(entity =>
@@ -4037,6 +4082,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         || (/[^a-z0-9가-힣]/i.test(q) && name.toLowerCase().includes(q));
       document.getElementById('explorer-search-clear').classList.toggle('hidden', q.length === 0);
       const filtered = pool.filter(inv => {
+        if (exploreFollowing && !followed.has(inv.id)) return false;
         if (state.explorerStyle !== 'All') {
           if (isCongress) {
             if (!inv.style.startsWith(state.explorerStyle)) return false;
@@ -4086,6 +4132,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (filtered.length === 0) {
         grid.innerHTML = '';
         emptyFilter.classList.remove('hidden');
+        emptyFilter.querySelector('span').textContent = exploreFollowing && !pool.some(inv => followed.has(inv.id))
+          ? (state.lang === 'ko' ? '이 분류에서 ☆을 눌러 관심 목록에 추가하세요.' : 'Tap ☆ on a card in this category to follow it.')
+          : t('explore.empty');
         state.selectedHoldingTicker = null;
         return;
       } else {
@@ -4098,13 +4147,16 @@ body:not(.feed-pending) #feed-startup { display:none; }
         grid.innerHTML = filtered.map(inv => {
           const active = inv.id === currentId;
           const sim = scoreById[inv.id];
+          const starred = followed.has(inv.id);
+          const followLabel = (state.lang === 'ko' ? '관심 등록' : 'Follow') + ' · ' + inv.name;
           return `
+            <div class="follow-card">
             <button data-investor-id="${inv.id}" class="investor-card text-left p-2.5 rounded-xl border transition-all ${
               active
                 ? 'bg-blue-50/70 dark:bg-blue-950/40 border-blue-500 ring-1 ring-blue-500/30 shadow-sm'
                 : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-600'
             }">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center justify-between gap-2 mb-1.5" style="padding-right:34px">
                 <div class="flex items-center gap-2 min-w-0">
                   ${listAvatar(inv)}
                   <div class="min-w-0">
@@ -4112,23 +4164,31 @@ body:not(.feed-pending) #feed-startup { display:none; }
                     <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(inv.firm)}</div>
                   </div>
                 </div>
-                <span class="px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] font-bold tabular-nums whitespace-nowrap shrink-0 ${
-                  sim.overall >= 50
-                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
-                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
-                }">${myStats.items.length ? t('explore.matchBadge', { pct: sim.overall.toFixed(0) }) : '—'}</span>
+
               </div>
               <div class="flex items-center justify-between gap-1 text-[10px] text-slate-500 dark:text-slate-400">
                 <div class="flex flex-wrap items-center gap-1 min-w-0">
                   <span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(tStyle(inv.style))}</span>
                   ${getEntityStatusBadgeHtml(inv, true)}
                 </div>
+                <div class="flex flex-col items-end gap-1 shrink-0">
+                <span class="px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] font-bold tabular-nums whitespace-nowrap shrink-0 ${
+                  sim.overall >= 50
+                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                }">${myStats.items.length ? t('explore.matchBadge', { pct: sim.overall.toFixed(0) }) : '—'}</span>
                 <span class="font-semibold text-slate-600 dark:text-slate-300 tabular-nums shrink-0">${inv.category === 'congress' ? '' : escapeHtml(inv.aum)}</span>
+                </div>
               </div>
             </button>
+            <button type="button" class="follow-star" data-follow="${inv.id}" aria-pressed="${starred}" aria-label="${escapeHtml(followLabel)}" title="${escapeHtml(followLabel)}">${starred ? '★' : '☆'}</button>
+            </div>
           `;
         }).join('');
 
+        grid.querySelectorAll('[data-follow]').forEach(btn => {
+          btn.onclick = () => toggleFollow(btn.dataset.follow);
+        });
         grid.querySelectorAll('.investor-card').forEach(btn => {
           btn.addEventListener('click', () => {
             setSelectedExplorerId(btn.dataset.investorId);
@@ -5130,6 +5190,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function renderSignalsTab() {
+      followFilter('news-following', newsFollowing, followed.size);
       document.getElementById('nav-signals-count').textContent = uniqueSignalCount();
       const mobSigBadge = document.getElementById('mob-nav-signals-count');
       if (mobSigBadge) mobSigBadge.textContent = uniqueSignalCount();
@@ -5185,6 +5246,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         selectedFilters.length ? ' · ' + selectedFilters.join(' · ') : '';
 
       const filtered = groupDuplicateNews(POST_13F_SIGNALS.filter(s => {
+        if (newsFollowing && !followed.has(s.investorId)) return false;
         const inv = getEntityById(s.investorId);
         const sigGroup = getSignalCategory(s, inv);
         if (state.signalsFilterGroup === 'filing' && sigGroup !== 'filing') return false;
@@ -5202,7 +5264,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         if (state.signalsFilterAction === 'rumor' && s.action !== 'Rumor/Watch') return false;
         return true;
       }).sort((a, b) => getSignalTimestamp(b) - getSignalTimestamp(a)));
-      const filters = [state.signalsFilterGroup, state.signalsFilterMediaEntity, state.signalsFilterTier, state.signalsFilterCategory, state.signalsFilterAction];
+      const filters = [newsFollowing ? "following" : "all", state.signalsFilterGroup, state.signalsFilterMediaEntity, state.signalsFilterTier, state.signalsFilterCategory, state.signalsFilterAction];
       const filterKey = JSON.stringify(filters);
       if (filterKey !== signalsPageFilter) { signalsPageFilter = filterKey; signalsPageLimit = 20; }
       const visible = visibleSignals(filtered, signalsPageLimit);
@@ -5217,6 +5279,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (filtered.length === 0) {
         grid.innerHTML = '';
         empty.classList.remove('hidden');
+        empty.querySelector('span').textContent = newsFollowing && !followed.size
+          ? (state.lang === 'ko' ? '탐색에서 ☆을 눌러 관심 목록에 추가하세요.' : 'Tap ☆ in Explore to follow a portfolio.')
+          : t('sig.emptyResults');
       } else {
         empty.classList.add('hidden');
         grid.innerHTML = visible.map(s => {
@@ -6955,6 +7020,18 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const expCatMediaEl = document.getElementById('exp-cat-media');
       if (expCatMediaEl) expCatMediaEl.addEventListener('click', () => switchTab('media'));
 
+      document.getElementById('explore-following').onclick = () => {
+        exploreFollowing = !exploreFollowing;
+        renderExplorer();
+      };
+      document.getElementById('news-following').onclick = () => {
+        newsFollowing = !newsFollowing;
+        if (newsFollowing) {
+          state.signalsFilterGroup = state.signalsFilterMediaEntity = state.signalsFilterTier =
+            state.signalsFilterCategory = state.signalsFilterAction = 'all';
+        }
+        renderSignalsTab();
+      };
       document.getElementById('explorer-search').addEventListener('input', (e) => {
         state.explorerSearch = e.target.value;
         renderExplorer();
@@ -6972,6 +7049,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         });
       }
       document.getElementById('btn-reset-explorer-filter').addEventListener('click', () => {
+        exploreFollowing = false;
         state.explorerSearch = '';
         state.explorerStyle = 'All';
         document.getElementById('explorer-search').value = '';
@@ -7840,6 +7918,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         btn.addEventListener('click', () => { state.signalsFilterAction = btn.dataset.sigAction; renderSignalsTab(); });
       });
       document.getElementById('btn-reset-signals-filter').addEventListener('click', () => {
+        newsFollowing = false;
         state.signalsFilterGroup = 'all';
         state.signalsFilterMediaEntity = 'all';
         state.signalsFilterTier = 'all';
@@ -8444,6 +8523,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       retry.addEventListener('click', () => location.reload());
       try {
         loadSavedState();
+        loadFollowing();
         syncQuarterLabels(null);
         await loadLiveFeeds();
         bindEvents();
