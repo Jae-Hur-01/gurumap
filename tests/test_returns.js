@@ -346,7 +346,7 @@ console.log('Situational Awareness filing, Quick Match and bilingual cards passe
 vm.runInContext(`
 {
   assert.equal(Object.keys(roastProfiles).length,22);
-  assert.equal(new Set(Object.values(investorArt)).size,13);
+  assert.equal(new Set(Object.values(investorArt)).size,24);
   assert.deepEqual([0,9.9,10,29.9,30,49.9,50,69.9,70,100].map(x=>roastTier(x,true)),
     ['사실상 남남','사실상 남남','같은 주식시장에 살고 있음','같은 주식시장에 살고 있음','어딘가 닮은 구석이 있음','어딘가 닮은 구석이 있음','월가의 제자','월가의 제자','잃어버린 쌍둥이','잃어버린 쌍둥이']);
   for (const investor of SUPERINVESTORS) {
@@ -368,7 +368,7 @@ vm.runInContext(`
   }
 }
 `,quickContext);
-console.log('13 portraits, persona jokes, deterministic scores and tier boundaries passed');
+console.log('24 illustrations, persona jokes, deterministic scores and tier boundaries passed');
 
 for (const lang of ['en','ko']) {
   loc.state.lang=lang;
@@ -611,5 +611,36 @@ vm.runInContext(`
   assert.equal(exposure.vector.ai,40);
   assert.equal(Object.values(exposure.vector).reduce((sum,w)=>sum+w,0),90);
   assert.equal(themeExposure(companyWeights({GOOG:40,GOOGL:60})).covered,100);
+}
+`,quickContext);
+quickContext.registry = require('../config/entities.json').superinvestors;
+vm.runInContext(`
+{
+  const added = registry.filter(e=>e.nameKo);
+  assert.equal(added.length,9);
+  const fixture = Object.fromEntries(added.map(({id,cik})=>[id,{cik,verificationStatus:'xml_parsed',
+    informationTableUrl:'https://www.sec.gov/Archives/edgar/data/'+Number(cik)+'/table.xml',holdings:[{ticker:'NVDA',weight:100}]}]));
+  registerExpansion(registry,{});
+  assert.equal(ALL_ENTITIES.length,32);
+  registerExpansion(registry,fixture);
+  registerExpansion(registry,fixture);
+  assert.equal(new Set(ALL_ENTITIES.map(e=>e.id)).size,39);
+  assert.equal(entityCountVars().entityCount,39);
+  assert(!ALL_ENTITIES.some(e=>['lynch','fisher'].includes(e.id)));
+  state.matchPreview=quickRows(['NVDA','MSFT','AMD'],quickCatalog());
+  for(const item of added) {
+    const inv=FILING_ENTITIES.find(e=>e.id===item.id);
+    assert(inv && investorArt[inv.id] && classicProfiles[inv.id]);
+    inv.holdings=fixture[inv.id].holdings.map(h=>({...h,sector:'Technology'}));
+    for(const lang of ['ko','en']) {
+      state.lang=lang;
+      const scores=computeSimilarityScores();
+      const best=scores.allResults.find(r=>r.investor===inv);
+      assert(best.styleDNA>0 && best.styleDNA<=100 && best.themePct>0);
+      const card=roastModel({...scores,superResults:[best]});
+      assert(card.meters.every(([,v])=>Number.isFinite(v)));
+      assert(roastText(card).includes(dnaLabel(best)));
+    }
+  }
 }
 `,quickContext);

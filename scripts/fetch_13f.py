@@ -491,6 +491,13 @@ def enrich_cusips(investors: dict, cache: dict) -> None:
         except (KeyError, ValueError, TypeError):
             return False
     pending = [c for c in ids if not fresh(c)]
+    # On registration, publish all positions with cached mappings first.
+    # Weekly and manual runs complete the remaining external lookups.
+    if os.getenv("GURUMAP_REGISTRY_SYNC") == "true":
+        weights = defaultdict(float)
+        for h in rows:
+            weights[h.get("cusip")] += h["weight"]
+        pending = sorted(pending, key=weights.get, reverse=True)[:30]
     key = os.getenv("OPENFIGI_API_KEY", "")
     batch_size = 100 if key else 10
     headers = {"Content-Type": "application/json"}
@@ -622,6 +629,8 @@ def enrich_sectors(investors: dict, cache: dict, user_agent: str) -> None:
         except (KeyError, ValueError, TypeError):
             return False
     pending = sorted({h["ticker"] for h in rows if not fresh(h["ticker"])})
+    if os.getenv("GURUMAP_REGISTRY_SYNC") == "true":
+        pending = pending[:30]
     if pending:
         try:
             registry = http_get_json("https://www.sec.gov/files/company_tickers.json", user_agent)
