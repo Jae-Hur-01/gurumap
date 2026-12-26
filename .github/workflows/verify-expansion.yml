@@ -1,0 +1,38 @@
+name: Check 13F coverage
+on:
+  pull_request:
+    paths:
+      - 'config/entities.json'
+      - '.github/workflows/verify-expansion.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate SEC XML before optional ticker and industry lookups
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          from scripts import fetch_13f as sec
+
+          # The publishing workflow performs the external enrichment once.
+          sec.enrich_cusips = lambda investors, cache: None
+          sec.enrich_sectors = lambda investors, cache, agent: None
+          if sec.main():
+              raise SystemExit("SEC sync incomplete")
+          data = sec.load_existing()["investors"]
+          for row in json.load(open("config/entities.json"))["superinvestors"]:
+              if not row.get("nameKo"):
+                  continue
+              filing = data[row["id"]]
+              assert filing["verificationStatus"] == "xml_parsed"
+              assert filing["reportDate"] >= "2026-09-30"
+              assert filing["cik"] == row["cik"]
+              assert abs(sum(h["weight"] for h in filing["holdings"]) - 100) < 0.01
+              print(row["id"], filing["reportDate"], filing["totalHoldings"], "options excluded", filing["optionsExcluded"])
+          PYTHON
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)' }}
+      - run: python3 scripts/validate_data.py
