@@ -251,11 +251,11 @@ console.log('Bilingual roast card tests passed');
 vm.runInContext(`
 {
   const lines = [...Object.values(roastLines).flat(),...Object.values(roastProfiles).flatMap(p=>p.lines)];
-  assert.equal(lines.length,105);
+  assert.equal(lines.length,132);
   for (const lang of ['ko','en']) {
     state.lang=lang;
     const i=lang==='ko'?0:1;
-    assert.equal(new Set(lines.map(pair=>pair[i].join(' '))).size,105);
+    assert.equal(new Set(lines.map(pair=>pair[i].join(' '))).size,132);
     assert(lines.every(pair=>pair[i].length===2 && pair[i].every(line=>line.trim())));
     for (const [ticker,key] of Object.entries({SOXL:'soxl',TSLA:'tesla',NVDA:'nvda',AAPL:'apple',SCHD:'income'})) {
       state.portfolio=[{ticker,shares:1,currentPrice:10,avgCost:10,sector:'Technology'}];
@@ -271,7 +271,7 @@ vm.runInContext(`
   }
 }
 `,quickContext);
-console.log('105 roast pairs, ticker selection and stable scores passed');
+console.log('132 roast pairs, ticker selection and stable scores passed');
 
 vm.runInContext(`
 {
@@ -345,7 +345,7 @@ console.log('Situational Awareness filing, Quick Match and bilingual cards passe
 
 vm.runInContext(`
 {
-  assert.equal(Object.keys(roastProfiles).length,13);
+  assert.equal(Object.keys(roastProfiles).length,22);
   assert.equal(new Set(Object.values(investorArt)).size,13);
   assert.deepEqual([0,9.9,10,29.9,30,49.9,50,69.9,70,100].map(x=>roastTier(x,true)),
     ['사실상 남남','사실상 남남','같은 주식시장에 살고 있음','같은 주식시장에 살고 있음','어딘가 닮은 구석이 있음','어딘가 닮은 구석이 있음','월가의 제자','월가의 제자','잃어버린 쌍둥이','잃어버린 쌍둥이']);
