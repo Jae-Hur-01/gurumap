@@ -5896,7 +5896,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         topMega ? `${state.lang === 'ko' ? '가장 비슷한 펀드 ·' : 'Closest Benchmark:'} ${topMega.investor.name} (${topMega.overall.toFixed(0)}%)` : '',
          `${state.lang === 'ko' ? '공통 종목 ·' : 'Shared Tickers:'} ${sharedLine}`,
         !isQuickMatch() && state.unwrapETFs ? (state.lang === 'ko' ? '(ETF 예시 구성 비중 반영)' : '(Includes illustrative ETF look-through weights)') : '',
-        state.lang === 'ko' ? 'GuruMap 포트폴리오 유사도' : 'Illustrative 13F match via GuruMap'
+        state.lang === 'ko' ? 'GuruMap 포트폴리오 유사도' : 'Illustrative 13F match via GuruMap',
+        challengeURL
       ].filter(Boolean).join('\n');
     }
 
@@ -5926,13 +5927,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
     const challengeURL = 'https://jae-hur-01.github.io/gurumap/#quick-match';
     // Static QR for challengeURL (version 4, M). Each base36 row encodes 33 modules.
     const challengeRows = '3xdxawv 20jn3up 2vbhisd 2vpxaal 2veqn31 205z3gh 3xbl6yn gzy0w 2tnx6iz 2h7vpm5 yltvuj 7msfu0 2g6qly2 10hzkpy 3rag3u0 2xev7xo 3vr7h0c 1z8dsrd 2bab0dy 1jvcv68 3bqeo7i 3pka8o5 w9aypf 16x7yeg 27r5ofs g1mai 3xekvo0 20hgufy 2vdvwmv 2vro4yp 2vlopr8 20ckxmh 3xc82dw'.split(' ');
-    function drawChallengeQR(ctx, x, y) {
+    function drawChallengeQR(ctx, x, y, unit = 5) {
       ctx.fillStyle = '#fff';
-      ctx.fillRect(x,y,205,205);
+      ctx.fillRect(x,y,41*unit,41*unit);
       ctx.fillStyle = '#100d22';
       challengeRows.forEach((row,r) => {
         const bits = parseInt(row,36).toString(2).padStart(33,'0');
-        for (let c=0;c<33;c++) if (bits[c]==='1') ctx.fillRect(x+20+c*5,y+20+r*5,5,5);
+        for (let c=0;c<33;c++) if (bits[c]==='1') ctx.fillRect(x+(4+c)*unit,y+(4+r)*unit,unit,unit);
       });
     }
 
@@ -6234,7 +6235,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       ctx.fillRect(0, 0, W, H);
 
       // Soft ambient glow behind hero portrait
-      const orbHero = ctx.createRadialGradient(785, 168, 16, 785, 168, 220);
+      const orbHero = ctx.createRadialGradient(650, 168, 16, 650, 168, 220);
       orbHero.addColorStop(0, 'rgba(96, 165, 250, 0.42)');
       orbHero.addColorStop(0.6, 'rgba(99, 102, 241, 0.16)');
       orbHero.addColorStop(1, 'rgba(59, 130, 246, 0)');
@@ -6278,7 +6279,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       let lines = [], curr = '';
       words.forEach(w => {
         const test = curr ? `${curr} ${w}` : w;
-        if (ctx.measureText(test).width > 560 && curr) {
+        if (ctx.measureText(test).width > 486 && curr) {
           lines.push(curr); curr = w;
         } else {
           curr = test;
@@ -6286,12 +6287,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
       });
       if (curr) lines.push(curr);
       lines = lines.slice(0, 2);
-      lines.forEach((ln, idx) => ctx.fillText(ln, 54, 168 + idx * (titleFontSize + 6)));
+      lines.forEach((ln, idx) => ctx.fillText(ln, 54, 168 + idx * (titleFontSize + 6), 486));
 
       const taglineY = 168 + (lines.length - 1) * (titleFontSize + 6) + 34;
       ctx.fillStyle = 'rgba(226, 232, 240, 0.86)';
       ctx.font = '500 17px Inter, system-ui, sans-serif';
-      ctx.fillText(persona.tagline, 54, taglineY, 552);
+      ctx.fillText(persona.tagline, 54, taglineY, 486);
 
       // Subtle mode pill
       if ((!quick && state.unwrapETFs) || state.includeSignalsInMatch) {
@@ -6311,7 +6312,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       // RIGHT HERO: Large prominent illustrated portrait of #1 matched superinvestor
       if (top3[0]) {
-        const heroCX = 785, heroCY = 158, heroR = 86;
+        const heroCX = 650, heroCY = 158, heroR = 86;
         // Soft drop shadow halo
         ctx.save();
         ctx.shadowColor = 'rgba(0,0,0,0.45)';
@@ -6331,6 +6332,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
         ctx.fillText(`#1  ${state.lang === 'ko' ? '유사도' : 'MATCH'} · ${top3[0].overall.toFixed(0)}%`, heroCX, heroCY + heroR + 4);
         ctx.textAlign = 'left';
       }
+
+      drawChallengeQR(ctx, 783, 93, 3);
+      ctx.fillStyle = '#bfdbfe';
+      ctx.font = '700 14px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(state.lang === 'ko' ? '나도 퀵 매칭 해보기' : 'Try Quick Match', 844, 240, 134);
+      ctx.textAlign = 'left';
 
       // Top 3 Superinvestor Match Cards with small crisp circular portraits
       ctx.fillStyle = 'rgba(255,255,255,0.62)';
@@ -6856,7 +6864,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (!await renderShare(quick ? 'roast' : 'classic')) return;
       if (quick && (!isQuickMatch() || selection !== state.matchPreview)) return;
       document.getElementById('share-details').hidden = !quick;
-      document.getElementById('share-friend').hidden = !quick;
+      document.getElementById('share-friend').hidden = false;
       const modal = document.getElementById('share-card-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
