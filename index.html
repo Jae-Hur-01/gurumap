@@ -192,6 +192,10 @@ html:lang(ko) :is(#welcome-modal, #investor-selector-grid, #matcher-rankings-lis
 .follow-filter { font-weight:600; border-radius:999px; padding:6px 10px; font-size:11px; white-space:nowrap; background:rgba(245,158,11,.09); color:#92400e; }
 .dark .follow-filter { color:#fcd34d; }
 .follow-filter[aria-pressed=true] { color:#422006; background:#fcd34d; }
+.new-signal { background:#be123c; color:white; font-size:9px; line-height:16px; font-weight:800; padding:0 5px; border-radius:5px; }
+#news-new { color:#be123c; background:#ffe4e6; }
+#news-new[aria-pressed=true] { color:white; background:#be123c; }
+.has-news #nav-signals-count::before, .has-news #mob-nav-signals-count::before { content:""; display:inline-block; width:6px; height:6px; background:#fbbf24; border-radius:50%; margin-right:3px; }
 .theme-art { display:block; width:100%; height:100%; border-radius:50%; }
 div:has(> .theme-art) { border-radius:50%; overflow:hidden; }
 #explorer-investor-name .theme-art { display:inline-block; width:2rem; height:2rem; vertical-align:middle; margin-right:6px; }
@@ -759,7 +763,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <button data-sig-group="investor" data-i18n="sig.groupInvestor" class="sig-group-btn px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Investor News</button>
               <button data-sig-group="media" data-i18n="sig.groupMedia" class="sig-group-btn px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Media &amp; Fun</button>
             </div>
-            <button type="button" class="follow-filter" id="news-following"></button>
+            <div class="flex gap-2 flex-wrap">
+              <button type="button" class="follow-filter" id="news-following"></button>
+              <button type="button" class="follow-filter" id="news-new" hidden></button>
+            </div>
             <span id="signals-result-count" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">Showing 18 signals</span>
           </div>
 
@@ -5185,12 +5192,50 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return output;
     }
 
+    const seenSignalsKey = 'gurumap.recentSignals.v1';
+    let newSignalIds = new Set();
+    let newsNewOnly = false;
+
+    // One snapshot per successful page visit, not per render, filter or language switch.
+    function visitSignals(rows, storage) {
+      const ids = [...new Set(rows.map(row => row.id).filter(id => typeof id === 'string' && id))];
+      if (!ids.length) return new Set();
+      let previous;
+      try { previous = JSON.parse(storage.getItem(seenSignalsKey)); } catch (_) {}
+      const known = new Set(Array.isArray(previous) ? previous.filter(id => typeof id === 'string' && id) : []);
+      const added = known.size ? ids.filter(id => !known.has(id)) : [];
+      try {
+        storage.setItem(seenSignalsKey, JSON.stringify([...new Set([...ids, ...known])].slice(0, 500)));
+      } catch (_) { return new Set(); }
+      return new Set(added);
+    }
+
+    function isNewStory(row) {
+      return newSignalIds.has(row.id) || !!row.relatedArticles?.some(article => newSignalIds.has(article.id));
+    }
+
+    function updateNewFilter() {
+      const button = document.getElementById('news-new');
+      const recent = rows => groupDuplicateNews(rows).filter(isNewStory).length;
+      const total = recent(POST_13F_SIGNALS);
+      const favorites = recent(POST_13F_SIGNALS.filter(row => followed.has(row.investorId)));
+      button.hidden = !total;
+      button.setAttribute('aria-pressed', String(newsNewOnly));
+      button.textContent = (state.lang === 'ko' ? '새 소식 ' : 'New ') + total
+        + (followed.size ? ' · ★ ' + favorites : '');
+      button.title = state.lang === 'ko'
+        ? '지난 방문 이후 새 소식 ' + total + '건, 관심 목록 ' + favorites + '건'
+        : total + ' new since your last visit, ' + favorites + ' from portfolios you follow';
+      button.setAttribute('aria-label', button.title);
+    }
+
     function uniqueSignalCount() {
       return groupDuplicateNews([...POST_13F_SIGNALS].sort((a, b) => getSignalTimestamp(b) - getSignalTimestamp(a))).length;
     }
 
     function renderSignalsTab() {
       followFilter('news-following', newsFollowing, followed.size);
+      updateNewFilter();
       document.getElementById('nav-signals-count').textContent = uniqueSignalCount();
       const mobSigBadge = document.getElementById('mob-nav-signals-count');
       if (mobSigBadge) mobSigBadge.textContent = uniqueSignalCount();
@@ -5245,7 +5290,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('active-news-filters').textContent =
         selectedFilters.length ? ' · ' + selectedFilters.join(' · ') : '';
 
-      const filtered = groupDuplicateNews(POST_13F_SIGNALS.filter(s => {
+      const grouped = groupDuplicateNews(POST_13F_SIGNALS.filter(s => {
         if (newsFollowing && !followed.has(s.investorId)) return false;
         const inv = getEntityById(s.investorId);
         const sigGroup = getSignalCategory(s, inv);
@@ -5264,7 +5309,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         if (state.signalsFilterAction === 'rumor' && s.action !== 'Rumor/Watch') return false;
         return true;
       }).sort((a, b) => getSignalTimestamp(b) - getSignalTimestamp(a)));
-      const filters = [newsFollowing ? "following" : "all", state.signalsFilterGroup, state.signalsFilterMediaEntity, state.signalsFilterTier, state.signalsFilterCategory, state.signalsFilterAction];
+      const filtered = newsNewOnly ? grouped.filter(isNewStory) : grouped;
+      const filters = [newsNewOnly ? "new" : "all", newsFollowing ? "following" : "all", state.signalsFilterGroup, state.signalsFilterMediaEntity, state.signalsFilterTier, state.signalsFilterCategory, state.signalsFilterAction];
       const filterKey = JSON.stringify(filters);
       if (filterKey !== signalsPageFilter) { signalsPageFilter = filterKey; signalsPageLimit = 20; }
       const visible = visibleSignals(filtered, signalsPageLimit);
@@ -5302,6 +5348,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                   ${listAvatar(inv)}
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
+                      ${isNewStory(s) ? '<span class="new-signal">NEW</span>' : ''}
                       <span class="text-sm font-bold text-slate-900 dark:text-white ${isMediaCard ? "break-words" : "truncate"}">${escapeHtml((s.relatedIds || [inv.id]).map(id => getEntityById(id)?.name || id).join(" · "))}</span>
                       <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${escapeHtml(inv.category === 'media' ? (state.lang === 'ko' ? '미디어' : 'Media') : inv.category === 'congress' ? t('sig.catCongress') : inv.category === 'megafund' ? t('sig.catMega') : t('sig.catGuru'))}</span>
                     </div>
@@ -7024,12 +7071,18 @@ body:not(.feed-pending) #feed-startup { display:none; }
         exploreFollowing = !exploreFollowing;
         renderExplorer();
       };
+      function clearNewsCategories() {
+        state.signalsFilterGroup = state.signalsFilterMediaEntity = state.signalsFilterTier =
+          state.signalsFilterCategory = state.signalsFilterAction = 'all';
+      }
+      document.getElementById('news-new').onclick = () => {
+        newsNewOnly = !newsNewOnly;
+        if (newsNewOnly) clearNewsCategories();
+        renderSignalsTab();
+      };
       document.getElementById('news-following').onclick = () => {
         newsFollowing = !newsFollowing;
-        if (newsFollowing) {
-          state.signalsFilterGroup = state.signalsFilterMediaEntity = state.signalsFilterTier =
-            state.signalsFilterCategory = state.signalsFilterAction = 'all';
-        }
+        if (newsFollowing) clearNewsCategories();
         renderSignalsTab();
       };
       document.getElementById('explorer-search').addEventListener('input', (e) => {
@@ -7918,12 +7971,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         btn.addEventListener('click', () => { state.signalsFilterAction = btn.dataset.sigAction; renderSignalsTab(); });
       });
       document.getElementById('btn-reset-signals-filter').addEventListener('click', () => {
-        newsFollowing = false;
-        state.signalsFilterGroup = 'all';
-        state.signalsFilterMediaEntity = 'all';
-        state.signalsFilterTier = 'all';
-        state.signalsFilterCategory = 'all';
-        state.signalsFilterAction = 'all';
+        newsFollowing = newsNewOnly = false;
+        clearNewsCategories();
         renderSignalsTab();
       });
 
@@ -8526,6 +8575,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         loadFollowing();
         syncQuarterLabels(null);
         await loadLiveFeeds();
+        try { newSignalIds = visitSignals(POST_13F_SIGNALS, localStorage); } catch (_) {}
+        document.body.classList.toggle('has-news', newSignalIds.size > 0);
         bindEvents();
         bindWelcomeEvents();
         renderAll();
