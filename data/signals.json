@@ -20,7 +20,9 @@
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5qS29fVFZYOWhQZi00MFYyVEMwSUoycXpQT0tTUnl6OXUxRnlPa2ZKQTBRQ2J4R214SDBUWTZlYTdoVWVMQmxLYU1qb0lnMDhFaUZCZ1c3dVFhanhQYjFrMVFSeFdjWDg?oc=5",
       "linkLabel": "Read article",
       "title_ko": "앤트로픽 급등에 서학개미도 한주간 3천억원 순매수 - 연합뉴스TV",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_en": "As Anthropic surges, Korean retail investors make KRW 300 billion in net purchases in a week",
+      "titleEnProvider": "manual"
     },
     {
       "id": "duquesne-news-2026-12-25-591d73e51e423f3ece8c",
@@ -1151,7 +1153,9 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBQQUM5MWY0Rk5pTUY2S2l6VlRZVzRNb1ZDVS0xN18tbmMyQ3BVbXdqU1pYYjlhb1k0bnh2NGY4cGhWWllYdVp5djYyQm5DdXJ1VjNVZWlPY0YtaDDSAWBBVV95cUxNOW5WcTNCYjVJX3lFdkNnWWxrd01yOGxZYnpLUjBnaDFDM05mc3l0UWdiS29qMWNRWXdxWDFjUTY0MGx2Q3A2U1BzRFNXWlRRNXBJNUxORkJyVkN6SmI2UGM?oc=5",
       "linkLabel": "Read article",
       "title_ko": "[머니플로우] 서학개미, 이달도 美증시 3조 순매수…1위 '속슬→엔비디아' - 연합뉴스",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_en": "[Money Flow] Korean retail investors net-buy KRW 3 trillion in US stocks again this month as Nvidia replaces SOXL at No. 1",
+      "titleEnProvider": "manual"
     },
     {
       "id": "wall_street_tv-news-2026-12-16-f244ce5b22f18a453d1f",
@@ -1192,7 +1196,9 @@
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBHRWlJWld2S3RabC1kemhhR0g3T1hXZGczb2FXS19xY25GRmxCZkpmX0xWTER3c0VYQ0t5bGk1Tl9kVHJoc3BKYWFGYUVuVEZ1VHQ1ckVIdC0yMVdzWkpDMHF2VWI4TDBhbEt6dGZQeW3SAXRBVV95cUxPUk9BczRSWFgyU0taNUtRZ2VPTGU2bVpXeWt5OVRjb0gwaU1ZUEppMmhMdXd5UEkyY2l2QWZhUDBoRVdENXRUSVJfaWtJNDU5ek5qOHdYcE56LXpSLXlIMXFtZDZobTJ4VXNRSHc4XzZJd2hDeg?oc=5",
       "linkLabel": "Read article",
       "title_ko": "美 주식거래 시간 늘자… ‘서학개미’ 순매수 16배 껑충 - IT조선",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_en": "Korean retail investors’ net purchases jump 16-fold as US stock trading hours expand",
+      "titleEnProvider": "manual"
     },
     {
       "id": "edgar-icahn-000153949726003273",
@@ -1231,7 +1237,9 @@
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1LeE9zM0tNU3VTWFlrNnhoYjhjcjNCMzdVQXFOYlRPdURpblUtNmJmYXItbWNvVU41Tzl1THA2Z2Fza0tTQ3l5OFAzSWN2SUFfTXc?oc=5",
       "linkLabel": "Read article",
       "title_ko": "“벌어준게 얼마인데, 일탈 한번 봐줍시다”…서학개미 순매수 1위로 - 매일경제 마켓",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_en": "“Look how much we’ve made. Let’s forgive one misstep.” Stock tops Korean retail investors’ net purchases",
+      "titleEnProvider": "manual"
     },
     {
       "id": "america_first-news-2026-12-04-590d32684dce9d11cbad",
