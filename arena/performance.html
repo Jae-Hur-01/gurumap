@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GuruMap Pro · Performance preview</title>
+<style>
+*{box-sizing:border-box}body{max-width:660px;margin:auto;padding:20px 15px;background:#091024;color:#eef5ff;font:15px/1.5 system-ui,sans-serif;color-scheme:dark}
+a,strong{color:#8df8cd}header,.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+article,section{padding:18px;border:1px solid #394568;border-radius:20px;margin:14px 0;background:#14203b}
+article{background:linear-gradient(130deg,#172946,#35326c)}p,small{color:#c6d2ed}h1,h2{margin:6px 0;font-size:21px}
+select,button{font:inherit;padding:10px;border:1px solid #53658d;border-radius:10px;background:#13213a;color:inherit;max-width:100%}
+select{width:100%;margin:6px 0 12px}button{cursor:pointer}output{display:block;color:#ffd68f}#scores div{margin:14px 0;font-variant-numeric:tabular-nums}b{overflow-wrap:anywhere}li{padding:5px 0}ul{padding-left:18px}
+</style>
+<header><a href="./">← Arena</a><button id="lang">EN</button></header>
+<article><strong>GuruMap Pro · Preview</strong><h1 id="title"></h1><output id="status"></output></article>
+<section>
+<label id="sourceLabel" for="source"></label>
+<select id="source"><option value="test"></option><option value="feed"></option></select>
+<label id="periodLabel" for="period"></label>
+<select id="period"></select>
+<div id="result" hidden>
+<p id="range"></p><div id="scores"></div><small id="basis"></small>
+<h2 id="holdings"></h2><ul id="prices"></ul><p id="cost"></p>
+</div>
+<button id="reload"></button>
+</section>
+<p id="note"></p>
+<script src="./live-game.js"></script>
+<script src="./performance.js"></script>
+</html>
