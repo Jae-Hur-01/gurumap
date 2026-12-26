@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T02:54:44Z",
+  "updatedAt": "2026-12-26T04:54:42Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -105,6 +105,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "아마존, 세스 클라먼의 최대 투자 종목: 9억 3,300만 달러 규모로 주식 포트폴리오의 18% 차지",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "ark-news-2026-12-25-41f0b9b8de2b3495094e",
+      "investorId": "ark",
+      "entity_id": "ark",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Cathie Wood's ARK Invest Scoops Up Shopify Shares Amid Post-Earnings Sell-Off, Jefferies Wants Investors To Buy On 'Weakness' - Stocktwits",
+      "source": "Stocktwits",
+      "publishedAt": "2026-12-25T13:52:13+00:00",
+      "relativeDate": "Dec 25, 2026",
+      "dateISO": "2026-12-25",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNdHNlX1FLU0FxRUk1TG5FUVlOSGNKRzFmd1Y0dnZIa0taQTZHSWJ0cTh4azlPMF9jWUUtSXZSRzZoM2ZwOThyUFlMV3F5NGJlbm1pVGRvNmhockhiY0FCcC15ZDJaZGNmZzhaVHg0emNSNE95MVIta29zV3VZZEpvc043QTBzUWpzSWpGVmxFOUtsQ0JNWlBYcEFzanF6UTBWcnVMdFZNSy01X3UyT3Ytdk9ld2wtWW1HUU8wY0F5VGFoeWxzVkIzMFBuYVNNTVdqV3lDd0hPNFdkTWhxbHNEMDVMLVhqSnZnZUt6aWFWWGg1NDBSQzFSem9jNWNyckladHQtNUNuVTZ6allsWFY2b09n?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "캐시 우드의 ARK 인베스트, 실적 발표 후 매도세 속 샵파이 주식 매수… 제프리스는 '약세' 시 매수 권고",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -651,27 +672,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "브룩필드, 브룩필드 리뉴어블(BEPC) 인수",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "ark-news-2026-12-23-9937e8501df95465aceb",
-      "investorId": "ark",
-      "entity_id": "ark",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Cathie Wood’s ARK Buys Archer Aviation Again, Cuts Palantir Stake - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-23T20:42:42+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQYXNUTzJ4TW92QzUyVnRLRk8wVjNjYnk4eTZTUEFXak5NcXNNWHRfRFktZnU5UFRrY2kxdURTamFGanhTM3V0YlY1R3VnUjNrQy1POUxoRkxPQzNXaEJjejJrQ05qY2NKUEg1UW5wOGt0VjczU0U1OGgtRTY5V3Fac3RYb3BMSmRDTTE1S1JJTnlxYllBV3lv?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "캐시 우드의 ARK, 아처 에비에이션 다시 매수하고 팔란티어 지분 축소",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
