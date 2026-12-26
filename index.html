@@ -1334,7 +1334,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <div class="flex items-center gap-2 flex-wrap">
           <img src="./icons/icon-192.png?v=4" alt="GuruMap" class="w-9 h-9 rounded-xl">
           <span class="font-bold text-sm tracking-tight text-slate-900 dark:text-white">GuruMap</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">DEMO</span>
           <div class="flex items-center gap-1 shrink-0 ml-auto">
           <div class="popup-lang" role="group"></div>
           <button id="welcome-modal-close" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Close welcome modal">
@@ -1350,8 +1349,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         </div>
         <div id="guide-intro" class="space-y-5">
         <div class="space-y-2">
-          <h2 id="welcome-modal-title" data-i18n="welcome.title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">Which investing legend matches your style?</h2>
-          <p data-i18n="welcome.subtitle" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Find your closest match, then explore investor news and related stories.</p>
+          <h2 id="welcome-modal-title" data-i18n="welcome.title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">What’s your investing DNA?</h2>
+          <p data-i18n="welcome.subtitle" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">The next Buffett or a walking sell signal? Pick 3–7 stocks to find out.</p>
         </div>
 
         <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold leading-4">
@@ -1370,7 +1369,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         </div>
 
         <div class="space-y-2.5 pt-1">
-          <button id="welcome-quick" type="button" data-i18n="quick.start" class="w-full py-3 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700">Quick Match · Pick 3–7 stocks</button>
+          <button id="welcome-quick" type="button" data-i18n="welcome.roast" class="w-full py-3 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700">Quick Match · Pick 3–7 stocks</button>
           <button id="welcome-cta-match" type="button" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-indigo-700 dark:text-indigo-300 hover:underline flex items-center justify-center gap-2">
             <span data-i18n="welcome.ctaMatch">See my Buffett-style demo match</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -1487,6 +1486,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
         </div>
         <div class="rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 shadow-sm bg-slate-950 flex items-center justify-center">
           <canvas id="persona-share-canvas" width="960" height="540" class="w-full h-auto block"></canvas>
+        </div>
+        <div id="quick-card-actions" hidden>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="share-friend" type="button" class="py-2.5 px-2 rounded-xl bg-indigo-600 text-white text-sm font-bold" data-i18n="share.friend">Share with friends</button>
+            <button id="share-details" type="button" class="py-2.5 px-2 rounded-xl border border-indigo-300 text-indigo-700 dark:text-indigo-200 text-sm font-bold" data-i18n="share.details">View match details</button>
+          </div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-[11px] text-slate-400 dark:text-slate-500" data-i18n="share.local">Generated on this device</span>
@@ -2273,7 +2278,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'quick.edit': "Edit picks",
         'quick.search': "Search ticker or company",
         'quick.empty': "No matching tickers",
-        'quick.submit': "See my investor DNA",
+        'welcome.roast': '🌶️ Roast my picks',
+        'share.friend': 'Share with friends',
+        'share.details': 'View match details',
+        'quick.submit': "🌶️ Show my roast",
         'quick.exit': "Exit Quick Match",
         'quick.equal': "Quick Match · {n} × {w}%",
         'quick.remove': "Remove",
@@ -2497,8 +2505,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'next.sync.body': "Connect a brokerage account with your permission to update holdings without repeated CSV imports.",
         'next.pro.title': "GuruMap Pro",
         'next.pro.body': "An optional paid plan could offer automatic price updates and deeper performance analysis.",
-        'welcome.title': 'Which investing legend matches your style?',
-        'welcome.subtitle': 'Find your closest match among {entityCount} portfolios, then explore investor news and related stories.',
+        'welcome.title': 'What’s your investing DNA?',
+        'welcome.subtitle': 'The next Buffett or a walking sell signal? Pick 3–7 stocks to find out.',
         'welcome.chip1': 'Portfolio match',
         'welcome.chip2': 'Investor news',
         'welcome.chip3': 'Share card',
@@ -2585,7 +2593,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'quick.edit': "종목 변경",
         'quick.search': "티커 또는 영문 회사명 검색",
         'quick.empty': "일치하는 종목이 없어요",
-        'quick.submit': "내 투자 DNA 확인하기",
+        'welcome.roast': '🌶️ 내 투자 성향 팩폭 받기',
+        'share.friend': '친구에게 공유',
+        'share.details': '상세 매칭 결과 보기',
+        'quick.submit': "🌶️ 매운맛 카드 보기",
         'quick.exit': "퀵 매칭 종료",
         'quick.equal': "퀵 매칭 · {n}개 × {w}%",
         'quick.remove': "선택 해제",
@@ -2809,8 +2820,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'next.sync.body': "직접 동의한 계좌의 보유 내역을 자동으로 갱신해 매번 CSV를 불러오는 번거로움을 줄여요.",
         'next.pro.title': "GuruMap Pro",
         'next.pro.body': "자동 시세 갱신과 심화 수익률 분석을 담은 선택형 유료 플랜을 검토하고 있어요.",
-        'welcome.title': '나와 투자 스타일이 가장 비슷한 거장은?',
-        'welcome.subtitle': '{entityCount}개 포트폴리오를 비교해 나와 가장 비슷한 투자자를 찾아보세요. 투자자 뉴스와 관련 기사도 함께 볼 수 있어요.',
+        'welcome.title': '당신의 투자 DNA는?',
+        'welcome.subtitle': '버핏의 후계자일까, 인간 지표일까? 관심 종목 3~7개를 골라보세요.',
         'welcome.chip1': '포트폴리오 매칭',
         'welcome.chip2': '투자자 뉴스',
         'welcome.chip3': '결과 카드 공유',
@@ -5944,7 +5955,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const save = document.getElementById('btn-download-persona-png');
       const copy = document.getElementById('btn-copy-persona-text');
       const spicy = mode === 'roast';
-      save.disabled = copy.disabled = true;
+      document.getElementById('share-friend').disabled = save.disabled = copy.disabled = true;
       for (const key of ['classic','roast']) {
         const btn = document.getElementById('share-'+key);
         btn.setAttribute('aria-pressed',String(key===mode));
@@ -5968,7 +5979,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
       if (seq!==renderSequence) return false;
       preview.replaceWith(canvas);
-      save.disabled = copy.disabled = false;
+      document.getElementById('share-friend').disabled = save.disabled = copy.disabled = false;
       return true;
     }
 
@@ -6613,10 +6624,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
         showToast(state.lang === 'ko' ? '종목을 추가하거나 퀵 매칭을 시작해 주세요.' : 'Add holdings or start Quick Match.', 'info');
         return;
       }
-      if (!await renderShare('classic')) return;
+      const quick = isQuickMatch();
+      const selection = state.matchPreview;
+      if (!await renderShare(quick ? 'roast' : 'classic')) return;
+      if (quick && (!isQuickMatch() || selection !== state.matchPreview)) return;
+      document.getElementById('quick-card-actions').hidden = !quick;
       const modal = document.getElementById('share-card-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      modal.firstElementChild.scrollTop = 0;
       refreshIcons();
     }
 
@@ -7622,6 +7638,22 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('share-next').onclick = () => renderShare('roast',roastOffset+1);
       for (const mode of ['classic','roast']) document.getElementById('share-'+mode).onclick = () => renderShare(mode);
       document.getElementById('btn-open-share-card').addEventListener('click', openShareCardModal);
+      document.getElementById('share-details').onclick = closeShareCardModal;
+      document.getElementById('share-friend').onclick = async () => {
+        const copy = () => document.getElementById('btn-copy-persona-text').click();
+        if (!navigator.share) return copy();
+        try {
+          const canvas = document.getElementById('persona-share-canvas');
+          const bytes = atob(canvas.toDataURL('image/png').split(',')[1]);
+          const file = new File([Uint8Array.from(bytes, char => char.charCodeAt(0))],
+            'gurumap-' + cardMode + '.png', {type: 'image/png'});
+          const payload = {title: 'GuruMap', text: cardCopy};
+          if (navigator.canShare?.({files: [file]})) payload.files = [file];
+          await navigator.share(payload);
+        } catch (error) {
+          if (error.name !== 'AbortError') copy();
+        }
+      };
       document.getElementById('btn-close-share-modal').addEventListener('click', closeShareCardModal);
       document.getElementById('btn-download-persona-png').addEventListener('click', () => {
         try {
@@ -7641,7 +7673,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const text = cardCopy;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => {
-            showToast('Copied persona summary!');
+            showToast(state.lang === 'ko' ? '카드 내용을 복사했어요. 친구에게 붙여넣어 보세요!' : 'Card text copied. Paste it to share!');
           }).catch(() => {
             fallbackCopyText(text);
           });
@@ -7658,7 +7690,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         ta.select();
         try {
           document.execCommand('copy');
-          showToast('Copied persona summary!');
+          showToast(state.lang === 'ko' ? '카드 내용을 복사했어요. 친구에게 붙여넣어 보세요!' : 'Card text copied. Paste it to share!');
         } catch (e) {
           showToast('Copy failed — please copy manually.', 'error');
         }
@@ -7906,6 +7938,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         state.matcherSearch = document.getElementById('matcher-search').value = '';
         switchTab('matcher', rows);
         window.scrollTo(0, 0);
+        openShareCardModal();
       };
     }
 
