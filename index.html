@@ -2603,8 +2603,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.filteredCount': 'Showing {shown} of {total} filtered results',
         'sig.count': 'Showing {shown} of {total} signals',
         'sig.inspectPie': 'Inspect on Pie Map',
-        'sig.showOrig': 'Original EN',
-        'sig.showKo': 'Show KO',
+        'sig.showOrig': 'Show original',
+        'sig.showKo': 'Hide original',
         'sig.catGuru': 'Guru',
         'sig.catMega': 'Mega',
         'sig.catCongress': 'Congress',
@@ -3473,7 +3473,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               : resolvedTier === 'Form 4'
                 ? 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-800/60'
                 : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-800/60';
-      return `<span class="inline-flex items-center px-1.5 py-0.2 rounded-full text-[9px] font-bold border ${cls} ml-1.5 whitespace-nowrap" title="${escapeHtml(s.headline)}">${shortTier} ${arrow}</span>`;
+      return `<span class="inline-flex items-center px-1.5 py-0.2 rounded-full text-[9px] font-bold border ${cls} ml-1.5 whitespace-nowrap" title="${escapeHtml(newsHeadline(s))}">${shortTier} ${arrow}</span>`;
     }
 
     function buildAdjustedHoldingsMap(investor, includeOfficial, includeNews) {
@@ -4525,7 +4525,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                       </div>
                       <a href="${escapeHtml(ext.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(ext.title)}" class="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold whitespace-nowrap ${ext.isSample ? 'text-amber-700 dark:text-amber-300 hover:underline' : 'text-blue-600 dark:text-blue-400 hover:underline'}">${ext.isSample ? '<span class="px-1 py-0.2 rounded bg-amber-100/90 dark:bg-amber-900/50 text-[9px] font-bold uppercase tracking-wide">Sample</span>' : ''}${escapeHtml(ext.label)} ↗</a>
                     </div>
-                    <p class="text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(state.lang === 'ko' ? koreanNewsTitle(s) || s.headline : s.headline)}</p>
+                    <p class="text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(newsHeadline(s))}</p>
                   </div>
                 `;
                 }).join('')}
@@ -4995,6 +4995,20 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return title;
     }
 
+    function newsHeadline(row) {
+      const original = row.headline || row.title || '';
+      if (state.lang === 'ko') return koreanNewsTitle(row) || original;
+      if (row.title_en) return row.title_en;
+      return (row.investorId || row.entity_id) === 'kr_retail' && /[가-힣]/.test(original)
+        ? 'Korean retail news · English translation pending' : original;
+    }
+
+    function newsSource(row) {
+      if (state.lang === 'ko') return row.source;
+      return ({'연합뉴스TV':'Yonhap News TV', '연합뉴스':'Yonhap News Agency',
+        'IT조선':'IT Chosun', '매일경제 마켓':'Maeil Business Newspaper – Markets'})[row.source] || row.source;
+    }
+
     function signalImpact(row) {
       const note = row.impactNote || '';
       if (state.lang !== 'ko') return note;
@@ -5202,27 +5216,24 @@ body:not(.feed-pending) #feed-startup { display:none; }
               </div>
 
               ${(() => {
-                const koText = koreanNewsTitle(s);
-                const enText = s.headline || s.title || '';
-                if (state.lang === 'ko' && koText) {
-                  if (koText.trim() === enText.trim()) {
-                    return `<p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium mb-3">${escapeHtml(koText)}</p>`;
-                  }
+                const original = s.headline || s.title || '';
+                const localized = newsHeadline(s);
+                if (localized.trim() !== original.trim()) {
                   return `
                     <div class="mb-3 space-y-1.5">
-                      <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">${escapeHtml(koText)}</p>
+                      <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">${escapeHtml(localized)}</p>
                       <button type="button" class="sig-orig-toggle text-[10px] font-semibold text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">${escapeHtml(t('sig.showOrig'))}</button>
-                      <p class="sig-orig-text hidden text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed border-l-2 border-slate-200 dark:border-slate-700 pl-2">${escapeHtml(enText)}</p>
+                      <p class="sig-orig-text hidden text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed border-l-2 border-slate-200 dark:border-slate-700 pl-2">${escapeHtml(original)}</p>
                     </div>
                   `;
                 }
-                return `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${escapeHtml(enText)}</p>`;
+                return `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${escapeHtml(original)}</p>`;
               })()}
 
-              ${s.relatedArticles?.length ? `<details class="mb-3 text-[11px] text-slate-500 dark:text-slate-400"><summary class="cursor-pointer font-semibold">${form4Reference(s) ? (state.lang==='ko'?'관련 공시':'Related filings') : (state.lang === 'ko' ? '관련 기사' : 'Related articles')} (${s.relatedArticles.length})</summary><div class="mt-2 space-y-2">${s.relatedArticles.map(a => { const link = getSignalExternalLink(a, getEntityById(a.investorId)); return `<a class="signal-ext-link block text-blue-600 dark:text-blue-400" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(form4Reference(a) || (state.lang === 'ko' && koreanNewsTitle(a)) || a.headline || a.title || '')} · ${escapeHtml(a.source || '')} ↗</a>`; }).join('')}</div></details>` : ''}
+              ${s.relatedArticles?.length ? `<details class="mb-3 text-[11px] text-slate-500 dark:text-slate-400"><summary class="cursor-pointer font-semibold">${form4Reference(s) ? (state.lang==='ko'?'관련 공시':'Related filings') : (state.lang === 'ko' ? '관련 기사' : 'Related articles')} (${s.relatedArticles.length})</summary><div class="mt-2 space-y-2">${s.relatedArticles.map(a => { const link = getSignalExternalLink(a, getEntityById(a.investorId)); return `<a class="signal-ext-link block text-blue-600 dark:text-blue-400" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(form4Reference(a) || newsHeadline(a))} · ${escapeHtml(newsSource(a) || '')} ↗</a>`; }).join('')}</div></details>` : ''}
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-2.5 border-t border-slate-100 dark:border-slate-800">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-slate-400 dark:text-slate-500 truncate">${escapeHtml(s.source)}</span>
+                  <span class="text-slate-400 dark:text-slate-500 truncate">${escapeHtml(newsSource(s))}</span>
                   <a href="${escapeHtml(ext.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(ext.title)}" class="signal-ext-link shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-semibold transition-colors whitespace-nowrap ${ext.isSample ? 'bg-amber-50/90 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50' : 'bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/40 text-blue-600 dark:text-blue-400'}">${ext.isSample ? '<span class="px-1 rounded bg-amber-200/70 dark:bg-amber-900/70 text-[9px] font-bold uppercase tracking-wide">Sample</span>' : ''}${escapeHtml(ext.label)} ↗</a>
                 </div>
                 ${canInspect ? `<span class="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform shrink-0">
