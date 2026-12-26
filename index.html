@@ -147,13 +147,8 @@
   #hero-super-score, #hero-mega-score { font-size:24px; }
   #tab-matcher > div.grid { gap:8px; }
   #match-formula-note { padding:7px 10px; }
-  .compact-details-summary { display:list-item; cursor:pointer; min-height:30px; }
-  .compact-details:not([open]) > .compact-details-content { display:none; }
 }
-@media (min-width:768px) and (min-height:701px), (min-width:1024px) {
-  .compact-details-summary { display:none; }
-  .compact-details > .compact-details-content { display:block !important; }
-}
+#compact-news-filters .inline-flex { flex-wrap:wrap; max-width:100%; }
 </style>
 <style>
 .popup-lang {display:inline-flex; align-items:center; flex:none; border:1px solid #94a3b866; border-radius:12px; font-size:11px; font-weight:700; color:#64748b}
@@ -691,13 +686,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 <span data-i18n="sig.verified" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">SOURCE LINKS</span>
                 <span id="signals-feed-updated" class="hidden text-[10px] text-slate-400 dark:text-slate-500 whitespace-nowrap"></span>
               </div>
-              <details class="compact-details"><summary class="compact-details-summary text-xs text-slate-500 dark:text-slate-400" data-i18n="compact.newsInfo"></summary><div class="compact-details-content"><p data-i18n="sig.subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 max-w-2xl">
-                Selected SEC filings and media news are labeled separately. Congressional portfolio examples use sample data.
-              </p></div></details>
-            </div>
-          </div>
-          <!-- Trust Tier Mini Legend -->
-          <details class="compact-details"><summary class="compact-details-summary text-xs text-slate-500 dark:text-slate-400" data-i18n="compact.legend"></summary><div class="compact-details-content"><div class="flex flex-wrap items-center gap-2 shrink-0 text-[10px] font-semibold">
+              <details id="news-guide">
+                <summary class="cursor-pointer py-1 text-xs font-medium text-blue-700 dark:text-blue-300" data-i18n="compact.newsInfo">About the feed and filing types</summary>
+                <p data-i18n="sig.subtitle" class="text-xs text-slate-500 dark:text-slate-400 mb-2 max-w-2xl"></p>
+                <div class="flex flex-wrap items-center gap-2 shrink-0 text-[10px] font-semibold">
             <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
               <i data-lucide="file-text" class="w-3 h-3"></i> 13F-HR
             </span>
@@ -714,9 +706,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <i data-lucide="landmark" class="w-3 h-3"></i> PTR
             </span>
             <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">
-              <i data-lucide="newspaper" class="w-3 h-3"></i> Media News
+              <i data-lucide="newspaper" class="w-3 h-3"></i> <span data-i18n="sig.mediaLabel">Media News</span>
             </span>
-          </div></div></details>
+          </div>
+              </details>
+            </div>
+          </div>
         </div>
 
         <!-- Filters Bar -->
@@ -743,8 +738,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
             </div>
           </div>
 
+          <details id="news-filters">
+            <summary class="cursor-pointer py-1 text-xs font-semibold text-blue-700 dark:text-blue-300">
+              <span data-i18n="sig.moreFilters">More filters</span><span id="active-news-filters" aria-live="polite"></span>
+            </summary>
           <!-- Row 3: Secondary Tier / Entity / Action Filters -->
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="pt-1">
           <div class="flex flex-wrap items-center gap-2">
             <!-- Trust Tier Filter -->
             <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
@@ -768,6 +767,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             </div>
           </div>
           </div>
+          </details>
         </div>
       </div>
 
@@ -2461,8 +2461,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'th.guruOverlap': 'Guru Overlap',
         'th.actions': 'Actions',
         'sig.title': 'News & Activity',
-        'compact.newsInfo': 'About this feed',
-        'compact.legend': 'Filing types',
+        'compact.newsInfo': 'About the feed and filing types',
+        'sig.moreFilters': 'More filters',
+        'sig.mediaLabel': 'Media News',
         'compact.formula': 'How is my match score calculated?',
         'sig.subtitle': 'Selected SEC filings and media news are labeled separately. Congressional portfolio examples use sample data.',
         'sig.verified': 'SOURCE LINKS',
@@ -2782,8 +2783,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'th.guruOverlap': '거장 중복',
         'th.actions': '관리',
         'sig.title': '뉴스 · 동향',
-        'compact.newsInfo': '뉴스 안내',
-        'compact.legend': '공시 유형',
+        'compact.newsInfo': '뉴스 안내 및 공시 유형',
+        'sig.moreFilters': '상세 필터',
+        'sig.mediaLabel': '언론 보도',
         'compact.formula': '매칭 점수는 어떻게 계산하나요?',
         'sig.subtitle': 'SEC 공시와 언론 보도를 구분해 표시합니다. 의원 포트폴리오는 샘플 데이터입니다.',
         'sig.verified': '출처 링크',
@@ -5012,25 +5014,35 @@ body:not(.feed-pending) #feed-startup { display:none; }
           : 'sig-media-ent-btn px-2.5 py-1 rounded-lg text-amber-700/80 dark:text-amber-300/80 hover:text-amber-900 dark:hover:text-amber-100 whitespace-nowrap';
       });
 
+      const selectedFilters = [];
       // Update secondary filter button styles
       document.querySelectorAll('.sig-tier-btn').forEach(btn => {
         const active = btn.dataset.sigTier === state.signalsFilterTier;
+        btn.setAttribute('aria-pressed', String(active));
+        if (active && state.signalsFilterTier !== 'all') selectedFilters.push(btn.textContent.trim());
         btn.className = active
           ? 'sig-tier-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
           : 'sig-tier-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
       });
       document.querySelectorAll('.sig-cat-btn').forEach(btn => {
         const active = btn.dataset.sigCat === state.signalsFilterCategory;
+        btn.setAttribute('aria-pressed', String(active));
+        if (active && state.signalsFilterCategory !== 'all') selectedFilters.push(btn.textContent.trim());
         btn.className = active
           ? 'sig-cat-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
           : 'sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
       });
       document.querySelectorAll('.sig-action-btn').forEach(btn => {
         const active = btn.dataset.sigAction === state.signalsFilterAction;
+        btn.setAttribute('aria-pressed', String(active));
+        if (active && state.signalsFilterAction !== 'all') selectedFilters.push(btn.textContent.trim());
         btn.className = active
           ? 'sig-action-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
           : 'sig-action-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
       });
+
+      document.getElementById('active-news-filters').textContent =
+        selectedFilters.length ? ' · ' + selectedFilters.join(' · ') : '';
 
       const filtered = groupDuplicateNews(POST_13F_SIGNALS.filter(s => {
         const inv = getEntityById(s.investorId);
