@@ -3887,7 +3887,53 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return 0;
     }
 
-        function renderExplorer() {
+    // Search aliases are independent of UI language and never replace display names.
+    const investorAliases = {
+      berkshire: ['워런 버핏', '워렌 버핏', '버펫', '버크셔 해서웨이', '버크셔 하서웨이', 'Warren Buffett'],
+      pershing: ['빌 애크먼', '빌 애크만', '빌 애크맨', '퍼싱 스퀘어'],
+      scion: ['마이클 버리', '사이언 자산운용', '사이언 애셋'],
+      thiel: ['피터 틸', '틸 매크로'],
+      ark: ['캐시 우드', '돈나무 언니', '아크 인베스트'],
+      duquesne: ['스탠리 드러켄밀러', '스탠리 드루켄밀러', '드라켄밀러', '듀케인'],
+      appaloosa: ['데이비드 테퍼', '아팔루사', '애팔루사'],
+      himalaya: ['리 루', '히말라야 캐피탈', '히말라야 캐피털'],
+      icahn: ['칼 아이칸', '칼 아이컨'],
+      baupost: ['세스 클라먼', '세스 클라만', '바우포스트'],
+      tigerglobal: ['체이스 콜먼', '타이거 글로벌'],
+      situational: ['레오폴드 아셴브레너', '레오폴드 아센브레너', '시추에이셔널 어웨어니스'],
+      thirdpoint: ['댄 로엡', '댄 로브', '댄 롭', '대니얼 로브', '서드 포인트'],
+      oaktree: ['브룩필드 코퍼레이션', '브룩필드 코프'],
+      blackrock: ['블랙록', '블랙락'],
+      vanguard: ['뱅가드 그룹', '밴가드 그룹'],
+      statestreet: ['스테이트 스트리트'],
+      fidelity: ['피델리티'],
+      jpmorgan_am: ['제이피 모건', 'JP 모건', '제이피모건 자산운용'],
+      troweprice: ['티 로 프라이스', '티 로우 프라이스'],
+      bridgewater: ['브리지워터', '브릿지워터'],
+      citadel: ['시타델 어드바이저스', '시타델 어드바이저'],
+      rentech: ['르네상스 테크놀로지스', '르네상스 테크놀로지', 'RenTech'],
+      nbim: ['노르웨이 국부펀드', '노르웨이 중앙은행', '노르웨이 은행'],
+      pelosi: ['낸시 펠로시'],
+      crenshaw: ['댄 크렌쇼'],
+      tuberville: ['토미 튜버빌', '토미 터버빌'],
+      mccaul: ['마이클 매콜', '마이클 맥콜'],
+      khanna: ['로 카나', '로 칸나'],
+      america_first: ['트럼프 정책 관련주'],
+      wall_street_tv: ['짐 크레이머 언급주', '짐 크래머'],
+      kr_retail: ['서학개미 인기주']
+    };
+
+    function normalizeInvestorName(value) {
+      return String(value || '').normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+    }
+
+    function investorNameMatches(inv, query) {
+      const key = normalizeInvestorName(query);
+      return [inv.name, inv.firm, inv.nameEn, inv.nameKo, ...(investorAliases[inv.id] || [])]
+        .some(name => normalizeInvestorName(name).includes(key));
+    }
+
+    function renderExplorer() {
       const { allResults, myStats } = computeSimilarityScores();
       const scoreById = {};
       allResults.forEach(r => { scoreById[r.investor.id] = r; });
@@ -3996,8 +4042,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         }
         if (!q) return true;
         return (
-          inv.name.toLowerCase().includes(q) ||
-          inv.firm.toLowerCase().includes(q) ||
+          investorNameMatches(inv, q) ||
           inv.style.toLowerCase().includes(q) ||
           inv.holdings.some(h => exactTicker
             ? h.ticker.toUpperCase() === symbol
@@ -5391,8 +5436,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const mq = state.matcherSearch.trim().toLowerCase();
       const displayRows = scopedList.filter(r => {
         if (!mq) return true;
-        return r.investor.name.toLowerCase().includes(mq) ||
-               r.investor.firm.toLowerCase().includes(mq) ||
+        return investorNameMatches(r.investor, mq) ||
                r.investor.style.toLowerCase().includes(mq) || tStyle(r.investor.style).toLowerCase().includes(mq);
       });
 

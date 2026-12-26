@@ -544,3 +544,20 @@ for (const lang of ['ko','en']) {
   assert(loc.t('explore.congressTitle').includes(lang==='ko'?'샘플':'Sample'));
 }
 console.log('Government sources and bilingual sample disclosures passed');
+
+vm.runInContext(`
+{
+  for (const inv of ALL_ENTITIES) {
+    assert(investorAliases[inv.id]?.some(name => /[가-힣]/.test(name)), inv.id);
+  }
+  for (const [query, id] of Object.entries({
+    '워런버핏':'berkshire', 'Warren  BUFFETT':'berkshire', '드러켄 밀러':'duquesne',
+    '드루켄밀러':'duquesne', '애크만':'pershing', 'BillAckman':'pershing',
+    '돈나무':'ark', '캐시 우드':'ark', '블랙락':'blackrock', '블랙록':'blackrock',
+    '아셴브레너':'situational', '펠로시':'pelosi', '서학 개미':'kr_retail'
+  })) {
+    assert.deepEqual(ALL_ENTITIES.filter(inv => investorNameMatches(inv, query)).map(inv => inv.id), [id], query);
+  }
+  assert(!ALL_ENTITIES.some(inv => investorNameMatches(inv, 'CTRI')));
+}
+`, quickContext);
