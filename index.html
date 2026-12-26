@@ -220,7 +220,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <div class="leading-tight">
             <div class="flex items-center gap-1.5 sm:gap-2">
               <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">GuruMap</span>
-              <span id="header-quarter-badge" class="inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/60">13F · Loading…</span>
+              <a href="#banner-disclaimer-text" id="header-quarter-badge" class="inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/60">13F · Loading…</a>
             </div>
             <p data-i18n="header.subtitle" class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">13 Superinvestors · 10 Mega · 5 Congress · 3 Fun</p>
           </div>
@@ -270,32 +270,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
     </div>
   </header>
 
-  <!-- Subtle 13F Disclaimer Strip -->
-  <div class="bg-slate-100/80 dark:bg-slate-900/60 border-b border-slate-200/70 dark:border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-slate-400">
-      <div class="flex items-center gap-1.5">
-        <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-        <div class="min-w-0">
-          <span id="banner-disclaimer-text" class="min-w-0 whitespace-normal break-words"><span id="banner-quarter-text">Loading 13F…</span> · Congressional portfolios are samples. Not investment advice.</span>
+  <details id="source-info" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-xs">
+    <summary class="cursor-pointer py-2 text-blue-700 dark:text-blue-300 font-medium w-fit"><span aria-hidden="true">ⓘ </span><span data-i18n="gov.short">Data sources</span></summary>
           <p data-i18n="gov.notice">GuruMap is independent, has no government affiliation and does not represent any government or political entity.</p><div class="flex flex-wrap gap-x-4 text-xs font-semibold text-blue-700 dark:text-blue-300"><a class="underline underline-offset-2 py-1" href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener noreferrer" data-i18n="gov.sec">SEC EDGAR</a><a class="underline underline-offset-2 py-1" href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener noreferrer" data-i18n="gov.house">U.S. House</a><a class="underline underline-offset-2 py-1" href="https://efdsearch.senate.gov/search/home/" target="_blank" rel="noopener noreferrer" data-i18n="gov.senate">U.S. Senate</a></div>
-        </div>
-      </div>
-      <div class="hidden lg:flex items-center gap-1.5 info-popover-wrap relative shrink-0">
-        <button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:border-blue-400 transition-colors">
-          <i data-lucide="help-circle" class="w-3 h-3 text-blue-500"></i>
-          <span data-i18n="banner.whySeparate">Why separate Gurus &amp; Mega Funds?</span>
-        </button>
-        <div class="info-popover absolute right-0 top-7 w-72 p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] leading-relaxed shadow-xl border border-white/10 z-50">
-          <strong class="text-white block mb-1" data-i18n="banner.focus">Concentrated Conviction vs. Market Weights</strong>
-          <span data-i18n="banner.focusBody">Mega funds (BlackRock, Vanguard, NBIM) manage trillions and largely mirror broad market indexes. Superinvestors run concentrated, high-conviction bets that reveal distinct investment philosophies.</span>
-        </div>
-      </div>
-    </div>
-  </div>
+  </details>
 
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-12">
-    <div id="data-freshness" class="mb-4 text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1" aria-live="polite"></div>
 
     <!-- ==================== EXPLORER VIEW (SHARED FOR SUPERINVESTORS & MEGA FUNDS) ==================== -->
     <section id="tab-explorer" class="tab-panel space-y-5">
@@ -1129,9 +1110,34 @@ body:not(.feed-pending) #feed-startup { display:none; }
         </div>
       </div>
     </section>
-    <footer class="mt-10 pt-5 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+    <footer class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+    <div id="data-freshness" class="mb-1 text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1" aria-live="polite"></div>
+  <div class="bg-slate-100/80 dark:bg-slate-900/60 border-b border-slate-200/70 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-3 py-3 flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-1.5">
+        <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+        <div class="min-w-0">
+          <span id="banner-disclaimer-text" tabindex="-1" class="scroll-mt-24 min-w-0 whitespace-normal break-words"><span id="banner-quarter-text">Loading 13F…</span> · Congressional portfolios are samples. Not investment advice.</span>
+          <p data-i18n="gov.notice">GuruMap is independent, has no government affiliation and does not represent any government or political entity.</p><div class="flex flex-wrap gap-x-4 text-xs font-semibold text-blue-700 dark:text-blue-300"><a class="underline underline-offset-2 py-1" href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener noreferrer" data-i18n="gov.sec">SEC EDGAR</a><a class="underline underline-offset-2 py-1" href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener noreferrer" data-i18n="gov.house">U.S. House</a><a class="underline underline-offset-2 py-1" href="https://efdsearch.senate.gov/search/home/" target="_blank" rel="noopener noreferrer" data-i18n="gov.senate">U.S. Senate</a></div>
+        </div>
+      </div>
+      <div class="hidden lg:flex items-center gap-1.5 info-popover-wrap relative shrink-0">
+        <button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:border-blue-400 transition-colors">
+          <i data-lucide="help-circle" class="w-3 h-3 text-blue-500"></i>
+          <span data-i18n="banner.whySeparate">Why separate Gurus &amp; Mega Funds?</span>
+        </button>
+        <div class="info-popover absolute right-0 top-7 w-72 p-3 rounded-xl bg-slate-900 text-slate-100 text-xs leading-relaxed shadow-xl border border-white/10 z-50">
+          <strong class="text-white block mb-1" data-i18n="banner.focus">Concentrated Conviction vs. Market Weights</strong>
+          <span data-i18n="banner.focusBody">Mega funds (BlackRock, Vanguard, NBIM) manage trillions and largely mirror broad market indexes. Superinvestors run concentrated, high-conviction bets that reveal distinct investment philosophies.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
       <span data-i18n="footer.sources">© 2026 GuruMap · SEC 13F · US Congress Disclosures</span>
       <a href="./privacy.html" data-i18n="footer.privacy" class="hover:text-blue-600 dark:hover:text-blue-400 underline-offset-2 hover:underline transition-colors font-medium">Privacy Policy</a>
+    </div>
     </footer>
   </main>
 
@@ -2291,6 +2297,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'explore.superDesc': "Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.",
         'explore.megaDesc': "Large asset managers, sovereign funds & quant shops — often mirror broad market weights rather than single-idea bets.",
         'gov.notice': 'GuruMap is independent, has no government affiliation and does not represent any government or political entity.',
+        'gov.short': 'Data sources',
         'gov.heading': 'Official government sources',
         'gov.sec': 'SEC EDGAR',
         'gov.house': 'U.S. House',
@@ -2608,6 +2615,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'explore.superDesc': "집중 투자 성향을 비교할 수 있도록 대형 인덱스 중심 운용사와 구분했습니다.",
         'explore.megaDesc': "대형 자산운용사, 국부펀드 및 퀀트 운용사입니다.",
         'gov.notice': 'GuruMap은 독립 서비스로 정부 기관과 제휴 관계가 없으며, 정부나 정치 단체를 대표하지 않습니다.',
+        'gov.short': '데이터 출처',
         'gov.heading': '정부 공식 출처',
         'gov.sec': '미 SEC 전자공시',
         'gov.house': '미 하원 재산공시',
