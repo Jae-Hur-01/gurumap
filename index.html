@@ -802,6 +802,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <button id="quick-open" type="button" class="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white hover:bg-indigo-700"></button>
         <span id="quick-status" class="flex-1 min-w-[160px] text-xs leading-relaxed text-indigo-900 dark:text-indigo-100"></span>
         <button type="button" hidden id="quick-exit" class="text-xs font-semibold underline text-indigo-700 dark:text-indigo-200" data-i18n="quick.exit">Exit Quick Match</button>
+        <p id="quick-basis" hidden data-i18n="quick.basis" class="w-full text-xs leading-relaxed text-indigo-900 dark:text-indigo-100"></p>
       </div>
       <div id="match-demo" hidden class="rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-200 text-xs px-3 py-2">
         <span id="match-demo-text"></span>
@@ -2287,6 +2288,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'share.details': 'View match details',
         'quick.submit': "🌶️ Show my roast",
         'quick.exit': "Exit Quick Match",
+        'quick.basis': "Quick Match uses the stocks you just picked. Match percentages in Explore are based on My Portfolio.",
         'quick.equal': "Quick Match · {n} × {w}%",
         'quick.remove': "Remove",
         'match.formula': "Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.",
@@ -2603,6 +2605,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'share.details': '상세 매칭 결과 보기',
         'quick.submit': "🌶️ 매운맛 카드 보기",
         'quick.exit': "퀵 매칭 종료",
+        'quick.basis': "퀵매치 결과는 방금 고른 종목으로 계산했어요. 탐색 탭의 매칭률은 ‘내 포트폴리오’ 기준이에요.",
         'quick.equal': "퀵 매칭 · {n}개 × {w}%",
         'quick.remove': "선택 해제",
         'match.formula': "유사도 = 100 × [혼합비율 × 종목 점수 + (1 − 혼합비율) × 섹터 코사인 유사도]. 종목 점수 = min(1, 0.55 × 정규화된 최소 비중 중복 + 0.45 × 1.45 × 자카드 종목 중복). 기본 비율: 종목 50% / 섹터 50% (아래에서 조절 가능). 교육용 비교이며 투자 자문이 아닙니다.",
@@ -5168,6 +5171,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           (matchPositions().some(p=>p.unknownSector) ? (state.lang==='ko' ? ' · * 직접 입력(미검증) · 미분류 종목은 섹터 비교 제외' : ' · * Unverified input · Unknown sectors excluded from sector comparison') : '') : t('quick.hint');
       document.getElementById('compare-mine-title').textContent = t(quick ? 'quick.title' : 'ret.myPortfolio');
       document.getElementById('quick-exit').hidden = !quick;
+      document.getElementById('quick-basis').hidden = !quick;
       document.querySelector('[data-i18n="match.sideBySide"]').textContent = quick ? t('quick.title') + ' vs.' : t('match.sideBySide');
       const demo = matchPositions().some(isDemoPosition);
       document.getElementById('match-demo').hidden = !demo;
