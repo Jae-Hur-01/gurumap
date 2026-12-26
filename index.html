@@ -790,10 +790,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <button id="match-demo-exit" type="button" class="ml-2 underline font-semibold"></button>
       </div>
       <!-- Dual Top Match Hero Cards: Superinvestor + Mega Fund Benchmark -->
-      <div id="match-formula-note" class="min-w-0 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3.5 py-2 leading-relaxed">
-        <p data-i18n="match.meaning" class="mb-1 text-xs text-slate-700 dark:text-slate-200">The score combines holdings and sector weights. It does not measure the percentage of identical holdings.</p>
-        <details class="compact-details"><summary class="compact-details-summary text-xs text-slate-500 dark:text-slate-400" data-i18n="compact.formula">Match formula</summary><div class="compact-details-content"><span data-i18n="match.formula">Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.</span></div></details>
-      </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Closest Superinvestor -->
         <button id="hero-card-super" type="button" class="text-left rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-slate-900 text-white p-5 sm:p-6 shadow-md relative overflow-hidden hover:brightness-105 transition-all">
@@ -840,6 +836,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
             </div>
           </div>
         </button>
+      </div>
+
+      <div id="match-formula-note" class="min-w-0 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3.5 py-2 leading-relaxed">
+        <details><summary class="cursor-pointer py-1 text-xs text-slate-500 dark:text-slate-400" data-i18n="compact.formula">How is my match score calculated?</summary><div class="compact-details-content">
+        <p data-i18n="match.meaning" class="mb-1 text-xs text-slate-700 dark:text-slate-200">The score combines holdings and sector weights. It does not measure the percentage of identical holdings.</p>
+          <span data-i18n="match.formula">Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.</span></div></details>
       </div>
 
       <!-- Experimental Post-13F Signals Toggle -->
@@ -2290,7 +2292,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'share.details': 'View match details',
         'quick.submit': "🌶️ Show my roast",
         'quick.exit': "Exit Quick Match",
-        'quick.basis': "Quick Match uses the stocks you just picked. Match percentages in Explore are based on My Portfolio.",
+        'quick.basis': "Quick Match uses your picks. Explore uses My Portfolio.",
         'quick.equal': "Quick Match · {n} × {w}%",
         'quick.remove': "Remove",
         'match.formula': "Match score = 100 × [Blend × ticker score + (1 − Blend) × sector cosine similarity]. Ticker score = min(1, 0.55 × normalized minimum-weight overlap + 0.45 × 1.45 × Jaccard ticker overlap). Default blend: 50% ticker / 50% sector; adjustable below. Educational comparison only — not investment advice.",
@@ -2455,7 +2457,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.title': 'News & Activity',
         'compact.newsInfo': 'About this feed',
         'compact.legend': 'Filing types',
-        'compact.formula': 'Match formula · Not investment advice',
+        'compact.formula': 'How is my match score calculated?',
         'sig.subtitle': 'Selected SEC filings and media news are labeled separately. Congressional portfolio examples use sample data.',
         'sig.verified': 'SOURCE LINKS',
         'sig.groupAll': 'All',
@@ -2608,7 +2610,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'share.details': '상세 매칭 결과 보기',
         'quick.submit': "🌶️ 매운맛 카드 보기",
         'quick.exit': "퀵 매칭 종료",
-        'quick.basis': "퀵매치 결과는 방금 고른 종목으로 계산했어요. 탐색 탭의 매칭률은 ‘내 포트폴리오’ 기준이에요.",
+        'quick.basis': "선택한 종목 기준 · 탐색은 내 포폴 기준",
         'quick.equal': "퀵 매칭 · {n}개 × {w}%",
         'quick.remove': "선택 해제",
         'match.formula': "유사도 = 100 × [혼합비율 × 종목 점수 + (1 − 혼합비율) × 섹터 코사인 유사도]. 종목 점수 = min(1, 0.55 × 정규화된 최소 비중 중복 + 0.45 × 1.45 × 자카드 종목 중복). 기본 비율: 종목 50% / 섹터 50% (아래에서 조절 가능). 교육용 비교이며 투자 자문이 아닙니다.",
@@ -2773,7 +2775,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.title': '뉴스 · 동향',
         'compact.newsInfo': '뉴스 안내',
         'compact.legend': '공시 유형',
-        'compact.formula': '유사도 산식 · 투자 자문 아님',
+        'compact.formula': '매칭 점수는 어떻게 계산하나요?',
         'sig.subtitle': 'SEC 공시와 언론 보도를 구분해 표시합니다. 의원 포트폴리오는 샘플 데이터입니다.',
         'sig.verified': '출처 링크',
         'sig.groupAll': '전체',
