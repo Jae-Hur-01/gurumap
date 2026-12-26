@@ -582,3 +582,24 @@ vm.runInContext(`
   assert.equal(groupDuplicateNews(items.slice(0,4).reverse()).length,1);
 }
 `,quickContext);
+
+vm.runInContext(`
+{
+  let saved = null;
+  const storage = {getItem:()=>saved, setItem:(_,value)=>{ saved=value; }};
+  const a={id:'first'}, b={id:'new'}, c={id:'third'};
+  assert.equal(visitSignals([a],storage).size,0);
+  assert.equal(visitSignals([{...a,title_en:'New translation'}],storage).size,0);
+  newSignalIds=visitSignals([a,b,b],storage);
+  assert.deepEqual([...newSignalIds],['new']);
+  assert(!isNewStory(a));
+  assert(isNewStory({...a,relatedArticles:[b]}));
+  assert.equal(visitSignals([],storage).size,0);
+  assert.equal(visitSignals([b,a],storage).size,0);
+  assert.equal(visitSignals([c],{getItem:()=>saved,setItem:()=>{throw Error('quota')}}).size,0);
+  saved='invalid';
+  assert.equal(visitSignals([c],storage).size,0);
+  visitSignals(Array.from({length:600},(_,i)=>({id:String(i)})),storage);
+  assert.equal(JSON.parse(saved).length,500);
+}
+`,quickContext);
