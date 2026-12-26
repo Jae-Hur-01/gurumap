@@ -3678,6 +3678,19 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }];
     }
 
+    function filingMatch({investor: inv}) {
+      return ['superinvestor','megafund'].includes(inv.category)
+        && ['xml_parsed','sec_table'].includes(inv.verificationStatus)
+        && !inv.stale && inv.status !== 'archived' && inv.holdings.length > 0
+        && inv.valueUnitValidation?.status !== 'suspected_thousands';
+    }
+
+    function representativeScores() {
+      const scores = computeSimilarityScores();
+      return {...scores, superResults: scores.superResults.filter(filingMatch),
+        megaResults: scores.megaResults.filter(filingMatch)};
+    }
+
     function computeSimilarityScores() {
       // Quick picks have weights only, never synthetic prices or purchase quantities.
       const myStats = isQuickMatch() ? {items: matchPositions()} : getPortfolioStats(matchPositions());
@@ -3741,7 +3754,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         };
       });
 
-      allResults.sort((a, b) => b.overall - a.overall);
+      allResults.sort((a, b) => Number(filingMatch(b)) - Number(filingMatch(a)) || b.overall - a.overall);
       const superResults = allResults.filter(r => r.investor.category === 'superinvestor');
       const megaResults = allResults.filter(r => r.investor.category === 'megafund');
       const congressResults = allResults.filter(r => r.investor.category === 'congress');
@@ -4618,7 +4631,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function renderPortfolioTab() {
-      const { superResults, myStats } = computeSimilarityScores();
+      const { superResults, myStats } = representativeScores();
       const topSuper = superResults[0];
 
       document.getElementById('nav-portfolio-count').textContent = myStats.items.length;
@@ -4671,9 +4684,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         if (mobMatchName) mobMatchName.textContent = topSuper.investor.name;
         if (mobMatchScore) mobMatchScore.textContent = `${topSuper.overall.toFixed(1)}%`;
       } else {
-        document.getElementById('kpi-top-match-name').textContent = t('kpi.addStocks');
+        const missingLabel = activeCount ? '—' : t('kpi.addStocks');
+        document.getElementById('kpi-top-match-name').textContent = missingLabel;
         document.getElementById('kpi-top-match-score').textContent = '—';
-        if (mobMatchName) mobMatchName.textContent = t('kpi.addStocks');
+        if (mobMatchName) mobMatchName.textContent = missingLabel;
         if (mobMatchScore) mobMatchScore.textContent = '—';
       }
 
@@ -5256,8 +5270,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('match-demo-text').textContent = state.lang === 'ko' ? '예시 종목으로 계산한 데모 결과입니다.' : 'Demo match based on example holdings.';
       document.getElementById('match-demo-exit').textContent = state.lang === 'ko' ? '내 포트폴리오 보기' : 'View my portfolio';
       const { allResults, superResults, megaResults, congressResults, mediaResults, myStats } = computeSimilarityScores();
-      const topSuper = superResults[0];
-      const topMega = megaResults[0];
+      const topSuper = superResults.find(filingMatch);
+      const topMega = megaResults.find(filingMatch);
+      document.getElementById('hero-card-super').hidden = !topSuper;
+      document.getElementById('hero-card-mega').hidden = !topMega;
+      document.getElementById('btn-open-share-card').disabled = !topSuper;
 
       const wT = Math.round(state.blendTickerWeight * 100);
       const wS = 100 - wT;
@@ -5342,13 +5359,22 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (displayRows.length === 0) {
         listEl.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">${state.lang === 'ko' ? '검색 결과가 없습니다' : 'No results for'} “${escapeHtml(state.matcherSearch)}”</div>`;
       } else {
-        listEl.innerHTML = displayRows.map((r) => {
-          const rankNum = scopedList.findIndex(x => x.investor.id === r.investor.id) + 1;
+        const ranks = new Map();
+        let filingRank = 0, referenceRank = 0;
+        for (const row of scopedList) ranks.set(row, filingMatch(row) ? ++filingRank : ++referenceRank);
+        listEl.innerHTML = displayRows.map((r, index) => {
+          const rankNum = ranks.get(r);
+          const filing = filingMatch(r);
+          const section = filing
+            ? (state.lang === 'ko' ? 'SEC 13F 공시 기반 순위' : 'SEC 13F rankings')
+            : (state.lang === 'ko' ? '참고 순위 · 예시, 과거 공시, 미검증 자료' : 'Reference rankings · Samples, archived or unverified data');
           const isCompared = r.investor.id === state.comparedInvestorId;
           const isMega = r.investor.category === 'megafund';
           const isCongress = r.investor.category === 'congress';
           const isMedia = r.investor.category === 'media';
           return `
+            ${!index || filingMatch(displayRows[index-1]) !== filing
+              ? `<h4 class="px-4 py-2 text-xs font-bold ${filing ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">${section}</h4>` : ''}
             <button data-compare-id="${r.investor.id}" class="matcher-rank-row w-full text-left px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-colors ${
               isCompared ? 'bg-blue-50/70 dark:bg-blue-950/35' : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
             }">
@@ -5364,6 +5390,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                         : isMega ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'
                         : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                     }">${isMedia ? (state.lang === 'ko' ? r.investor.badgeKo : r.investor.badgeEn) : isCongress ? (state.lang === 'ko' ? '미 의회 · 샘플' : 'Congress · Sample') : isMega ? (state.lang === 'ko' ? '메가 펀드' : 'Mega') : tStyle(r.investor.style)}</span>
+                    ${!filing && !isMedia && !isCongress ? `<span class="text-[10px] font-semibold rounded px-2 bg-amber-100 text-amber-900">${state.lang==='ko'?'참고용':'Reference'}</span>` : ''}
                     ${isCompared ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">${state.lang === "ko" ? "비교 중" : "COMPARING"}</span>` : ''}
                   </div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(r.investor.firm)} · ${state.lang === "ko" ? "공통 종목 " + r.sharedTickers.length + "개" : r.sharedTickers.length + " shared"}${state.includeSignalsInMatch && r.appliedSignalsCount > 0 ? ` · <span class="text-blue-600 dark:text-blue-400 font-semibold">Adj. (${r.appliedSignalsCount} sig)</span>` : ''}</div>
@@ -5405,6 +5432,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('match-driver').textContent = explanation.detail;
       document.getElementById('compare-target-name').textContent = compared.investor.name;
       document.getElementById('compare-target-cat-badge').textContent = compared.investor.category === 'media' ? t('badge.funNot13f') : compared.investor.category === 'congress' ? (state.lang==='ko'?'미 의회 · 샘플':'Congress · Sample') : compared.investor.category === 'megafund' ? 'Mega Fund' : 'Superinvestor';
+      if (!filingMatch(compared)) document.getElementById('compare-target-cat-badge').textContent += state.lang === 'ko' ? ' · 참고용' : ' · Reference';
       document.getElementById('compare-donut-guru-label').textContent = compared.investor.name;
 
       document.getElementById('shared-tickers-count').textContent = compared.sharedTickers.length;
@@ -5755,7 +5783,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function buildPersonaSummaryText() {
-      const { superResults, megaResults, myStats, effective } = computeSimilarityScores();
+      const { superResults, megaResults, myStats, effective } = representativeScores();
       const top3 = superResults.slice(0, 3);
       const topMega = megaResults[0];
       const persona = derivePersonaArchetype(myStats, effective.sectorWeights, top3[0], topMega);
@@ -6063,7 +6091,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       canvas.style.maxHeight = spicy ? '58dvh' : 'none';
       canvas.style.width = spicy ? 'min(100%,46.4dvh)' : '100%';
       if (spicy) {
-        const m = roastModel(computeSimilarityScores(),offset);
+        const m = roastModel(representativeScores(),offset);
         if (!m) return;
         cardCopy = roastText(m);
         const avatar = await loadAvatarImage(m.best.investor);
@@ -6083,7 +6111,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const quick = isQuickMatch();
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
-      const { superResults, megaResults, myStats, effective } = computeSimilarityScores();
+      const { superResults, megaResults, myStats, effective } = representativeScores();
       const top3 = superResults.slice(0, 3);
       const topMega = megaResults[0];
       const persona = derivePersonaArchetype(myStats, effective.sectorWeights, top3[0], topMega);
@@ -6721,6 +6749,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
         return;
       }
       const quick = isQuickMatch();
+      if (!representativeScores().superResults.length) {
+        showToast(state.lang === 'ko' ? '공시 기반 투자자 자료가 없어 카드를 만들 수 없어요.' : 'No eligible SEC filings for a match card.', 'info');
+        return;
+      }
       const selection = state.matchPreview;
       if (!await renderShare(quick ? 'roast' : 'classic')) return;
       if (quick && (!isQuickMatch() || selection !== state.matchPreview)) return;
@@ -6867,7 +6899,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         switchTab('matcher');
       });
       const jumpToTopMatch = () => {
-        const { superResults } = computeSimilarityScores();
+        const { superResults } = representativeScores();
         state.matchScope = 'superinvestor';
         if (superResults[0]) state.comparedInvestorId = superResults[0].investor.id;
         switchTab('matcher');
@@ -6876,7 +6908,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const mobTopMatchBtn = document.getElementById('mob-kpi-top-match-btn');
       if (mobTopMatchBtn) mobTopMatchBtn.addEventListener('click', jumpToTopMatch);
       document.getElementById('hero-card-super').addEventListener('click', () => {
-        const { superResults } = computeSimilarityScores();
+        const { superResults } = representativeScores();
         if (superResults[0]) {
           state.comparedInvestorId = superResults[0].investor.id;
           state.matchScope = 'superinvestor';
@@ -6884,7 +6916,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         }
       });
       document.getElementById('hero-card-mega').addEventListener('click', () => {
-        const { megaResults } = computeSimilarityScores();
+        const { megaResults } = representativeScores();
         if (megaResults[0]) {
           state.comparedInvestorId = megaResults[0].investor.id;
           state.matchScope = 'megafund';
