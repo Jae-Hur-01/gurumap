@@ -673,7 +673,7 @@ vm.runInContext(`
 
 // Optional scenarios are computed on copies and never count the same stock twice.
 {
-  const scope={URL,state:{lang:'en'},companyWeights:x=>x,filingMatch:()=>true};
+  const scope={URL,matchFilings:[],state:{lang:'en'},companyWeights:x=>x,filingMatch:()=>true};
   vm.createContext(scope);
   vm.runInContext(html.slice(html.indexOf('    function inferSignalTier'),html.indexOf('    function getTierBadgeHTML'))+
     html.slice(html.indexOf('    function validActivityDate'),html.indexOf('    function getPortfolioStats(')),scope);
@@ -700,4 +700,18 @@ vm.runInContext(`
   assert.equal(scope.buildAdjustedHoldingsMap(fund,false).invTickerMap.ABC,50);
   assert(Math.abs(scope.buildAdjustedHoldingsMap(fund,false,all).invTickerMap.ABC-4000/90)<1e-8);
   assert.equal(JSON.stringify(fund),before);
+
+  const filings = require('../config/match_filings.json');
+  function netShares(id, ticker, cusip, shares13F, filedDate, options=all) {
+    const investor = {id, filedDate, reportDate:'2026-09-30', holdings:[{ticker,cusip,weight:25,shares13F}]};
+    const result = scope.estimateChanges(investor, filings, options);
+    return result.length ? Math.round(result[0].ratio*shares13F) : 0;
+  }
+  assert.equal(netShares('ark','PSNL','71535D106',7119390,'2026-11-13'), -7118779);
+  assert.equal(netShares('soros','EVGO','30052F100',5518564,'2026-11-13'), 1595934);
+  assert.equal(netShares('soros','EVGO','30052F100',5518564,'2026-12-22'), 0);
+  assert.equal(netShares('icahn','MNRO','610236101',5078573,'2026-11-13'), -5078573);
+  assert.equal(netShares('icahn','CTRI','155923105',14336044,'2026-11-13'), -8099432);
+  assert.equal(netShares('icahn','CTRI','155923105',14336044,'2026-11-13',{form4:true}), -2922525);
+  assert.equal(netShares('icahn','CTRI','155923105',14336044,'2026-11-13',{schedule:true}), -8099432);
 }
