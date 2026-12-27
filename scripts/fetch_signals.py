@@ -62,6 +62,8 @@ TARGET_FORMS = {
     "4": ("Form 4", "Filed", "Insider Form 4"),
 }
 
+TARGET_FORMS.update({k.replace("SC ", "SCHEDULE "): v for k, v in TARGET_FORMS.items() if k.startswith("SC ")})
+
 _TRANSLATOR_INSTANCE = None
 _TRANSLATION_CACHE: dict[str, str] = {}
 
@@ -426,6 +428,89 @@ def fetch_edgar_submissions(cik10: str, user_agent: str) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def parse_activity(xml, cik, tier, firm):
+    """Return descriptive events only. Issuer ownership is never a portfolio weight."""
+    root = ET.fromstring(xml)
+    for node in root.iter():
+        node.tag = node.tag.split("}")[-1]
+    def field(node, path):
+        return (node.findtext(path) or "").strip()
+    def same(value):
+        return value.isdigit() and int(value) == int(cik)
+    issuer = field(root, ".//issuerName")
+    if not issuer:
+        return []
+    if tier == "Form 4":
+        if not any(same(n.text or "") for n in root.iter("rptOwnerCik")):
+            return []
+        symbol = field(root, "issuer/issuerTradingSymbol")
+        events = []
+        for tx in root.iter("nonDerivativeTransaction"):
+            code = field(tx, "transactionCoding/transactionCode")
+            side = field(tx, "transactionAmounts/transactionAcquiredDisposedCode/value")
+            if (code, side) not in (("P", "A"), ("S", "D")):
+                continue
+            shares = field(tx, "transactionAmounts/transactionShares/value")
+            date = field(tx, "transactionDate/value")
+            if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", shares) or not 0 < float(shares) < float("inf"):
+                continue
+            try:
+                date = dt.date.fromisoformat(date).isoformat()
+            except ValueError:
+                continue
+            events.append(dict(kind="buy" if code == "P" else "sell", date=date,
+                               issuer=issuer, symbol=symbol, shares=shares,
+                               security=field(tx, "securityTitle/value")))
+        return events
+    form = field(root, "headerData/submissionType").replace("/A", "")
+    if form != tier.upper():
+        return []
+    date = field(root, ".//dateOfEvent") or field(root, ".//eventDateRequiresFilingThisStatement")
+    try:
+        date = dt.datetime.strptime(date, "%m/%d/%Y").date().isoformat()
+    except ValueError:
+        return []
+    def normalized(name):
+        return re.sub("[^a-z0-9]", "", re.sub(r"\binc\.?$", "", name.lower()))
+    for person in root.iter():
+        name = field(person, "reportingPersonName")
+        if not name:
+            continue
+        owner = field(person, "reportingPersonCIK")
+        if owner:
+            if not same(owner):
+                continue
+        elif not (same(field(root, "headerData/filerInfo/filer/filerCredentials/cik"))
+                  and normalized(name) == normalized(firm)):
+            continue
+        pct = field(person, "percentOfClass") or field(person, "classPercent")
+        if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", pct) and 0 <= float(pct) <= 100:
+            return [dict(kind="stake", date=date, issuer=issuer, percent=pct,
+                         reporter=name, security=field(root, ".//securitiesClassTitle"))]
+    return []
+
+
+def enrich_activity(items, entity, agent, cached):
+    for item in items:
+        if item["tier"] not in {"Form 4", "Schedule 13D", "Schedule 13G"}:
+            continue
+        if cached.get(item["id"]):
+            item["activity"] = cached[item["id"]]
+            continue
+        url = re.sub(r"/xsl[\w-]+/", "/", item["url"])
+        if not re.fullmatch(r"https://www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/[\w.-]+\.xml", url, re.I):
+            continue
+        try:
+            time.sleep(REQUEST_DELAY_SEC)
+            req = urllib.request.Request(url, headers={"User-Agent": agent})
+            with urllib.request.urlopen(req, timeout=10) as response:
+                events = parse_activity(response.read(2_000_000), entity["cik"], item["tier"], entity["firm"])
+            if events:
+                item["activity"] = events
+        except (OSError, ValueError, ET.ParseError, LookupError) as exc:
+            print(f"[warn] Activity XML unavailable for {item['id']}: {exc}", file=sys.stderr)
+
+
 def extract_recent_signals(
     investor_id: str,
     investor_name: str,
@@ -469,6 +554,8 @@ def extract_recent_signals(
             filing_url = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodashes}/{acc}-index.htm"
 
         tier, action, form_label = TARGET_FORMS[form]
+        if sum(row["tier"] == tier for row in out) >= 2:
+            continue
         ticker = "13F" if form.startswith("13F") else ("FORM4" if form == "4" else "13D/G")
         period_note = f" (period ended {rdate})" if rdate else ""
 
@@ -490,8 +577,7 @@ def extract_recent_signals(
                 "linkLabel": "SEC Filing",
             }
         )
-        if len(out) >= 2:
-            break
+
 
     return out
 
@@ -711,6 +797,7 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
     seen_accessions: set[tuple] = set()
     merged: list[dict] = []
 
+    enriched = {s["id"]: s["activity"] for s in fetched if isinstance(s, dict) and s.get("activity") and s.get("id")}
     for item in sorted(existing + fetched, key=lambda x: 0 if isinstance(x, dict) and x.get("ticker") in {"13F", "FORM4", "13D/G"} else 1):
         if not isinstance(item, dict) or item.get("id") in {"s7", "s9"}:
             continue
@@ -730,7 +817,10 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
             seen_urls.add(sig_url)
         if accession_key:
             seen_accessions.add(accession_key)
-        merged.append(_normalize_signal_tags(dict(item)))
+        row = _normalize_signal_tags(dict(item))
+        if row["category"] == "filing" and sig_id in enriched:
+            row["activity"] = enriched[sig_id]
+        merged.append(row)
 
     merged.sort(key=parse_sort_key, reverse=True)
 
@@ -769,6 +859,7 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
 def main() -> int:
     existing_doc = load_existing()
     existing_signals = existing_doc.get("signals", [])
+    cached = {s["id"]: s.get("activity") for s in existing_signals if s.get("id")}
     user_agent = get_user_agent()
     cutoff = dt.date.today() - dt.timedelta(days=LOOKBACK_DAYS)
 
@@ -783,6 +874,7 @@ def main() -> int:
         try:
             payload = fetch_edgar_submissions(cik10, user_agent)
             items = extract_recent_signals(investor_id, name, firm, cik10, payload, cutoff)
+            enrich_activity(items, ent, user_agent, cached)
             fetched.extend(items)
             successes += 1
             print(f"[ok] {name} ({cik10}): {len(items)} recent filing(s)")
