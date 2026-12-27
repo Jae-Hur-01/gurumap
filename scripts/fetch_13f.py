@@ -49,6 +49,10 @@ SUPERINVESTOR_CIKS = [
 
 # Core CUSIP -> (ticker, company, sector) lookup for common 13F issuers
 CUSIP_MAP: dict[str, tuple[str, str, str]] = {
+    "78462F103": ("SPY", "SPDR S&P 500 ETF", "Index ETF"),
+    "464287200": ("IVV", "iShares Core S&P 500 ETF", "Index ETF"),
+    "78463V107": ("GLD", "SPDR Gold Shares", "Materials"),
+    "874054109": ("TTWO", "Take-Two Interactive", "Communication Services"),
     "037833100": ("AAPL", "Apple Inc.", "Technology"),
     "025816109": ("AXP", "American Express Co.", "Financials"),
     "02079K305": ("GOOGL", "Alphabet Inc.", "Communication Services"),

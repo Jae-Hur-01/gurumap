@@ -1587,6 +1587,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     // Exact issue IDs only. Never substitute common stock for debt or preferred shares.
     // iShares fund identifiers (BlackRock), issuer filings and 13F security classes.
     const ISSUE_TICKERS = Object.freeze({
+      '78462F103': 'SPY', '464287200': 'IVV', '78463V107': 'GLD',
       '11271J107': 'BN', '16411Q101': 'CQP', 'G16258108': 'BEP',
       '116794207': 'BRKRP', '02079K404': 'GOOGM', '71531T105': 'PSUS',
       '464287523': 'SOXX', '464286400': 'EWZ', '464286772': 'EWY',
@@ -1612,7 +1613,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const ticker = missing && Object.hasOwn(ISSUE_TICKERS, id) ? ISSUE_TICKERS[id] : raw;
       const meta = Object.hasOwn(TICKER_META, ticker) ? TICKER_META[ticker] : null;
       const sector = !h.sector || h.sector === 'Other' ? meta?.[1] || 'Other' : h.sector;
-      return { ...h, ticker, sector: comparisonSector(ticker, sector), company: ticker !== raw && meta ? meta[0] : h.company };
+      // Keep the source issuer for matching headlines even when displaying a clearer name.
+      const useName = meta && (ticker !== raw || /^[A-Z0-9 &.,'()-]+$/.test(h.company || ''));
+      return { ...h, ticker, sector: comparisonSector(ticker, sector),
+        sourceCompany: h.company, company: useName ? meta[0] : h.company };
     }
 
     const TICKER_META = {
@@ -1900,6 +1904,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       'STZ': ['Constellation Brands', 'Consumer Staples'],
       'GLD': ['SPDR Gold Shares', 'Materials'],
       'TLT': ['iShares 20+ Yr Treasury', 'Financials'],
+      'IVV': ['iShares Core S&P 500 ETF', 'Index ETF'],
       'SPY': ['SPDR S&P 500 ETF', 'Index ETF'],
       'QQQ': ['Invesco QQQ Trust', 'Technology'],
       'IWM': ['iShares Russell 2000', 'Financials'],
@@ -2439,7 +2444,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'ret.youRanked': 'You ranked #{rank} of {total} · Top {pct}%',
         'ret.addToRank': 'Add stocks to rank',
         'ret.empty': 'No entities match this filter.',
-        'ret.srcLive': 'yfinance · {date}',
+        'ret.srcLive': '{date}',
         'ret.srcEst': 'Est. · Starter backtest',
         'ret.youBadge': 'YOU',
         'ret.coverage': '{pct}% priced',
@@ -2764,7 +2769,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'ret.youRanked': '전체 {total}개 중 #{rank}위 · 상위 {pct}%',
         'ret.addToRank': '종목을 추가해 순위를 확인하세요',
         'ret.empty': '선택한 조건에 맞는 투자자가 없습니다.',
-        'ret.srcLive': 'yfinance · {date}',
+        'ret.srcLive': '{date}',
         'ret.srcEst': '추정치 · 초기 백테스트',
         'ret.youBadge': '나',
         'ret.coverage': '{pct}% 가격 반영',
@@ -3584,7 +3589,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           const m = title.slice(subject.length+1).match(/^(?:just )?(buys|bought|adds|sells|sold|trims|cuts) (?:more )?(.+)$/);
           if (!m) continue;
           const h = unique(positions.filter(h=>{
-            const company = normalize(h.company).replace(/ (inc|corp|corporation|ltd|plc)$/, '');
+            const company = normalize(h.sourceCompany || h.company).replace(/ (inc|corp|corporation|ltd|plc)$/, '');
             return [normalize(h.ticker),company].some(x=>x.length>=3 && (m[2]+' ').startsWith(x+' '));
           }));
           if (!h) continue;
@@ -3872,6 +3877,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return dot / (Math.sqrt(normA) * Math.sqrt(normB));
     }
 
+    function comparisonWeight(weight) {
+      return weight > 0 && weight < 0.1 ? '<0.1%' : weight.toFixed(1) + '%';
+    }
+
     function explainMatch(result, tickerWeight, hasPositions) {
       const ko = state.lang === 'ko';
       if (!hasPositions) return {
@@ -3882,7 +3891,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const available = themed ? 70 : 100;
       const w = Math.round(tickerWeight * available);
       const summary = [
-        (ko?'유사도 ':'Match ') + result.overall.toFixed(1)+'%',
+        (ko?'유사도 ':'Match ') + result.overall.toFixed(1)+'%', dnaLabel(result),
         (ko?'종목 ':'Holdings ') + result.tickerOverlapPct+' × '+w+'%',
         (ko?'섹터 ':'Sectors ') + result.sectorCosinePct+' × '+(available-w)+'%',
         themed ? (ko?'테마 ':'Themes ') + result.themePct+' × 30%' : (ko?'테마 정보 부족':'Limited theme coverage')
@@ -3893,18 +3902,26 @@ body:not(.feed-pending) #feed-startup { display:none; }
       } else {
         const overlap = t => Math.min(result.myTickerMap[t], result.invTickerMap[t]);
         const top = result.sharedTickers.reduce((a,b) => overlap(b) > overlap(a) ? b : a);
-        const mine = result.myTickerMap[top].toFixed(1);
-        const theirs = result.invTickerMap[top].toFixed(1);
+        const mine = comparisonWeight(result.myTickerMap[top]);
+        const theirs = comparisonWeight(result.invTickerMap[top]);
         detail = ko
-          ? `공통 종목 중 비중이 가장 많이 겹치는 종목은 ${top}입니다. 내 비중은 ${mine}%, 비교 대상은 ${theirs}%입니다.`
-          : `${top} has the largest shared weight. Your portfolio holds ${mine}% versus ${theirs}% in the comparison portfolio.`;
+          ? `공통 종목 중 비중이 가장 많이 겹치는 종목은 ${top}입니다. 내 비중은 ${mine}, 비교 대상은 ${theirs}입니다.`
+          : `${top} has the largest shared weight. Your portfolio holds ${mine} versus ${theirs} in the comparison portfolio.`;
+      }
+      if (Object.values(result.invTickerMap).some(w => w > 0 && w <= 0.01)) {
+        detail += ko ? ' 0.01% 이하 보유분은 표에만 포함하고 종목 점수에서 제외해요.' : ' Positions at or below 0.01% are listed but excluded from the holdings score.';
       }
       return {summary, detail};
     }
 
+    function sectorDnaLabel(r) {
+      return (state.lang==='ko'?'섹터 DNA ':'Sector DNA ') + r.sectorCosinePct.toFixed(1) + '%';
+    }
+
     function dnaLabel(r) {
       if (!Number.isFinite(r?.styleDNA)) return '';
-      const label = r.themePct == null ? (state.lang==='ko'?'섹터 DNA':'Sector DNA') : (state.lang==='ko'?'스타일 DNA':'Style DNA');
+      if (r.themePct == null) return sectorDnaLabel(r);
+      const label = state.lang==='ko'?'스타일 DNA':'Style DNA';
       return label+' '+r.styleDNA.toFixed(1)+'%';
     }
     function formatMatchShared(result) {
@@ -3912,9 +3929,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const count = result.sharedTickers.length;
       const shown = result.sharedTickers.slice(0, 5).join(', ');
       const extra = count > 5 ? (ko ? ' 외 ' + (count - 5) + '개' : ' +' + (count - 5) + ' more') : '';
-      const sector = result.sectorCosinePct.toFixed(0) + '%';
-      if (!count) return ko ? '공통 종목 없음 · 섹터 유사도 ' + sector : '0 shared stocks · Sector similarity ' + sector;
-      return ko ? '공통 종목 ' + count + '개: ' + shown + extra + ' · 섹터 유사도 ' + sector : count + ' shared: ' + shown + extra + ' · Sector similarity ' + sector;
+      const shared = !count ? (ko ? '공통 종목 없음' : '0 shared stocks')
+        : (ko ? '공통 종목 ' + count + '개: ' : count + ' shared: ') + shown + extra;
+      return result.themePct == null ? shared : sectorDnaLabel(result) + ' · ' + shared;
     }
 
     function companyWeights(weights) {
@@ -3964,15 +3981,18 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const myThemes = themeExposure(myTickerMap);
 
       function scoreMaps(invTickerMap, invSectorMap) {
-        const invTickers = Object.keys(invTickerMap).filter(t => invTickerMap[t] > 0.01 && t !== "OTHER" && !t.startsWith("CUSIP:"));
-        const sharedTickers = myTickers.filter(t => invTickerMap[t] > 0.01);
+        // List all positive mapped positions. Retain the original 1 bp cutoff for scoring.
+        const invTickers = Object.keys(invTickerMap).filter(t => invTickerMap[t] > 0 && t !== 'OTHER' && t !== 'UNMAPPED' && !t.startsWith('CUSIP:'));
+        const scoredTickers = invTickers.filter(t => invTickerMap[t] > 0.01);
+        const sharedTickers = myTickers.filter(t => invTickerMap[t] > 0);
+        const scoredShared = sharedTickers.filter(t => invTickerMap[t] > 0.01);
         const investorOnly = invTickers.filter(t => myTickerMap[t] === undefined);
-        const mineOnly = myTickers.filter(t => !(invTickerMap[t] > 0.01));
+        const mineOnly = myTickers.filter(t => !(invTickerMap[t] > 0));
 
         let minWeightOverlap = 0;
-        sharedTickers.forEach(t => { minWeightOverlap += Math.min(myTickerMap[t], invTickerMap[t]); });
-        const unionSize = new Set([...myTickers, ...invTickers]).size;
-        const jaccard = unionSize > 0 ? sharedTickers.length / unionSize : 0;
+        scoredShared.forEach(t => { minWeightOverlap += Math.min(myTickerMap[t], invTickerMap[t]); });
+        const unionSize = new Set([...myTickers, ...scoredTickers]).size;
+        const jaccard = unionSize > 0 ? scoredShared.length / unionSize : 0;
         const tickerOverlapScore = myTickers.length === 0
           ? 0
           : Math.min(1, 0.55 * (minWeightOverlap / 100) + 0.45 * (jaccard * 1.45));
@@ -4655,7 +4675,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           .attr('font-weight', '700')
           .attr('font-size', isLarge ? '17px' : isMedium ? '12px' : '10px')
           .attr('pointer-events', 'none')
-          .text(d.data.ticker);
+          .text(d.data.ticker.startsWith('CUSIP:') ? 'CUSIP' : d.data.ticker);
 
         if (isMedium) {
           g.append('text')
@@ -4680,6 +4700,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
             .attr('pointer-events', 'none')
             .text(shortName);
         }
+        // Bound SVG text even when a narrow tile contains a long security label.
+        g.selectAll('text').each(function() {
+          const limit = w - (isLarge ? 24 : 6);
+          if (this.getComputedTextLength() > limit) {
+            this.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+            this.setAttribute('textLength', limit);
+          }
+        });
       });
     }
 
@@ -5011,6 +5039,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const ko = state.lang === 'ko';
       const subtitle = document.getElementById('explorer-table-subtitle');
       subtitle.textContent = `${investor.firm} · ${ko ? `전체 ${total}개 중 ${visible.length}개 표시` : `Showing ${visible.length} of ${total} holdings`} · ${holdingsBasis(investor, ko)}`;
+      subtitle.textContent += ko ? ' · 반올림으로 합계가 100%와 다를 수 있어요.' : ' · Rounded weights may not total 100%.';
       if (available.length < total) subtitle.textContent += ko ? ' · 일부 종목 미수집' : ' · Partial snapshot';
       if (available.length > 16) {
         const toggle = document.createElement('button');
@@ -5968,7 +5997,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('shared-tickers-list').innerHTML = compared.sharedTickers.length > 0
         ? compared.sharedTickers.map(t => `
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-900/35 border border-emerald-200/70 dark:border-emerald-800/60 text-xs font-semibold text-emerald-800 dark:text-emerald-300 tabular-nums">
-              ${escapeHtml(t)} <span class="text-[10px] opacity-75">${compared.myTickerMap[t].toFixed(0)}% vs ${compared.invTickerMap[t].toFixed(0)}%</span>
+              ${escapeHtml(t)} <span class="text-[10px] opacity-75">${escapeHtml(comparisonWeight(compared.myTickerMap[t]))} vs ${escapeHtml(comparisonWeight(compared.invTickerMap[t]))}</span>
             </span>
           `).join('')
         : `<span class="text-xs text-slate-400">${state.lang === 'ko' ? '공통 종목 없음' : 'No overlapping tickers'}</span>`;
@@ -5977,7 +6006,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('investor-only-list').innerHTML = compared.investorOnly.length > 0
         ? compared.investorOnly.map(t => `
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-900/30 border border-blue-200/70 dark:border-blue-800/50 text-xs font-semibold text-blue-700 dark:text-blue-300 tabular-nums">
-              ${escapeHtml(t)} <span class="text-[10px] opacity-75">${compared.invTickerMap[t].toFixed(1)}%</span>
+              ${escapeHtml(t)} <span class="text-[10px] opacity-75">${escapeHtml(comparisonWeight(compared.invTickerMap[t]))}</span>
             </span>
           `).join('')
         : `<span class="text-xs text-slate-400">${state.lang === 'ko' ? '없음' : 'None'}</span>`;
@@ -6569,16 +6598,18 @@ body:not(.feed-pending) #feed-startup { display:none; }
         title: names ? names[ko?0:1] : pick('월가의 미스터리','Wall Street Mystery'),
         best, joke, meters: labels.map((label,i)=>[label,Math.max(1,Math.min(99,Math.round(50 + (values[i]-50)*strength)))]),
         mode: isQuickMatch() ? quickLabel() : holdings.some(isDemoPosition) ? pick('예시 포트폴리오','Demo portfolio') : pick('내 포트폴리오','My portfolio'),
-        sectorDNA: pick('섹터 DNA ', 'Sector DNA ') + best.sectorCosinePct.toFixed(1) + '%',
+        sectorDNA: sectorDnaLabel(best),
         match: best.investor.name + pick(' · 종합 유사도 ', ' · Overall match ') + best.overall.toFixed(1) + '%',
         note: pick('선택한 투자자 기준 · 재미로 보는 성향 점수', 'Just for fun · Traits vary by selected investor'),
         cta: pick('넌 누구랑 닮았어?', 'Who’s your match?'),
-        prompt: pick('딱 3종목이면 알아볼 수 있어!', 'Start with just 3 stocks!')
+        prompt: isQuickMatch()
+          ? pick(`나도 ${holdings.length}종목으로 해보기`, `Try it with ${holdings.length} stocks!`)
+          : pick('내 포트폴리오로 해보기', 'Try your own portfolio!')
       };
     }
 
     function roastText(m) {
-      return [m.title, m.mode, m.sectorDNA, m.match, m.tier, dnaLabel(m.best), '', ...m.joke, '', m.note,
+      return [m.title, m.mode, m.sectorDNA, m.match, m.tier, m.best.themePct == null ? '' : dnaLabel(m.best), '', ...m.joke, '', m.note,
         ...m.meters.map(([name,n])=>name+' '+n+'/100'), '', m.cta, m.prompt, 'GuruMap · '+challengeURL].join('\n');
     }
 
@@ -6603,7 +6634,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       type(m.title,60,231,70,cream,676,900);
       type(m.sectorDNA,60,318,78,lime,700,900);
       type(m.match,65,372,32,cream,700,700);
-      type(m.tier,65,415,28,muted,700,600);
+      type(m.best.themePct == null ? m.tier : dnaLabel(m.best)+' · '+m.tier,65,415,28,muted,700,600);
       if (m.best.overall>0) {
         drawCircularImage(ctx,img,905,269,110,orange,7);
         if (!img) {
@@ -6660,7 +6691,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const current = picker.value;
         const choices = [...scores.superResults, ...scores.megaResults.filter(r=>roastProfiles[r.investor.id])];
         picker.setAttribute('aria-label',state.lang==='ko'?'공시 비교 대상':'13F comparison');
-        picker.replaceChildren(...choices.map(r=>new Option(r.investor.name+(state.lang==='ko'?' · 섹터 DNA ':' · Sector DNA ')+r.sectorCosinePct.toFixed(1)+'%',r.investor.id)));
+        picker.replaceChildren(...choices.map(r=>new Option(r.investor.name+' · '+sectorDnaLabel(r),r.investor.id)));
         const selected = choices.find(r=>r.investor.id===current) || choices[0];
         if (!selected) return false;
         picker.value = selected.investor.id;
@@ -7378,7 +7409,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const status = freshnessStatus(value, limit);
         const span = document.createElement('span');
         span.className = status === 'ok' ? '' : 'text-amber-700 dark:text-amber-300 font-semibold';
-        const date = status === 'unknown' ? (ko ? '미확인' : 'Unavailable') : String(value).slice(0,10);
+        const date = status === 'unknown' ? (ko ? '미확인' : 'Unavailable') : new Date(value).toISOString().slice(0,10) + ' UTC';
         span.textContent = label + ': ' + date + (status === 'old' ? (ko ? ' · 오래된 데이터' : ' · May be stale') : '');
         el.appendChild(span);
       }
@@ -8853,7 +8884,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             const dt = new Date(data.updatedAt);
             const label = Number.isNaN(dt.getTime())
               ? String(data.updatedAt).slice(0, 10)
-              : dt.toISOString().slice(0, 10);
+              : dt.toISOString().slice(0, 10) + ' UTC';
             updEl.dataset.dateLabel = label;
             updEl.textContent = (state.lang === 'ko' ? '뉴스 갱신 · ' : 'Feed updated: ') + label;
             updEl.classList.remove('hidden');
@@ -8895,7 +8926,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           }
           inv.holdings = remote.holdings.map(resolveFilingHolding).map(h => ({
             ticker: h.ticker, shares13F:Number(h.reportedSharesOrPrincipal), cusip:h.cusip,
-            company: String(h.company || h.ticker || ''),
+            company: String(h.company || h.ticker || ''), sourceCompany: h.sourceCompany,
             sector: h.sector,
             weight: Number(h.weight) || 0,
             qChange: (h.qChange !== undefined && h.qChange !== null && Number.isFinite(Number(h.qChange)))

@@ -6,6 +6,10 @@ sys.modules.setdefault('yfinance', types.ModuleType('yfinance'))
 import fetch_returns
 
 class DataTests(unittest.TestCase):
+    def test_fund_cusips(self):
+        for cusip, ticker in [('78462F103','SPY'), ('464287200','IVV'), ('78463V107','GLD')]:
+            self.assertEqual(fetch_13f.resolve_ticker(cusip,'',{})[0], ticker)
+
     def test_xml(self):
         xml = b'''<informationTable><infoTable><nameOfIssuer>APPLE</nameOfIssuer><cusip>037833100</cusip><value>60</value></infoTable><infoTable><nameOfIssuer>UNKNOWN</nameOfIssuer><cusip>123456789</cusip><value>40</value></infoTable><infoTable><nameOfIssuer>APPLE</nameOfIssuer><cusip>037833100</cusip><value>100</value><putCall>Put</putCall></infoTable></informationTable>'''
         r=fetch_13f.parse_infotable_xml(xml,'2026-11-16',top_n=1)
