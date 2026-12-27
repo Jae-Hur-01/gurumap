@@ -1,0 +1,350 @@
+[
+  {
+    "investorId": "ark",
+    "tier": "Schedule 13G",
+    "dateISO": "2026-11-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126828/primary_doc.xml",
+    "activity": [
+      {
+        "kind": "stake",
+        "date": "2026-09-30",
+        "issuer": "Personalis, Inc.",
+        "percent": "6.67",
+        "cusip": "71535D106",
+        "owned": "7119390.00",
+        "reporter": "ARK Investment Management LLC",
+        "security": "Common Stock"
+      }
+    ]
+  },
+  {
+    "investorId": "ark",
+    "tier": "Schedule 13G",
+    "dateISO": "2026-12-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926135263/primary_doc.xml",
+    "activity": [
+      {
+        "kind": "stake",
+        "date": "2026-11-30",
+        "issuer": "Personalis, Inc.",
+        "percent": "0.00",
+        "cusip": "71535D106",
+        "owned": "611.00",
+        "reporter": "ARK Investment Management LLC",
+        "security": "Common Stock"
+      }
+    ]
+  },
+  {
+    "investorId": "icahn",
+    "tier": "Schedule 13D",
+    "dateISO": "2026-12-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003365/exh1.htm",
+    "activity": [
+      {
+        "kind": "sell",
+        "shares": "274905",
+        "date": "2026-12-14",
+        "cusip": "155923105"
+      },
+      {
+        "kind": "sell",
+        "shares": "1492747",
+        "date": "2026-12-15",
+        "cusip": "155923105"
+      }
+    ]
+  },
+  {
+    "investorId": "icahn",
+    "tier": "Schedule 13D",
+    "dateISO": "2026-12-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/876427/000153949726003364/exh1.htm",
+    "activity": [
+      {
+        "kind": "sell",
+        "shares": "2278473",
+        "date": "2026-12-08",
+        "cusip": "610236101"
+      },
+      {
+        "kind": "sell",
+        "shares": "100",
+        "date": "2026-12-08",
+        "cusip": "610236101"
+      }
+    ]
+  },
+  {
+    "investorId": "icahn",
+    "tier": "Schedule 13D",
+    "dateISO": "2026-12-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003324/exh1.htm",
+    "activity": [
+      {
+        "kind": "sell",
+        "shares": "1392476",
+        "date": "2026-12-09",
+        "cusip": "155923105"
+      },
+      {
+        "kind": "sell",
+        "shares": "193589",
+        "date": "2026-12-10",
+        "cusip": "155923105"
+      },
+      {
+        "kind": "sell",
+        "shares": "215675",
+        "date": "2026-12-11",
+        "cusip": "155923105"
+      }
+    ]
+  },
+  {
+    "investorId": "icahn",
+    "tier": "Schedule 13D",
+    "dateISO": "2026-12-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/876427/000153949726003274/exh_1.htm",
+    "activity": [
+      {
+        "kind": "sell",
+        "shares": "2800000",
+        "date": "2026-12-04",
+        "cusip": "610236101"
+      }
+    ]
+  },
+  {
+    "investorId": "icahn",
+    "tier": "Form 4",
+    "dateISO": "2026-12-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003273/xslF345X06/ownership.xml",
+    "activity": [
+      {
+        "kind": "sell",
+        "date": "2026-12-04",
+        "issuer": "MONRO, INC.",
+        "symbol": "MNRO",
+        "shares": "2800000",
+        "security": "Common Stock, $0.01 par value per share"
+      }
+    ]
+  },
+  {
+    "investorId": "icahn",
+    "tier": "Schedule 13D",
+    "dateISO": "2026-12-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003272/exh1.htm",
+    "activity": [
+      {
+        "kind": "sell",
+        "shares": "297395",
+        "date": "2026-12-03",
+        "cusip": "155923105"
+      },
+      {
+        "kind": "sell",
+        "shares": "831676",
+        "date": "2026-12-04",
+        "cusip": "155923105"
+      },
+      {
+        "kind": "sell",
+        "shares": "121822",
+        "date": "2026-12-07",
+        "cusip": "155923105"
+      },
+      {
+        "kind": "sell",
+        "shares": "147150",
+        "date": "2026-12-08",
+        "cusip": "155923105"
+      }
+    ]
+  },
+  {
+    "investorId": "icahn",
+    "tier": "Schedule 13D",
+    "dateISO": "2026-12-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003146/exh1.htm",
+    "activity": [
+      {
+        "kind": "sell",
+        "shares": "594681",
+        "date": "2026-11-25",
+        "cusip": "155923105"
+      },
+      {
+        "kind": "sell",
+        "shares": "180739",
+        "date": "2026-11-27",
+        "cusip": "155923105"
+      },
+      {
+        "kind": "sell",
+        "shares": "1769233",
+        "date": "2026-11-30",
+        "cusip": "155923105"
+      },
+      {
+        "kind": "sell",
+        "shares": "377872",
+        "date": "2026-12-01",
+        "cusip": "155923105"
+      },
+      {
+        "kind": "sell",
+        "shares": "209472",
+        "date": "2026-12-02",
+        "cusip": "155923105"
+      }
+    ]
+  },
+  {
+    "investorId": "icahn",
+    "tier": "Form 4",
+    "dateISO": "2026-12-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003145/xslF345X06/ownership.xml",
+    "activity": [
+      {
+        "kind": "sell",
+        "date": "2026-12-01",
+        "issuer": "Centuri Holdings, Inc.",
+        "symbol": "CTRI",
+        "shares": "377872",
+        "security": "Common Stock, $0.01 par value per share"
+      }
+    ]
+  },
+  {
+    "investorId": "icahn",
+    "tier": "Form 4",
+    "dateISO": "2026-11-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003130/xslF345X06/ownership.xml",
+    "activity": [
+      {
+        "kind": "sell",
+        "date": "2026-11-25",
+        "issuer": "Centuri Holdings, Inc.",
+        "symbol": "CTRI",
+        "shares": "594681",
+        "security": "Common Stock, $0.01 par value per share"
+      },
+      {
+        "kind": "sell",
+        "date": "2026-11-27",
+        "issuer": "Centuri Holdings, Inc.",
+        "symbol": "CTRI",
+        "shares": "180739",
+        "security": "Common Stock, $0.01 par value per share"
+      },
+      {
+        "kind": "sell",
+        "date": "2026-11-30",
+        "issuer": "Centuri Holdings, Inc.",
+        "symbol": "CTRI",
+        "shares": "1769233",
+        "security": "Common Stock, $0.01 par value per share"
+      }
+    ]
+  },
+  {
+    "investorId": "soros",
+    "tier": "Schedule 13D",
+    "dateISO": "2026-12-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1029160/000090266426004953/p26-2350exhibit99.htm",
+    "activity": [
+      {
+        "kind": "buy",
+        "shares": "1000000",
+        "date": "2026-11-02",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "buy",
+        "shares": "91488",
+        "date": "2026-11-06",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "buy",
+        "shares": "73438",
+        "date": "2026-11-09",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "sell",
+        "shares": "7021",
+        "date": "2026-12-04",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "sell",
+        "shares": "42371",
+        "date": "2026-12-09",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "buy",
+        "shares": "101871",
+        "date": "2026-12-09",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "buy",
+        "shares": "55343",
+        "date": "2026-12-10",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "buy",
+        "shares": "38959",
+        "date": "2026-12-11",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "buy",
+        "shares": "249153",
+        "date": "2026-12-14",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "buy",
+        "shares": "200000",
+        "date": "2026-12-15",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "buy",
+        "shares": "200000",
+        "date": "2026-12-16",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "buy",
+        "shares": "200000",
+        "date": "2026-12-17",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "buy",
+        "shares": "200000",
+        "date": "2026-12-18",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "buy",
+        "shares": "200000",
+        "date": "2026-12-21",
+        "cusip": "30052F100"
+      },
+      {
+        "kind": "buy",
+        "shares": "200000",
+        "date": "2026-12-22",
+        "cusip": "30052F100"
+      }
+    ]
+  }
+]
