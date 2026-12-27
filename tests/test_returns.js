@@ -196,7 +196,7 @@ vm.runInContext(appScript + `
       assert.equal(weights.length,n);
       assert(weights.every(w=>Math.abs(w-100/n)<1e-8));
       assert(card.mode.includes(n+(lang==='ko'?'개':'')+' × '+Number((100/n).toFixed(1))+'%'));
-      assert(card.prompt.includes('3'));
+      assert(card.prompt.includes(String(n)));
       assert(buildPersonaSummaryText().includes(card.mode));
       assert(card.meters.every(([,v])=>Number.isFinite(v)&&v>=1&&v<=99));
       assert.equal(JSON.stringify(state.portfolio),saved);
@@ -463,6 +463,13 @@ vm.runInContext(`
 {
   for(const [ticker,expected] of Object.entries({CNTY:'Consumer Discretionary',UAN:'Materials',BTDR:'Digital Infrastructure',CLSK:'Digital Infrastructure',IREN:'Digital Infrastructure'}))
     assert.equal(resolveFilingHolding({ticker,sector:'Industrials'}).sector,expected);
+  for (const [cusip, ticker] of Object.entries({'78462F103':'SPY','464287200':'IVV','78463V107':'GLD'})) {
+    const h=resolveFilingHolding({ticker:'CUSIP:'+cusip,cusip,sector:'Other',weight:11.2});
+    assert.equal(h.ticker,ticker);
+    assert.equal(h.weight,11.2);
+    assert.notEqual(h.sector,'Other');
+  }
+  assert.equal(resolveFilingHolding({ticker:'TTWO',company:'TAKE-TWO INTERACTIVE SOFTWAR'}).company,'Take-Two Interactive');
   const holdings=makeHoldings([['GOOG',30],['GOOGL',70]]);
   assert.equal(companyPositions(holdings)[0].weight,100);
   assert.equal(holdings.length,2);
@@ -473,6 +480,13 @@ vm.runInContext(`
   assert.equal(r.sharedTickers.length,1);
   assert.equal(r.myTickerMap['GOOG/GOOGL'],40);
   assert.equal(r.invTickerMap['GOOG/GOOGL'],100);
+  SUPERINVESTORS[0].holdings=[{ticker:'NVDA',weight:99.991},{ticker:'KO',weight:0.007},{ticker:'SPOT',weight:0.002}];
+  const tiny=computeSimilarityScores().superResults.find(r=>r.investor===SUPERINVESTORS[0]);
+  assert(tiny.sharedTickers.includes('KO') && !tiny.mineOnly.includes('KO'));
+  assert.equal(tiny.investorOnly.length+tiny.sharedTickers.length,3);
+  assert.equal(tiny.tickerOverlapPct,0);
+  assert.equal(comparisonWeight(tiny.invTickerMap.SPOT),'<0.1%');
+  assert(explainMatch(tiny,0.5,true).summary.includes(dnaLabel(tiny)));
   SUPERINVESTORS[0].holdings=saved;
 }
 `,quickContext);
