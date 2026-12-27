@@ -644,3 +644,29 @@ vm.runInContext(`
   }
 }
 `,quickContext);
+
+// A filing may describe real trades without proving any portfolio weight.
+{
+  const manager={id:'test',verificationStatus:'xml_parsed',filedDate:'2026-11-01',holdings:[
+    {ticker:'ABC',weight:40,sector:'Tech'},{ticker:'XYZ',weight:60,sector:'Other'}]};
+  const input={investorId:'test',tier:'Form 4',ticker:'ABC',dateISO:'2026-11-03',
+    url:'https://www.sec.gov/Archives/edgar/data/1/000000000000000001/a.xml',
+    baselineFiledDate:manager.filedDate,verificationStatus:'verified_post_baseline_delta',deltaWeight:2};
+  const scope={URL,companyWeights:x=>x,getSignalsForInvestor:()=>[input],state:{lang:'en'},escapeHtml:String};
+  vm.createContext(scope);
+  vm.runInContext(html.slice(html.indexOf('    function inferSignalTier'),html.indexOf('    function getTierBadgeHTML'))+
+    html.slice(html.indexOf('    function validActivityDate'),html.indexOf('    function getPortfolioStats(')),scope);
+  const score=()=>scope.buildAdjustedHoldingsMap(manager,true);
+  assert.equal(score().appliedCount,1);
+  assert.equal(scope.buildAdjustedHoldingsMap(manager,false).appliedCount,0);
+  for (const patch of [{verificationStatus:undefined},{tier:'News'},{deltaWeight:'2'},{deltaWeight:NaN},
+    {baselineFiledDate:'2026-08-01'},{dateISO:'2026-11-01'},{ticker:'FORM4'},{deltaWeight:-45}]) {
+    scope.getSignalsForInvestor=()=>[{...input,...patch}];
+    assert.equal(score().appliedCount,0);
+    assert.equal(score().invTickerMap.ABC,40);
+  }
+  const trade={kind:'buy',issuer:'Demo',shares:'15',date:'2026-11-02'};
+  assert(scope.activityHTML(manager,[{...input,activity:[trade]}]).includes('15 shares'));
+  assert.equal(scope.activityHTML(manager,[{...input,activity:[{...trade,date:manager.filedDate}]}]),'');
+  assert.equal(scope.activityHTML(manager,[{...input,tier:'News',activity:[trade]}]),'');
+}
