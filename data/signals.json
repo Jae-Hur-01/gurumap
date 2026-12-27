@@ -1,7 +1,28 @@
 {
-  "updatedAt": "2026-12-27T02:56:59Z",
+  "updatedAt": "2026-12-27T04:58:18Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
+    {
+      "id": "thiel-news-2026-12-27-11ecd7860971f61669c8",
+      "investorId": "thiel",
+      "entity_id": "thiel",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Peter Thiel Gains 45 Percent on Palantir Shares After Purchase - cwibc.co.id",
+      "source": "cwibc.co.id",
+      "publishedAt": "2026-12-27T04:48:25+00:00",
+      "relativeDate": "Dec 27, 2026",
+      "dateISO": "2026-12-27",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5jcWZFeWtZd19PWnE5OG1SYkZDNGR5SHozQWs2OGhkV3hzOW05VnRuRzNTdXFqeHRhMmdtNFJNcDJ6b3V1Z1c0MGhoQnVPYjh1MDd5dG03NS11OG5jN2F6U21GYVlYOWNLbHc?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "피터 틸, 매수 후 팰런티어 주식으로 45% 수익 거둬 - cwibc.co.id",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
     {
       "id": "ark-news-2026-12-27-ad22ba4093147fcc6a8e",
       "investorId": "ark",
@@ -1150,27 +1171,6 @@
       "title_ko": "결합된 13F (Oaktree 포함) EDGAR 기록은 SEC 모양 SCHEDULE 13D/A를 포함합니다."
     },
     {
-      "id": "oaktree-news-2026-12-23-7f72195c850688c0aa8d",
-      "investorId": "oaktree",
-      "entity_id": "oaktree",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Brookfield Buys Brookfield Renewable (BEPC) - GuruFocus",
-      "source": "GuruFocus",
-      "publishedAt": "2026-12-23T23:51:38+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOUm56OTJZQmVGRFZzSWd6a3pzT0xXVzR1SWg5MnFsN1JJa0RURHNoWTRJMFZEbmdvRjZSczYzVXBRUmY5QW1NbXo4WnU3Mmp1STFlbG54RUw4WHVQNktXZXZ0VjN5anNvNWJDQ1NieTZSWXFIUndnLXBlOTBVMXlPems5MFdfT2c?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브룩필드, 브룩필드 리뉴어블(BEPC) 인수",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "america_first-news-2026-12-23-2d1694466a86e1618252",
       "investorId": "america_first",
       "entity_id": "america_first",
@@ -1499,7 +1499,19 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926135264/xslSCHEDULE_13G_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "ARK Invest EDGAR 레코드에는 SEC 양식 SCHEDULE 13G / A가 포함되어 있습니다."
+      "title_ko": "ARK Invest EDGAR 레코드에는 SEC 양식 SCHEDULE 13G / A가 포함되어 있습니다.",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-30",
+          "issuer": "Twist Bioscience Corp",
+          "percent": "4.95",
+          "cusip": "90184D100",
+          "owned": "3375378.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
     },
     {
       "id": "edgar-ark-000110465926135263",
@@ -1517,7 +1529,19 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926135263/xslSCHEDULE_13G_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "ARK Invest EDGAR 레코드에는 SEC 양식 SCHEDULE 13G / A가 포함되어 있습니다."
+      "title_ko": "ARK Invest EDGAR 레코드에는 SEC 양식 SCHEDULE 13G / A가 포함되어 있습니다.",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-30",
+          "issuer": "Personalis, Inc.",
+          "percent": "0.00",
+          "cusip": "71535D106",
+          "owned": "611.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
     },
     {
       "id": "kr_retail-news-2026-12-07-12618d66c02ae99f5e96",
@@ -1737,8 +1761,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1001085/000119312526467250/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Combined 13F (includes Oaktree) — SEC 13F-HR/A 공시 기록 확인 (보고 기간 종료일: 2026-09-30)",
-      "titleKoProvider": "filing-template-v1"
+      "titleKoProvider": "filing-template-v1",
+      "title_ko": "Combined 13F (includes Oaktree) — SEC 13F-HR/A 공시 기록 확인 (보고 기간 종료일: 2026-09-30)"
     },
     {
       "id": "edgar-berkshire-000119312526465884",
@@ -1774,8 +1798,8 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1001085/000119312526464328/xslForm13F_X02/primary_doc.xml",
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Combined 13F (includes Oaktree) — SEC 13F-HR 공시 기록 확인 (보고 기간 종료일: 2026-09-30)",
-      "titleKoProvider": "filing-template-v1"
+      "titleKoProvider": "filing-template-v1",
+      "title_ko": "Combined 13F (includes Oaktree) — SEC 13F-HR 공시 기록 확인 (보고 기간 종료일: 2026-09-30)"
     },
     {
       "id": "edgar-pershing-000117266126005427",
