@@ -472,6 +472,9 @@ def parse_activity(xml, cik, tier, firm):
         return []
     def normalized(name):
         return re.sub("[^a-z0-9]", "", re.sub(r"\binc\.?$", "", name.lower()))
+    accepted_names = {normalized(firm)}
+    if same("0001697748"):
+        accepted_names.add(normalized("ARK Investment Management LLC"))
     for person in root.iter():
         name = field(person, "reportingPersonName")
         if not name:
@@ -481,7 +484,7 @@ def parse_activity(xml, cik, tier, firm):
             if not same(owner):
                 continue
         elif not (same(field(root, "headerData/filerInfo/filer/filerCredentials/cik"))
-                  and normalized(name) == normalized(firm)):
+                  and normalized(name) in accepted_names):
             continue
         pct = field(person, "percentOfClass") or field(person, "classPercent")
         if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", pct) and 0 <= float(pct) <= 100:

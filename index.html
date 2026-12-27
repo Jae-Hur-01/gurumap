@@ -1583,7 +1583,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       '116794207': 'BRKRP', '02079K404': 'GOOGM', '71531T105': 'PSUS',
       '464287523': 'SOXX', '464286400': 'EWZ', '464286772': 'EWY',
       '46137V357': 'RSP', '71535D106': 'PSNL', '77543R102': 'ROKU',
-      '778920306': 'SHAZ',
+      '778920306': 'SHAZ', '30052F100': 'EVGO',
       '18452B209': 'CLSK',
       'Q4982L109': 'IREN',
       'G11448100': 'BTDR',
@@ -1928,6 +1928,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       'CVI': ['CVR Energy Inc.', 'Energy'],
       'CNTY': ['Century Casinos', 'Consumer Discretionary'],
       'UAN': ['CVR Partners LP', 'Materials'],
+      'EVGO': ['EVgo Inc.', 'Consumer Discretionary'],
       'CTRI': ['Centuri Holdings', 'Industrials'],
       'IFF': ['Intl. Flavors & Fragrances', 'Materials'],
       'EXE': ['Expand Energy Corp.', 'Energy'],
@@ -2252,6 +2253,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     const WELCOME_HIDE_KEY = 'gurumap_hide_welcome_v1';
 
     // ==================== VERIFIED RECENT 13F / PTR / NEWS SIGNALS ====================
+    let matchFilings = [];
     let POST_13F_SIGNALS = [
       { id: 's1', investorId: 'berkshire', ticker: 'AAPL', action: 'Added', tier: '13F-HR', deltaWeight: 0,
         headline: 'Berkshire Q3 2026 13F ($304.2B, 30 stocks): AAPL 25.0%, AXP 15.2%, GOOGL/GOOG 12.0%, KO 11.3%, BAC 8.2% (-5.7%).',
@@ -3584,13 +3586,17 @@ body:not(.feed-pending) #feed-startup { display:none; }
         }
         for (const e of Array.isArray(s.activity)?s.activity:[]) {
           if (!validActivityDate(e?.date) || e.date>s.dateISO) continue;
-          if (options.form4 && tier==='Form 4' && e.date>inv.filedDate && ['buy','sell'].includes(e.kind)
-              && Number.isFinite(+e.shares) && +e.shares>0 && e.symbol && e.symbol!=='NONE') {
-            const h=unique(positions.filter(h=>h.ticker===e.symbol));
-            if (!h || !(h.shares13F>0)) continue;
-            const group=trades.get(h.ticker) || [];
-            group.push({e,s});
-            trades.set(h.ticker,group);
+          const form4 = options.form4 && tier === 'Form 4';
+          const scheduleA = options.schedule && tier === 'Schedule 13D' && e.cusip;
+          if ((form4 || scheduleA) && e.date > inv.filedDate && ['buy','sell'].includes(e.kind)
+              && Number.isFinite(+e.shares) && +e.shares > 0) {
+            const holding = unique(positions.filter(h => form4
+              ? e.symbol && e.symbol !== 'NONE' && h.ticker === e.symbol
+              : h.cusip === e.cusip));
+            if (!holding || !(holding.shares13F > 0)) continue;
+            const group = trades.get(holding.ticker) || [];
+            group.push({e, s, form4});
+            trades.set(holding.ticker, group);
           }
           if (options.schedule && ['Schedule 13D','Schedule 13G'].includes(tier) && e.kind==='stake'
               && e.reporter && /^[A-Z0-9]{9}$/.test(e.cusip) && /^\d+(\.\d+)?$/.test(e.owned)) {
@@ -3608,8 +3614,27 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const latest=snapshots[0];
         let ratio=0, sources=[];
         if (group) {
-          ratio=group.reduce((sum,{e})=>sum+(e.kind==='buy'?1:-1)*Number(e.shares),0)/h.shares13F;
-          sources=group.map(({e,s})=>({url:s.url,label:'Form 4 · '+e.date+' · '+(e.kind==='buy'?'+':'−')+Number(e.shares).toLocaleString('en-US')+(ko?'주':' shares')}));
+          // Schedule A can repeat Form 4 executions. Match individual fills once,
+          // preserving multiple identical fills within the same document.
+          const executions = [];
+          const counts = new Map();
+          for (const {e, s, form4} of group.slice().sort((a,b)=>Number(b.form4)-Number(a.form4))) {
+            const key = [e.date, e.kind, Number(e.shares)].join('/');
+            const available = counts.get(key) || 0;
+            if (!form4 && available) {
+              counts.set(key, available-1);
+              continue;
+            }
+            if (form4) counts.set(key, available+1);
+            executions.push({e, s, form4});
+          }
+          const net = executions.reduce((sum,{e}) => sum + (e.kind==='buy'?1:-1)*Number(e.shares),0);
+          ratio = net / h.shares13F;
+          sources = executions.sort((a,b)=>b.e.date.localeCompare(a.e.date)).map(({e,s,form4})=>({
+            url:s.url,
+            label:[form4?'Form 4':'13D · Schedule A', e.date,
+                   (e.kind==='buy'?'+':'−')+Number(e.shares).toLocaleString('en-US')+(ko?'주':' shares')].join(' · ')
+          }));
         } else if (latest && latest.e.date>inv.filedDate) {
           const prior=snapshots.slice(1).reverse().find(({e})=>e.date<latest.e.date && e.date>=inv.reportDate &&
             e.reporter===latest.e.reporter && e.security===latest.e.security);
@@ -3657,7 +3682,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         });
       }
       if (scenario && filingMatch({investor})) {
-        for (const change of estimateChanges(investor,getSignalsForInvestor(investor.id),scenario)) {
+        for (const change of estimateChanges(investor, [...matchFilings, ...getSignalsForInvestor(investor.id)], scenario)) {
           weightMap[change.ticker] *= 1+change.ratio;
           if (!weightMap[change.ticker]) delete weightMap[change.ticker];
           appliedReasons.push(change);
@@ -5746,8 +5771,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         document.querySelectorAll('[data-estimate]').forEach(el=>el.checked=state.signalOptions[el.dataset.estimate]);
         document.getElementById('estimate-news').textContent=koMode?'뉴스 (선택)':'News (optional)';
         document.getElementById('estimate-method').textContent=koMode
-          ? '기존 보유 종목만 가격 고정 후 비중을 다시 계산해요. Form 4 순매매 → 13D/G 동일 보고자의 보유 수량 변화 → 뉴스 순으로 종목당 한 출처만 사용해요. 뉴스는 매수·매도 방향에 따라 기존 비중의 ±5%를 가정해요. 실제 보유 비중이 아닙니다.'
-          : 'Estimates only. Existing positions at constant prices, then renormalized. One source per stock in order of priority: Form 4 net trades, comparable 13D/G share changes, or a news assumption of ±5% of the position.';
+          ? '기존 보유 종목만 가격 고정 후 비중을 다시 계산해요. Form 4와 13D 거래 내역은 중복을 제거해 합산하고, 거래 내역이 없으면 동일 보고자의 13D/G 보유 수량 변화를 우선해요. 뉴스는 매수·매도 방향에 따라 기존 비중의 ±5%를 가정해요. 실제 보유 비중이 아닙니다.'
+          : 'Estimates only. Existing positions at constant prices, then renormalized. Combine Form 4 and 13D trades once per execution. Otherwise use comparable 13D/G share changes, then optional news (±5% of the position).';
         const changed=allResults.filter(r=>r.appliedReasons.length);
         document.getElementById('estimate-results').innerHTML=changed.map(r=>`
           <details class="rounded-lg bg-slate-50 dark:bg-slate-800 p-3">
@@ -8743,11 +8768,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 15000);
-      const [sigRes, holdRes, cfgRes, mediaRes] = await Promise.allSettled([
+      const [sigRes, holdRes, cfgRes, mediaRes, matchRes] = await Promise.allSettled([
         fetch('./data/signals.json', { cache: 'no-store', signal: controller.signal }).then(r => (r.ok ? r.json() : null)),
         fetch('./data/holdings.json', { cache: 'no-store', signal: controller.signal }).then(r => (r.ok ? r.json() : null)),
         fetch('./config/entities.json', { cache: 'no-store', signal: controller.signal }).then(r => (r.ok ? r.json() : null)),
-        fetch('./data/media_holdings.json', { cache: 'no-store', signal: controller.signal }).then(r => (r.ok ? r.json() : null))
+        fetch('./data/media_holdings.json', { cache: 'no-store', signal: controller.signal }).then(r => (r.ok ? r.json() : null)),
+        fetch('./config/match_filings.json', { cache: 'no-store', signal: controller.signal }).then(r => r.ok ? r.json() : [])
+
       ]);
 
       clearTimeout(timeout);
@@ -8790,6 +8817,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const valid = data.signals.filter(sig => sig && ALL_ENTITIES.some(e => e.id === sig.investorId));
         if (Array.isArray(valid)) {
           POST_13F_SIGNALS = sortSignalsNewestFirst(valid);
+          // Retain reviewed evidence independently of the rolling 100-item feed.
+          matchFilings = Array.isArray(matchRes.value) ? matchRes.value : [];
           const navBadge = document.getElementById('nav-signals-count');
           if (navBadge) navBadge.textContent = uniqueSignalCount();
           const mobNavSig = document.getElementById('mob-nav-signals-count');
