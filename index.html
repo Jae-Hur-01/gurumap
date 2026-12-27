@@ -181,6 +181,7 @@ div:has(> .theme-art) { border-radius:50%; overflow:hidden; }
 #share-card-modal span, #share-card-modal p { overflow-wrap:anywhere; }
 #share-card-modal .share-actions { flex-wrap:wrap; }
 @media (max-width:380px) {
+  header .leading-tight > div:has(> #header-quarter-badge) { flex-direction:column; align-items:flex-start; gap:1px; }
   #share-card-modal .share-actions.share-actions { grid-template-columns:minmax(0,1fr); }
 }
 #share-card-modal button { min-width:0; overflow-wrap:anywhere; white-space:normal; }
