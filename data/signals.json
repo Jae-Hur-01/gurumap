@@ -1169,7 +1169,57 @@
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "Berkshire Hathaway — SEC 4 공시 제출 (보고 기간 종료일: 2026-12-16)",
-      "titleKoProvider": "filing-template-v1"
+      "titleKoProvider": "filing-template-v1",
+      "activity": [
+        {
+          "kind": "buy",
+          "date": "2026-12-16",
+          "issuer": "DELTA AIR LINES, INC.",
+          "symbol": "DAL",
+          "shares": "740290",
+          "security": "Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-12-17",
+          "issuer": "DELTA AIR LINES, INC.",
+          "symbol": "DAL",
+          "shares": "288396",
+          "security": "Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-12-17",
+          "issuer": "DELTA AIR LINES, INC.",
+          "symbol": "DAL",
+          "shares": "377258",
+          "security": "Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-12-18",
+          "issuer": "DELTA AIR LINES, INC.",
+          "symbol": "DAL",
+          "shares": "174381",
+          "security": "Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-12-18",
+          "issuer": "DELTA AIR LINES, INC.",
+          "symbol": "DAL",
+          "shares": "1961061",
+          "security": "Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-12-18",
+          "issuer": "DELTA AIR LINES, INC.",
+          "symbol": "DAL",
+          "shares": "274376",
+          "security": "Common Stock"
+        }
+      ]
     },
     {
       "id": "kr_retail-news-2026-12-18-7af1194dc5d247a05bdd",
@@ -1253,7 +1303,17 @@
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "Icahn Enterprises — SEC 4 공시 제출 (보고 기간 종료일: 2026-12-04)",
-      "titleKoProvider": "filing-template-v1"
+      "titleKoProvider": "filing-template-v1",
+      "activity": [
+        {
+          "kind": "sell",
+          "date": "2026-12-04",
+          "issuer": "MONRO, INC.",
+          "symbol": "MNRO",
+          "shares": "2800000",
+          "security": "Common Stock, $0.01 par value per share"
+        }
+      ]
     },
     {
       "id": "kr_retail-news-2026-12-07-12618d66c02ae99f5e96",
@@ -1315,7 +1375,17 @@
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "Icahn Enterprises — SEC 4 공시 제출 (보고 기간 종료일: 2026-12-01)",
-      "titleKoProvider": "filing-template-v1"
+      "titleKoProvider": "filing-template-v1",
+      "activity": [
+        {
+          "kind": "sell",
+          "date": "2026-12-01",
+          "issuer": "Centuri Holdings, Inc.",
+          "symbol": "CTRI",
+          "shares": "377872",
+          "security": "Common Stock, $0.01 par value per share"
+        }
+      ]
     },
     {
       "id": "wall_street_tv-news-2026-12-02-bd820eb73a2e78e99874",
@@ -1397,7 +1467,17 @@
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
       "titleKoProvider": "filing-template-v1",
-      "title_ko": "Brookfield Corp. — SEC 4 공시 기록 확인 (보고 기간 종료일: 2026-11-20)"
+      "title_ko": "Brookfield Corp. — SEC 4 공시 기록 확인 (보고 기간 종료일: 2026-11-20)",
+      "activity": [
+        {
+          "kind": "buy",
+          "date": "2026-11-20",
+          "issuer": "Csquare, Inc.",
+          "symbol": "CSQR",
+          "shares": "297797",
+          "security": "Common stock, par value $0.01 per share"
+        }
+      ]
     },
     {
       "id": "edgar-oaktree-000119312526473371",
@@ -1929,7 +2009,17 @@
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "Third Point — SEC 4 공시 제출 (보고 기간 종료일: 2026-11-03)",
-      "titleKoProvider": "filing-template-v1"
+      "titleKoProvider": "filing-template-v1",
+      "activity": [
+        {
+          "kind": "buy",
+          "date": "2026-11-03",
+          "issuer": "Third Point Private Capital Income Fund",
+          "symbol": "NONE",
+          "shares": "160000",
+          "security": "Common Shares"
+        }
+      ]
     },
     {
       "id": "edgar-situational-000093583626000494",
