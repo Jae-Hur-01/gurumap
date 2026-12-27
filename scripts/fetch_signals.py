@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import html
 from urllib.parse import urlencode
 import json
 import os
@@ -498,6 +499,98 @@ def parse_activity(xml, cik, tier, firm):
     return []
 
 
+def exhibit_rows(raw):
+    """Read plain text in EDGAR HTML rows, retaining cell boundaries as spaces."""
+    markup = raw.decode("utf-8", errors="replace")
+    for tr in re.findall(r"<tr\b[^>]*>(.*?)</tr>", markup, re.I | re.S):
+        plain = html.unescape(re.sub(r"<[^>]+>", " ", tr))
+        yield " ".join(plain.split()), tr
+
+
+def schedule_a_url(index, accession):
+    links = []
+    for label, row in exhibit_rows(index):
+        if not re.match(r"^\d+ SCHEDULE A(?: \(TRANSACTIONS\))? ", label, re.I):
+            continue
+        link = re.search(r"""href=["'](/Archives/edgar/data/\d+/\d{18}/[\w.-]+\.html?)["']""", row, re.I)
+        if link and link[1].split("/")[-2] == accession:
+            links.append("https://www.sec.gov" + link[1])
+    return links[0] if len(links) == 1 else None
+
+
+def parse_schedule_a(raw, cusip, filed):
+    """Accept a complete supported common-stock table, including repeated fills."""
+    headers = {
+        "Trade Date Shares Purchased (Sold) Price Per Share ($) Price Range ($)": "signed",
+        "Reporting Person Date Nature Shares of Common Stock Price": "labeled",
+    }
+    layout = None
+    trades = []
+    for row, _ in exhibit_rows(raw):
+        if row in headers:
+            if layout:
+                raise ValueError("multiple tables")
+            layout = headers[row]
+            continue
+        if not layout or not row:
+            continue
+        if row.startswith("*") and not re.search(r"\d+/\d+/", row):
+            continue
+        if layout == "signed":
+            match = re.fullmatch(r"(\d+/\d+/\d{4}) (\([\d,]+\)|[\d,]+)\*? \d+(?:\.\d+)?(?: \d+(?:\.\d+)? - \d+(?:\.\d+)?)?", row)
+            if not match:
+                raise ValueError("unknown signed trade row")
+            date, amount = match.groups()
+            kind = "sell" if amount.startswith("(") else "buy"
+        else:
+            match = re.fullmatch(r".+? (\d+/\d+/\d{4}) (Sale|Purchase) of (?:Shares of )?Common Stock .*?([\d,]+) \$[\d.]+", row)
+            if not match:
+                raise ValueError("unknown trade description")
+            date, direction, amount = match.groups()
+            kind = "sell" if direction == "Sale" else "buy"
+        date = dt.datetime.strptime(date, "%m/%d/%Y").date().isoformat()
+        amount = amount.strip("()")
+        if date > filed or not re.fullmatch(r"(?:[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)", amount):
+            raise ValueError("invalid date or quantity")
+        trades.append(dict(kind=kind, shares=amount.replace(",", ""), date=date, cusip=cusip))
+    if not trades:
+        raise ValueError("unrecognized or empty Schedule A")
+    return trades
+
+
+def collect_schedules(items, agent, schedules):
+    def read(url):
+        time.sleep(REQUEST_DELAY_SEC)
+        req = urllib.request.Request(url, headers={"User-Agent": agent})
+        with urllib.request.urlopen(req, timeout=15) as response:
+            raw = response.read(2_000_001)
+        if len(raw) > 2_000_000:
+            raise ValueError("oversized exhibit")
+        return raw
+
+    for item in items:
+        if item["tier"] != "Schedule 13D" or item["id"] in schedules:
+            continue
+        stakes = [e for e in item.get("activity", []) if e.get("kind") == "stake"]
+        if len(stakes) != 1 or not re.fullmatch(r"[A-Z0-9]{9}", stakes[0].get("cusip", "")):
+            continue
+        path = re.match(r"(https://www\.sec\.gov/Archives/edgar/data/\d+/(\d{18})/)", item["url"])
+        if not path:
+            continue
+        acc = path[2]
+        index = f"{path[1]}{acc[:10]}-{acc[10:12]}-{acc[12:]}-index.htm"
+        try:
+            url = schedule_a_url(read(index), acc)
+            if not url:
+                print(f"[skip] No unique Schedule A HTML link: {index}")
+                continue
+            trades = parse_schedule_a(read(url), stakes[0]["cusip"], item["dateISO"])
+            schedules[item["id"]] = dict(investorId=item["investorId"], tier=item["tier"],
+                                          dateISO=item["dateISO"], url=url, activity=trades)
+        except (OSError, ValueError) as exc:
+            print(f"::warning::Schedule A needs review: {index} ({exc})")
+
+
 def enrich_activity(items, entity, agent, cached):
     for item in items:
         if item["tier"] not in {"Form 4", "Schedule 13D", "Schedule 13G"}:
@@ -562,7 +655,9 @@ def extract_recent_signals(
             filing_url = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodashes}/{acc}-index.htm"
 
         tier, action, form_label = TARGET_FORMS[form]
-        if sum(row["tier"] == tier for row in out) >= 2:
+        # A burst of amendments can exceed the two-card feed limit between runs.
+        limit = 12 if tier == "Schedule 13D" and investor_id in {"soros", "icahn"} else 2
+        if sum(row["tier"] == tier for row in out) >= limit:
             continue
         ticker = "13F" if form.startswith("13F") else ("FORM4" if form == "4" else "13D/G")
         period_note = f" (period ended {rdate})" if rdate else ""
@@ -871,6 +966,8 @@ def main() -> int:
     user_agent = get_user_agent()
     cutoff = dt.date.today() - dt.timedelta(days=LOOKBACK_DAYS)
 
+    schedules = {key: row for key, row in existing_doc.get("scheduleA", {}).items()
+                 if row["dateISO"] >= cutoff.isoformat()}
     fetched: list[dict] = []
     successes = 0
 
@@ -882,7 +979,15 @@ def main() -> int:
         try:
             payload = fetch_edgar_submissions(cik10, user_agent)
             items = extract_recent_signals(investor_id, name, firm, cik10, payload, cutoff)
-            enrich_activity(items, ent, user_agent, cached)
+            # Previously archived exhibits outside the visible feed need no XML refresh.
+            schedule_ids = [row["id"] for row in items if row["tier"] == "Schedule 13D"]
+            extra = set(schedule_ids[2:])
+            pending = [row for row in items if row["id"] not in extra or row["id"] not in schedules]
+            enrich_activity(pending, ent, user_agent, cached)
+            if investor_id in {"icahn", "soros"}:
+                collect_schedules(items, user_agent, schedules)
+                # Keep the existing feed allocation. The archive retains the extra exhibits.
+                items = [row for row in items if row["id"] not in extra]
             fetched.extend(items)
             successes += 1
             print(f"[ok] {name} ({cik10}): {len(items)} recent filing(s)")
@@ -932,9 +1037,10 @@ def main() -> int:
         "updatedAt": existing_doc.get("updatedAt", ""),
         "source": "source-linked filings and media; not independently verified",
         "signals": merged,
+        "scheduleA": schedules,
     }
 
-    if merged != existing_signals or translated > 0:
+    if merged != existing_signals or translated > 0 or schedules != existing_doc.get("scheduleA", {}):
         updated_doc["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         SIGNALS_PATH.parent.mkdir(parents=True, exist_ok=True)
         SIGNALS_PATH.write_text(json.dumps(updated_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
