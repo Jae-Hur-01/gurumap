@@ -873,19 +873,19 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <span data-i18n="match.formula">Default 35% holdings, 35% sectors, 30% themes. Holdings = min(1, 0.55 × shared minimum weights + 0.45 × 1.45 × Jaccard). Sectors and themes use cosine similarity. Each stock splits its weight equally across known themes. Style DNA = 45% sectors + 55% themes. Below 50% theme coverage on either side, DNA uses sectors and the slider divides 100% instead of 70%.</span></div></details>
       </div>
 
-      <!-- Experimental Post-13F Signals Toggle -->
+      <!-- Experimental Estimated match Toggle -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex items-start sm:items-center gap-3">
-          <label class="relative inline-flex items-center cursor-pointer shrink-0 hidden">
-            <input disabled id="toggle-include-signals" type="checkbox" class="sr-only peer" />
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input id="toggle-include-signals" type="checkbox" class="sr-only peer" />
             <div class="w-10 h-5 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500/30 rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
           </label>
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span data-i18n="match.includeSignals" class="text-xs font-bold text-slate-900 dark:text-white">Include recent post-13F signals (experimental)</span>
-              <span id="signals-active-pill" data-i18n="match.adjusted" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">ADJUSTED</span>
+              <span id="signals-active-pill" data-i18n="match.adjusted" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">ESTIMATE</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400"><span data-i18n="match.deltaHelp">Uses verified changes in weight since filing.</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400"><span data-i18n="match.deltaHelp">Compare a scenario with the original 13F match.</span></p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-3">
@@ -897,6 +897,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
         </div>
       </div>
 
+      <div id="estimate-panel" class="hidden rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 text-xs" style="overflow-wrap:anywhere">
+        <div class="flex flex-wrap gap-3 font-semibold">
+          <label class="cursor-pointer py-2"><input type="checkbox" data-estimate="form4"> Form 4</label>
+          <label class="cursor-pointer py-2"><input type="checkbox" data-estimate="schedule"> 13D/G</label>
+          <label class="cursor-pointer py-2"><input type="checkbox" data-estimate="news"> <span id="estimate-news"></span></label>
+        </div>
+        <p id="estimate-method" class="leading-relaxed text-slate-500 dark:text-slate-400"></p>
+        <div id="estimate-results" class="space-y-2"></div>
+      </div>
       <!-- Blending Weight Slider Control + Category Switcher -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="flex items-start gap-2.5">
@@ -2337,7 +2346,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       en: {
         'match.heroSuper': "Most Similar Superinvestor",
         'match.heroMega': "Closest Institutional Benchmark",
-        'match.deltaHelp': "Uses verified changes in weight since filing.",
+        'match.deltaHelp': "Compare a scenario with the original 13F match.",
         'match.blendHelp': "Split the weight remaining after themes between holdings and sectors.",
         'welcome.disclaimer': "Verified public reports where linked · Not investment advice.",
         'match.search': "Filter ranking list...",
@@ -2639,7 +2648,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.actTrimmed': 'Trimmed',
         'sig.actSold': 'Sold',
         'sig.actRumor': 'Rumor/Watch',
-        'match.adjusted': 'ADJUSTED',
+        'match.adjusted': 'ESTIMATE',
         'match.newsNote': 'Unverified news never replaces 13F data.',
         'match.etfActiveNote': '· ETF look-through active',
         'match.scopeAll': 'All ({entityCount})',
@@ -2662,7 +2671,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       ko: {
         'match.heroSuper': "가장 유사한 슈퍼투자자",
         'match.heroMega': "가장 유사한 기관",
-        'match.deltaHelp': "검증된 기준일 이후 비중 변동만 반영하며 기존 13F 보유 내역은 유지합니다.",
+        'match.deltaHelp': "기존 13F 매칭과 공시 이후 추정 매칭을 비교해요.",
         'match.blendHelp': "테마 반영 후 남은 비중을 종목과 섹터에 배분해요.",
         'welcome.disclaimer': "출처 링크는 독립 검증을 의미하지 않습니다 · 투자 자문 아님",
         'match.search': "순위 목록 검색...",
@@ -2964,7 +2973,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.actTrimmed': '비중 축소',
         'sig.actSold': '전량 매도',
         'sig.actRumor': '관찰·루머',
-        'match.adjusted': '반영됨',
+        'match.adjusted': '추정',
         'match.newsNote': '미확인 뉴스는 13F 기본 데이터를 덮어쓰지 않습니다.',
         'match.etfActiveNote': '· ETF 분해 적용 중',
         'match.scopeAll': '전체 ({entityCount})',
@@ -3109,6 +3118,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       myChartMode: 'ticker',
       blendTickerWeight: 0.5,
       includeSignalsInMatch: false,
+      signalOptions: {form4:true,schedule:true,news:false},
       unwrapETFs: false,
       showEtfPreview: false,
       battleTargetMode: 'match', // 'match' | 'top'
@@ -3533,14 +3543,89 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
       if (!lines.length) return '';
       const title = ko ? '13F 공시 이후 거래·지분 공시' : 'Trades and stakes since 13F filing';
-      const note = ko ? '거래일·지분 기준일 기준입니다. 거래 수량과 발행사 지분율은 매칭 비중에 반영하지 않아요.'
-                      : 'By transaction or event date. Share counts and issuer stakes do not change match weights.';
+      const note = ko ? '거래일·지분 기준일 기준입니다. 기본 13F 매칭은 유지되며 수량 변화는 선택한 추정 매칭에만 쓰여요.'
+                      : 'By transaction or event date. Share changes can affect optional estimates only, never the 13F baseline.';
       return '<details class="mb-3 text-xs leading-relaxed" style="overflow-wrap:anywhere"><summary class="cursor-pointer font-semibold">' +
         title + ' (' + lines.length + ')</summary><p class="mt-2 text-slate-500 dark:text-slate-400">' + note +
         '</p><ul>' + lines.sort((a,b)=>b.date.localeCompare(a.date)).map(x=>x.html).join('') + '</ul></details>';
     }
 
-    function buildAdjustedHoldingsMap(investor, includeOfficial) {
+    // Scenario only: keep all prices fixed, never modify holdings or feed rows.
+    function estimateChanges(inv, rows, options) {
+      const changes = [];
+      if (!validActivityDate(inv.filedDate)) return changes;
+      const ko = state.lang === 'ko';
+      const trades = new Map(), stakes = new Map(), news = new Map();
+      const seen = new Set();
+      const positions = inv.holdings.filter(h=>h.weight>0 && !h.ticker.startsWith('CUSIP:'));
+      const unique = hits => hits.length === 1 ? hits[0] : null;
+      const normalize = str => String(str || '').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+      for (const s of rows) {
+        if (s.investorId !== inv.id || !validActivityDate(s.dateISO) || !/^https:\/\//i.test(s.url) || seen.has(s.url)) continue;
+        seen.add(s.url);
+        const tier = inferSignalTier(s,inv);
+        const after = s.dateISO > inv.filedDate;
+        if (options.news && after && tier==='News' && s.category==='media') {
+          // Require a named subject immediately followed by a directional verb and a known position.
+          const title = normalize(s.headline);
+          if (/\?|\b(ago|quarter|last|earlier|reportedly|may|could|rumor|13f|20\d\d)\b/i.test(s.headline)) continue;
+          const subject = [inv.name,inv.firm].map(normalize).find(x=>x && title.startsWith(x+' '));
+          if (!subject) continue;
+          const m = title.slice(subject.length+1).match(/^(?:just )?(buys|bought|adds|sells|sold|trims|cuts) (?:more )?(.+)$/);
+          if (!m) continue;
+          const h = unique(positions.filter(h=>{
+            const company = normalize(h.company).replace(/ (inc|corp|corporation|ltd|plc)$/, '');
+            return [normalize(h.ticker),company].some(x=>x.length>=3 && (m[2]+' ').startsWith(x+' '));
+          }));
+          if (!h) continue;
+          const dir = /^(buys|bought|adds)$/.test(m[1]) ? 1 : -1;
+          const old = news.get(h.ticker);
+          if (!old || old.dir !== dir) news.set(h.ticker,{dir:old ? 0 : dir,s});
+        }
+        for (const e of Array.isArray(s.activity)?s.activity:[]) {
+          if (!validActivityDate(e?.date) || e.date>s.dateISO) continue;
+          if (options.form4 && tier==='Form 4' && e.date>inv.filedDate && ['buy','sell'].includes(e.kind)
+              && Number.isFinite(+e.shares) && +e.shares>0 && e.symbol && e.symbol!=='NONE') {
+            const h=unique(positions.filter(h=>h.ticker===e.symbol));
+            if (!h || !(h.shares13F>0)) continue;
+            const group=trades.get(h.ticker) || [];
+            group.push({e,s});
+            trades.set(h.ticker,group);
+          }
+          if (options.schedule && ['Schedule 13D','Schedule 13G'].includes(tier) && e.kind==='stake'
+              && e.reporter && /^[A-Z0-9]{9}$/.test(e.cusip) && /^\d+(\.\d+)?$/.test(e.owned)) {
+            const h=unique(positions.filter(h=>h.cusip===e.cusip));
+            if (!h || !(h.shares13F>0)) continue;
+            const group=stakes.get(h.ticker)||[];
+            group.push({e,s});
+            stakes.set(h.ticker,group);
+          }
+        }
+      }
+      for (const h of positions) {
+        const ticker=h.ticker, group=trades.get(ticker), articles=news.get(ticker);
+        const snapshots=(stakes.get(ticker)||[]).sort((a,b)=>b.e.date.localeCompare(a.e.date));
+        const latest=snapshots[0];
+        let ratio=0, sources=[];
+        if (group) {
+          ratio=group.reduce((sum,{e})=>sum+(e.kind==='buy'?1:-1)*Number(e.shares),0)/h.shares13F;
+          sources=group.map(({e,s})=>({url:s.url,label:'Form 4 · '+e.date+' · '+(e.kind==='buy'?'+':'−')+Number(e.shares).toLocaleString('en-US')+(ko?'주':' shares')}));
+        } else if (latest && latest.e.date>inv.filedDate) {
+          const prior=snapshots.slice(1).reverse().find(({e})=>e.date<latest.e.date && e.date>=inv.reportDate &&
+            e.reporter===latest.e.reporter && e.security===latest.e.security);
+          if (!prior) continue;
+          ratio=(Number(latest.e.owned)-Number(prior.e.owned))/h.shares13F;
+          sources=[prior,latest].map(({e,s})=>({url:s.url,label:s.tier+' · '+e.date+' · '+e.owned+(ko?'주':' shares')}));
+        } else if (articles?.dir) {
+          ratio=articles.dir*0.05;
+          sources=[{url:articles.s.url,label:(ko?'뉴스 추정':'News estimate')+' · '+articles.s.dateISO+' · '+articles.s.headline}];
+        }
+        if (Number.isFinite(ratio) && ratio && ratio>=-1) changes.push({ticker,ratio,sources});
+      }
+      return changes;
+    }
+
+    function buildAdjustedHoldingsMap(investor, includeOfficial, scenario=null) {
       const weightMap = {};
       const sectorMap = {};
       investor.holdings.forEach(h => {
@@ -3553,7 +3638,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         getSignalsForInvestor(investor.id).forEach(s => {
           const resolvedSigTier = inferSignalTier(s, investor);
           // Only verified percentage-point deltas tied to this specific baseline.
-          // SEC transaction quantities and ownership percentages are display-only.
+          // Keep the optional estimate path separate from verified percentage-point changes.
           if (!['13F-HR','Schedule 13D','Schedule 13G','13D/13G','Form 4'].includes(resolvedSigTier)
               || s.verificationStatus !== 'verified_post_baseline_delta'
               || !validActivityDate(investor.filedDate) || s.baselineFiledDate !== investor.filedDate
@@ -3570,6 +3655,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
           appliedCount++;
           appliedReasons.push(`${resolvedSigTier} ${s.ticker}`);
         });
+      }
+      if (scenario && filingMatch({investor})) {
+        for (const change of estimateChanges(investor,getSignalsForInvestor(investor.id),scenario)) {
+          weightMap[change.ticker] *= 1+change.ratio;
+          if (!weightMap[change.ticker]) delete weightMap[change.ticker];
+          appliedReasons.push(change);
+          appliedCount++;
+        }
+        if (!Object.keys(weightMap).length) return buildAdjustedHoldingsMap(investor,false);
       }
       // Normalize weights to 100
       const total = Object.values(weightMap).reduce((a, b) => a + b, 0);
@@ -3822,7 +3916,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         megaResults: scores.megaResults.filter(filingMatch)};
     }
 
-    function computeSimilarityScores() {
+    function computeSimilarityScores(estimate=state.includeSignalsInMatch) {
       // Quick picks have weights only, never synthetic prices or purchase quantities.
       const myStats = isQuickMatch() ? {items: matchPositions()} : getPortfolioStats(matchPositions());
       const effective = getEffectivePortfolioExposure(myStats);
@@ -3863,14 +3957,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const base = buildAdjustedHoldingsMap(inv, false);
         const baseScore = scoreMaps(base.invTickerMap, base.invSectorMap);
 
-        const active = state.includeSignalsInMatch
-          ? buildAdjustedHoldingsMap(inv, true)
+        const active = estimate
+          ? buildAdjustedHoldingsMap(inv, false, state.signalOptions)
           : base;
-        const activeScore = state.includeSignalsInMatch
+        const activeScore = estimate
           ? scoreMaps(active.invTickerMap, active.invSectorMap)
           : baseScore;
 
-        const deltaVsBaseline = Math.round((activeScore.overall - baseScore.overall) * 10) / 10;
+        const deltaVsBaseline = (Math.round(activeScore.overall*10)-Math.round(baseScore.overall*10))/10;
 
         return {
           investor: inv,
@@ -3878,6 +3972,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
           styleDNA: Math.round(activeScore.styleDNA*1000)/10,
           themePct: activeScore.useThemes ? Math.round(activeScore.theme*1000)/10 : null,
           baselineOverall: Math.round(baseScore.overall * 10) / 10,
+          scenarioBase: baseScore.overall.toFixed(3),
+          scenarioScore: activeScore.overall.toFixed(3),
           deltaVsBaseline,
           appliedSignalsCount: active.appliedCount || 0,
           appliedReasons: active.appliedReasons || [],
@@ -4090,7 +4186,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function renderExplorer() {
-      const { allResults, myStats } = computeSimilarityScores();
+      const { allResults, myStats } = computeSimilarityScores(false);
       const scoreById = {};
       allResults.forEach(r => { scoreById[r.investor.id] = r; });
 
@@ -4783,7 +4879,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <div class="rounded-xl border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/50 dark:bg-amber-950/25 p-3 space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1">
-                    <i data-lucide="radio" class="w-3 h-3"></i> ${state.lang === 'ko' ? '13F 공시 이후 동향' : (hSigs.length > 1 ? 'Post-13F Signals' : 'Post-13F Signal')}
+                    <i data-lucide="radio" class="w-3 h-3"></i> ${state.lang === 'ko' ? '13F 공시 이후 동향' : (hSigs.length > 1 ? 'Estimated match' : 'Post-13F Signal')}
                   </span>
                   ${getTierBadgeHTML(hSigs[0].tier, true)}
                 </div>
@@ -5643,16 +5739,23 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('blend-ticker-pct').textContent = `${wT}%`;
       document.getElementById('blend-sector-pct').textContent = `${wS}%`;
       const toggle = document.getElementById('toggle-include-signals');
-      const hasOfficial = FILING_ENTITIES.some(inv=>buildAdjustedHoldingsMap(inv,true).appliedCount>0);
-      toggle.disabled = !hasOfficial;
       toggle.setAttribute('aria-label', t('match.includeSignals'));
-      document.querySelector('[data-i18n="match.deltaHelp"]').textContent = t('match.deltaHelp');
-      toggle.closest('label').classList.toggle('hidden', toggle.disabled);
-      document.querySelector('[data-i18n="match.includeSignals"]').classList.toggle('hidden', toggle.disabled);
-      if (toggle.disabled) {
-        state.includeSignalsInMatch = false;
-        document.querySelector('[data-i18n="match.deltaHelp"]').textContent = state.lang==='ko'
-          ? '현재 매칭은 13F 기준이에요. 공시 이후 검증된 비중 변화가 없어요.' : 'Using 13F weights. No verified changes since filing.';
+      const koMode = state.lang==='ko';
+      document.getElementById('estimate-panel').classList.toggle('hidden',!state.includeSignalsInMatch);
+      if (state.includeSignalsInMatch) {
+        document.querySelectorAll('[data-estimate]').forEach(el=>el.checked=state.signalOptions[el.dataset.estimate]);
+        document.getElementById('estimate-news').textContent=koMode?'뉴스 (선택)':'News (optional)';
+        document.getElementById('estimate-method').textContent=koMode
+          ? '기존 보유 종목만 가격 고정 후 비중을 다시 계산해요. Form 4 순매매 → 13D/G 동일 보고자의 보유 수량 변화 → 뉴스 순으로 종목당 한 출처만 사용해요. 뉴스는 매수·매도 방향에 따라 기존 비중의 ±5%를 가정해요. 실제 보유 비중이 아닙니다.'
+          : 'Estimates only. Existing positions at constant prices, then renormalized. One source per stock in order of priority: Form 4 net trades, comparable 13D/G share changes, or a news assumption of ±5% of the position.';
+        const changed=allResults.filter(r=>r.appliedReasons.length);
+        document.getElementById('estimate-results').innerHTML=changed.map(r=>`
+          <details class="rounded-lg bg-slate-50 dark:bg-slate-800 p-3">
+            <summary class="cursor-pointer font-semibold">${escapeHtml(r.investor.name)} · 13F ${r.scenarioBase}% → ${koMode?'추정':'Est.'} ${r.scenarioScore}%
+              <span class="block mt-1 text-blue-600 dark:text-blue-400">${koMode?'반영 근거':'Evidence'} · ${r.appliedReasons.map(c=>escapeHtml(c.ticker)).join(', ')}</span></summary>
+            ${r.appliedReasons.map(c=>`<div class="mt-2 font-semibold">${escapeHtml(c.ticker)} · ${koMode?'수량 가정':'Position assumption'} ${c.ratio>0?'+':''}${(100*c.ratio).toFixed(2)}%</div>`+
+              c.sources.map(x=>`<a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="block py-1 underline">${escapeHtml(x.label)} ↗</a>`).join('')).join('')}
+          </details>`).join('') || (koMode?'선택한 출처에서 반영 가능한 변화가 없어 13F 점수와 같아요.':'No eligible changes. Scores match the 13F baseline.');
       }
       toggle.checked = state.includeSignalsInMatch;
       document.getElementById('signals-active-pill').classList.toggle('hidden', !state.includeSignalsInMatch);
@@ -5663,11 +5766,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
         document.getElementById('hero-super-avatar').innerHTML = getEditorialPortraitSVG(topSuper.investor);
         document.getElementById('hero-super-name').textContent = topSuper.investor.name;
         document.getElementById('hero-super-firm').textContent = `${topSuper.investor.firm} · ${tStyle(topSuper.investor.style)}`;
-        const sd = state.includeSignalsInMatch && topSuper.deltaVsBaseline !== 0
-          ? ` (${topSuper.deltaVsBaseline > 0 ? '+' : ''}${topSuper.deltaVsBaseline.toFixed(1)}%)`
-          : '';
-        document.getElementById('hero-super-score').textContent = `${topSuper.overall.toFixed(1)}%`;
-        document.getElementById('hero-super-firm').textContent = `${topSuper.investor.firm} · ${tStyle(topSuper.investor.style)}${sd ? ' · ' + (topSuper.deltaVsBaseline > 0 ? '+' : '') + topSuper.deltaVsBaseline.toFixed(1) + '% vs 13F' : ''}`;
+        document.getElementById('hero-super-score').textContent = topSuper.overall.toFixed(1)+'%';
+        if (state.includeSignalsInMatch) document.getElementById('hero-super-firm').textContent =
+          (koMode?'추정 매칭 · ':'Estimated · ')+'13F '+topSuper.baselineOverall.toFixed(1)+'% → '+topSuper.overall.toFixed(1)+'%';
         document.getElementById('hero-super-shared').textContent = myStats.items.length > 0
           ? dnaLabel(topSuper) + " · " + formatMatchShared(topSuper)
           : (state.lang === 'ko' ? '종목을 추가해 비교해 보세요' : 'Add stocks to compute match');
@@ -5676,11 +5777,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
         document.getElementById('hero-mega-avatar').innerHTML = getEditorialPortraitSVG(topMega.investor);
         document.getElementById('hero-mega-name').textContent = topMega.investor.name;
         document.getElementById('hero-mega-firm').textContent = `${topMega.investor.firm} · ${tStyle(topMega.investor.style)}`;
-        const md = state.includeSignalsInMatch && topMega.deltaVsBaseline !== 0
-          ? ` · ${topMega.deltaVsBaseline > 0 ? '+' : ''}${topMega.deltaVsBaseline.toFixed(1)}% vs 13F`
-          : '';
-        document.getElementById('hero-mega-score').textContent = `${topMega.overall.toFixed(1)}%`;
-        document.getElementById('hero-mega-firm').textContent = `${topMega.investor.firm} · ${tStyle(topMega.investor.style)}${md}`;
+        document.getElementById('hero-mega-score').textContent = topMega.overall.toFixed(1)+'%';
+        if (state.includeSignalsInMatch) document.getElementById('hero-mega-firm').textContent =
+          (koMode?'추정 매칭 · ':'Estimated · ')+'13F '+topMega.baselineOverall.toFixed(1)+'% → '+topMega.overall.toFixed(1)+'%';
         document.getElementById('hero-mega-shared').textContent = myStats.items.length > 0
           ? dnaLabel(topMega) + " · " + formatMatchShared(topMega)
           : (state.lang === 'ko' ? '종목을 추가해 비교해 보세요' : 'Add stocks to compute match');
@@ -5774,7 +5873,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                     ${!isMedia && !isCongress ? getEntityStatusBadgeHtml(r.investor, true) : ''}
                     ${isCompared ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">${state.lang === "ko" ? "비교 중" : "COMPARING"}</span>` : ''}
                   </div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(r.investor.firm)} · ${state.lang === "ko" ? "공통 종목 " + r.sharedTickers.length + "개" : r.sharedTickers.length + " shared"}${state.includeSignalsInMatch && r.appliedSignalsCount > 0 ? ` · <span class="text-blue-600 dark:text-blue-400 font-semibold">Adj. (${r.appliedSignalsCount} sig)</span>` : ''}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(r.investor.firm)} · ${state.lang === "ko" ? "공통 종목 " + r.sharedTickers.length + "개" : r.sharedTickers.length + " shared"}${state.includeSignalsInMatch && r.appliedSignalsCount > 0 ? ` · <span class="text-blue-600 dark:text-blue-400 font-semibold">${state.lang==='ko'?'추정':'Est.'} · 13F ${r.baselineOverall.toFixed(1)}%</span>` : ''}</div>
                 </div>
               </div>
 
@@ -6625,10 +6724,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
       // Subtle mode pill
       if ((!quick && state.unwrapETFs) || state.includeSignalsInMatch) {
         const pillText = state.lang === 'ko'
-          ? [(!quick && state.unwrapETFs) && 'ETF 분해', state.includeSignalsInMatch && '공시 이후 동향 반영'].filter(Boolean).join(' · ')
+          ? [(!quick && state.unwrapETFs) && 'ETF 분해', state.includeSignalsInMatch && '추정 매칭'].filter(Boolean).join(' · ')
           : (!quick && state.unwrapETFs) && state.includeSignalsInMatch
-          ? 'ETF Look-Through · Post-13F Signals'
-          : (!quick && state.unwrapETFs) ? 'ETF Look-Through ON' : 'Post-13F Signals Adjusted';
+          ? 'ETF Look-Through · Estimated match'
+          : (!quick && state.unwrapETFs) ? 'ETF Look-Through ON' : 'Estimated match';
         ctx.fillStyle = 'rgba(99,102,241,0.32)';
         const pw = ctx.measureText(pillText).width + 24;
         roundRectPath(ctx, 54, taglineY + 14, pw, 24, 12);
@@ -8179,9 +8278,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       document.getElementById('toggle-include-signals').addEventListener('change', (e) => {
         state.includeSignalsInMatch = e.target.checked;
+        if (e.target.checked) state.signalOptions={form4:true,schedule:true,news:false};
         renderMatcherTab();
-        showToast(e.target.checked ? 'Experimental post-13F signal adjustments ON' : 'Reverted to baseline 13F only', 'info');
       });
+      document.querySelectorAll('[data-estimate]').forEach(el=>el.addEventListener('change',()=>{
+        state.signalOptions[el.dataset.estimate]=el.checked;
+        renderMatcherTab();
+      }));
       document.querySelectorAll('.sig-group-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.signalsFilterGroup = btn.dataset.sigGroup;
@@ -8737,7 +8840,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             inv.summaryKo += ' 故 짐 사이먼스 설립.';
           }
           inv.holdings = remote.holdings.map(resolveFilingHolding).map(h => ({
-            ticker: h.ticker,
+            ticker: h.ticker, shares13F:Number(h.reportedSharesOrPrincipal), cusip:h.cusip,
             company: String(h.company || h.ticker || ''),
             sector: h.sector,
             weight: Number(h.weight) || 0,
