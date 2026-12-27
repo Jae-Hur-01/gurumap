@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T23:18:46Z",
+  "updatedAt": "2026-12-27T02:30:00Z",
   "source": "SEC XML parsed where marked; other snapshots unverified",
   "investors": {
     "berkshire": {
@@ -13315,15 +13315,18 @@
           "sectorSic": "6021"
         },
         {
-          "ticker": "CUSIP:30233Q108",
+          "ticker": "XOM",
           "company": "EXXONMOBIL HOLDINGS CORP",
-          "sector": "Other",
+          "sector": "Energy",
           "weight": 0.99490706,
           "change": null,
           "isNew": false,
           "cusip": "30233Q108",
           "valueUSD": 1579304029.0,
-          "reportedSharesOrPrincipal": 9703865.0
+          "reportedSharesOrPrincipal": 9703865.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "2911"
         },
         {
           "ticker": "BRK.B",
@@ -13472,7 +13475,7 @@
           "reportedSharesOrPrincipal": 4539641.0
         },
         {
-          "ticker": "CUSIP:22160K105",
+          "ticker": "COST",
           "company": "COSTCO WHOLESALE CORPORATION",
           "sector": "Other",
           "weight": 0.55666312,
@@ -13480,7 +13483,8 @@
           "isNew": false,
           "cusip": "22160K105",
           "valueUSD": 883640638.0,
-          "reportedSharesOrPrincipal": 970671.0
+          "reportedSharesOrPrincipal": 970671.0,
+          "tickerSource": "OpenFIGI"
         },
         {
           "ticker": "BAC",
@@ -13588,15 +13592,18 @@
           "tickerSource": "OpenFIGI"
         },
         {
-          "ticker": "CUSIP:573874104",
+          "ticker": "MRVL",
           "company": "MARVELL TECHNOLOGY INC",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.46514662,
           "change": null,
           "isNew": false,
           "cusip": "573874104",
           "valueUSD": 738368400.0,
-          "reportedSharesOrPrincipal": 2794627.0
+          "reportedSharesOrPrincipal": 2794627.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3674"
         },
         {
           "ticker": "UNH",
@@ -13706,15 +13713,18 @@
           "sectorSic": "3572"
         },
         {
-          "ticker": "CUSIP:38141G104",
+          "ticker": "GS",
           "company": "GOLDMAN SACHS GROUP INC",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.38346743,
           "change": null,
           "isNew": false,
           "cusip": "38141G104",
           "valueUSD": 608711787.0,
-          "reportedSharesOrPrincipal": 676076.0
+          "reportedSharesOrPrincipal": 676076.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6211"
         },
         {
           "ticker": "TXN",
@@ -13731,18 +13741,21 @@
           "sectorSic": "3674"
         },
         {
-          "ticker": "CUSIP:949746101",
+          "ticker": "WFC",
           "company": "WELLS FARGO & CO",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.3715414,
           "change": null,
           "isNew": false,
           "cusip": "949746101",
           "valueUSD": 589780543.0,
-          "reportedSharesOrPrincipal": 7367652.0
+          "reportedSharesOrPrincipal": 7367652.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6021"
         },
         {
-          "ticker": "CUSIP:G54950103",
+          "ticker": "LIN",
           "company": "LINDE PLC",
           "sector": "Other",
           "weight": 0.36089868,
@@ -13750,7 +13763,8 @@
           "isNew": false,
           "cusip": "G54950103",
           "valueUSD": 572886412.0,
-          "reportedSharesOrPrincipal": 1206966.0
+          "reportedSharesOrPrincipal": 1206966.0,
+          "tickerSource": "OpenFIGI"
         },
         {
           "ticker": "TMO",
@@ -13790,15 +13804,18 @@
           "sectorSic": "6211"
         },
         {
-          "ticker": "CUSIP:032654105",
+          "ticker": "ADI",
           "company": "ANALOG DEVICES INC",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.35173892,
           "change": null,
           "isNew": false,
           "cusip": "032654105",
           "valueUSD": 558346316.0,
-          "reportedSharesOrPrincipal": 1407442.0
+          "reportedSharesOrPrincipal": 1407442.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3674"
         },
         {
           "ticker": "CRWD",
@@ -13888,15 +13905,18 @@
           "reportedSharesOrPrincipal": 2359199.0
         },
         {
-          "ticker": "CUSIP:172967424",
+          "ticker": "C",
           "company": "CITIGROUP INC",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.32279254,
           "change": null,
           "isNew": false,
           "cusip": "172967424",
           "valueUSD": 512397160.0,
-          "reportedSharesOrPrincipal": 3957346.0
+          "reportedSharesOrPrincipal": 3957346.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6021"
         },
         {
           "ticker": "CUSIP:92343V104",
@@ -13961,15 +13981,18 @@
           "sectorSic": "6798"
         },
         {
-          "ticker": "CUSIP:375558103",
+          "ticker": "GILD",
           "company": "GILEAD SCIENCES INC",
-          "sector": "Other",
+          "sector": "Healthcare",
           "weight": 0.28932698,
           "change": null,
           "isNew": false,
           "cusip": "375558103",
           "valueUSD": 459274323.0,
-          "reportedSharesOrPrincipal": 3081344.0
+          "reportedSharesOrPrincipal": 3081344.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "2836"
         },
         {
           "ticker": "CUSIP:87283Q503",
@@ -13995,15 +14018,18 @@
           "tickerSource": "OpenFIGI"
         },
         {
-          "ticker": "CUSIP:808513105",
+          "ticker": "SCHW",
           "company": "CHARLES SCHWAB CORP (THE)",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.27995238,
           "change": null,
           "isNew": false,
           "cusip": "808513105",
           "valueUSD": 444393187.0,
-          "reportedSharesOrPrincipal": 4546687.0
+          "reportedSharesOrPrincipal": 4546687.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6211"
         },
         {
           "ticker": "CUSIP:00206R102",
@@ -14249,37 +14275,46 @@
           "reportedSharesOrPrincipal": 5576985.0
         },
         {
-          "ticker": "CUSIP:24703L202",
+          "ticker": "DELL",
           "company": "DELL TECHNOLOGIES INC",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.2188331,
           "change": null,
           "isNew": false,
           "cusip": "24703L202",
           "valueUSD": 347373143.0,
-          "reportedSharesOrPrincipal": 645735.0
+          "reportedSharesOrPrincipal": 645735.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3571"
         },
         {
-          "ticker": "CUSIP:58155Q103",
+          "ticker": "MCK",
           "company": "MCKESSON CORP",
-          "sector": "Other",
+          "sector": "Healthcare",
           "weight": 0.21547644,
           "change": null,
           "isNew": false,
           "cusip": "58155Q103",
           "valueUSD": 342044824.0,
-          "reportedSharesOrPrincipal": 400610.0
+          "reportedSharesOrPrincipal": 400610.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "5122"
         },
         {
-          "ticker": "CUSIP:02209S103",
+          "ticker": "MO",
           "company": "ALTRIA GROUP INC",
-          "sector": "Other",
+          "sector": "Consumer Staples",
           "weight": 0.21202386,
           "change": null,
           "isNew": false,
           "cusip": "02209S103",
           "valueUSD": 336564243.0,
-          "reportedSharesOrPrincipal": 4997984.0
+          "reportedSharesOrPrincipal": 4997984.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "2111"
         },
         {
           "ticker": "NET",
@@ -14584,15 +14619,18 @@
           "reportedSharesOrPrincipal": 3207030.0
         },
         {
-          "ticker": "CUSIP:26875P101",
+          "ticker": "EOG",
           "company": "EOG RES INC",
-          "sector": "Other",
+          "sector": "Energy",
           "weight": 0.17099477,
           "change": null,
           "isNew": false,
           "cusip": "26875P101",
           "valueUSD": 271435140.0,
-          "reportedSharesOrPrincipal": 1970348.0
+          "reportedSharesOrPrincipal": 1970348.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "1311"
         },
         {
           "ticker": "CUSIP:V7780T103",
@@ -14764,15 +14802,18 @@
           "reportedSharesOrPrincipal": 2951929.0
         },
         {
-          "ticker": "CUSIP:26441C204",
+          "ticker": "DUK",
           "company": "DUKE ENERGY CORP NEW",
-          "sector": "Other",
+          "sector": "Utilities",
           "weight": 0.15371071,
           "change": null,
           "isNew": false,
           "cusip": "26441C204",
           "valueUSD": 243998616.0,
-          "reportedSharesOrPrincipal": 2140151.0
+          "reportedSharesOrPrincipal": 2140151.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "4931"
         },
         {
           "ticker": "TT",
@@ -16476,15 +16517,18 @@
           "reportedSharesOrPrincipal": 915786.0
         },
         {
-          "ticker": "CUSIP:595017104",
+          "ticker": "MCHP",
           "company": "MICROCHIP TECHNOLOGY INC.",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.04478916,
           "change": null,
           "isNew": false,
           "cusip": "595017104",
           "valueUSD": 71097801.0,
-          "reportedSharesOrPrincipal": 914206.0
+          "reportedSharesOrPrincipal": 914206.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3674"
         },
         {
           "ticker": "VTR",
@@ -16982,15 +17026,18 @@
           "reportedSharesOrPrincipal": 317986.0
         },
         {
-          "ticker": "CUSIP:15135B101",
+          "ticker": "CNC",
           "company": "CENTENE CORP DEL",
-          "sector": "Other",
+          "sector": "Healthcare",
           "weight": 0.03649379,
           "change": null,
           "isNew": false,
           "cusip": "15135B101",
           "valueUSD": 57929820.0,
-          "reportedSharesOrPrincipal": 932547.0
+          "reportedSharesOrPrincipal": 932547.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6324"
         },
         {
           "ticker": "CUSIP:74251V102",
@@ -17551,15 +17598,18 @@
           "reportedSharesOrPrincipal": 278863.0
         },
         {
-          "ticker": "CUSIP:92939U106",
+          "ticker": "WEC",
           "company": "WEC ENERGY GROUP INC",
-          "sector": "Other",
+          "sector": "Utilities",
           "weight": 0.02766607,
           "change": null,
           "isNew": false,
           "cusip": "92939U106",
           "valueUSD": 43916800.0,
-          "reportedSharesOrPrincipal": 435769.0
+          "reportedSharesOrPrincipal": 435769.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "4931"
         },
         {
           "ticker": "CRWV",
@@ -17731,7 +17781,7 @@
           "sectorSic": "4911"
         },
         {
-          "ticker": "CUSIP:256746108",
+          "ticker": "DLTR",
           "company": "DOLLAR TREE INC",
           "sector": "Other",
           "weight": 0.02194517,
@@ -17739,7 +17789,8 @@
           "isNew": false,
           "cusip": "256746108",
           "valueUSD": 34835504.0,
-          "reportedSharesOrPrincipal": 305521.0
+          "reportedSharesOrPrincipal": 305521.0,
+          "tickerSource": "OpenFIGI"
         },
         {
           "ticker": "CASY",
@@ -19700,8 +19751,8 @@
         "status": "no_scale_anomaly_detected",
         "comparedPositions": 504
       },
-      "mappedWeightPct": 70.428,
-      "sectorCoveragePct": 62.2136
+      "mappedWeightPct": 75.9064,
+      "sectorCoveragePct": 66.7525
     },
     "gates": {
       "name": "Gates Foundation Trust",
@@ -19869,7 +19920,7 @@
           "tickerSource": "OpenFIGI"
         },
         {
-          "ticker": "CUSIP:55825T103",
+          "ticker": "MSGK",
           "company": "MADISON SQUARE GRDN SPRT COR",
           "sector": "Other",
           "weight": 0.8030071,
@@ -19877,7 +19928,8 @@
           "isNew": false,
           "cusip": "55825T103",
           "valueUSD": 240048835.0,
-          "reportedSharesOrPrincipal": 592406.0
+          "reportedSharesOrPrincipal": 592406.0,
+          "tickerSource": "OpenFIGI"
         },
         {
           "ticker": "SDGR",
@@ -19905,7 +19957,7 @@
           "reportedSharesOrPrincipal": 444500.0
         },
         {
-          "ticker": "CUSIP:256746108",
+          "ticker": "DLTR",
           "company": "DOLLAR TREE INC",
           "sector": "Other",
           "weight": 0.51911785,
@@ -19913,7 +19965,8 @@
           "isNew": false,
           "cusip": "256746108",
           "valueUSD": 155183728.0,
-          "reportedSharesOrPrincipal": 1361022.0
+          "reportedSharesOrPrincipal": 1361022.0,
+          "tickerSource": "OpenFIGI"
         },
         {
           "ticker": "FDXF",
@@ -20039,7 +20092,7 @@
         "status": "no_scale_anomaly_detected",
         "comparedPositions": 24
       },
-      "mappedWeightPct": 97.1624,
+      "mappedWeightPct": 98.4845,
       "sectorCoveragePct": 62.522
     },
     "harvard": {
@@ -20705,15 +20758,18 @@
           "reportedSharesOrPrincipal": 3627986.0
         },
         {
-          "ticker": "CUSIP:10948W103",
+          "ticker": "AAMI",
           "company": "ACADIAN ASSET MANAGEMENT INC",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.82633176,
           "change": null,
           "isNew": false,
           "cusip": "10948W103",
           "valueUSD": 53552037.0,
-          "reportedSharesOrPrincipal": 583928.0
+          "reportedSharesOrPrincipal": 583928.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6282"
         },
         {
           "ticker": "CRWV",
@@ -20752,15 +20808,18 @@
           "reportedSharesOrPrincipal": 500394.0
         },
         {
-          "ticker": "CUSIP:670837103",
+          "ticker": "OGE",
           "company": "OGE ENERGY CORP",
-          "sector": "Other",
+          "sector": "Utilities",
           "weight": 0.70124959,
           "change": null,
           "isNew": false,
           "cusip": "670837103",
           "valueUSD": 45445844.0,
-          "reportedSharesOrPrincipal": 1000569.0
+          "reportedSharesOrPrincipal": 1000569.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "4911"
         },
         {
           "ticker": "DASH",
@@ -20825,15 +20884,18 @@
           "reportedSharesOrPrincipal": 3759170.0
         },
         {
-          "ticker": "CUSIP:92939U106",
+          "ticker": "WEC",
           "company": "WEC ENERGY GROUP INC",
-          "sector": "Other",
+          "sector": "Utilities",
           "weight": 0.64847158,
           "change": null,
           "isNew": false,
           "cusip": "92939U106",
           "valueUSD": 42025462.0,
-          "reportedSharesOrPrincipal": 417002.0
+          "reportedSharesOrPrincipal": 417002.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "4931"
         },
         {
           "ticker": "CUSIP:46434G764",
@@ -20960,7 +21022,7 @@
           "reportedSharesOrPrincipal": 37500000.0
         },
         {
-          "ticker": "CUSIP:G54950103",
+          "ticker": "LIN",
           "company": "LINDE PLC",
           "sector": "Other",
           "weight": 0.5685888,
@@ -20968,7 +21030,8 @@
           "isNew": false,
           "cusip": "G54950103",
           "valueUSD": 36848503.0,
-          "reportedSharesOrPrincipal": 77633.0
+          "reportedSharesOrPrincipal": 77633.0,
+          "tickerSource": "OpenFIGI"
         },
         {
           "ticker": "CUSIP:516544103",
@@ -21143,15 +21206,18 @@
           "sectorSic": "5812"
         },
         {
-          "ticker": "CUSIP:595017104",
+          "ticker": "MCHP",
           "company": "MICROCHIP TECHNOLOGY INC.",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.43200925,
           "change": null,
           "isNew": false,
           "cusip": "595017104",
           "valueUSD": 27997200.0,
-          "reportedSharesOrPrincipal": 360000.0
+          "reportedSharesOrPrincipal": 360000.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3674"
         },
         {
           "ticker": "CUSIP:049468101",
@@ -21475,15 +21541,18 @@
           "reportedSharesOrPrincipal": 239040.0
         },
         {
-          "ticker": "CUSIP:573874104",
+          "ticker": "MRVL",
           "company": "MARVELL TECHNOLOGY INC",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.21999648,
           "change": null,
           "isNew": false,
           "cusip": "573874104",
           "valueUSD": 14257300.0,
-          "reportedSharesOrPrincipal": 53962.0
+          "reportedSharesOrPrincipal": 53962.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3674"
         },
         {
           "ticker": "CUSIP:784305104",
@@ -23190,8 +23259,8 @@
         "status": "no_scale_anomaly_detected",
         "comparedPositions": 198
       },
-      "mappedWeightPct": 48.283,
-      "sectorCoveragePct": 43.495
+      "mappedWeightPct": 51.6796,
+      "sectorCoveragePct": 46.323
     },
     "bridgewater": {
       "name": "Bridgewater",
@@ -23478,15 +23547,18 @@
           "sectorSic": "2834"
         },
         {
-          "ticker": "CUSIP:02209S103",
+          "ticker": "MO",
           "company": "ALTRIA GROUP INC",
-          "sector": "Other",
+          "sector": "Consumer Staples",
           "weight": 0.61542771,
           "change": null,
           "isNew": false,
           "cusip": "02209S103",
           "valueUSD": 141460936.0,
-          "reportedSharesOrPrincipal": 2100697.0
+          "reportedSharesOrPrincipal": 2100697.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "2111"
         },
         {
           "ticker": "CUSIP:46434G103",
@@ -23500,15 +23572,18 @@
           "reportedSharesOrPrincipal": 1649659.0
         },
         {
-          "ticker": "CUSIP:26875P101",
+          "ticker": "EOG",
           "company": "EOG RES INC",
-          "sector": "Other",
+          "sector": "Energy",
           "weight": 0.56836492,
           "change": null,
           "isNew": false,
           "cusip": "26875P101",
           "valueUSD": 130643181.0,
-          "reportedSharesOrPrincipal": 948339.0
+          "reportedSharesOrPrincipal": 948339.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "1311"
         },
         {
           "ticker": "V",
@@ -23690,15 +23765,18 @@
           "reportedSharesOrPrincipal": 2607325.0
         },
         {
-          "ticker": "CUSIP:26441C204",
+          "ticker": "DUK",
           "company": "DUKE ENERGY CORP NEW",
-          "sector": "Other",
+          "sector": "Utilities",
           "weight": 0.43351669,
           "change": null,
           "isNew": false,
           "cusip": "26441C204",
           "valueUSD": 99647248.0,
-          "reportedSharesOrPrincipal": 874022.0
+          "reportedSharesOrPrincipal": 874022.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "4931"
         },
         {
           "ticker": "WDC",
@@ -23807,15 +23885,18 @@
           "reportedSharesOrPrincipal": 202141.0
         },
         {
-          "ticker": "CUSIP:949746101",
+          "ticker": "WFC",
           "company": "WELLS FARGO & CO",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.37519362,
           "change": null,
           "isNew": false,
           "cusip": "949746101",
           "valueUSD": 86241227.0,
-          "reportedSharesOrPrincipal": 1077342.0
+          "reportedSharesOrPrincipal": 1077342.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6021"
         },
         {
           "ticker": "OXY",
@@ -23863,15 +23944,18 @@
           "reportedSharesOrPrincipal": 1265570.0
         },
         {
-          "ticker": "CUSIP:15135B101",
+          "ticker": "CNC",
           "company": "CENTENE CORP DEL",
-          "sector": "Other",
+          "sector": "Healthcare",
           "weight": 0.35184247,
           "change": null,
           "isNew": false,
           "cusip": "15135B101",
           "valueUSD": 80873780.0,
-          "reportedSharesOrPrincipal": 1301896.0
+          "reportedSharesOrPrincipal": 1301896.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6324"
         },
         {
           "ticker": "REGN",
@@ -23970,15 +24054,18 @@
           "sectorSic": "3577"
         },
         {
-          "ticker": "CUSIP:24703L202",
+          "ticker": "DELL",
           "company": "DELL TECHNOLOGIES INC",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.31717244,
           "change": null,
           "isNew": false,
           "cusip": "24703L202",
           "valueUSD": 72904598.0,
-          "reportedSharesOrPrincipal": 135523.0
+          "reportedSharesOrPrincipal": 135523.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3571"
         },
         {
           "ticker": "CSCO",
@@ -24017,15 +24104,18 @@
           "reportedSharesOrPrincipal": 1677716.0
         },
         {
-          "ticker": "CUSIP:172967424",
+          "ticker": "C",
           "company": "CITIGROUP INC",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.30062941,
           "change": null,
           "isNew": false,
           "cusip": "172967424",
           "valueUSD": 69102052.0,
-          "reportedSharesOrPrincipal": 533689.0
+          "reportedSharesOrPrincipal": 533689.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6021"
         },
         {
           "ticker": "UTHR",
@@ -24136,15 +24226,18 @@
           "reportedSharesOrPrincipal": 921498.0
         },
         {
-          "ticker": "CUSIP:58155Q103",
+          "ticker": "MCK",
           "company": "MCKESSON CORP",
-          "sector": "Other",
+          "sector": "Healthcare",
           "weight": 0.27008588,
           "change": null,
           "isNew": false,
           "cusip": "58155Q103",
           "valueUSD": 62081379.0,
-          "reportedSharesOrPrincipal": 72711.0
+          "reportedSharesOrPrincipal": 72711.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "5122"
         },
         {
           "ticker": "CUSIP:040413205",
@@ -24181,15 +24274,18 @@
           "tickerSource": "OpenFIGI"
         },
         {
-          "ticker": "CUSIP:032654105",
+          "ticker": "ADI",
           "company": "ANALOG DEVICES INC",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.25285011,
           "change": null,
           "isNew": false,
           "cusip": "032654105",
           "valueUSD": 58119602.0,
-          "reportedSharesOrPrincipal": 146504.0
+          "reportedSharesOrPrincipal": 146504.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3674"
         },
         {
           "ticker": "CUSIP:171779309",
@@ -24336,15 +24432,18 @@
           "reportedSharesOrPrincipal": 114655.0
         },
         {
-          "ticker": "CUSIP:375558103",
+          "ticker": "GILD",
           "company": "GILEAD SCIENCES INC",
-          "sector": "Other",
+          "sector": "Healthcare",
           "weight": 0.20842223,
           "change": null,
           "isNew": false,
           "cusip": "375558103",
           "valueUSD": 47907502.0,
-          "reportedSharesOrPrincipal": 321419.0
+          "reportedSharesOrPrincipal": 321419.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "2836"
         },
         {
           "ticker": "CUSIP:46266C105",
@@ -24508,15 +24607,18 @@
           "sectorSic": "4911"
         },
         {
-          "ticker": "CUSIP:573874104",
+          "ticker": "MRVL",
           "company": "MARVELL TECHNOLOGY INC",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.18586593,
           "change": null,
           "isNew": false,
           "cusip": "573874104",
           "valueUSD": 42722757.0,
-          "reportedSharesOrPrincipal": 161700.0
+          "reportedSharesOrPrincipal": 161700.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3674"
         },
         {
           "ticker": "CUSIP:G5960L103",
@@ -24613,7 +24715,7 @@
           "sectorSic": "7371"
         },
         {
-          "ticker": "CUSIP:256746108",
+          "ticker": "DLTR",
           "company": "DOLLAR TREE INC",
           "sector": "Other",
           "weight": 0.17174188,
@@ -24621,7 +24723,8 @@
           "isNew": false,
           "cusip": "256746108",
           "valueUSD": 39476232.0,
-          "reportedSharesOrPrincipal": 346222.0
+          "reportedSharesOrPrincipal": 346222.0,
+          "tickerSource": "OpenFIGI"
         },
         {
           "ticker": "CUSIP:174610105",
@@ -25035,15 +25138,18 @@
           "reportedSharesOrPrincipal": 102136.0
         },
         {
-          "ticker": "CUSIP:218352102",
+          "ticker": "CORT",
           "company": "CORCEPT THERAPEUTICS INC",
-          "sector": "Other",
+          "sector": "Healthcare",
           "weight": 0.13444122,
           "change": null,
           "isNew": false,
           "cusip": "218352102",
           "valueUSD": 30902381.0,
-          "reportedSharesOrPrincipal": 268180.0
+          "reportedSharesOrPrincipal": 268180.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "2834"
         },
         {
           "ticker": "CUSIP:45841N107",
@@ -25313,15 +25419,18 @@
           "reportedSharesOrPrincipal": 106922.0
         },
         {
-          "ticker": "CUSIP:595017104",
+          "ticker": "MCHP",
           "company": "MICROCHIP TECHNOLOGY INC.",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.11847429,
           "change": null,
           "isNew": false,
           "cusip": "595017104",
           "valueUSD": 27232254.0,
-          "reportedSharesOrPrincipal": 350164.0
+          "reportedSharesOrPrincipal": 350164.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3674"
         },
         {
           "ticker": "CUSIP:558868105",
@@ -25539,7 +25648,7 @@
           "reportedSharesOrPrincipal": 66379.0
         },
         {
-          "ticker": "CUSIP:22160K105",
+          "ticker": "COST",
           "company": "COSTCO WHOLESALE CORPORATION",
           "sector": "Other",
           "weight": 0.10513797,
@@ -25547,7 +25656,8 @@
           "isNew": false,
           "cusip": "22160K105",
           "valueUSD": 24166796.0,
-          "reportedSharesOrPrincipal": 26547.0
+          "reportedSharesOrPrincipal": 26547.0,
+          "tickerSource": "OpenFIGI"
         },
         {
           "ticker": "CUSIP:379577208",
@@ -26099,15 +26209,18 @@
           "reportedSharesOrPrincipal": 256862.0
         },
         {
-          "ticker": "CUSIP:496902404",
+          "ticker": "KGC",
           "company": "KINROSS GOLD CORP",
-          "sector": "Other",
+          "sector": "Materials",
           "weight": 0.08038546,
           "change": null,
           "isNew": false,
           "cusip": "496902404",
           "valueUSD": 18477234.0,
-          "reportedSharesOrPrincipal": 767327.0
+          "reportedSharesOrPrincipal": 767327.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "1040"
         },
         {
           "ticker": "SNX",
@@ -28201,15 +28314,18 @@
           "reportedSharesOrPrincipal": 208671.0
         },
         {
-          "ticker": "CUSIP:38141G104",
+          "ticker": "GS",
           "company": "GOLDMAN SACHS GROUP INC",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.03769748,
           "change": null,
           "isNew": false,
           "cusip": "38141G104",
           "valueUSD": 8665065.0,
-          "reportedSharesOrPrincipal": 9624.0
+          "reportedSharesOrPrincipal": 9624.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6211"
         },
         {
           "ticker": "CUSIP:50212V100",
@@ -29265,15 +29381,18 @@
           "reportedSharesOrPrincipal": 105052.0
         },
         {
-          "ticker": "CUSIP:30233Q108",
+          "ticker": "XOM",
           "company": "EXXONMOBIL HOLDINGS CORP",
-          "sector": "Other",
+          "sector": "Energy",
           "weight": 0.02404666,
           "change": null,
           "isNew": false,
           "cusip": "30233Q108",
           "valueUSD": 5527316.0,
-          "reportedSharesOrPrincipal": 33962.0
+          "reportedSharesOrPrincipal": 33962.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "2911"
         },
         {
           "ticker": "CUSIP:002824100",
@@ -29414,15 +29533,18 @@
           "reportedSharesOrPrincipal": 59324.0
         },
         {
-          "ticker": "CUSIP:808513105",
+          "ticker": "SCHW",
           "company": "CHARLES SCHWAB CORP (THE)",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.02292527,
           "change": null,
           "isNew": false,
           "cusip": "808513105",
           "valueUSD": 5269554.0,
-          "reportedSharesOrPrincipal": 53914.0
+          "reportedSharesOrPrincipal": 53914.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6211"
         },
         {
           "ticker": "CUSIP:596278101",
@@ -34466,8 +34588,8 @@
         "status": "no_scale_anomaly_detected",
         "comparedPositions": 815
       },
-      "mappedWeightPct": 40.0814,
-      "sectorCoveragePct": 33.2242
+      "mappedWeightPct": 44.6556,
+      "sectorCoveragePct": 37.5216
     },
     "rentech": {
       "name": "Renaissance Technologies",
@@ -34612,15 +34734,18 @@
           "sectorSic": "7370"
         },
         {
-          "ticker": "CUSIP:218352102",
+          "ticker": "CORT",
           "company": "CORCEPT THERAPEUTICS INC",
-          "sector": "Other",
+          "sector": "Healthcare",
           "weight": 0.76115872,
           "change": null,
           "isNew": false,
           "cusip": "218352102",
           "valueUSD": 558875064.0,
-          "reportedSharesOrPrincipal": 4850083.0
+          "reportedSharesOrPrincipal": 4850083.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "2834"
         },
         {
           "ticker": "GOOG",
@@ -34634,15 +34759,18 @@
           "reportedSharesOrPrincipal": 1606903.0
         },
         {
-          "ticker": "CUSIP:496902404",
+          "ticker": "KGC",
           "company": "KINROSS GOLD CORP",
-          "sector": "Other",
+          "sector": "Materials",
           "weight": 0.70180557,
           "change": null,
           "isNew": false,
           "cusip": "496902404",
           "valueUSD": 515295457.0,
-          "reportedSharesOrPrincipal": 21399313.0
+          "reportedSharesOrPrincipal": 21399313.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "1040"
         },
         {
           "ticker": "STX",
@@ -34741,15 +34869,18 @@
           "reportedSharesOrPrincipal": 2066231.0
         },
         {
-          "ticker": "CUSIP:808513105",
+          "ticker": "SCHW",
           "company": "CHARLES SCHWAB CORP (THE)",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.5703044,
           "change": null,
           "isNew": false,
           "cusip": "808513105",
           "valueUSD": 418741715.0,
-          "reportedSharesOrPrincipal": 4284241.0
+          "reportedSharesOrPrincipal": 4284241.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6211"
         },
         {
           "ticker": "PLTR",
@@ -34786,15 +34917,18 @@
           "tickerSource": "OpenFIGI"
         },
         {
-          "ticker": "CUSIP:24703L202",
+          "ticker": "DELL",
           "company": "DELL TECHNOLOGIES INC",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.49477372,
           "change": null,
           "isNew": false,
           "cusip": "24703L202",
           "valueUSD": 363283879.0,
-          "reportedSharesOrPrincipal": 680952.0
+          "reportedSharesOrPrincipal": 680952.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3571"
         },
         {
           "ticker": "BAC",
@@ -34854,15 +34988,18 @@
           "tickerSource": "OpenFIGI"
         },
         {
-          "ticker": "CUSIP:375558103",
+          "ticker": "GILD",
           "company": "GILEAD SCIENCES INC",
-          "sector": "Other",
+          "sector": "Healthcare",
           "weight": 0.41713641,
           "change": null,
           "isNew": false,
           "cusip": "375558103",
           "valueUSD": 306279268.0,
-          "reportedSharesOrPrincipal": 2054876.0
+          "reportedSharesOrPrincipal": 2054876.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "2836"
         },
         {
           "ticker": "TXN",
@@ -35011,26 +35148,32 @@
           "sectorSic": "6199"
         },
         {
-          "ticker": "CUSIP:38141G104",
+          "ticker": "GS",
           "company": "GOLDMAN SACHS GROUP INC",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.33345607,
           "change": null,
           "isNew": false,
           "cusip": "38141G104",
           "valueUSD": 244837610.0,
-          "reportedSharesOrPrincipal": 271932.0
+          "reportedSharesOrPrincipal": 271932.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6211"
         },
         {
-          "ticker": "CUSIP:15135B101",
+          "ticker": "CNC",
           "company": "CENTENE CORP DEL",
-          "sector": "Other",
+          "sector": "Healthcare",
           "weight": 0.33218732,
           "change": null,
           "isNew": false,
           "cusip": "15135B101",
           "valueUSD": 243906042.0,
-          "reportedSharesOrPrincipal": 3926369.0
+          "reportedSharesOrPrincipal": 3926369.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6324"
         },
         {
           "ticker": "TJX",
@@ -35461,15 +35604,18 @@
           "reportedSharesOrPrincipal": 9537412.0
         },
         {
-          "ticker": "CUSIP:58155Q103",
+          "ticker": "MCK",
           "company": "MCKESSON CORP",
-          "sector": "Other",
+          "sector": "Healthcare",
           "weight": 0.22694776,
           "change": null,
           "isNew": false,
           "cusip": "58155Q103",
           "valueUSD": 166634682.0,
-          "reportedSharesOrPrincipal": 195166.0
+          "reportedSharesOrPrincipal": 195166.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "5122"
         },
         {
           "ticker": "CUSIP:464288513",
@@ -35846,15 +35992,18 @@
           "reportedSharesOrPrincipal": 1387900.0
         },
         {
-          "ticker": "CUSIP:595017104",
+          "ticker": "MCHP",
           "company": "MICROCHIP TECHNOLOGY INC.",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.18157175,
           "change": null,
           "isNew": false,
           "cusip": "595017104",
           "valueUSD": 133317689.0,
-          "reportedSharesOrPrincipal": 1714256.0
+          "reportedSharesOrPrincipal": 1714256.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3674"
         },
         {
           "ticker": "CUSIP:33829M101",
@@ -35868,15 +36017,18 @@
           "reportedSharesOrPrincipal": 606200.0
         },
         {
-          "ticker": "CUSIP:032654105",
+          "ticker": "ADI",
           "company": "ANALOG DEVICES INC",
-          "sector": "Other",
+          "sector": "Technology",
           "weight": 0.1760265,
           "change": null,
           "isNew": false,
           "cusip": "032654105",
           "valueUSD": 129246134.0,
-          "reportedSharesOrPrincipal": 325795.0
+          "reportedSharesOrPrincipal": 325795.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "3674"
         },
         {
           "ticker": "CUSIP:565788106",
@@ -36117,15 +36269,18 @@
           "reportedSharesOrPrincipal": 2774300.0
         },
         {
-          "ticker": "CUSIP:26441C204",
+          "ticker": "DUK",
           "company": "DUKE ENERGY CORP NEW",
-          "sector": "Other",
+          "sector": "Utilities",
           "weight": 0.15703806,
           "change": null,
           "isNew": false,
           "cusip": "26441C204",
           "valueUSD": 115304014.0,
-          "reportedSharesOrPrincipal": 1011350.0
+          "reportedSharesOrPrincipal": 1011350.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "4931"
         },
         {
           "ticker": "CUSIP:G50871105",
@@ -36252,15 +36407,18 @@
           "sectorSic": "4513"
         },
         {
-          "ticker": "CUSIP:26875P101",
+          "ticker": "EOG",
           "company": "EOG RES INC",
-          "sector": "Other",
+          "sector": "Energy",
           "weight": 0.14473157,
           "change": null,
           "isNew": false,
           "cusip": "26875P101",
           "valueUSD": 106268064.0,
-          "reportedSharesOrPrincipal": 771400.0
+          "reportedSharesOrPrincipal": 771400.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "1311"
         },
         {
           "ticker": "CUSIP:69318G106",
@@ -36435,15 +36593,18 @@
           "tickerSource": "OpenFIGI"
         },
         {
-          "ticker": "CUSIP:172967424",
+          "ticker": "C",
           "company": "CITIGROUP INC",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.126392,
           "change": null,
           "isNew": false,
           "cusip": "172967424",
           "valueUSD": 92802378.0,
-          "reportedSharesOrPrincipal": 716730.0
+          "reportedSharesOrPrincipal": 716730.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6021"
         },
         {
           "ticker": "CRM",
@@ -36833,7 +36994,7 @@
           "reportedSharesOrPrincipal": 601800.0
         },
         {
-          "ticker": "CUSIP:22160K105",
+          "ticker": "COST",
           "company": "COSTCO WHOLESALE CORPORATION",
           "sector": "Other",
           "weight": 0.11036149,
@@ -36841,7 +37002,8 @@
           "isNew": false,
           "cusip": "22160K105",
           "valueUSD": 81032094.0,
-          "reportedSharesOrPrincipal": 89013.0
+          "reportedSharesOrPrincipal": 89013.0,
+          "tickerSource": "OpenFIGI"
         },
         {
           "ticker": "CUSIP:254067101",
@@ -37892,7 +38054,7 @@
           "reportedSharesOrPrincipal": 1402923.0
         },
         {
-          "ticker": "CUSIP:55825T103",
+          "ticker": "MSGK",
           "company": "MADISON SQUARE GRDN SPRT COR",
           "sector": "Other",
           "weight": 0.07884085,
@@ -37900,7 +38062,8 @@
           "isNew": false,
           "cusip": "55825T103",
           "valueUSD": 57888301.0,
-          "reportedSharesOrPrincipal": 142860.0
+          "reportedSharesOrPrincipal": 142860.0,
+          "tickerSource": "OpenFIGI"
         },
         {
           "ticker": "CUSIP:302301106",
@@ -38378,15 +38541,18 @@
           "sectorSic": "4911"
         },
         {
-          "ticker": "CUSIP:92939U106",
+          "ticker": "WEC",
           "company": "WEC ENERGY GROUP INC",
-          "sector": "Other",
+          "sector": "Utilities",
           "weight": 0.07130905,
           "change": null,
           "isNew": false,
           "cusip": "92939U106",
           "valueUSD": 52358133.0,
-          "reportedSharesOrPrincipal": 519529.0
+          "reportedSharesOrPrincipal": 519529.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "4931"
         },
         {
           "ticker": "CUSIP:35952H700",
@@ -38572,15 +38738,18 @@
           "reportedSharesOrPrincipal": 543300.0
         },
         {
-          "ticker": "CUSIP:02209S103",
+          "ticker": "MO",
           "company": "ALTRIA GROUP INC",
-          "sector": "Other",
+          "sector": "Consumer Staples",
           "weight": 0.06847335,
           "change": null,
           "isNew": false,
           "cusip": "02209S103",
           "valueUSD": 50276044.0,
-          "reportedSharesOrPrincipal": 746600.0
+          "reportedSharesOrPrincipal": 746600.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "2111"
         },
         {
           "ticker": "CUSIP:942749102",
@@ -42745,7 +42914,7 @@
           "reportedSharesOrPrincipal": 1779417.0
         },
         {
-          "ticker": "CUSIP:256746108",
+          "ticker": "DLTR",
           "company": "DOLLAR TREE INC",
           "sector": "Other",
           "weight": 0.0269121,
@@ -42753,7 +42922,8 @@
           "isNew": false,
           "cusip": "256746108",
           "valueUSD": 19760008.0,
-          "reportedSharesOrPrincipal": 173303.0
+          "reportedSharesOrPrincipal": 173303.0,
+          "tickerSource": "OpenFIGI"
         },
         {
           "ticker": "CUSIP:915271100",
@@ -48684,15 +48854,18 @@
           "reportedSharesOrPrincipal": 1871.0
         },
         {
-          "ticker": "CUSIP:10948W103",
+          "ticker": "AAMI",
           "company": "ACADIAN ASSET MANAGEMENT INC",
-          "sector": "Other",
+          "sector": "Financials",
           "weight": 0.01005167,
           "change": null,
           "isNew": false,
           "cusip": "10948W103",
           "valueUSD": 7380362.0,
-          "reportedSharesOrPrincipal": 80475.0
+          "reportedSharesOrPrincipal": 80475.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "6282"
         },
         {
           "ticker": "CUSIP:69343T107",
@@ -64292,15 +64465,18 @@
           "reportedSharesOrPrincipal": 893600.0
         },
         {
-          "ticker": "CUSIP:670837103",
+          "ticker": "OGE",
           "company": "OGE ENERGY CORP",
-          "sector": "Other",
+          "sector": "Utilities",
           "weight": 0.00064334,
           "change": null,
           "isNew": false,
           "cusip": "670837103",
           "valueUSD": 472368.0,
-          "reportedSharesOrPrincipal": 10400.0
+          "reportedSharesOrPrincipal": 10400.0,
+          "tickerSource": "OpenFIGI",
+          "sectorSource": "SEC SIC (GuruMap mapping)",
+          "sectorSic": "4911"
         },
         {
           "ticker": "CUSIP:35243J101",
@@ -70042,8 +70218,8 @@
         "status": "no_scale_anomaly_detected",
         "comparedPositions": 985
       },
-      "mappedWeightPct": 40.1934,
-      "sectorCoveragePct": 33.1079
+      "mappedWeightPct": 45.1836,
+      "sectorCoveragePct": 37.8819
     }
   },
   "cusipMappingCache": {
@@ -72946,6 +73122,126 @@
     "83304AAK2": {
       "ticker": null,
       "checked": "2026-12-26"
+    },
+    "24703L202": {
+      "ticker": "DELL",
+      "checked": "2026-12-27"
+    },
+    "65339F655": {
+      "ticker": null,
+      "checked": "2026-12-27"
+    },
+    "30233Q108": {
+      "ticker": "XOM",
+      "checked": "2026-12-27"
+    },
+    "46434G764": {
+      "ticker": null,
+      "checked": "2026-12-27"
+    },
+    "G54950103": {
+      "ticker": "LIN",
+      "checked": "2026-12-27"
+    },
+    "375558103": {
+      "ticker": "GILD",
+      "checked": "2026-12-27"
+    },
+    "02209S103": {
+      "ticker": "MO",
+      "checked": "2026-12-27"
+    },
+    "218352102": {
+      "ticker": "CORT",
+      "checked": "2026-12-27"
+    },
+    "26875P101": {
+      "ticker": "EOG",
+      "checked": "2026-12-27"
+    },
+    "55825T103": {
+      "ticker": "MSGK",
+      "checked": "2026-12-27"
+    },
+    "808513105": {
+      "ticker": "SCHW",
+      "checked": "2026-12-27"
+    },
+    "573874104": {
+      "ticker": "MRVL",
+      "checked": "2026-12-27"
+    },
+    "10948W103": {
+      "ticker": "AAMI",
+      "checked": "2026-12-27"
+    },
+    "922042858": {
+      "ticker": null,
+      "checked": "2026-12-27"
+    },
+    "00130H105": {
+      "ticker": null,
+      "checked": "2026-12-27"
+    },
+    "496902404": {
+      "ticker": "KGC",
+      "checked": "2026-12-27"
+    },
+    "032654105": {
+      "ticker": "ADI",
+      "checked": "2026-12-27"
+    },
+    "595017104": {
+      "ticker": "MCHP",
+      "checked": "2026-12-27"
+    },
+    "22160K105": {
+      "ticker": "COST",
+      "checked": "2026-12-27"
+    },
+    "38141G104": {
+      "ticker": "GS",
+      "checked": "2026-12-27"
+    },
+    "172967424": {
+      "ticker": "C",
+      "checked": "2026-12-27"
+    },
+    "46432F842": {
+      "ticker": null,
+      "checked": "2026-12-27"
+    },
+    "92939U106": {
+      "ticker": "WEC",
+      "checked": "2026-12-27"
+    },
+    "949746101": {
+      "ticker": "WFC",
+      "checked": "2026-12-27"
+    },
+    "26441C204": {
+      "ticker": "DUK",
+      "checked": "2026-12-27"
+    },
+    "871829107": {
+      "ticker": null,
+      "checked": "2026-12-27"
+    },
+    "256746108": {
+      "ticker": "DLTR",
+      "checked": "2026-12-27"
+    },
+    "15135B101": {
+      "ticker": "CNC",
+      "checked": "2026-12-27"
+    },
+    "58155Q103": {
+      "ticker": "MCK",
+      "checked": "2026-12-27"
+    },
+    "670837103": {
+      "ticker": "OGE",
+      "checked": "2026-12-27"
     }
   },
   "sectorCache": {
@@ -76518,6 +76814,174 @@
       "cik": "0000104169",
       "tickerConfirmed": true,
       "checked": "2026-12-26"
+    },
+    "AAMI": {
+      "sector": "Financials",
+      "sic": "6282",
+      "cik": "0001748824",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "ADI": {
+      "sector": "Technology",
+      "sic": "3674",
+      "cik": "0000006281",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "C": {
+      "sector": "Financials",
+      "sic": "6021",
+      "cik": "0000831001",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "CNC": {
+      "sector": "Healthcare",
+      "sic": "6324",
+      "cik": "0001071739",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "CORT": {
+      "sector": "Healthcare",
+      "sic": "2834",
+      "cik": "0001088856",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "COST": {
+      "sector": "Other",
+      "sic": "5331",
+      "cik": "0000909832",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "DELL": {
+      "sector": "Technology",
+      "sic": "3571",
+      "cik": "0001571996",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "DLTR": {
+      "sector": "Other",
+      "sic": "5331",
+      "cik": "0000935703",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "DUK": {
+      "sector": "Utilities",
+      "sic": "4931",
+      "cik": "0001326160",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "EOG": {
+      "sector": "Energy",
+      "sic": "1311",
+      "cik": "0000821189",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "GILD": {
+      "sector": "Healthcare",
+      "sic": "2836",
+      "cik": "0000882095",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "GS": {
+      "sector": "Financials",
+      "sic": "6211",
+      "cik": "0000886982",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "KGC": {
+      "sector": "Materials",
+      "sic": "1040",
+      "cik": "0000701818",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "LIN": {
+      "sector": "Other",
+      "sic": "2810",
+      "cik": "0001707925",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "MCHP": {
+      "sector": "Technology",
+      "sic": "3674",
+      "cik": "0000827054",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "MCK": {
+      "sector": "Healthcare",
+      "sic": "5122",
+      "cik": "0000927653",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "MO": {
+      "sector": "Consumer Staples",
+      "sic": "2111",
+      "cik": "0000764180",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "MRVL": {
+      "sector": "Technology",
+      "sic": "3674",
+      "cik": "0001835632",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "MSGK": {
+      "sector": "Other",
+      "sic": "7990",
+      "cik": "0001636519",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "OGE": {
+      "sector": "Utilities",
+      "sic": "4911",
+      "cik": "0001021635",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "SCHW": {
+      "sector": "Financials",
+      "sic": "6211",
+      "cik": "0000316709",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "WEC": {
+      "sector": "Utilities",
+      "sic": "4931",
+      "cik": "0000783325",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "WFC": {
+      "sector": "Financials",
+      "sic": "6021",
+      "cik": "0000072971",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
+    },
+    "XOM": {
+      "sector": "Energy",
+      "sic": "2911",
+      "cik": "0002115436",
+      "tickerConfirmed": true,
+      "checked": "2026-12-27"
     }
   }
 }
