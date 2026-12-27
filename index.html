@@ -193,7 +193,15 @@ div:has(> .theme-art) { border-radius:50%; overflow:hidden; }
   #share-card-modal .share-formats, #share-card-modal .share-actions {
     display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%;
   }
-  #share-next { grid-column:1 / -1; }
+  #share-card-modal .share-formats:has(#share-next:not([hidden])) {
+    grid-template-columns: 1fr 1.15fr auto;
+  }
+  #share-card-modal .share-formats button { font-size:13px; padding-inline:4px; }
+  #share-card-modal #share-next { white-space:nowrap; }
+  @media (max-width:359px) {
+    #share-next span { position:absolute; width:1px; height:1px; overflow:hidden; }
+    #share-card-modal #share-next { width:40px; }
+  }
   #share-card-modal .share-actions button { justify-content:center; padding-inline:4px; }
   #share-card-modal .share-formats button, #share-card-modal .share-actions button { min-height:40px; }
 }
@@ -6561,15 +6569,16 @@ body:not(.feed-pending) #feed-startup { display:none; }
         title: names ? names[ko?0:1] : pick('월가의 미스터리','Wall Street Mystery'),
         best, joke, meters: labels.map((label,i)=>[label,Math.max(1,Math.min(99,Math.round(50 + (values[i]-50)*strength)))]),
         mode: isQuickMatch() ? quickLabel() : holdings.some(isDemoPosition) ? pick('예시 포트폴리오','Demo portfolio') : pick('내 포트폴리오','My portfolio'),
-        match: best.overall > 0 ? best.investor.name + pick(' · 유사도 ', ' · Match ') + best.overall.toFixed(1)+'%' : pick('투자 거장 유사도 0%','No positive match · 0%'),
-        note: pick('재미로 보는 점수 · 실제 성향이나 투자 위험 측정값이 아닙니다','Just for fun · Not a personality or risk assessment'),
+        sectorDNA: pick('섹터 DNA ', 'Sector DNA ') + best.sectorCosinePct.toFixed(1) + '%',
+        match: best.investor.name + pick(' · 종합 유사도 ', ' · Overall match ') + best.overall.toFixed(1) + '%',
+        note: pick('선택한 투자자 기준 · 재미로 보는 성향 점수', 'Just for fun · Traits vary by selected investor'),
         cta: pick('넌 누구랑 닮았어?', 'Who’s your match?'),
         prompt: pick('딱 3종목이면 알아볼 수 있어!', 'Start with just 3 stocks!')
       };
     }
 
     function roastText(m) {
-      return [m.title, m.mode, m.match, m.tier, dnaLabel(m.best), '', ...m.joke, '', m.note,
+      return [m.title, m.mode, m.sectorDNA, m.match, m.tier, dnaLabel(m.best), '', ...m.joke, '', m.note,
         ...m.meters.map(([name,n])=>name+' '+n+'/100'), '', m.cta, m.prompt, 'GuruMap · '+challengeURL].join('\n');
     }
 
@@ -6591,10 +6600,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
       type('GuruMap',64,94,46,cream);
       type(state.lang === 'ko' ? '투자 DNA   /   매운맛' : 'INVESTOR DNA   /   ROAST',64,147,24,orange);
       ctx.textAlign='right'; type(m.mode,1016,91,30,muted,580,600); ctx.textAlign='left';
-      type(m.title,60,256,82,cream,676,900);
-      type(m.match,65,328,37,lime,700);
-      type(m.tier,65,385,31,cream,690,700);
-      type(dnaLabel(m.best),65,425,30,lime,700,700);
+      type(m.title,60,231,70,cream,676,900);
+      type(m.sectorDNA,60,318,78,lime,700,900);
+      type(m.match,65,372,32,cream,700,700);
+      type(m.tier,65,415,28,muted,700,600);
       if (m.best.overall>0) {
         drawCircularImage(ctx,img,905,269,110,orange,7);
         if (!img) {
@@ -6651,7 +6660,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const current = picker.value;
         const choices = [...scores.superResults, ...scores.megaResults.filter(r=>roastProfiles[r.investor.id])];
         picker.setAttribute('aria-label',state.lang==='ko'?'공시 비교 대상':'13F comparison');
-        picker.replaceChildren(...choices.map(r=>new Option(r.investor.name+' · '+r.overall.toFixed(1)+'%',r.investor.id)));
+        picker.replaceChildren(...choices.map(r=>new Option(r.investor.name+(state.lang==='ko'?' · 섹터 DNA ':' · Sector DNA ')+r.sectorCosinePct.toFixed(1)+'%',r.investor.id)));
         const selected = choices.find(r=>r.investor.id===current) || choices[0];
         if (!selected) return false;
         picker.value = selected.investor.id;
