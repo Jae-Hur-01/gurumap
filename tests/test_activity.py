@@ -35,3 +35,32 @@ class ActivityTests(unittest.TestCase):
         self.assertTrue(item['activity'])
         self.assertEqual(item['deltaWeight'], 0)
         self.assertNotEqual(item['verificationStatus'], 'verified_post_baseline_delta')
+
+
+class ScheduleATests(unittest.TestCase):
+    def test_signed_sales_and_repeated_fills(self):
+        from scripts.fetch_signals import parse_schedule_a
+        raw = b"""<table><tr><td>Trade Date</td><td>Shares Purchased (Sold)</td>
+        <td>Price Per Share ($)</td><td>Price Range ($)</td></tr>
+        <tr><td>12/04/2026</td><td>(7,021)*</td><td>1.57</td><td>1.55 - 1.61</td></tr>
+        <tr><td>12/09/2026 101,871 1.3357</td></tr>
+        <tr><td>12/09/2026 101,871 1.3357</td></tr></table>"""
+        rows = parse_schedule_a(raw, '30052F100', '2026-12-22')
+        self.assertEqual([(r['kind'], r['shares']) for r in rows],
+                         [('sell', '7021'), ('buy', '101871'), ('buy', '101871')])
+        with self.assertRaises(ValueError):
+            parse_schedule_a(raw.replace(b'101,871', b'-3'), '30052F100', '2026-12-22')
+
+    def test_labeled_trade_and_index(self):
+        from scripts.fetch_signals import parse_schedule_a, schedule_a_url
+        raw = b"""<tr><td>Reporting Person Date Nature Shares of Common Stock Price</td></tr>
+        <tr><td>Example LP 12/8/2026 Sale of Common Stock in the Open Market 2,278,473 $6.00</td></tr>"""
+        self.assertEqual(parse_schedule_a(raw, '610236101', '2026-12-17')[0]['shares'], '2278473')
+        with self.assertRaises(ValueError):
+            parse_schedule_a(raw, '610236101', '2026-12-07')
+        acc = '000153949726003364'
+        path = f'/Archives/edgar/data/876427/{acc}/exh1.htm'
+        index = f'<tr><td>2</td><td>SCHEDULE A (TRANSACTIONS)</td><td><a href="{path}">exh1.htm</a></td></tr>'.encode()
+        self.assertEqual(schedule_a_url(index, acc), 'https://www.sec.gov'+path)
+        self.assertIsNone(schedule_a_url(index, '000000000000000000'))
+        self.assertIsNone(schedule_a_url(index+index, acc))
