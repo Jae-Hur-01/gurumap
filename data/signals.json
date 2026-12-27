@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T16:45:49Z",
+  "updatedAt": "2026-12-27T18:52:19Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -252,6 +252,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "캐시 우드, GOOGL 주식 매도하고 이틀 연속 AVAV 주식 매수 이어가 - Stocktwits",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "berkshire-news-2026-12-26-4838747bba357f7873fe",
+      "investorId": "berkshire",
+      "entity_id": "berkshire",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Does Greg Abel Know Something Wall Street Doesn’t? Berkshire Hathaway’s Buying a Stock Just 13% of Analysts Rate a Buy. - The Motley Fool",
+      "source": "The Motley Fool",
+      "publishedAt": "2026-12-26T17:00:02+00:00",
+      "relativeDate": "Dec 26, 2026",
+      "dateISO": "2026-12-26",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOcnI4Nk9uT3ZXeFBlcERtNnRDY0d4c2NmOVpPWjJOZnlITzFSRWhsVFlNemtIRmt5Sl9DOVJ2Z1phZnM5dnd5cFVyZk9xV2YzcW9rOGZYMHpmTTYxNnphRDY0a2ZCX2ZMQ1h4eXRJbmVfc0FYSjFvVzZtbjM3SFNLancxbzNIUUFRYXFZSWRmMEpJSE43ZFl4R213SEJEdi1LdFpOVklFVDU1cUNCWHFFOFZPUTdoRThmdVRDc1Vrc25vOXVxT1pVMlFCLVVEUmJ2R2h1b1pSbWhhMURjSzNTTkpYYzgtNWYyNE1kZjNR?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "그레그 아벨은 월스트리트가 모르는 걸 알고 있을까? 버크셔 해서웨이가 애널리스트 13%만 매수 의견을 낸 주식을 매수 중이다.",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -862,27 +883,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "berkshire-news-2026-12-24-2c2ce703c887ca12e13e",
-      "investorId": "berkshire",
-      "entity_id": "berkshire",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Should You Buy Berkshire Hathaway Stock While Bank Stocks Are in a Bear Market? - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-24T17:35:02+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYlZyNW5sMWpjUXA4TEx6bXhZMmoyTnZzdnRvc2hQV3Q3TjRzYUoxdGN6cjVtMndPaXl4VHpOdHQySGs4WkgxVVdCRml1cUxGVzZJLXRpeGlZV3B3cXMyaHF5RjUzck96dnF4Q0VwNWZoWVFLc1dlODRzWnpNWjVkc2hRWFFMbmotM3ZTZ0ttQm5RMDZfaWFnNGl2UG9pQ2lu?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "은행주 약세장 속 버크셔 해서웨이 주식 매수해야 할까 - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "altimeter-news-2026-12-24-43c6a3480940eec63e43",
       "investorId": "altimeter",
       "entity_id": "altimeter",
@@ -1051,6 +1051,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "bridgewater-news-2026-12-24-fbbf1ddba3d332e37f23",
+      "investorId": "bridgewater",
+      "entity_id": "bridgewater",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "💻 Bridgewater, NJ Tech Roles with Multiple $100K+ Openings - NewsBreak: Local News & Alerts",
+      "source": "NewsBreak: Local News & Alerts",
+      "publishedAt": "2026-12-24T22:34:55+00:00",
+      "relativeDate": "Dec 24, 2026",
+      "dateISO": "2026-12-24",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSTJTdm1FU2MtTm56T3RqQ2ZTMlZaUnI2Z3M3Qk1GaVNXN0FHWTVFZ3RuLWJPMFBVOWl0Q1V0dDFCWVFUZk8zcFFpTTJ0cGZOYi1BeU5vQzFGcU4yX3FTR2FnUDhNcllOYnExaGpRVURUa2hLWjVPSWo4ZUhjb0FWS2xZTlV6WnBnOFhKcXdkcFNUTjFVbUdkYnBNcmp1aTlMQ1FxREdOcVBGNm1DQnEtZVpCNGdjU1JKTEU5VnhZYzBvRlVobElSTFdn?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "💻 뉴저지주 브리지워터, 다수의 $100K 이상 채용 공고가 올라온 기술직 일자리들",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "appaloosa-news-2026-12-24-835b2f88c02866ee165b",
       "investorId": "appaloosa",
       "entity_id": "appaloosa",
@@ -1069,27 +1090,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "데이비드 테퍼 - 블룸버그 닷컴",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "bridgewater-news-2026-12-24-76bef1130f447719af14",
-      "investorId": "bridgewater",
-      "entity_id": "bridgewater",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "📣 Bridgewater, NJ Sales & Marketing Roles with Multiple Six-Figure Openings - NewsBreak: Local News & Alerts",
-      "source": "NewsBreak: Local News & Alerts",
-      "publishedAt": "2026-12-24T20:14:48+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNNlp5VlJsMFlWZjBaYWlCSDRlNGx1T2hSbWxmclJEcEtXYm9xUEFPUXVqZERMTlVNQTYxck1pb3dUVjI1Q0FPM3RNRExNRXUxVW1PekxIMk9ablIwWTNFcmRDZE5YanQ0RUh0anNPaTVCbjZhTDctaWtVN1ZjRkQtY3NxQUhDV3doWmduMWNUN1NrME1TUmRiYlFzOWhQUExwVGxUMXJwSEY3NXVlUzd0UW1IczRoZEM1QVRMOU1yVDF6OTh4eFY0THdwREJ3N29UcnNBcmExdTE4WGR1R0w5Yg?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "📣 뉴저지주 브리지워터, 억대 연봉 채용 공고 다수 나와 있는 영업 및 마케팅 직무 - 뉴스브레이크: 지역 뉴스 및 알림",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1433,6 +1433,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "크레이머의 라이트닝 라운드: '레드와이어는 좋아 보이지 않는다' - CNBC",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "wall_street_tv-news-2026-12-10-7b8b8a4f67fd47f192aa",
+      "investorId": "wall_street_tv",
+      "entity_id": "wall_street_tv",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Cramer's lightning round: Buy Nextpower - CNBC",
+      "source": "CNBC",
+      "publishedAt": "2026-12-10T08:00:00+00:00",
+      "relativeDate": "Dec 10, 2026",
+      "dateISO": "2026-12-10",
+      "impactNote": "Theme coverage · Not holdings",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9rX1VZOXd1Q0VzR3U3NmRtUVB1VlBTR3RNLWVOQ3M5dUJyWlZkZk5aSkJKbXRncDdHZ3NsQ2RRUS1CMDd0dVFhU282Z3J3MWlteXpBSHhhc2lFYUd6R0UyV24ybU1IdmNZT2J5NV84SGVBRHR0LUxRYTJsOXFfaTDSAYQBQVVfeXFMTndvQlVfOWhCMVE1ZmdJeGE2T21ianJQcV8xNEJEUGlBWVZjT1VQemFGN250ekVjb0hvM2drTE01a0pVTWRXb0Qtd2hhZlk1dk95NDhxbXB2cTVvWjdQNHhxblFzdXJGNXo0MnpCbjJpZW5Ya18teFp4YzhXdWRpSnRzN202?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "크레이머의 번개 코너: 넥스트파워 매수",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -2175,36 +2196,6 @@
       ],
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "Berkshire Hathaway EDGAR 레코드에는 SEC 양식 SCHEDULE 13G / A가 포함되어 있습니다."
-    },
-    {
-      "id": "edgar-berkshire-000119312526464218",
-      "investorId": "berkshire",
-      "ticker": "13D/G",
-      "action": "Filed",
-      "tier": "Schedule 13G",
-      "deltaWeight": 0,
-      "headline": "Berkshire Hathaway EDGAR record includes SEC Form SCHEDULE 13G.",
-      "source": "SEC EDGAR · Form SCHEDULE 13G",
-      "relativeDate": "Nov 16, 2026",
-      "dateISO": "2026-11-16",
-      "impactNote": "Passive 13G (>5%)",
-      "category": "filing",
-      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526464218/xslSCHEDULE_13G_X02/primary_doc.xml",
-      "linkLabel": "SEC Filing",
-      "activity": [
-        {
-          "kind": "stake",
-          "date": "2026-09-30",
-          "issuer": "BENDING SPOONS S.p.A.",
-          "percent": "6.4",
-          "cusip": "T19377109",
-          "owned": "20689655.00",
-          "reporter": "Berkshire Hathaway Inc.",
-          "security": "Ordinary Shares"
-        }
-      ],
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Berkshire Hathaway EDGAR 레코드에는 SEC 양식 SCHEDULE 13G가 포함되어 있습니다."
     }
   ],
   "scheduleA": {
