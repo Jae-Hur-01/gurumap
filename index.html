@@ -413,6 +413,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             </div>
           </div>
 
+          <div id="explorer-activity"></div>
           <!-- Sector Legend -->
           <div id="sector-legend" class="flex flex-wrap gap-x-3 gap-y-1.5 mb-4 text-[11px]"></div>
 
@@ -888,10 +889,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-3">
-          <label id="wrap-include-news-sub" class="hidden inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 border border-amber-200/70 dark:border-amber-800/60 px-2.5 py-1 rounded-lg cursor-pointer">
-            <input id="toggle-include-news" type="checkbox" class="accent-amber-600 rounded" />
-            <span data-i18n="match.includeNews">Verified news changes (half weight)</span>
-          </label>
           <span data-i18n="match.newsNote" class="text-[10px] text-slate-400 dark:text-slate-500">Unverified news never replaces 13F data.</span>
           <button id="btn-open-share-card" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-sm shadow-blue-500/20 transition-all whitespace-nowrap">
             <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
@@ -2545,7 +2542,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.official': 'Official Filings',
         'sig.news': 'News / Rumors',
         'match.includeSignals': 'Include recent post-13F signals (experimental)',
-        'match.includeNews': 'Verified news changes (half weight)',
         'match.shareCard': 'Share Card',
         'match.formulaBlend': 'Similarity Formula Blend',
         'match.rankedTitle': 'Superinvestors Ranked',
@@ -2871,7 +2867,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.official': '공식 공시',
         'sig.news': '뉴스 / 루머',
         'match.includeSignals': '최근 13F 이후 시그널 반영 (실험적)',
-        'match.includeNews': '검증된 뉴스 변동 포함 (0.5배 가중치)',
         'match.shareCard': '공유 카드',
         'match.formulaBlend': '유사도 산식 비율',
         'match.rankedTitle': '슈퍼투자자 유사도 순위',
@@ -3114,7 +3109,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
       myChartMode: 'ticker',
       blendTickerWeight: 0.5,
       includeSignalsInMatch: false,
-      includeNewsInMatch: false,
       unwrapETFs: false,
       showEtfPreview: false,
       battleTargetMode: 'match', // 'match' | 'top'
@@ -3509,7 +3503,44 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return `<span class="inline-flex items-center px-1.5 py-0.2 rounded-full text-[9px] font-bold border ${cls} ml-1.5 whitespace-nowrap" title="${escapeHtml(newsHeadline(s))}">${shortTier} ${arrow}</span>`;
     }
 
-    function buildAdjustedHoldingsMap(investor, includeOfficial, includeNews) {
+    function validActivityDate(date) {
+      return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)
+        && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().startsWith(date);
+    }
+
+    function activityHTML(inv, rows) {
+      if (!validActivityDate(inv.filedDate) || inv.status === 'archived') return '';
+      const ko = state.lang === 'ko';
+      const lines = [];
+      for (const s of rows) {
+        const tier = inferSignalTier(s, inv);
+        if (s.investorId !== inv.id || !Array.isArray(s.activity) || !validActivityDate(s.dateISO)) continue;
+        for (const e of s.activity) {
+          if (!validActivityDate(e?.date) || e.date <= inv.filedDate || e.date > s.dateISO || !e.issuer) continue;
+          let detail;
+          if (tier === 'Form 4' && ['buy','sell'].includes(e.kind) && Number.isFinite(+e.shares) && +e.shares > 0) {
+            const side = e.kind === 'buy' ? (ko?'매수':'Buy') : (ko?'매도':'Sell');
+            detail = side + ' · ' + Number(e.shares).toLocaleString('en-US',{maximumFractionDigits:12}) + (ko?'주':' shares');
+          } else if (['Schedule 13D','Schedule 13G'].includes(tier) && e.kind === 'stake'
+                     && e.percent != null && +e.percent >= 0 && +e.percent <= 100) {
+            detail = (ko?'해당 주식 종류 지분율 ':'Ownership of class ') + e.percent + '%';
+          } else continue;
+          const label = [e.date, e.issuer, e.symbol && e.symbol !== 'NONE' ? e.symbol : '', e.security, detail].filter(Boolean).join(' · ');
+          lines.push({date:e.date, html:'<li class="mt-2">' + escapeHtml(label) +
+            ' <a class="underline text-blue-600 dark:text-blue-400" target="_blank" rel="noopener noreferrer" href="' +
+            escapeHtml(s.url) + '">' + escapeHtml(tier) + ' ↗</a></li>'});
+        }
+      }
+      if (!lines.length) return '';
+      const title = ko ? '13F 공시 이후 거래·지분 공시' : 'Trades and stakes since 13F filing';
+      const note = ko ? '거래일·지분 기준일 기준입니다. 거래 수량과 발행사 지분율은 매칭 비중에 반영하지 않아요.'
+                      : 'By transaction or event date. Share counts and issuer stakes do not change match weights.';
+      return '<details class="mb-3 text-xs leading-relaxed" style="overflow-wrap:anywhere"><summary class="cursor-pointer font-semibold">' +
+        title + ' (' + lines.length + ')</summary><p class="mt-2 text-slate-500 dark:text-slate-400">' + note +
+        '</p><ul>' + lines.sort((a,b)=>b.date.localeCompare(a.date)).map(x=>x.html).join('') + '</ul></details>';
+    }
+
+    function buildAdjustedHoldingsMap(investor, includeOfficial) {
       const weightMap = {};
       const sectorMap = {};
       investor.holdings.forEach(h => {
@@ -3518,17 +3549,20 @@ body:not(.feed-pending) #feed-startup { display:none; }
       });
       let appliedCount = 0;
       const appliedReasons = [];
-      if (investor.status !== "archived" && (includeOfficial || includeNews)) {
+      if (investor.status !== "archived" && includeOfficial && ['xml_parsed','sec_table'].includes(investor.verificationStatus)) {
         getSignalsForInvestor(investor.id).forEach(s => {
           const resolvedSigTier = inferSignalTier(s, investor);
-          const isOfficial = ['13F-HR', 'Schedule 13D', 'Schedule 13G', '13D/13G', 'Form 4', 'Congressional PTR'].includes(resolvedSigTier);
-          if (isOfficial && !includeOfficial) return;
-          if (!isOfficial && !includeNews) return;
-          // No independently verified post-baseline weight deltas are currently available.
-          if (s.verificationStatus !== 'verified_post_baseline_delta' || !s.deltaWeight || !s.dateISO || !investor.filedDate || s.dateISO <= investor.filedDate) return;
-          const mult = isOfficial ? 1.0 : 0.5;
-          const adj = s.deltaWeight * mult;
-          weightMap[s.ticker] = Math.max(0, (weightMap[s.ticker] || 0) + adj);
+          // Only verified percentage-point deltas tied to this specific baseline.
+          // SEC transaction quantities and ownership percentages are display-only.
+          if (!['13F-HR','Schedule 13D','Schedule 13G','13D/13G','Form 4'].includes(resolvedSigTier)
+              || s.verificationStatus !== 'verified_post_baseline_delta'
+              || !validActivityDate(investor.filedDate) || s.baselineFiledDate !== investor.filedDate
+              || !validActivityDate(s.dateISO) || s.dateISO <= investor.filedDate
+              || !Number.isFinite(s.deltaWeight) || !s.deltaWeight
+              || !Object.hasOwn(weightMap, s.ticker)) return;
+          const nextWeight = weightMap[s.ticker] + s.deltaWeight;
+          if (nextWeight < 0 || nextWeight > 100) return;
+          weightMap[s.ticker] = nextWeight;
           if (!sectorMap[s.ticker]) {
             const meta = TICKER_META[s.ticker];
             sectorMap[s.ticker] = meta ? meta[1] : 'Other';
@@ -3826,11 +3860,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
 
       const allResults = ALL_ENTITIES.map(inv => {
-        const base = buildAdjustedHoldingsMap(inv, false, false);
+        const base = buildAdjustedHoldingsMap(inv, false);
         const baseScore = scoreMaps(base.invTickerMap, base.invSectorMap);
 
         const active = state.includeSignalsInMatch
-          ? buildAdjustedHoldingsMap(inv, true, state.includeNewsInMatch)
+          ? buildAdjustedHoldingsMap(inv, true)
           : base;
         const activeScore = state.includeSignalsInMatch
           ? scoreMaps(active.invTickerMap, active.invSectorMap)
@@ -4274,6 +4308,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       // Render active entity visualization
       const investor = filtered.find(i => i.id === getSelectedExplorerId());
+      document.getElementById('explorer-activity').innerHTML = activityHTML(investor, getSignalsForInvestor(investor.id));
       const invSim = scoreById[investor.id];
 
       const heading = document.getElementById('explorer-investor-name');
@@ -5515,6 +5550,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 return `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${escapeHtml(original)}</p>`;
               })()}
 
+              ${activityHTML(inv, [s, ...(s.relatedArticles || [])])}
               ${s.relatedArticles?.length ? `<details class="mb-3 text-[11px] text-slate-500 dark:text-slate-400"><summary class="cursor-pointer font-semibold">${form4Reference(s) ? (state.lang==='ko'?'관련 공시':'Related filings') : (state.lang === 'ko' ? '관련 기사' : 'Related articles')} (${s.relatedArticles.length})</summary><div class="mt-2 space-y-2">${s.relatedArticles.map(a => { const link = getSignalExternalLink(a, getEntityById(a.investorId)); return `<a class="signal-ext-link block text-blue-600 dark:text-blue-400" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(form4Reference(a) || newsHeadline(a))} · ${escapeHtml(newsSource(a) || '')} ↗</a>`; }).join('')}</div></details>` : ''}
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-2.5 border-t border-slate-100 dark:border-slate-800">
                 <div class="flex items-center gap-2 min-w-0">
@@ -5607,21 +5643,19 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('blend-ticker-pct').textContent = `${wT}%`;
       document.getElementById('blend-sector-pct').textContent = `${wS}%`;
       const toggle = document.getElementById('toggle-include-signals');
-      const hasOfficial = FILING_ENTITIES.some(inv=>buildAdjustedHoldingsMap(inv,true,false).appliedCount>0);
-      const hasNews = FILING_ENTITIES.some(inv=>buildAdjustedHoldingsMap(inv,false,true).appliedCount>0);
-      toggle.disabled = !hasOfficial && !hasNews;
-      document.getElementById('toggle-include-news').disabled = !hasNews;
+      const hasOfficial = FILING_ENTITIES.some(inv=>buildAdjustedHoldingsMap(inv,true).appliedCount>0);
+      toggle.disabled = !hasOfficial;
+      toggle.setAttribute('aria-label', t('match.includeSignals'));
+      document.querySelector('[data-i18n="match.deltaHelp"]').textContent = t('match.deltaHelp');
       toggle.closest('label').classList.toggle('hidden', toggle.disabled);
       document.querySelector('[data-i18n="match.includeSignals"]').classList.toggle('hidden', toggle.disabled);
       if (toggle.disabled) {
-        state.includeSignalsInMatch = state.includeNewsInMatch = false;
+        state.includeSignalsInMatch = false;
         document.querySelector('[data-i18n="match.deltaHelp"]').textContent = state.lang==='ko'
           ? '현재 매칭은 13F 기준이에요. 공시 이후 검증된 비중 변화가 없어요.' : 'Using 13F weights. No verified changes since filing.';
       }
       toggle.checked = state.includeSignalsInMatch;
-      document.getElementById('toggle-include-news').checked = state.includeNewsInMatch;
       document.getElementById('signals-active-pill').classList.toggle('hidden', !state.includeSignalsInMatch);
-      document.getElementById('wrap-include-news-sub').classList.toggle('hidden', !state.includeSignalsInMatch);
       document.getElementById('matcher-etf-note').classList.toggle('hidden', quick || !state.unwrapETFs);
 
       // Dual hero cards
@@ -8145,15 +8179,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       document.getElementById('toggle-include-signals').addEventListener('change', (e) => {
         state.includeSignalsInMatch = e.target.checked;
-        if (!e.target.checked) state.includeNewsInMatch = false;
         renderMatcherTab();
         showToast(e.target.checked ? 'Experimental post-13F signal adjustments ON' : 'Reverted to baseline 13F only', 'info');
       });
-      document.getElementById('toggle-include-news').addEventListener('change', (e) => {
-        state.includeNewsInMatch = e.target.checked;
-        renderMatcherTab();
-      });
-
       document.querySelectorAll('.sig-group-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.signalsFilterGroup = btn.dataset.sigGroup;
