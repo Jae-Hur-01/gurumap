@@ -20,9 +20,11 @@ class ActivityTests(unittest.TestCase):
             identity = '<reportingPersonCIK>01</reportingPersonCIK>' if letter == 'D' else ''
             xml = f"""<edgarSubmission xmlns="urn:test"><headerData><submissionType>{form}</submissionType>
             <filerInfo><filer><filerCredentials><cik>1</cik></filerCredentials></filer></filerInfo></headerData>
-            <issuerName>Example</issuerName><dateOfEvent>11/20/2026</dateOfEvent>
-            <person>{identity}<reportingPersonName>Fund Inc.</reportingPersonName><{tag}>6.5</{tag}></person></edgarSubmission>"""
-            self.assertEqual(parse_activity(xml, '1', tier, 'Fund')[0]['percent'], '6.5')
+            <issuerName>Example</issuerName><issuerCusipNumber>123456789</issuerCusipNumber><dateOfEvent>11/20/2026</dateOfEvent>
+            <person>{identity}<aggregateAmountOwned>123</aggregateAmountOwned><reportingPersonName>Fund Inc.</reportingPersonName><{tag}>6.5</{tag}></person></edgarSubmission>"""
+            result = parse_activity(xml, '1', tier, 'Fund')[0]
+            self.assertEqual(result['percent'], '6.5')
+            self.assertEqual((result['cusip'], result['owned']), ('123456789', '123'))
             self.assertFalse(parse_activity(xml, '2', tier, 'Fund'))
 
     def test_backfill_never_changes_weights(self):
