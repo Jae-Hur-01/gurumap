@@ -917,7 +917,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         </div>
         <div class="flex items-center gap-3 min-w-[250px] sm:min-w-[290px]">
           <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap tabular-nums"><span data-i18n="pos.ticker">Ticker</span> <span id="blend-ticker-pct">50%</span></span>
-          <input id="blend-slider" type="range" min="0" max="100" step="10" value="50" class="flex-1 h-1.5 rounded-lg cursor-pointer" />
+          <input id="blend-slider" type="range" min="0" max="100" step="10" value="50" class="min-w-0 flex-1 h-1.5 rounded-lg cursor-pointer" />
           <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap tabular-nums"><span data-i18n="pos.sector">Sector</span> <span id="blend-sector-pct">50%</span></span>
         </div>
         <!-- Match Category Filter -->
@@ -3571,7 +3571,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           // Require a named subject immediately followed by a directional verb and a known position.
           const title = normalize(s.headline);
           if (/\?|\b(ago|quarter|last|earlier|reportedly|may|could|rumor|13f|20\d\d)\b/i.test(s.headline)) continue;
-          const subject = [inv.name,inv.firm].map(normalize).find(x=>x && title.startsWith(x+' '));
+          const subject = [inv.nameEn || inv.name, inv.firm].map(normalize).find(x=>x && title.startsWith(x+' '));
           if (!subject) continue;
           const m = title.slice(subject.length+1).match(/^(?:just )?(buys|bought|adds|sells|sold|trims|cuts) (?:more )?(.+)$/);
           if (!m) continue;
@@ -4167,6 +4167,22 @@ body:not(.feed-pending) #feed-startup { display:none; }
       wall_street_tv: ['짐 크레이머 언급주', '짐 크래머'],
       kr_retail: ['서학개미 인기주']
     };
+
+    // Search aliases include personal names for some institutional filings.
+    const institutionLabelsKo = {
+      berkshire: '버크셔 해서웨이', bridgewater: '브리지워터',
+      rentech: '르네상스 테크놀로지스', scion: '마이클 버리 (아카이브)',
+      jpmorgan_am: '제이피모건 자산운용', nbim: '노르웨이 국부펀드'
+    };
+
+    function localizeInvestorNames() {
+      for (const entity of ALL_ENTITIES) {
+        if (entity.category === 'media') continue;
+        entity.nameEn ??= entity.name;
+        const korean = entity.nameKo || institutionLabelsKo[entity.id] || investorAliases[entity.id]?.[0];
+        entity.name = state.lang === 'ko' && korean ? korean : entity.nameEn;
+      }
+    }
 
     function normalizeInvestorName(value) {
       return String(value || '').normalize('NFKC').toLowerCase().replace(/\s+/g, '');
@@ -7382,9 +7398,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function renderAll() {
       renderLegends();
-      for (const entity of FILING_ENTITIES) {
-        if (entity.nameKo) entity.name = state.lang==='ko' ? entity.nameKo : entity.nameEn;
-      }
+      localizeInvestorNames();
       const notice = document.getElementById('sample-portfolio-notice');
       notice.hidden = !state.portfolio.some(isDemoPosition) && !state.excludedDemo;
       notice.textContent = state.excludedDemo
@@ -8854,7 +8868,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           }
           inv.filedDate = remote.filedDate || ''; inv.quarter = remote.quarter || ''; inv.reportDate = remote.reportDate || '';
           inv.sourceUrl = remote.sourceUrl || '';
-          if (remote.name) inv.name = remote.name;
+          if (remote.name) inv.nameEn = remote.name;
           if (inv.id === 'oaktree') {
             inv.summary += ' Brookfield combination report, not Howard Marks personal or standalone Oaktree holdings.';
             inv.summaryKo += ' Brookfield 복수 운용사 통합 공시이며 Howard Marks 개인 또는 Oaktree 단독 보유 종목이 아닙니다.';
