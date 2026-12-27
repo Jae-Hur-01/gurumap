@@ -485,7 +485,12 @@ def parse_activity(xml, cik, tier, firm):
             continue
         pct = field(person, "percentOfClass") or field(person, "classPercent")
         if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", pct) and 0 <= float(pct) <= 100:
+            cusips = list(root.iter("issuerCusipNumber"))
+            owned = (field(person, "aggregateAmountOwned") or
+                     field(person, "reportingPersonBeneficiallyOwnedAggregateNumberOfShares"))
             return [dict(kind="stake", date=date, issuer=issuer, percent=pct,
+                         cusip=field(cusips[0], ".") if len(cusips) == 1 else "",
+                         owned=owned,
                          reporter=name, security=field(root, ".//securitiesClassTitle"))]
     return []
 
@@ -494,7 +499,7 @@ def enrich_activity(items, entity, agent, cached):
     for item in items:
         if item["tier"] not in {"Form 4", "Schedule 13D", "Schedule 13G"}:
             continue
-        if cached.get(item["id"]):
+        if cached.get(item["id"]) and all(e.get("kind") != "stake" or "owned" in e for e in cached[item["id"]]):
             item["activity"] = cached[item["id"]]
             continue
         url = re.sub(r"/xsl[\w-]+/", "/", item["url"])
