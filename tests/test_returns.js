@@ -356,10 +356,12 @@ vm.runInContext(`
     const cards=[];
     for (const lang of ['ko','en']) {
       state.lang=lang;
-      const scores={...computeSimilarityScores(),superResults:[{investor,overall:38.2}]};
+      const scores={...computeSimilarityScores(),superResults:[{investor,overall:38.2,sectorCosinePct:94.1}]};
       const m=roastModel(scores);
       assert.equal(m.joke,profile.lines[0][lang==='ko'?0:1]);
       assert(roastText(m).includes(m.tier));
+      assert.equal(m.sectorDNA,lang==='ko'?'섹터 DNA 94.1%':'Sector DNA 94.1%');
+      assert(m.match.endsWith('38.2%'));
       assert.deepEqual(m.meters,roastModel(scores,4).meters);
       assert(m.meters.every(([,value])=>Number.isInteger(value)&&value>=1&&value<=99));
       cards.push(m.meters.map(([,value])=>value));
@@ -448,7 +450,7 @@ vm.runInContext(`
 {
   for(const lang of ['en','ko']){
     state.lang=lang;
-    const cards=SUPERINVESTORS.map(investor=>derivePersonaArchetype({items:[{}]}, {Financials:100},{investor,overall:38.2}));
+    const cards=SUPERINVESTORS.map(investor=>derivePersonaArchetype({items:[{}]}, {Financials:100},{investor,overall:38.2,sectorCosinePct:94.1}));
     assert.equal(new Set(cards.map(c=>c.title)).size,13);
     assert(cards.every(c=>c.tagline.includes('38.2%')));
     assert(cards[SUPERINVESTORS.findIndex(x=>x.id==='situational')].title.includes('AI'));
@@ -477,7 +479,7 @@ vm.runInContext(`
 
 assert.match(html,/class="share-formats [^"]+">\s*<button id="share-classic"/);
 assert.match(html,/class="share-actions [^"]+">\s*<button id="btn-copy-persona-text"/);
-assert.match(html,/#share-next \{ grid-column:1 \/ -1;/);
+assert(html.includes(".share-formats:has(#share-next:not([hidden]))"));
 assert(!html.includes('Retry / 다시 시도'));
 assert(!html.includes('Loading data… /'));
 assert(!html.includes('Just explore '));
