@@ -1,7 +1,28 @@
 {
-  "updatedAt": "2026-12-27T04:58:18Z",
+  "updatedAt": "2026-12-27T07:02:07Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
+    {
+      "id": "thiel-news-2026-12-27-6d8aba31117a49028aa0",
+      "investorId": "thiel",
+      "entity_id": "thiel",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Peter Thiel’s Palantir Shares Gain 45% After $122 Million Purchase - gadget.qoo10.co.id",
+      "source": "gadget.qoo10.co.id",
+      "publishedAt": "2026-12-27T04:52:35+00:00",
+      "relativeDate": "Dec 27, 2026",
+      "dateISO": "2026-12-27",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQY3piS242Q29nYktHQUxPamh0aW5aZTVXLXhjM3YwMl9SMVFCZzNieVZ3R2d5dnI3aW8wMHlzZmJHbXFBM1pVN1gxaFRZRVpKa2hsQnBuMW4xb0Mzci1NZ1R1ZzhuUHZlcWJETlZZMGhWNHJJUEtsOGhvelFzTGZxWUpxZTROVmNod1dF?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "피터 틸의 팔란티어 지분, $122 Million 매입 후 45% 상승 - gadget.qoo10.co.id",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
     {
       "id": "thiel-news-2026-12-27-11ecd7860971f61669c8",
       "investorId": "thiel",
@@ -63,6 +84,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "마이클 버리는 일주일 만에 엔비디아 지분을 매각하고, 대신 이 AI 칩 주식에 새로운 포지션을 구축하고 있습니다 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "situational-news-2026-12-26-96112543e39d36c8ca02",
+      "investorId": "situational",
+      "entity_id": "situational",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Situational Awareness LP’s Anthropic Stake Estimated at Over $9 Billion - KuCoin",
+      "source": "KuCoin",
+      "publishedAt": "2026-12-26T03:47:16+00:00",
+      "relativeDate": "Dec 26, 2026",
+      "dateISO": "2026-12-26",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA3Nm1tcTI4UFFBR2l2SzNGQVBWTlBvRjktclJTdmk0aVByQVJZc25JRVdMX2k2OXM1akVPOFoxazhLcW1YMmRCNUh6NHM2eXF6eFZfVVJfUTZDbENrdEt6QnhpRnhUWFNyUUdSc1AzN0tWTnByMnQ0?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "시추에이셔널 어와니스 LP의 앤스로픽 지분, $9 Billion 이상으로 추정 - KuCoin",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -923,7 +965,7 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "nps-news-2026-12-24-c5cb0eed55183352fe42",
+      "id": "nps-news-2026-12-24-6f76bdb72f07d79e8aa0",
       "investorId": "nps",
       "entity_id": "nps",
       "category": "media",
@@ -931,17 +973,16 @@
       "action": "MEDIA",
       "tier": "News",
       "deltaWeight": 0,
-      "headline": "South Korea's National Pension Service to Cut Domestic Stock Weight Cap to 24.8% Next Year; FX Hedging Extended One Year - BigGo Finance",
-      "source": "BigGo Finance",
-      "publishedAt": "2026-12-24T12:35:00+00:00",
+      "headline": "National Pension Service ends temporary domestic share overweight, caps allocation at 24.8% next year - 헤럴드경제",
+      "source": "헤럴드경제",
+      "publishedAt": "2026-12-24T12:39:21+00:00",
       "relativeDate": "Dec 24, 2026",
       "dateISO": "2026-12-24",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBIQ2JpVnpDTkgzc2xBWFY1eWV2R0Z2eWtiRndMa2NaV19ZSTB2aWxFVGt2WFlqRnVlMGZLQlpSMG5qN1ZJX3piTmFZYmRsZUJDbGtOWE1DQUFMVzJNNGpUekE0Z0pWclIxbnlCaDVSQkNfamZiS2c?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1abHVjalpxbjh2RTQ1R0dKc3dIMVU1VldsRXc2SngxTHk1X2xnQzV5SnVFTVAtMzdhY29OczlkSXVtUjNOQmw5STBmNUlZY21WaExSRU0yQQ?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "한국 국민연금, 내년 국내 주식 비중 상한 24.8%로 축소... 환헤지 1년 연장 - BigGo Finance",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "title_ko": "National Pension Service ends temporary domestic share overweight, caps allocation at 24.8% next year - 헤럴드경제",
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "situational-news-2026-12-24-bca9a5ef122eb4206488",
@@ -1066,48 +1107,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "칼 아이칸의 극적인 추락: 월스트리트의 한때 두려움의 대상이던 억만장자, 채권단 압박 속에 자산 96% 잃어 - VIN뉴스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "oaktree-news-2026-12-24-7061c6d61bf08deb755e",
-      "investorId": "oaktree",
-      "entity_id": "oaktree",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Brookfield Asset Management Inc (BAM) Stock Forecasts - Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "publishedAt": "2026-12-24T00:32:13+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOG9jTm9lRzhBaHpZUE9OWUt0ajB5cW1LWkh5ZGpPc1U3NExvUGpwT19WLVNEWmhYTmF4NW53eDA3bVBXWGlGVEZMbEh2a1JSVF9uR081Y3pYamswc3dvaFhoTjBWYXZyOFhYb1dPT2JqZTNxMktZZXRRb2xJS0dCRmRTYzBjUEtwTnZHa3puYnNNZ2s?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브룩필드 자산운용(BAM) 주가 전망 - 야후 파이낸스 캐나다",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "bridgewater-news-2026-12-24-1c322b3be91f986ec58b",
-      "investorId": "bridgewater",
-      "entity_id": "bridgewater",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Bridgewater Bancshares (BWB) Jumps 4.4%, GF Score 76/100 - GuruFocus",
-      "source": "GuruFocus",
-      "publishedAt": "2026-12-24T00:31:34+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTkhMaTFNcDlKbHE4aTdJTUVUTTBrVVVBWTBnd2xjeVFSSjBZVlU0RF9pcVRHeVBPOGlSWWZEQmhhajE1SkZQS1lyV0N3cTQxdlJKeTVNYzFBcjE0WGgwektWZlF4bmhRZTFxUDJxV0tVT1JiRVdpUjktWEpLamIwbFA5MkNydGhEQlFuc1dSOXJWQWM?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브리지워터 뱅크셰어스(BWB) 4.4% 급등, GF 스코어 76/100 - GuruFocus",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -2203,5 +2202,293 @@
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "Berkshire Hathaway EDGAR 레코드에는 SEC 양식 SCHEDULE 13G가 포함되어 있습니다."
     }
-  ]
+  ],
+  "scheduleA": {
+    "edgar-icahn-000153949726003365": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003365/exh1.htm",
+      "activity": [
+        {
+          "kind": "sell",
+          "shares": "274905",
+          "date": "2026-12-14",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "1492747",
+          "date": "2026-12-15",
+          "cusip": "155923105"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003364": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/876427/000153949726003364/exh1.htm",
+      "activity": [
+        {
+          "kind": "sell",
+          "shares": "2278473",
+          "date": "2026-12-08",
+          "cusip": "610236101"
+        },
+        {
+          "kind": "sell",
+          "shares": "100",
+          "date": "2026-12-08",
+          "cusip": "610236101"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003324": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003324/exh1.htm",
+      "activity": [
+        {
+          "kind": "sell",
+          "shares": "1392476",
+          "date": "2026-12-09",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "193589",
+          "date": "2026-12-10",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "215675",
+          "date": "2026-12-11",
+          "cusip": "155923105"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003274": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/876427/000153949726003274/exh_1.htm",
+      "activity": [
+        {
+          "kind": "sell",
+          "shares": "2800000",
+          "date": "2026-12-04",
+          "cusip": "610236101"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003272": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003272/exh1.htm",
+      "activity": [
+        {
+          "kind": "sell",
+          "shares": "297395",
+          "date": "2026-12-03",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "831676",
+          "date": "2026-12-04",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "121822",
+          "date": "2026-12-07",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "147150",
+          "date": "2026-12-08",
+          "cusip": "155923105"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003146": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003146/exh1.htm",
+      "activity": [
+        {
+          "kind": "sell",
+          "shares": "594681",
+          "date": "2026-11-25",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "180739",
+          "date": "2026-11-27",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "1769233",
+          "date": "2026-11-30",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "377872",
+          "date": "2026-12-01",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "209472",
+          "date": "2026-12-02",
+          "cusip": "155923105"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726002987": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726002987/exh1.htm",
+      "activity": [
+        {
+          "kind": "sell",
+          "shares": "625570",
+          "date": "2026-11-09",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "374430",
+          "date": "2026-11-10",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "175733",
+          "date": "2026-11-11",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "324700",
+          "date": "2026-11-12",
+          "cusip": "155923105"
+        },
+        {
+          "kind": "sell",
+          "shares": "163261",
+          "date": "2026-11-13",
+          "cusip": "155923105"
+        }
+      ]
+    },
+    "edgar-soros-000090266426004953": {
+      "investorId": "soros",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-22",
+      "url": "https://www.sec.gov/Archives/edgar/data/1029160/000090266426004953/p26-2350exhibit99.htm",
+      "activity": [
+        {
+          "kind": "buy",
+          "shares": "1000000",
+          "date": "2026-11-02",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "buy",
+          "shares": "91488",
+          "date": "2026-11-06",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "buy",
+          "shares": "73438",
+          "date": "2026-11-09",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "sell",
+          "shares": "7021",
+          "date": "2026-12-04",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "sell",
+          "shares": "42371",
+          "date": "2026-12-09",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "buy",
+          "shares": "101871",
+          "date": "2026-12-09",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "buy",
+          "shares": "55343",
+          "date": "2026-12-10",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "buy",
+          "shares": "38959",
+          "date": "2026-12-11",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "buy",
+          "shares": "249153",
+          "date": "2026-12-14",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "buy",
+          "shares": "200000",
+          "date": "2026-12-15",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "buy",
+          "shares": "200000",
+          "date": "2026-12-16",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "buy",
+          "shares": "200000",
+          "date": "2026-12-17",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "buy",
+          "shares": "200000",
+          "date": "2026-12-18",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "buy",
+          "shares": "200000",
+          "date": "2026-12-21",
+          "cusip": "30052F100"
+        },
+        {
+          "kind": "buy",
+          "shares": "200000",
+          "date": "2026-12-22",
+          "cusip": "30052F100"
+        }
+      ]
+    }
+  }
 }
