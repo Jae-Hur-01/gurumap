@@ -670,3 +670,34 @@ vm.runInContext(`
   assert.equal(scope.activityHTML(manager,[{...input,activity:[{...trade,date:manager.filedDate}]}]),'');
   assert.equal(scope.activityHTML(manager,[{...input,tier:'News',activity:[trade]}]),'');
 }
+
+// Optional scenarios are computed on copies and never count the same stock twice.
+{
+  const scope={URL,state:{lang:'en'},companyWeights:x=>x,filingMatch:()=>true};
+  vm.createContext(scope);
+  vm.runInContext(html.slice(html.indexOf('    function inferSignalTier'),html.indexOf('    function getTierBadgeHTML'))+
+    html.slice(html.indexOf('    function validActivityDate'),html.indexOf('    function getPortfolioStats(')),scope);
+  const fund={id:'fund',name:'Example Fund',reportDate:'2026-09-30',filedDate:'2026-11-01',
+    holdings:[{ticker:'ABC',weight:50,shares13F:100,cusip:'123456789'},{ticker:'DEF',weight:50}]};
+  const before=JSON.stringify(fund);
+  const filing=(date,tier,e)=>({investorId:'fund',dateISO:date,tier,category:'filing',
+    url:'https://www.sec.gov/Archives/edgar/data/1/000000000000000001/'+date+'.xml',activity:[{date,...e}]});
+  const stake=(date,owned)=>filing(date,'Schedule 13G',{kind:'stake',owned,cusip:'123456789',reporter:'Example Fund',security:'Common'});
+  const first=stake('2026-10-31','100'),next=stake('2026-12-01','110');
+  const trade=filing('2026-11-20','Form 4',{kind:'sell',shares:'20',symbol:'ABC'});
+  const news={investorId:'fund',dateISO:'2026-12-01',tier:'News',category:'media',url:'https://example.org/1',headline:'Example Fund buys ABC'};
+  const rows=[trade,trade,first,next,news,{...news,url:'https://example.org/2'}];
+  const all={news:true,form4:true,schedule:true};
+  const changes=(opts,list=rows)=>scope.estimateChanges(fund,list,opts);
+  assert.equal(changes({}).length,0);
+  assert.equal(changes(all).length,1);
+  assert.equal(changes(all)[0].ratio,-0.2);
+  assert.equal(changes({schedule:true})[0].ratio,0.1);
+  assert.equal(changes({schedule:true},[next]).length,0);
+  assert.equal(changes({news:true})[0].ratio,0.05);
+  assert.equal(changes({news:true},[{...news,headline:'Should Example Fund buy ABC?'}]).length,0);
+  scope.getSignalsForInvestor=()=>rows;
+  assert.equal(scope.buildAdjustedHoldingsMap(fund,false).invTickerMap.ABC,50);
+  assert(Math.abs(scope.buildAdjustedHoldingsMap(fund,false,all).invTickerMap.ABC-4000/90)<1e-8);
+  assert.equal(JSON.stringify(fund),before);
+}
