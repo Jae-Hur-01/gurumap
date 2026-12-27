@@ -875,8 +875,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       <!-- Experimental Post-13F Signals Toggle -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex items-start sm:items-center gap-3">
-          <label class="relative inline-flex items-center cursor-pointer shrink-0">
-            <input id="toggle-include-signals" type="checkbox" class="sr-only peer" />
+          <label class="relative inline-flex items-center cursor-pointer shrink-0 hidden">
+            <input disabled id="toggle-include-signals" type="checkbox" class="sr-only peer" />
             <div class="w-10 h-5 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500/30 rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
           </label>
           <div>
@@ -5611,10 +5611,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const hasNews = FILING_ENTITIES.some(inv=>buildAdjustedHoldingsMap(inv,false,true).appliedCount>0);
       toggle.disabled = !hasOfficial && !hasNews;
       document.getElementById('toggle-include-news').disabled = !hasNews;
+      toggle.closest('label').classList.toggle('hidden', toggle.disabled);
+      document.querySelector('[data-i18n="match.includeSignals"]').classList.toggle('hidden', toggle.disabled);
       if (toggle.disabled) {
         state.includeSignalsInMatch = state.includeNewsInMatch = false;
         document.querySelector('[data-i18n="match.deltaHelp"]').textContent = state.lang==='ko'
-          ? '공시 이후 확인된 비중 변동이 없어요.' : 'No verified weight changes since filing.';
+          ? '현재 매칭은 13F 기준이에요. 공시 이후 검증된 비중 변화가 없어요.' : 'Using 13F weights. No verified changes since filing.';
       }
       toggle.checked = state.includeSignalsInMatch;
       document.getElementById('toggle-include-news').checked = state.includeNewsInMatch;
