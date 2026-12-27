@@ -8818,7 +8818,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
         if (Array.isArray(valid)) {
           POST_13F_SIGNALS = sortSignalsNewestFirst(valid);
           // Retain reviewed evidence independently of the rolling 100-item feed.
-          matchFilings = Array.isArray(matchRes.value) ? matchRes.value : [];
+          const reviewed = Array.isArray(matchRes.value) ? matchRes.value : [];
+          const automatic = Object.values(data.scheduleA || {});
+          matchFilings = [...reviewed, ...automatic];
           const navBadge = document.getElementById('nav-signals-count');
           if (navBadge) navBadge.textContent = uniqueSignalCount();
           const mobNavSig = document.getElementById('mob-nav-signals-count');
