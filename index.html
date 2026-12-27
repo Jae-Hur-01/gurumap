@@ -184,6 +184,8 @@ div:has(> .theme-art) { border-radius:50%; overflow:hidden; }
   #share-card-modal .share-actions.share-actions { grid-template-columns:minmax(0,1fr); }
 }
 #share-card-modal button { min-width:0; overflow-wrap:anywhere; white-space:normal; }
+/* Constrain the default 300px canvas before Chart.js loads and during resize. */
+#tab-matcher canvas { max-width:100%; }
 #share-card-modal canvas { max-width:100%; }
 @media (max-width: 640px) {
   #share-card-modal { padding:10px; }
