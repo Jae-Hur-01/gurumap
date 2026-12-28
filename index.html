@@ -4875,23 +4875,27 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       container.innerHTML = `
         <div class="flex items-start justify-between gap-2 mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-extrabold text-xs text-white shadow-sm" style="background:${color}">
+          <div class="flex min-w-0 items-center gap-3">
+            <div class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center font-extrabold text-xs text-white shadow-sm" style="background:${color}">
               ${escapeHtml(holding.ticker.slice(0, 5))}
             </div>
-            <div>
-              <div class="flex items-center gap-2">
+            <div class="min-w-0" style="overflow-wrap:anywhere">
+              <div class="flex flex-wrap items-center gap-2">
                 <h4 class="text-lg font-extrabold text-slate-900 dark:text-white">${escapeHtml(holding.ticker)}</h4>
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${state.lang === 'ko' ? `보유 비중 ${rank}위` : `#${rank} Holding`}</span>
-                ${holding.isOptions ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">Options / LEAPS</span>` : ''}
-                ${holding.isSpouse ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">Spouse</span>` : ''}
-                ${holding.rangeLabel ? `<span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 tabular-nums">${escapeHtml(holding.rangeLabel)}</span>` : ''}
               </div>
               <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">${escapeHtml(holding.company)}</p>
             </div>
           </div>
-          ${getQuarterBadgeHTML(holding)}
+          <div class="shrink-0 whitespace-nowrap">${getQuarterBadgeHTML(holding)}</div>
         </div>
+
+        ${holding.isOptions || holding.isSpouse || holding.rangeLabel ? `
+          <div class="flex flex-wrap items-center gap-2 mb-4 whitespace-nowrap">
+            ${holding.isOptions ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">Options / LEAPS</span>` : ''}
+            ${holding.isSpouse ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">Spouse</span>` : ''}
+            ${holding.rangeLabel ? `<span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 tabular-nums">${escapeHtml(holding.rangeLabel)}</span>` : ''}
+          </div>` : ''}
 
         <div class="space-y-4">
           <div>
@@ -4909,7 +4913,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">${t('holding.sector')}</div>
               <div class="text-xs font-bold text-slate-800 dark:text-slate-200 mt-1 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background:${color}"></span>
-                <span class="truncate">${escapeHtml(tSector(holding.sector))}</span>
+                <span class="min-w-0" style="overflow-wrap:anywhere">${escapeHtml(tSector(holding.sector))}</span>
               </div>
             </div>
             <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3">
