@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T01:17:41Z",
+  "updatedAt": "2026-12-28T02:58:54Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -820,6 +820,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "altimeter-news-2026-12-24-44e51c410b919701366a",
+      "investorId": "altimeter",
+      "entity_id": "altimeter",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Nvidia Can “Do 20 Bucks a Share in Earnings in 2028” Without China, per Brad Gerstner. Time to Buy? - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-24T23:15:00+00:00",
+      "relativeDate": "Dec 24, 2026",
+      "dateISO": "2026-12-24",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZDdsQUVyZ1V3Y0JoQmpvb1JmMWYybk0wUUpHZlk3SHRESVJvS2ZtYWhYZ1dJTWpQREExOVFlZ1pBVlZ5QWE0a0pINHBTaVBuc3J4ZWdna0Nkak4xLVlfRW1ITUw1V3I2UmtoV0ExMm9pbDZfdU9hak04Ynh2YjZZZGRKMlRxdnlFM3NmMWJaN2dDOFdUSEVfWGp3U2tHWDFmUVhoUE5YekRvVHpsQXM0czJwTnBiSXY2My13Tw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "브래드 거스트너 \"엔비디아, 중국 없이도 2028년 주당 20달러 순이익 달성 가능\"… 지금이 매수 타이밍일까? - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "ark-news-2026-12-24-4df200f5a7fab4c01a28",
       "investorId": "ark",
       "entity_id": "ark",
@@ -901,27 +922,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "억만장자 체이스 콜먼, 2028년까지 주문 밀려든 럭셔리 자동차 기업 주식 60만 2,700주 매수 - 더 글로브 앤 메일",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "altimeter-news-2026-12-24-d386e967baae95322995",
-      "investorId": "altimeter",
-      "entity_id": "altimeter",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Nvidia Can “Do 20 Bucks a Share in Earnings in 2028” Without China, per Brad Gerstner. Time to Buy? - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-24T18:43:17+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOUS15RlNlNno2Z00xWG4tcHUtUzVFaDdCY3haeEpmQVV1ZnVJUE1VTUpKeHY2amRtdmczMVBwTEQ0aHh5QWpEbGxaN0VSMjJjMEd1WWRSM2tZUTYyT3BIb0Jtb2hXampaVkRWTVlORm5nQXlpQjRzQjVSNWpNc09xU3lIdVVhRDZWYndCSDFDX0xQb21ueFI2S242SjdOYS1zaURTYTJkQlpxbnBwUmRqYUtnTlR4bFdPZ29HV25iTUxLNWJrVGpiQXRVa0RjRWpFbDAwcDZxS2F6UVJ2Zm43Rk1TSjlnVkZKN1MtRl9tZGY1YlE?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브래드 거스트너에 따르면 Nvidia는 중국 없이도 2028년에 주당 20달러의 순이익을 달성할 수 있다. 지금 매수해야 할까? - TIKR.com",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
