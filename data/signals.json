@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T02:58:54Z",
+  "updatedAt": "2026-12-28T05:17:57Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -129,7 +129,7 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "berkshire-news-2026-12-27-012251ce30f9b2124c64",
+      "id": "berkshire-news-2026-12-27-1b185817121669689e82",
       "investorId": "berkshire",
       "entity_id": "berkshire",
       "category": "media",
@@ -137,16 +137,16 @@
       "action": "MEDIA",
       "tier": "News",
       "deltaWeight": 0,
-      "headline": "3 Stocks I'd Be Comfortable Holding Forever, Starting With Berkshire Hathaway - The Motley Fool",
-      "source": "The Motley Fool",
-      "publishedAt": "2026-12-27T20:23:02+00:00",
+      "headline": "3 Stocks I'd Be Comfortable Holding Forever, Starting With Berkshire Hathaway - Yahoo Finance",
+      "source": "Yahoo Finance",
+      "publishedAt": "2026-12-27T20:43:02+00:00",
       "relativeDate": "Dec 27, 2026",
       "dateISO": "2026-12-27",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbVBFa3hNbVlJZTlzUUdmbG00dE5yQmQ0dnp3T05wd2ZHMFRIRERVVXFVOUFGWVZQbzlSZjBWQmJKR2hmV3lqbkw1NHZHLW1jR2dFdU1UQmtNQlVTMGF1dTU3ZWo5TGlNeGxsTkp1aTRQVHpTRkRzb25oS0JnVlNPMTlrUVd4QW5hb0RrWkZJV1FqRkFhRm1KZXVkS3FlOU9iRkVMSC1aYjhmQ0pJS1BFYThrXzlEMVFRaDg0?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMWVLVnZ4THNGS3h1TG9Ya0JtVVFzSXhlWTJ2ZGRQR1lZSEZWb1hKb2xkVWNVZl9nWks3QlpzeWVNX1Znc05zYmtYRmVSN0NWaDR2TXVDZG9BTW45bVY2ZTBPWlB3d0IzcWRDM1JNQXdfcjBCVEZfU0JEY0drUHg5LUZvRVVtRVJfUU10T3ZIVnd0X0c3NjVuaktTRjU?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "버크셔 해서웨이를 시작으로 평생 보유하고 싶은 주식 3선 - 모틀리 풀",
+      "title_ko": "버크셔 해서웨이를 시작으로, 평생 보유해도 좋을 주식 3선 - 야후 파이낸스",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
