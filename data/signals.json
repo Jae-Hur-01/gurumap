@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T05:17:57Z",
+  "updatedAt": "2026-12-28T07:36:32Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -336,6 +336,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "그레그 아벨은 월스트리트가 모르는 걸 알고 있을까? 버크셔 해서웨이가 애널리스트 13%만 매수 의견을 낸 주식을 매수 중이다.",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "thiel-news-2026-12-26-30eb9a28b00f0c888fbc",
+      "investorId": "thiel",
+      "entity_id": "thiel",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Peter Thiel buys $122M in Palantir shares at $143.81 average price - scanx.trade",
+      "source": "scanx.trade",
+      "publishedAt": "2026-12-26T07:25:54+00:00",
+      "relativeDate": "Dec 26, 2026",
+      "dateISO": "2026-12-26",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRnBHUll3eVVaZUlORTE0SU5RX2s0NWhBV0szWExtZ2xVTGNEWmh6SXVDUUdmU1VLQ0VUd3pmaUJZZHFDZllNX1NWUVk2ZmkwbFBfTWpKY3BzS3lka2sydlpLdVBRTm5vRGs2THcxTkwtbDZIc0hoZndmQWR5dkJCektZX0h3UTA2QUZ0UW9NaTBFeDJ6bW5HS2QwRmo1Z2tZZWpMNk1HZ0YwQ2VIWmR4SEU0YXRzZw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "피터 틸, 팔란티어 주식 $122M주를 평균 가격 $143.81에 매수 - scanx.trade",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -859,27 +880,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "캐시 우드, TSMC 주식 대량 매수 및 앤스로픽 지분 축소 - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "thiel-news-2026-12-24-30eb9a28b00f0c888fbc",
-      "investorId": "thiel",
-      "entity_id": "thiel",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Peter Thiel buys $122M in Palantir shares at $143.81 average price - scanx.trade",
-      "source": "scanx.trade",
-      "publishedAt": "2026-12-24T21:37:09+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRnBHUll3eVVaZUlORTE0SU5RX2s0NWhBV0szWExtZ2xVTGNEWmh6SXVDUUdmU1VLQ0VUd3pmaUJZZHFDZllNX1NWUVk2ZmkwbFBfTWpKY3BzS3lka2sydlpLdVBRTm5vRGs2THcxTkwtbDZIc0hoZndmQWR5dkJCektZX0h3UTA2QUZ0UW9NaTBFeDJ6bW5HS2QwRmo1Z2tZZWpMNk1HZ0YwQ2VIWmR4SEU0YXRzZw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "피터 틸, 팔란티어 주식 $122M어치를 평균가 $143.81에 매수 - scanx.trade",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
