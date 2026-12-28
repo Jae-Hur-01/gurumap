@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T13:09:19Z",
+  "updatedAt": "2026-12-28T15:16:22Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -20,7 +20,8 @@
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOM21ndEEzQm5aZFZobEZ4RFlnTDZ3cklUa2d4SWVOYTZtWGdqcGxQNG0wcXNSMUJoX3FSaW9DeDVUZDJZQXFtNzdjRHk0dTU3U1l3d3c2THoxRERsQTc3QTZLRTRmVUY4c3RzcTRiakFjSjFxSldKdTNHT1VhQWpBQllDcE9qYUwxT3JYWnRsbXVBTUNac2c4R0Q5RkhsQjB6LUd1N2JZTDlrNHZjRWFTdFpPallCQUE?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie Wood의 주간 거래 : 대만 반도체, 트림 Shopify, Tesla (ARKK)의 $9M를 구입 - 알파를보고"
+      "title_ko": "캐시 우드의 주간 거래: 타이완 반도체 $9M 매수, 쇼피파이 및 테슬라(ARKK) 비중 축소 - Seeking Alpha",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "berkshire-news-2026-12-28-bf6740521ce6a7c1b299",
@@ -40,7 +41,29 @@
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUlFlRUR4R3RZSTNmYlRBUnFfSUhmWWctWXdlZjJFU2dEc1FKYVZyV3FkMmFyZjU3UmIwM0QxWVJWajlhNUxCbHpYbFJ5ZUVLN2czV3hnbW81Qmd0OHNUZnpWZTJzQ1BGNm9GMWYzSHN1TWNFQWw1aURKdUhhOVlBUGZ6WjNTcjQ3STFVVFMwa2tUMlFabmtyYU9VVXV5VThUdFJWZWlVOWhKY2FjN3F4MEdVUEtIci12ZFpyTkdn?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Berkshire Hathaway의 9 핵심 주식 보유는 작년에 Dividends에 $2.5 Billion를 지불했습니다 - Nasdaq"
+      "title_ko": "버크셔 해서웨이의 9대 핵심 주식 보유 종목, 작년에 $2.5 Billion 배당금 지급... 매수가 기준 10% 수익률 - Nasdaq",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "bridgewater-news-2026-12-28-d8d55f73d95fad9b4215",
+      "investorId": "bridgewater",
+      "entity_id": "bridgewater",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Bridgewater Bancshares (NASDAQ:BWB) Stock Moved Down to Buy (B) by Weiss Ratings - MarketBeat",
+      "source": "MarketBeat",
+      "publishedAt": "2026-12-28T11:17:29+00:00",
+      "relativeDate": "Dec 28, 2026",
+      "dateISO": "2026-12-28",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPWGhsZ3NUM21GZ0taOHp1UC1wSE9PMk55d0RScW10bGt0Sm1Zb2VZNUIyYi1FTDVsUWZqUXBVMUhQdG8tTkhWemZPREkyY1hSY2FCYktydmZsa3lXb3NoTnh0SG9PcDVJVHc1WWxWRDdfTEhvWmUtNmZNWFQ0SEZJbU1WRzFNNlo3WUowdXRJeWk4WTlaMWhDSFpnQkdjbE12X24tQWxEUFNvc1F3MUtxTFhlbU9rX3J2OFRxdk5IbGxOam1OTmpPVVZfWnVYQU5mc1JONA?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "브리지워터 뱅크셰어스(NASDAQ:BWB) 주식, 와이스 레이팅스에서 매수(B) 등급으로 하향 조정 - MarketBeat",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "nps-news-2026-12-28-735784e4a4fa5d082d10",
@@ -60,7 +83,8 @@
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE03WFdodGhPbmNGbGkwUVIzVU93MXZzbkduaFpxenFHZDN1S2hKMkpwdGY2aWdaZGVGWDhvQXBwR3N1R2RfTnpRNmduaUlzU3dIX2F2WGRTN0JyaWVKaXE5bkV5b0tzMnFJSEVWNE9QelhiLTE2OUE?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "한국 국립 연금 서비스 이름 최현돈 전략 책임자는 CIO Lee Kyu-hong의 첫 번째 임원 Shuffle에서 - BigGo Finance"
+      "title_ko": "국민연금, 이규홍 기금운용본부장 취임 후 첫 임원 인사이동서 최형돈 전략부문장 선임 - BigGo Finance",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "nps-news-2026-12-28-d64372b5ecf997d9438d",
@@ -120,7 +144,8 @@
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9mbF9pQ1pFaENJTmxYNmVpZFBrSEdkSU5OM0JoRHZUdlI0NDlSRkpIZnhiZjB1OFdROU54d0hsZ2xRTHBfUzhONFFlRnRKZmQ5Y2FiVHlMZEppQS1lSVNXNElZSk5sb3lRZkJVOG5yVW5IcWtoNHc?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "한국인보험자 및 국민연금 서비스 슬로우 정부 채권자 구매, 한국 자본시장연구소 1년 미만의 단기 채권자 고려 - BigG"
+      "title_ko": "한국 보험사와 국민연금의 국채 매수 둔화 속 자본시장연구원, 1년 이하 단기채 고려 촉구 - BigGo",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "icahn-news-2026-12-27-040a64cffb232b3a15df",
@@ -182,7 +207,8 @@
       "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQSlktdUdSOFJ2VHRhYWYxQjNpUGdEZXltLXpFeEpRcEFLTl85enBJcjBVUWRTdi16d0JDSVQxOWtMcTQzRkszRVBZWVZQRkdFR2RVQTA0amRPdTluVktKSE15TnZKWlVXUXl6ekNqcklwRmlGRkplSzVnTmE2RFE5dmt2VDFuY250TG9KN3lPWDJxa0dSbEEzZlRZMzdpOWZ3ZjUyNjNMZUFvY2x5ZzNmNm9wQnBLZEVtd2dwUlhEWFlPTGgzaDZQbGZSWGhhWEpUZEhNTEc1ZDlxNUhaamJWV3pxaUZ4OGc?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "SPCX Stock Dethrones Intel As Nvidia의 가장 큰 홀딩 - Druckenmiller는 1,600 % 이상의 스테이크를 판매합니다 - Stocktwits"
+      "title_ko": "SPCX 주식, 인텔 제치고 엔비디아 최대 보유 종목으로 등극... 드러켄밀러 매수 및 테퍼 지분 1,600% 이상 확대 - Stocktwits",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "thiel-news-2026-12-27-6d8aba31117a49028aa0",
@@ -894,7 +920,8 @@
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNQU5veS04RFRhc1lmMUpMdlYyVUtXS1ZEVVhXN2xGSDM3Z1lPanpOVzE3YUFIaHpIN0FDdGhtVkFwUkh6MTQ4THlCYXByWm9BNVI5R29VQXU3N3Z3RE5ndDBld0RRVDNNQkZ5M2hTWTQteExJNGtYQlJXMU9wTGQ4d1l3?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브룩 필드 (BN) 점프 1.7%, GF 점수 75/100 - GuruFocus"
+      "title_ko": "브룩필드(BN) 1.7% 상승, GF 스코어 75/100 - GuruFocus",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "scion-news-2026-12-24-74ed1a659a638b43ba1e",
@@ -1062,27 +1089,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "억만장자 필립 라퐁, 연말 쇼핑 시즌 앞두고 이 전자상거래 주식에 $1.15 Billion 규모 포지션 신규 구축 - 더 글로브 앤드 메일",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "altimeter-news-2026-12-24-50999c3caffe408cebc2",
-      "investorId": "altimeter",
-      "entity_id": "altimeter",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "“Too Cheap to Ignore”: CoreWeave Soars 18% in a Week as Altimeter’s Brad Gerstner Buys Back In. Time to Buy? - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-24T13:25:27+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWU1pVFU3NGVTa3hwRV9Jd3VEaXFEY21WMHAtU3lnMlVDVnNJRDJCZ2tvQWt2b2JaeUNlTTlnR2ZBNzdQeFhHcTB6LTEzNVpKQ1ZRZ0JNc0djQ2NrLVZjZ0UzNVhrOU9qSEl2WUVSWGdqcHQ5a0J0VGppX2NSTm00SGZ2bjQ1bElZOFRXdFo5WGFWSXdxWHZrWUxBTlJUekN2emlkVDNJVFdweHgyNU5WZXZ2ZHRrT3ZXalhraU1BQWM2Wmx5d2c?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "\"무시하기엔 너무 저렴하다\": 알티미터의 브래드 거스트너 재매수로 코어위브 일주일 새 18% 급등. 지금이 매수 타이밍인가? - TIKR.com",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
