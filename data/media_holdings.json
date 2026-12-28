@@ -1,37 +1,80 @@
 {
-  "updatedAt": "2026-12-25T16:00:00Z",
-  "asOfDate": "2026-12-25",
-  "isStarter": true,
-  "note": "Linked policy and retail examples plus rolling Mad Money episode mentions. Equal weights, not recommendations.",
+  "updatedAt": "2026-12-28T15:36:07Z",
+  "asOfDate": "2026-12-28",
+  "isStarter": false,
+  "note": "Headlines and dated broadcast mentions, equal weights. Not holdings or trading rankings.",
   "entities": {
     "america_first": {
       "source": "Trump Policy Watch",
-      "articleCount": 1,
-      "mentionCount": 2,
+      "articleCount": 52,
+      "mentionCount": 12,
       "preservedPrevious": false,
       "holdings": [
         {
-          "ticker": "F",
-          "weight": 50.0,
+          "ticker": "WMT",
+          "weight": 11.2,
+          "mentions": 2
+        },
+        {
+          "ticker": "AAPL",
+          "weight": 11.1,
+          "mentions": 2
+        },
+        {
+          "ticker": "NVDA",
+          "weight": 11.1,
+          "mentions": 2
+        },
+        {
+          "ticker": "COST",
+          "weight": 11.1,
           "mentions": 1
         },
         {
-          "ticker": "GM",
-          "weight": 50.0,
+          "ticker": "SPY",
+          "weight": 11.1,
+          "mentions": 1
+        },
+        {
+          "ticker": "AMD",
+          "weight": 11.1,
+          "mentions": 1
+        },
+        {
+          "ticker": "SMCI",
+          "weight": 11.1,
+          "mentions": 1
+        },
+        {
+          "ticker": "AMZN",
+          "weight": 11.1,
+          "mentions": 1
+        },
+        {
+          "ticker": "INTC",
+          "weight": 11.1,
           "mentions": 1
         }
       ],
       "sampleHeadlines": [
         {
-          "title": "Trump tariff talks with Canada and implications for GM and Ford",
-          "url": "https://finance.yahoo.com/economy/policy/articles/carney-says-tariff-deal-near-063919524.html"
+          "title": "Walmart cut prices, TJX funded bonuses: How 19 companies are spending their Trump tariff refunds - Fortune",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPbWYxNWltb0Z1QXYwNmUwVWRMS1ppWGhYaFFKbk1iMHRaQ2RtWWlzYUVBcGc5M3dhZXVtUkRrZml1bTVKV0M2em1SRS1GampxbkhXM1VTTWZOVlJRQjViR2ZMeGU4a0kteGFlNS1vcDRNaVRnWUhKTFU2eFBKZm1kQQ?oc=5"
+        },
+        {
+          "title": "Costco is passing Trump’s tariff refunds to customers — here’s how and what to know - The Independent",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOdG9ETFZnOHlYWXBTZFZaUmVoNmdGUHB5UkxEcm9PSHMxOGxSS3laQWZ0YTFDRWVaRF93ZzlHNTRmUUR6UjNiVUZUc3N6bUVjLXJQVEhQTUV2ekZXa3lQUUZ5QlBsNDZFTGcyQ2k3OF9yUnJwRlVBQmU1M0FfN1JfMm43NHdORjQ?oc=5"
+        },
+        {
+          "title": "Trump warns China chip export bill could spark trade war - report (SPY) - Seeking Alpha",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQRThVTnhDemw1UkZCT3Q4N1BtRFNNR1JUemFxa0t3dGE4bWRtUTFoN0pvbGx6M1lob29nRERmSW0tczBRT3ozR2xiWW9TSTBidDVwdFhSZm5GQzMwZ2NGWExBQnh3YkZfa0ZiTVZLZkJZSkFENkJrem8wQ3VDQU8wUEpxeVJWTk0tQ2FTVTFJbTVGckQ5U3pvSjdCbnc1blR1YzlPbnRB?oc=5"
         }
       ],
-      "asOfDate": "2026-12-25"
+      "asOfDate": "2026-12-28"
     },
     "wall_street_tv": {
       "basis": "mad-money-rss",
-      "asOfDate": "2026-12-25",
+      "asOfDate": "2026-12-28",
       "source": "CNBC · Mad Money",
       "articleCount": 10,
       "mentionCount": 13,
@@ -189,37 +232,56 @@
     },
     "kr_retail": {
       "source": "서학개미 인기주",
-      "articleCount": 2,
-      "mentionCount": 4,
+      "articleCount": 31,
+      "mentionCount": 17,
       "preservedPrevious": false,
       "holdings": [
         {
           "ticker": "NVDA",
-          "weight": 33.4,
-          "mentions": 2
+          "weight": 16.5,
+          "mentions": 8
         },
         {
           "ticker": "SOXL",
-          "weight": 33.3,
+          "weight": 16.7,
+          "mentions": 3
+        },
+        {
+          "ticker": "IBIT",
+          "weight": 16.7,
+          "mentions": 3
+        },
+        {
+          "ticker": "QQQ",
+          "weight": 16.7,
           "mentions": 1
         },
         {
-          "ticker": "TSLA",
-          "weight": 33.3,
+          "ticker": "AMZN",
+          "weight": 16.7,
+          "mentions": 1
+        },
+        {
+          "ticker": "GOOGL",
+          "weight": 16.7,
           "mentions": 1
         }
       ],
       "sampleHeadlines": [
         {
-          "title": "서학개미 순매수 속슬과 엔비디아",
-          "url": "https://www.yna.co.kr/view/AKR20261218137400008"
+          "title": "서학개미 이달도 美주식 3조원 순매수…엔비디아 1위 - 경북매일",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5PWVNfeE1JNmVCTTBKUDBvQXQ4YXd2VDBwelBMZ1BMLWc3WDhaY3NWenAyYWN0N2JfdzdiWHRWMmIxTUpYVEhQc0NMVW1kTDN5VTdhSzJqeUczQQ?oc=5"
         },
         {
-          "title": "서학개미 테슬라와 엔비디아 보유 규모",
-          "url": "https://www.fnnews.com/news/202612021812214327"
+          "title": "서학개미 이달 1위 엔비디아…미국 주식 3조여원 순매수 - 자본시장뉴스",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE56SU5ocWRHOVdJdFd4NmxKU2NUZWkxT21kTGg0bkcxbkhDdGU5QUJWXy1acHV1ZVBVeDJ2M1ZtZmRHZkw1ZEtVM1dReGRQUnpNSnJkVVE4RVhDVFFVb3NWR2FFakRHS1p5?oc=5"
+        },
+        {
+          "title": "나스닥 거래 확대에 서학개미 순매수 2.3억달러 ↑ - 매일신문",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE14YWhOU3phbGxWdlBxOWRNcjRlTXNXbTdNaVdzeXNQN3FIU18zRG5zQ1Fzb0t6NEhxTjRCSm90MDdBM0NfczAyS1VJaVlnUVRWTDdEWW5HcTlhTUFrQ2J3alpR?oc=5"
         }
       ],
-      "asOfDate": "2026-12-25"
+      "asOfDate": "2026-12-28"
     }
   }
 }
