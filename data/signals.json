@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:45:23Z",
+  "updatedAt": "2026-12-28T01:17:41Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -126,6 +126,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "뉴저지의 브리지워터-라리탄, 세인트 오거스틴 꺾고 주 최장 기록인 42연승 마감 - 스윔스윔",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "berkshire-news-2026-12-27-012251ce30f9b2124c64",
+      "investorId": "berkshire",
+      "entity_id": "berkshire",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "3 Stocks I'd Be Comfortable Holding Forever, Starting With Berkshire Hathaway - The Motley Fool",
+      "source": "The Motley Fool",
+      "publishedAt": "2026-12-27T20:23:02+00:00",
+      "relativeDate": "Dec 27, 2026",
+      "dateISO": "2026-12-27",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbVBFa3hNbVlJZTlzUUdmbG00dE5yQmQ0dnp3T05wd2ZHMFRIRERVVXFVOUFGWVZQbzlSZjBWQmJKR2hmV3lqbkw1NHZHLW1jR2dFdU1UQmtNQlVTMGF1dTU3ZWo5TGlNeGxsTkp1aTRQVHpTRkRzb25oS0JnVlNPMTlrUVd4QW5hb0RrWkZJV1FqRkFhRm1KZXVkS3FlOU9iRkVMSC1aYjhmQ0pJS1BFYThrXzlEMVFRaDg0?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "버크셔 해서웨이를 시작으로 평생 보유하고 싶은 주식 3선 - 모틀리 풀",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -696,27 +717,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "berkshire-news-2026-12-25-373804281bdcf2ebbf8c",
-      "investorId": "berkshire",
-      "entity_id": "berkshire",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Why English Capital’s $682,689 Berkshire Hathaway Class B Stake Tells Only Part of the Story - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-25T03:43:00+00:00",
-      "relativeDate": "Dec 25, 2026",
-      "dateISO": "2026-12-25",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNMjd5VWo2X2NNQkFIYlk4TkVNY3lhZlN3R3cyUHB3eEZ5Y1BWQ0ZBYUpzQU9GOVRaN1RSTUlqay1qandTTGQwN1BQMy1jeDlXaWJXa1JWdkhJZnpQNnYwaEtyeFNXMDMtYTZCMEFzY2tKTHRvRk5hMWtyRU5GU0dCQ0hZZlQwRjVFVWtLazZBb19QWmRReFRz?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "English Capital의 $682,689 규모 버크셔 해서웨이 클래스 B 지분이 이야기의 일부만 보여주는 이유 - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "nps-news-2026-12-25-e96eb1252900a10a5e16",
       "investorId": "nps",
       "entity_id": "nps",
@@ -904,6 +904,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "altimeter-news-2026-12-24-d386e967baae95322995",
+      "investorId": "altimeter",
+      "entity_id": "altimeter",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Nvidia Can “Do 20 Bucks a Share in Earnings in 2028” Without China, per Brad Gerstner. Time to Buy? - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-24T18:43:17+00:00",
+      "relativeDate": "Dec 24, 2026",
+      "dateISO": "2026-12-24",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOUS15RlNlNno2Z00xWG4tcHUtUzVFaDdCY3haeEpmQVV1ZnVJUE1VTUpKeHY2amRtdmczMVBwTEQ0aHh5QWpEbGxaN0VSMjJjMEd1WWRSM2tZUTYyT3BIb0Jtb2hXampaVkRWTVlORm5nQXlpQjRzQjVSNWpNc09xU3lIdVVhRDZWYndCSDFDX0xQb21ueFI2S242SjdOYS1zaURTYTJkQlpxbnBwUmRqYUtnTlR4bFdPZ29HV25iTUxLNWJrVGpiQXRVa0RjRWpFbDAwcDZxS2F6UVJ2Zm43Rk1TSjlnVkZKN1MtRl9tZGY1YlE?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "브래드 거스트너에 따르면 Nvidia는 중국 없이도 2028년에 주당 20달러의 순이익을 달성할 수 있다. 지금 매수해야 할까? - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "scion-news-2026-12-24-abdef334a35dca8c0f33",
       "investorId": "scion",
       "entity_id": "scion",
@@ -1069,27 +1090,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "브룩필드, 브룩필드 리뉴어블 파트너스(BEP) 매수 - 구루포커스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "thirdpoint-news-2026-12-24-fa2bd9b97a53377a7107",
-      "investorId": "thirdpoint",
-      "entity_id": "thirdpoint",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Brad Gerstner and Dan Loeb Each Have 10% or More of Their Stock Portfolios in Meta - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-24T23:15:00+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOYzNZWWVxVXV3RXUyaGJKN1BxalRaVjY0MlVYOGxXNGlHdHRYYUdJdHM5VDZoSkw2NFNjc3lyb2xiNkhmUXRzampDZC0wc3JiM0dGZ1NKLUUzWTFUQk9adGRDR1JpWjZLbzF2VDIyMm1yakRSOGNuU1huRzdRa0pFWVpJcHJVR3ZubGw3ZXlZVGo2VWdLMl9aSk9fQzR4TWx6LVk2VThBS2FGUjA?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브래드 거스트너와 댄 롭, 각각 주식 포트폴리오의 10% 이상을 메타에 투자 - TIKR.com",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
