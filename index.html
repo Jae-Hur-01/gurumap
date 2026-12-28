@@ -78,6 +78,25 @@
       transform: translateY(4px);
       transition: opacity 0.15s ease, transform 0.15s ease;
     }
+    #explorer-holdings :is(th, td) { word-break:keep-all; }
+  @media (max-width: 639px) {
+    #explorer-holdings thead {
+      position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+    }
+    #explorer-holdings :is(table, tbody) { display:block; }
+    #explorer-holdings .explorer-row {
+      display:grid; grid-template-columns:minmax(0,1fr) auto;
+      gap:6px 10px; padding:14px 16px; align-items:center;
+    }
+    #explorer-holdings .explorer-row td { padding:0; min-width:0; overflow-wrap:anywhere; }
+    #explorer-holdings .explorer-row td:first-child { grid-column:1 / -1; }
+    #explorer-holdings .explorer-row td:first-child > div > div { min-width:0; }
+    #explorer-holdings .explorer-row td:nth-child(even) { text-align:left; }
+    #explorer-holdings .explorer-row td:nth-child(odd):not(:first-child) { text-align:right; }
+    #explorer-holdings .explorer-row td:not(:first-child)::before {
+      content:attr(data-label); display:block; font-size:0.68rem; font-weight:500; opacity:.8;
+    }
+  }
   </style>
 <style>
 @media (max-width: 767px) {
@@ -2396,6 +2415,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'congress.notice': 'Sample data · Congressional trades are illustrative, not actual holdings. Reports can lag by 45 days. Estimates use the midpoint of reported ranges and may include spouses and options.',
         'explore.congressDesc': "STOCK Act PTR disclosures (NOT 13F): range-only midpoint estimates, up to 45-day lag, spouse filings & Options/LEAPS tags.",
         'holding.weight': "Portfolio Weight",
+        'holding.options': 'Options / LEAPS',
+        'holding.spouse': 'Spouse',
         'holding.estimated': "Estimated Weight (Midpoint)",
         'holding.inMine': "Also in My Portfolio",
         'holding.notMine': "Not in My Portfolio",
@@ -2721,6 +2742,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'congress.notice': '샘플 데이터 · 미 의회 거래 공시 형식을 따른 예시이며 실제 보유 내역이나 13F 공시가 아닙니다. 최대 45일의 시차가 있고, 금액 범위의 중간값으로 비중을 추정합니다. 배우자 거래와 옵션도 포함될 수 있습니다.',
         'explore.congressDesc': "STOCK Act 거래 공시(13F 아님): 금액 범위의 중간값 추정, 최대 45일 시차, 배우자 및 옵션 표시.",
         'holding.weight': "포트폴리오 비중",
+        'holding.options': '옵션 / 장기옵션',
+        'holding.spouse': '배우자',
         'holding.estimated': "추정 비중 (중간값)",
         'holding.inMine': "내 포트폴리오에도 보유",
         'holding.notMine': "내 포트폴리오에 없음",
@@ -4892,8 +4915,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
         ${holding.isOptions || holding.isSpouse || holding.rangeLabel ? `
           <div class="flex flex-wrap items-center gap-2 mb-4 whitespace-nowrap">
-            ${holding.isOptions ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">Options / LEAPS</span>` : ''}
-            ${holding.isSpouse ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">Spouse</span>` : ''}
+            ${holding.isOptions ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">${t('holding.options')}</span>` : ''}
+            ${holding.isSpouse ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">${t('holding.spouse')}</span>` : ''}
             ${holding.rangeLabel ? `<span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 tabular-nums">${escapeHtml(holding.rangeLabel)}</span>` : ''}
           </div>` : ''}
 
@@ -5067,19 +5090,19 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <tr data-ticker="${escapeHtml(h.ticker)}" class="explorer-row cursor-pointer transition-colors ${
             isSelected ? 'bg-blue-50/70 dark:bg-blue-950/40' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
           }">
-            <td class="px-5 py-3">
+            <td data-label="${escapeHtml(t('exp.thHolding'))}" class="px-5 py-3">
               <div class="flex items-center gap-2.5">
                 <span class="w-2 h-6 rounded-full shrink-0" style="background:${getSectorColor(h.sector)}"></span>
                 <div>
-                  <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm flex flex-wrap items-center gap-1">${escapeHtml(h.ticker.startsWith("CUSIP:") ? (state.lang === "ko" ? "티커 미확인" : "Unmapped ticker") : h.ticker)}${h.ticker.startsWith("CUSIP:") ? `<details class="text-[10px] font-normal"><summary class="cursor-pointer">CUSIP</summary>${escapeHtml(h.ticker.slice(6))}</details>` : ""}${h.isOptions ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">Options/LEAPS</span>` : ''}${h.isSpouse ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">Spouse</span>` : ''}${getInlineSignalPillHTML(investor.id, h.ticker)}</div>
+                  <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm flex flex-wrap items-center gap-1">${escapeHtml(h.ticker.startsWith("CUSIP:") ? (state.lang === "ko" ? "티커 미확인" : "Unmapped ticker") : h.ticker)}${h.ticker.startsWith("CUSIP:") ? `<details class="text-[10px] font-normal"><summary class="cursor-pointer">CUSIP</summary>${escapeHtml(h.ticker.slice(6))}</details>` : ""}${h.isOptions ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">${t('holding.options')}</span>` : ''}${h.isSpouse ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">${t('holding.spouse')}</span>` : ''}${getInlineSignalPillHTML(investor.id, h.ticker)}</div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(h.company)}</div>
                 </div>
               </div>
             </td>
-            <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(tSector(h.sector))}</td>
-            <td class="px-4 py-3 text-right font-bold tabular-nums text-slate-900 dark:text-white text-xs sm:text-sm">${h.weight.toFixed(1)}%</td>
-            <td class="px-4 py-3 text-right">${getQuarterBadgeHTML(h)}</td>
-            <td class="px-4 py-3 text-center">
+            <td data-label="${escapeHtml(t('exp.thSector'))}" class="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(tSector(h.sector))}</td>
+            <td data-label="${escapeHtml(t('exp.thWeight'))}" class="px-4 py-3 text-right font-bold tabular-nums text-slate-900 dark:text-white text-xs sm:text-sm">${h.weight.toFixed(1)}%</td>
+            <td data-label="${escapeHtml(t('exp.thQtr'))}" class="px-4 py-3 text-right">${getQuarterBadgeHTML(h)}</td>
+            <td data-label="${escapeHtml(t('exp.thInMine'))}" class="px-4 py-3 text-center">
               ${inMine
                 ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">${state.lang === "ko" ? "보유 중" : "Owned"}</span>`
                 : `<span class="text-slate-300 dark:text-slate-600 text-xs">—</span>`
