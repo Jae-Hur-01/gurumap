@@ -1,7 +1,28 @@
 {
-  "updatedAt": "2026-12-28T20:51:00Z",
+  "updatedAt": "2026-12-28T22:51:08Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
+    {
+      "id": "ark-news-2026-12-28-ebda47ea41283d94a345",
+      "investorId": "ark",
+      "entity_id": "ark",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Cathie Wood Just Bought Another $9 Million of This Red-Hot Chip Stock - TradingView",
+      "source": "TradingView",
+      "publishedAt": "2026-12-28T20:24:47+00:00",
+      "relativeDate": "Dec 28, 2026",
+      "dateISO": "2026-12-28",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPcVNKYmVsNG1RNS1PV054dEpLemZOT0s0WWt2V1RZWk41ek1kdTdWTHpYYy1SSHJvZnVCOHNuMTNtV1dVWng0QXFVbTJxNE9ZLVdldmZ6SDNKbjBlT0w1RzV4cElaZnZJSWVqanVsVVN3UXFpUUQzbkpEd1dUemZQd1lLZXNITFFETHEwZjBsMFJrclhMX0VFbTNjUzdXa0FBUDVvdFFCVzNiSko4bU80N0ZqSnhJdG9KWUlpa0V1RDJLNG14NVJj?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "캐시 우드, 지금 가장 뜨거운 이 반도체 주식 $9 Million 추가 매수 - TradingView",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
     {
       "id": "ark-news-2026-12-28-6b2ce9d944498392ea39",
       "investorId": "ark",
@@ -45,7 +66,7 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "ark-news-2026-12-28-f586587325e18c0571d7",
+      "id": "ark-news-2026-12-28-7a0ae69d10220f6a1a56",
       "investorId": "ark",
       "entity_id": "ark",
       "category": "media",
@@ -53,16 +74,16 @@
       "action": "MEDIA",
       "tier": "News",
       "deltaWeight": 0,
-      "headline": "Cathie Wood's Flagship ARK Fund Sold About Half Its NVIDIA Stake in Two Weeks. The Stock Is Down 25% This Year as Chip Export Fears Mount - 24/7 Wall St.",
-      "source": "24/7 Wall St.",
-      "publishedAt": "2026-12-28T16:03:00+00:00",
+      "headline": "Cathie Wood’s Flagship ARK Fund Sold About Half Its NVIDIA Stake in Two Weeks. The Stock Is Down 25% This Year as Chip Export Fears Mount - Yahoo Finance",
+      "source": "Yahoo Finance",
+      "publishedAt": "2026-12-28T16:03:19+00:00",
       "relativeDate": "Dec 28, 2026",
       "dateISO": "2026-12-28",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPOEJTUGliYTMxUk9UblVMVXNnZzBHSmJ0MXY2UjIySGtNZXhGYUlCTUE4eE1FX05JYXZKUkFEX2ZGOFlOUDRiME9NZTVzbmNlX0hNeDgyUWtrelhITnZHamRJWmgwSkNMcFhnQjlNb19iUmFERnJkTkFnRXk0OGlvODR5Q1FocjdPb2dWREtBOEJWcGxUb2s1VkN5Q19wN0xyU1d6OXRIM0pyYTNHRUlKeThGNlctaWQ3ZV9ZZ2JyMHhNOUZKYkJHb2FFY08yUU0taDVhRF91NXNuUVU4Zm9Pc0xra0lDNENGWnAteU11SkhUSXZZVWJWMVR1cnVsTEZSQmZjT1NCenExdw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONUFWYnRVTTQwX2R5eUJONTNJMk5oWjNFTTBlakJUWWZneHhHZ1MtQXBDRWtMc1BocjdxRTM1bHJ0UGF1MEs1bmZXWGtqVExzcENiclRIdHdsd3hGeXV5UU5DZVBSMW1HYzJnclZubWl1X0RQWnFkekNjMW5GZTlaVFp2WUI0MDZqNkdBYV9KWnBFaDU4dVFzMEJR?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "캐시 우드의 플래그십 ARK 펀드, 2주 만에 엔비디아 지분 약 절반 매도. 반도체 수출 우려 고조 속 주가 올해 25% 하락 - 24/7 Wall St.",
+      "title_ko": "캐시 우드의 대표 ARK 펀드, 2주 만에 엔비디아 지분 약 절반 매각. 반도체 수출 우려 고조 속 올해 주가 25% 하락 - Yahoo Finance",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -396,27 +417,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "피터 틸, 매수 후 팰런티어 주식으로 45% 수익 거둬 - cwibc.co.id",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "ark-news-2026-12-27-6ff4cb6d758ce0305e2a",
-      "investorId": "ark",
-      "entity_id": "ark",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Cathie Wood Just Sold Nvidia Stock and Bought Archer Aviation. Should Investors Follow Suit for 2027? - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-27T02:52:00+00:00",
-      "relativeDate": "Dec 27, 2026",
-      "dateISO": "2026-12-27",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSnlXaW9ta24xNExOcHN5OFQ2VjJwZjh6d01IVGZMVFlLVFFJc1NZSWhiVmw0TDR3eEtpNEd4RVFfdk02RTNtbC1QZ055cjRWQjZNekdJU2Z5X0FCOHhXQ21jbnN2Qm15WUVma1Z0UkxUQ25xUk5fTGVzQnpsX0NDRGdHRUlxcXRuVmZUOEE2VFNkZGQ2NVBNVA?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "캐시 우드, 엔비디아 주식 매각하고 아처 에비에이션 매수… 2027년 위해 투자자들이 따라야 할까?",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
