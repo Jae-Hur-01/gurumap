@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GuruMap Arena · Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:760px;padding:24px 16px 48px;background:#090f22;color:#f5f7ff;font:15px/1.55 system-ui,sans-serif;color-scheme:dark}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-size:20px;font-weight:800}header img{width:36px;border-radius:11px;vertical-align:middle;margin-right:8px}
+section,article{border:1px solid #303d5b;background:#131e36;border-radius:22px;padding:clamp(14px,4vw,28px);margin-top:16px}
+article{background:radial-gradient(ellipse at 95% 15%,#5148ae,transparent 70%),#192452}
+h1,h2,p{margin:6px 0 10px}h1{font-size:clamp(28px,6vw,42px);letter-spacing:-1px;line-height:1.25}h2{font-size:18px}
+small,p,label{color:#bfcae5}small{font-weight:700;letter-spacing:.05em}strong,output{color:#8df8cd}label{display:block;margin:14px 0 4px;font-weight:600}select,input,button{font:inherit;min-width:0;max-width:100%;padding:11px;border-radius:12px;color:inherit;border:1px solid #435478;background:#0c152b}input,select{width:100%}button{cursor:pointer;font-weight:bold}button.primary{background:#88f3cb;color:#0e2340;border:0;width:100%;margin-top:16px}button:hover{filter:brightness(1.15)}.row>*{flex:1;min-width:0}#rates>div{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:6px;margin:8px 0;font-variant-numeric:tabular-nums}b,p,output{overflow-wrap:anywhere}#result{white-space:pre-line}#msg{display:block;margin:14px 0}#lang{font-size:13px}#log{padding:0;list-style:none}li{border-top:1px solid #344366;padding:10px 0}progress{width:100%;accent-color:#88f3cb}
+</style>
+<header><div><img src="../icons/icon-192.png?v=4" alt="">GuruMap <strong>Arena</strong></div><button id="lang">EN</button></header>
+<article><small>PREVIEW　 /　 PAPER TRADING</small><h1 id="hero"></h1><p id="intro"></p><strong>$100,000 USD　·　BUY & HOLD</strong></article>
+<a id="practice" href="./practice.html" style="display:block;text-align:center;color:#8df8cd;padding:14px;border:1px solid #416275;border-radius:14px;margin-top:14px;font-weight:bold"></a>
+<section id="setup">
+<h2 id="choose"></h2>
+<div class="row"><div><label for="term" id="duration"></label><select id="term"><option value="week"></option><option value="month"></option></select></div>
+<div><label for="start" id="from"></label><input id="start" type="date"></div></div>
+<label for="mine" id="mylabel"></label><input id="mine" placeholder="NVDA, AAPL, SOXL" maxlength="110" autocomplete="off">
+<label for="rival" id="vs"></label><select id="rival"></select>
+<div id="friendbox" hidden><label id="theirlabel" for="theirs"></label><input id="theirs" maxlength="110" placeholder="MSFT, AMD, VOO"></div>
+<p id="lineup"></p>
+<button class="primary" id="play"></button>
+</section>
+<section hidden id="board">
+<small id="dates"></small>
+<h2 id="match"></h2><p id="teams"></p>
+<button id="invite"></button>
+<p id="explain"></p>
+<div id="rates"></div>
+<button class="primary" id="calculate"></button>
+</section>
+<article id="card" hidden><small>GURUMAP ARENA</small><h1 id="winner"></h1><p id="result"></p><div class="row"><button id="share"></button><button id="png">PNG ↓</button></div></article>
+<output id="msg" aria-live="polite"></output>
+<button id="reset" hidden></button>
+<section><h2 id="history"></h2><ul id="log"></ul><p id="note"></p></section>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+</html>
