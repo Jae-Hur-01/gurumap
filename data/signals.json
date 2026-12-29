@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T05:57:41Z",
+  "updatedAt": "2026-12-29T07:28:33Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -417,6 +417,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "억만장자 세스 클라먼, 대형 합병 앞두고 잘 알려지지 않은 주식 지분 거의 두 배로 늘려 - 24/7 Wall St.",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "scion-news-2026-12-27-79d849aa65113e94fb78",
+      "investorId": "scion",
+      "entity_id": "scion",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Burry Just Bought Broadcom, Calling It a “Natural Winner.” Its $43 Billion Backstop Is the Catch - Yahoo Finance",
+      "source": "Yahoo Finance",
+      "publishedAt": "2026-12-27T15:06:48+00:00",
+      "relativeDate": "Dec 27, 2026",
+      "dateISO": "2026-12-27",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcy1BM1JBMVllM0VvclZfN2tYTWhEb21pbHVCaklsOFIweVpIX1l2QWY3YjFFRVlid001M2laeXFxLVFRQkQ1M3lIamhHc0pmWGNKeDMxb3hRVzFSVDZsNnpSNjMwTFg1VW5VMnFVLUxuQXk2OUdkSHJIUm9mbENiQmd3ZlAtbEwwaEwwdEtnMW1qaHhqNzRUNTUzYlY5Z2FH?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "버리가 브로드컴을 매수하며 '자연스러운 승자'라고 평해… $43 Billion 안전장치가 함정 - 야후 파이낸스",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1071,27 +1092,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "tigerglobal-news-2026-12-24-1d002957f27841b897cb",
-      "investorId": "tigerglobal",
-      "entity_id": "tigerglobal",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Billionaire Chase Coleman Bought 602,700 Shares of a Luxury Car Company Already Taking Orders Into 2028 - The Globe and Mail",
-      "source": "The Globe and Mail",
-      "publishedAt": "2026-12-24T20:49:09+00:00",
-      "relativeDate": "Dec 24, 2026",
-      "dateISO": "2026-12-24",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQMVBENkRIMlFneURVcmR0ZTRZMUNPRjlhUnpGZERNYV9VWkpmdGZ6OHlLZ3NmLTZpVTNGTXFHdGVFb1lyN0tRUGxZbmdJeWp5RUgycWVFUFF3QUVKandOYUx0eXNGUVplaXNHR3BPLTJYWGZEM1NMRkVmbmlhYWV4bmFmcWNoWkJZM2t6d0pvNjQwNWdtRXVQc0RhYm1sTzQtdmltc29yaW4wczJadVZINC1lWjJYV2ZuT3B5TUpBTWh2MXpkT194dExiZTZ5ZEJfaW5zTTB3a1I1TGxDeTRLNWJ4cG9LNU9ySWRjNFNUemZUZFZfUDV5cGo4S2dtbXE3WC04WnRoTGlOUVE0Qjl0NXZrSTZLQQ?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "억만장자 체이스 콜먼, 2028년까지 주문 밀려든 럭셔리 자동차 기업 주식 60만 2,700주 매수 - 더 글로브 앤 메일",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "america_first-news-2026-12-24-c1a6b4f646aede22a1b1",
       "investorId": "america_first",
       "entity_id": "america_first",
@@ -1507,6 +1507,28 @@
       ]
     },
     {
+      "id": "kr_retail-news-2026-12-08-12618d66c02ae99f5e96",
+      "investorId": "kr_retail",
+      "entity_id": "kr_retail",
+      "category": "media",
+      "ticker": "KR-MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "“벌어준게 얼마인데, 일탈 한번 봐줍시다”…서학개미 순매수 1위로 - 매일경제 마켓",
+      "source": "매일경제 마켓",
+      "publishedAt": "2026-12-08T08:00:00+00:00",
+      "relativeDate": "Dec 8, 2026",
+      "dateISO": "2026-12-08",
+      "impactNote": "Theme coverage · Not holdings",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1LeE9zM0tNU3VTWFlrNnhoYjhjcjNCMzdVQXFOYlRPdURpblUtNmJmYXItbWNvVU41Tzl1THA2Z2Fza0tTQ3l5OFAzSWN2SUFfTXc?oc=5",
+      "linkLabel": "Read article",
+      "title_ko": "“벌어준게 얼마인데, 일탈 한번 봐줍시다”…서학개미 순매수 1위로 - 매일경제 마켓",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_en": "“It’s time to look at once” ...South Korea's private investor sequencing 1",
+      "titleEnProvider": "argos-ko-en"
+    },
+    {
       "id": "edgar-ark-000110465926135264",
       "investorId": "ark",
       "ticker": "13D/G",
@@ -1565,28 +1587,6 @@
           "security": "Common Stock"
         }
       ]
-    },
-    {
-      "id": "kr_retail-news-2026-12-07-12618d66c02ae99f5e96",
-      "investorId": "kr_retail",
-      "entity_id": "kr_retail",
-      "category": "media",
-      "ticker": "KR-MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "“벌어준게 얼마인데, 일탈 한번 봐줍시다”…서학개미 순매수 1위로 - 매일경제 마켓",
-      "source": "매일경제 마켓",
-      "publishedAt": "2026-12-07T20:51:13+00:00",
-      "relativeDate": "Dec 7, 2026",
-      "dateISO": "2026-12-07",
-      "impactNote": "Theme coverage · Not holdings",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1LeE9zM0tNU3VTWFlrNnhoYjhjcjNCMzdVQXFOYlRPdURpblUtNmJmYXItbWNvVU41Tzl1THA2Z2Fza0tTQ3l5OFAzSWN2SUFfTXc?oc=5",
-      "linkLabel": "Read article",
-      "title_ko": "“벌어준게 얼마인데, 일탈 한번 봐줍시다”…서학개미 순매수 1위로 - 매일경제 마켓",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_en": "“Look how much we’ve made. Let’s forgive one misstep.” Stock tops Korean retail investors’ net purchases",
-      "titleEnProvider": "manual"
     },
     {
       "id": "america_first-news-2026-12-04-590d32684dce9d11cbad",
