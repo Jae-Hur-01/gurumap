@@ -6666,9 +6666,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (state.lang === 'ko') {
         type(m.chemistry,60,318,78,lime,700,900);
       } else {
-        const split = m.chemistry.lastIndexOf(' ');
-        type(m.chemistry.slice(0,split),60,312,41,lime,455,800);
-        type(m.chemistry.slice(split+1),530,318,68,lime,230,900);
+        type(m.chemistry,60,316,50,lime,690,900);
       }
       type(m.match,65,372,32,cream,700,700);
       type(m.best.themePct == null ? m.tier : dnaLabel(m.best)+' · '+m.tier,65,415,28,muted,700,600);
