@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T04:08:47Z",
+  "updatedAt": "2026-12-29T05:57:41Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -337,6 +337,26 @@
       "verificationStatus": "source_linked_not_independently_verified"
     },
     {
+      "id": "nps-news-2026-12-28-5286e1f58a936e33db0f",
+      "investorId": "nps",
+      "entity_id": "nps",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "FX authorities, National Pension Service extend $65b currency swap deal by one year - 헤럴드경제",
+      "source": "헤럴드경제",
+      "publishedAt": "2026-12-28T06:26:24+00:00",
+      "relativeDate": "Dec 28, 2026",
+      "dateISO": "2026-12-28",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE14dzdKRVVCdkpvcU1VTTlaeHpZLXZkNTlOSnpndHNTdlhPdFBJOHVhMHpmTGxjSk5kX1JMRzVtQWptUGNDaUU2ckkzeWY1VnY1WVRWU3hHUQ?oc=5",
+      "linkLabel": "Read article",
+      "title_ko": "FX authorities, National Pension Service extend $65b currency swap deal by one year - 헤럴드경제",
+      "verificationStatus": "source_linked_not_independently_verified"
+    },
+    {
       "id": "nps-news-2026-12-28-f80741353d583bbe65bf",
       "investorId": "nps",
       "entity_id": "nps",
@@ -356,26 +376,6 @@
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "한국은행·기재부, 국민연금과의 $65 Billion 통화스와프 2027년 말까지 연장 - 빅고 파이낸스",
       "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "nps-news-2026-12-28-5dc7534b848a0e9bb1c3",
-      "investorId": "nps",
-      "entity_id": "nps",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Foreign Exchange Authorities and National Pension Service Extend $65 Billion Swap Deal to Next Year - 조선일보",
-      "source": "조선일보",
-      "publishedAt": "2026-12-28T05:37:41+00:00",
-      "relativeDate": "Dec 28, 2026",
-      "dateISO": "2026-12-28",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYUxSaXNYczBkaUFsN2hDSGdjY1ZFdGFDM2lQa1FqQlRobXhOV09RMTB3QVNuYTZXTEJoZnJZMUtfLVVZUmc5TDlPakxEOEtMQWNvMWpZYWo5MHpiVXhBbHNFTE9vb3hZZHBxbExPN0ltcFNQS3RzRFpBVHhMVUhOeW9naTZmRGtoa1NGaGlB?oc=5",
-      "linkLabel": "Read article",
-      "title_ko": "Foreign Exchange Authorities and National Pension Service Extend $65 Billion Swap Deal to Next Year - 조선일보",
-      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "icahn-news-2026-12-27-040a64cffb232b3a15df",
