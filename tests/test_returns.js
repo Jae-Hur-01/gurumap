@@ -360,7 +360,7 @@ vm.runInContext(`
       const m=roastModel(scores);
       assert.equal(m.joke,profile.lines[0][lang==='ko'?0:1]);
       assert(roastText(m).includes(m.tier));
-      assert.equal(m.sectorDNA,lang==='ko'?'섹터 DNA 94.1%':'Sector DNA 94.1%');
+      assert.equal(m.chemistry,lang==='ko'?'투자 궁합 94.1%':'Investment Chemistry 94.1%');
       assert(m.match.endsWith('38.2%'));
       assert.deepEqual(m.meters,roastModel(scores,4).meters);
       assert(m.meters.every(([,value])=>Number.isInteger(value)&&value>=1&&value<=99));
