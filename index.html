@@ -1448,10 +1448,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
             <span data-i18n="welcome.roast">🌶️ Roast my picks</span>
             <span data-i18n="welcome.roastRecommended" class="whitespace-nowrap rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] leading-4 text-indigo-900">Start here!</span>
           </button>
-          <button id="welcome-cta-match" type="button" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-indigo-700 dark:text-indigo-300 hover:underline flex items-center justify-center gap-2">
-            <span data-i18n="welcome.ctaMatch">See my Buffett-style demo match</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
           <button id="welcome-cta-portfolio" data-i18n="welcome.ctaPort" type="button" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition-colors">
             Build my portfolio
           </button>
@@ -2634,7 +2630,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'welcome.chip1': 'Portfolio match',
         'welcome.chip2': 'Investor news',
         'welcome.chip3': 'Share card',
-        'welcome.ctaMatch': 'See my Buffett-style demo match',
         'welcome.ctaPort': 'Build my portfolio',
         'welcome.ctaExplore': 'Explore {entityCount} portfolios',
         'welcome.dontShow': "Don't show again",
@@ -2961,7 +2956,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'welcome.chip1': '포트폴리오 매칭',
         'welcome.chip2': '투자자 뉴스',
         'welcome.chip3': '결과 카드 공유',
-        'welcome.ctaMatch': '버핏 스타일 데모 매칭 보기',
         'welcome.ctaPort': '내 포트폴리오 만들기',
         'welcome.ctaExplore': '{entityCount}개 대상 둘러보기',
         'welcome.dontShow': '다시 보지 않기',
@@ -8769,7 +8763,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const btnOpen = document.getElementById('btn-open-welcome');
       const btnClose = document.getElementById('welcome-modal-close');
       const modal = document.getElementById('welcome-modal');
-      const ctaMatch = document.getElementById('welcome-cta-match');
       const ctaPortfolio = document.getElementById('welcome-cta-portfolio');
       const ctaExplore = document.getElementById('welcome-cta-explore');
 
@@ -8781,12 +8774,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
         });
         modal.addEventListener('click', (e) => {
           if (e.target === modal) closeWelcomeModal();
-        });
-      }
-      if (ctaMatch) {
-        ctaMatch.addEventListener('click', () => {
-          closeWelcomeModal();
-          switchTab('matcher', demoPositions());
         });
       }
       if (ctaPortfolio) {
