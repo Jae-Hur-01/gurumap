@@ -2,7 +2,7 @@
 <html lang="en" class="light">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GuruMap - 13F Portfolio Comparator</title>
@@ -1204,6 +1204,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
       <span data-i18n="footer.sources">© 2026 GuruMap · SEC 13F · US Congress Disclosures</span>
+      <button id="ga-settings" hidden type="button" class="underline"></button>
       <a href="./privacy.html" data-i18n="footer.privacy" class="hover:text-blue-600 dark:hover:text-blue-400 underline-offset-2 hover:underline transition-colors font-medium">Privacy Policy</a>
     </div>
     </footer>
@@ -1585,6 +1586,101 @@ body:not(.feed-pending) #feed-startup { display:none; }
     </div>
   </div>
 
+  <aside id="ga-choice" hidden style="position:fixed;bottom:calc(5rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,420px);z-index:45;background:#172033;color:white;padding:16px;border-radius:16px;font-size:14px;max-height:48dvh;overflow:auto">
+    <p id="ga-info"></p>
+    <a id="ga-policy" href="./privacy.html" target="_blank" rel="noopener" class="underline"></a>
+    <div style="display:flex;gap:12px;margin-top:12px">
+      <button id="ga-no" style="flex:1;border:1px solid;border-radius:10px;padding:10px"></button>
+      <button id="ga-yes" style="flex:1;border:1px solid;border-radius:10px;padding:10px"></button>
+    </div>
+  </aside>
+  <script>
+  // Keep disabled until the web stream and Play disclosure are ready.
+  function setupMetrics() {
+    const id = '';
+    if (!/^G-[A-Z0-9]{10}$/.test(id)) return;
+    const key = 'gurumap.metrics.v1';
+    const el = name => document.getElementById('ga-'+name);
+    const choice = el('choice');
+    const read = () => { try { return localStorage.getItem(key); } catch { return 'no'; } };
+    const ref = document.referrer;
+    const app = /^android-app:\/\/io\.github\.jae_hur_01\.gurumap(\/|$)/.test(ref);
+    const surface = app ? 'android_twa' :
+      (matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'standalone' : 'web');
+    const source = new URLSearchParams(location.search).get('utm_source');
+    const channel = ['threads','instagram','linkedin','dm'].includes(source) ? source :
+      app ? 'android' : /^https:\/\/(www\.)?threads\.(net|com)\//.test(ref) ? 'threads' :
+      location.hash === '#quick-match' ? 'quick_link' : ref ? 'other' : 'direct_unknown';
+    let started = false;
+    function tag() { window.dataLayer.push(arguments); }
+    function start() {
+      if (started || read() !== 'yes') return;
+      started = true;
+      window.dataLayer = window.dataLayer || [];
+      tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      tag('js',new Date());
+      tag('config',id,{
+        send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false,
+        cookie_prefix:'gm',cookie_path:'/gurumap/',cookie_domain:'none',cookie_expires:7776000,cookie_update:false,
+        page_location:'https://jae-hur-01.github.io/gurumap/',page_title:'GuruMap',page_referrer:'',
+        gm_surface:surface,gm_channel:channel
+      });
+      trackUsage = (name, investor) => {
+        if (read() !== 'yes') return;
+        const params = {gm_surface:surface,gm_channel:channel};
+        if (name === 'investor_view') {
+          if (!getCurrentExplorerPool().some(item => item.id === investor)) return;
+          params.gm_investor = investor;
+        }
+        tag('event',name,params);
+      };
+      trackUsage('page_view');
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id='+id;
+      document.head.append(script);
+    }
+    function stop() {
+      window['ga-disable-'+id] = true;
+      trackUsage = () => {};
+      for (const item of document.cookie.split('; ')) {
+        const name = item.split('=')[0];
+        if (/^gm_+ga($|_)/.test(name)) document.cookie = name+'=; Max-Age=0; Path=/gurumap/; Secure';
+      }
+      if (started) location.reload();
+    }
+    function localize() {
+      const ko = state.lang === 'ko';
+      el('settings').textContent = ko ? '이용 통계 설정' : 'Analytics settings';
+      el('info').textContent = ko ?
+        '선택 사항 · Google Analytics 쿠키로 방문·재방문, 대략적 지역, 접속 경로, 공개 투자자 조회와 매칭·카드·공유 이용을 분석해요. 내 종목과 금액은 보내지 않아요. 하단에서 언제든 변경할 수 있어요.' :
+        'Optional Google Analytics cookies measure visits, returns, approximate region, entry source, public investor views, matches, cards and share clicks. No holdings or amounts. Change this in the footer anytime.';
+      el('policy').textContent = ko ? '개인정보처리방침' : 'Privacy policy';
+      el('no').textContent = read()==='yes' ? (ko?'철회 및 새로고침':'Withdraw & reload') : (ko?'거절':'Decline');
+      el('yes').textContent = ko?'동의':'Allow';
+    }
+    function decide(value) {
+      choice.hidden = true;
+      try { localStorage.setItem(key,value); } catch { stop(); return; }
+      if (value === 'yes') start(); else stop();
+    }
+    el('no').onclick = () => decide('no');
+    el('yes').onclick = () => decide('yes');
+    el('settings').hidden = false;
+    el('settings').onclick = () => { localize(); choice.hidden = false; };
+    window.addEventListener('storage',e => {
+      if (e.key === key || e.key === null) {
+        choice.hidden = true;
+        if (read() === 'yes') start(); else stop();
+      }
+    });
+    document.getElementById('btn-lang-toggle').addEventListener('click',()=>setTimeout(localize,0));
+    localize();
+    choice.hidden = !!read();
+    start();
+  }
+  window.addEventListener('load',setupMetrics);
+  </script>
   <script>
     // ==================== DATA & CONSTANTS ====================
     const SECTOR_COLORS = {
@@ -3126,6 +3222,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
     }
 
+    var trackUsage = () => {};
     function setLanguage(lang) {
       if (!I18N[lang]) return;
       state.lang = lang;
@@ -4492,6 +4589,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         grid.querySelectorAll('.investor-card').forEach(btn => {
           btn.addEventListener('click', () => {
             setSelectedExplorerId(btn.dataset.investorId);
+            trackUsage('investor_view',btn.dataset.investorId);
             state.selectedHoldingTicker = null;
             renderExplorer();
           });
@@ -6736,6 +6834,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const avatar = await loadAvatarImage(m.best.investor);
         if (seq!==renderSequence) return;
         drawRoast(canvas.getContext('2d'),m,avatar);
+        trackUsage('roast_render');
       } else {
         cardCopy = buildPersonaSummaryText();
         await drawPersonaShareCard(seq,canvas);
@@ -8461,6 +8560,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('btn-open-share-card').addEventListener('click', openShareCardModal);
       document.getElementById('share-details').onclick = closeShareCardModal;
       document.getElementById('share-friend').onclick = async () => {
+        trackUsage('share_click');
         const copy = () => document.getElementById('btn-copy-persona-text').click();
         if (!navigator.share) return copy();
         try {
@@ -8757,6 +8857,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         state.comparedInvestorId = null;
         state.matcherSearch = document.getElementById('matcher-search').value = '';
         switchTab('matcher', rows);
+        trackUsage('quick_match');
         window.scrollTo(0, 0);
         openShareCardModal();
       };
