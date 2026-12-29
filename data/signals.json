@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T16:58:01Z",
+  "updatedAt": "2026-12-29T20:53:48Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -819,6 +819,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "oaktree-news-2026-12-27-292259aad4fce664d615",
+      "investorId": "oaktree",
+      "entity_id": "oaktree",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "BROOKFIELD CORP. Market Cap – OTC:BKFOF - TradingView",
+      "source": "TradingView",
+      "publishedAt": "2026-12-27T09:57:41+00:00",
+      "relativeDate": "Dec 27, 2026",
+      "dateISO": "2026-12-27",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5BV04xbzhJZHJsR090bzhEQlBJSjJHVnMybVVmTjhXbkZ2ZjlHWHJLSFNEdWFSN2hyb0NLS3Q1NmRHQ3dtcmk1eVVsUkZQWHFhMnpuTXhOMl9jd2NRc0xUeDU2VUZDNHZMOGFGYzRKZEU2YnZMM25V?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "브룩필드 코퍼레이션 시가총액 - OTC:BKFOF - 트레이딩뷰",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "thiel-news-2026-12-27-e54884fb46f60b94fdae",
       "investorId": "thiel",
       "entity_id": "thiel",
@@ -1068,27 +1089,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "핵심 사실: 코어위브, 3분기 매출 168% 성장 기록; 브래드 거스트너 주식 재매수 - 트레이딩뷰",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "scion-news-2026-12-25-193e22c6ea57d8a9cead",
-      "investorId": "scion",
-      "entity_id": "scion",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Michael Burry Just Bought Broadcom Stock and Got Out of Nvidia. Here's What I Think About Broadcom. - Nasdaq",
-      "source": "Nasdaq",
-      "publishedAt": "2026-12-25T06:31:00+00:00",
-      "relativeDate": "Dec 25, 2026",
-      "dateISO": "2026-12-25",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPMFNWVWVrWmRKZjExQUlYN1A3NVNjSTJQeUtqcjVQTjNxV2dkSnhvZVNQa0YxYm1RVDVNR00xUUJGT0F1Tkllc19vbGUyU1VwRFVqR3ZoM1hSbXJOYkJPTUVnYW0xSms4MnhFT19FWW5ObERvb3hVakNfVVNkNmJ4QUFIV0tEcms0ZzFReVZqSjRGdmxWNlZQN05zNlAybFlLTG9MUGhlQXczTVYySkc1a01HUEVvMFU?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "마이클 버리, 브로드컴 주식 매수하고 엔비디아는 매도... 브로드컴에 대한 생각 - 나스닥",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
