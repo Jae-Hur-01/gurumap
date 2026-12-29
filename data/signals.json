@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-29T01:58:46Z",
+  "updatedAt": "2026-12-29T04:08:47Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
-      "id": "bridgewater-news-2026-12-29-4431bfbd04011738a991",
+      "id": "bridgewater-news-2026-12-29-f9a5c7a4bbc0cdfed42a",
       "investorId": "bridgewater",
       "entity_id": "bridgewater",
       "category": "media",
@@ -11,16 +11,16 @@
       "action": "MEDIA",
       "tier": "News",
       "deltaWeight": 0,
-      "headline": "Bridgewater Bancshares COO sells $24,560 in common stock - Investing.com",
-      "source": "Investing.com",
-      "publishedAt": "2026-12-29T00:57:03+00:00",
+      "headline": "Bridgewater Bancshares COO sells $24,560 in common stock - Investing.com South Africa",
+      "source": "Investing.com South Africa",
+      "publishedAt": "2026-12-29T01:00:18+00:00",
       "relativeDate": "Dec 29, 2026",
       "dateISO": "2026-12-29",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNjc5VDFJRlNFdHA1d0VlR0FrNzFucEUta1Y5Qno3NWk4Z3ZYYzltUmNHdUxTbHVab0JXUnlqWlUwQ0htamZxcGRTZnJfeVlkWnFoS09XbFBCQnZaSnZBY0tkeElHYXAzYUJRV0NnN3dPR2JzN0tFQ3RtbWRqZEM3S08yX0JQcWlEbmRiM25aRHM2ck9WczhJS0NUVFJtNGl6bHJGVXNHWjJNWkVla0VvMFZHbVJWdGFQU2hj?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxObEg1eWN0enJGSXk2dTNKanpBb281UjNOdlUyWlBHTzU2U1JGYU5vUk4zSTVVOHVreEJSUlVZUHFFZkRnbGRKbnNHUVFZb2ZvQmRybXJ2QUM3SEtxbXBhU2dQM2Y0dXc1cUJoTVJDb2t4LWJNeUxZSkZ3ZXFMcDhtQUgxMnJ6Z0Y4Z2xTTlczZnJVMkxzVUhtZkdXQ3d3S0lGa3UtZEhGUUJzUzIzZDBkbFdSb1JPdw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브리지워터 뱅크셰어스 COO, 보통주 $24,560 매도 - Investing.com",
+      "title_ko": "브리지워터 뱅크셰어스 COO, 보통주 $24,560어치 매도 - Investing.com South Africa",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -358,7 +358,7 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "nps-news-2026-12-28-2b95a6da79a6dfbf7af3",
+      "id": "nps-news-2026-12-28-5dc7534b848a0e9bb1c3",
       "investorId": "nps",
       "entity_id": "nps",
       "category": "media",
@@ -366,15 +366,15 @@
       "action": "MEDIA",
       "tier": "News",
       "deltaWeight": 0,
-      "headline": "Authorities extend $65 billion currency swap deal with National Pension Service through end of 2027 - 머니투데이",
-      "source": "머니투데이",
-      "publishedAt": "2026-12-28T05:23:04+00:00",
+      "headline": "Foreign Exchange Authorities and National Pension Service Extend $65 Billion Swap Deal to Next Year - 조선일보",
+      "source": "조선일보",
+      "publishedAt": "2026-12-28T05:37:41+00:00",
       "relativeDate": "Dec 28, 2026",
       "dateISO": "2026-12-28",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Od0JDVVpINlZQZllvcERfUGh6djQwVmdhTTZqbWxDVlFnMVplQXd0VHZ1SEQ3VVBYZFh2QjN6clNxc2lveHhNLU95YnJURUZrNC10ZGUxakRzbjM1NldSbzBkOE13TnpEWWtqZVEzOA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYUxSaXNYczBkaUFsN2hDSGdjY1ZFdGFDM2lQa1FqQlRobXhOV09RMTB3QVNuYTZXTEJoZnJZMUtfLVVZUmc5TDlPakxEOEtMQWNvMWpZYWo5MHpiVXhBbHNFTE9vb3hZZHBxbExPN0ltcFNQS3RzRFpBVHhMVUhOeW9naTZmRGtoa1NGaGlB?oc=5",
       "linkLabel": "Read article",
-      "title_ko": "Authorities extend $65 billion currency swap deal with National Pension Service through end of 2027 - 머니투데이",
+      "title_ko": "Foreign Exchange Authorities and National Pension Service Extend $65 Billion Swap Deal to Next Year - 조선일보",
       "verificationStatus": "source_linked_not_independently_verified"
     },
     {
