@@ -3933,6 +3933,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return {summary, detail};
     }
 
+    function classicScoreLabel(r) {
+      return t('match.overallScore') + ' ' + r.overall.toFixed(1) + '%';
+    }
+
     function chemistryLabel(r) {
       return (state.lang === 'ko' ? '투자 궁합 ' : 'Investment Chemistry ') + r.sectorCosinePct.toFixed(1) + '%';
     }
@@ -6385,14 +6389,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const top3 = superResults.slice(0, 3);
       const topMega = megaResults[0];
       const persona = derivePersonaArchetype(myStats, effective.sectorWeights, top3[0], topMega);
-      const topMatchesLine = top3.map(r => `${r.investor.name} ${r.overall.toFixed(0)}%`).join(' · ');
+      const topMatchesLine = top3.map(r => r.investor.name).join(' · ');
       const sharedLine = top3[0] && top3[0].sharedTickers.length > 0 ? top3[0].sharedTickers.slice(0, 6).join(', ') : (state.lang === 'ko' ? '없음' : 'None yet');
       return [
         isQuickMatch() ? quickLabel() + ' · ' + myStats.items.map(p => p.ticker).join(', ') : myStats.items.some(isDemoPosition) ? (state.lang === 'ko' ? '예시 포트폴리오 · 데모' : 'DEMO · Example holdings') : '',
         state.lang === 'ko' ? `GuruMap 투자 유형 · ${persona.title}` : `GuruMap Investor Persona: ${persona.title}`,
-        persona.tagline, dnaLabel(top3[0]),
+        persona.tagline, classicScoreLabel(top3[0]), top3[0].investor.name + ' · ' + roastTier(top3[0].overall, state.lang === 'ko'),
         state.lang === 'ko' ? `유사도 상위 투자자 · ${topMatchesLine}` : `Top Superinvestor Matches: ${topMatchesLine}`,
-        topMega ? `${state.lang === 'ko' ? '가장 비슷한 펀드 ·' : 'Closest Benchmark:'} ${topMega.investor.name} (${topMega.overall.toFixed(0)}%)` : '',
+        topMega ? `${state.lang === 'ko' ? '가장 비슷한 펀드 ·' : 'Closest Benchmark:'} ${topMega.investor.name}` : '',
          `${state.lang === 'ko' ? '공통 종목 ·' : 'Shared Tickers:'} ${sharedLine}`,
         !isQuickMatch() && state.unwrapETFs ? (state.lang === 'ko' ? '(ETF 예시 구성 비중 반영)' : '(Includes illustrative ETF look-through weights)') : '',
         state.lang === 'ko' ? 'GuruMap 포트폴리오 유사도' : 'Illustrative 13F match via GuruMap',
@@ -6626,7 +6630,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         best, joke, meters: labels.map((label,i)=>[label,Math.max(1,Math.min(99,Math.round(50 + (values[i]-50)*strength)))]),
         mode: isQuickMatch() ? quickLabel() : holdings.some(isDemoPosition) ? pick('예시 포트폴리오','Demo portfolio') : pick('내 포트폴리오','My portfolio'),
         chemistry: chemistryLabel(best),
-        match: best.investor.name + pick(' · 종합 유사도 ', ' · Overall match ') + best.overall.toFixed(1) + '%',
+        investorName: best.investor.name,
+        basis: pick('업종별 투자 비중 기준', 'Based on sector weights'),
         note: pick('선택한 투자자 기준 · 재미로 보는 성향 점수', 'Just for fun · Traits vary by selected investor'),
         cta: pick('넌 누구랑 닮았어?', 'Who’s your match?'),
         prompt: isQuickMatch()
@@ -6636,7 +6641,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function roastText(m) {
-      return [m.title, m.mode, m.chemistry, m.match, m.tier, m.best.themePct == null ? '' : dnaLabel(m.best), '', ...m.joke, '', m.note,
+      return [m.title, m.mode, m.chemistry, m.investorName + ' · ' + m.tier, m.basis, '', ...m.joke, '', m.note,
         ...m.meters.map(([name,n])=>name+' '+n+'/100'), '', m.cta, m.prompt, 'GuruMap · '+challengeURL].join('\n');
     }
 
@@ -6664,8 +6669,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       } else {
         type(m.chemistry,60,316,50,lime,690,900);
       }
-      type(m.match,65,372,32,cream,700,700);
-      type(m.best.themePct == null ? m.tier : dnaLabel(m.best)+' · '+m.tier,65,415,28,muted,700,600);
+      type(m.investorName+' · '+m.tier,65,372,32,cream,700,700);
+      type(m.basis,65,415,28,muted,700,600);
       if (m.best.overall>0) {
         drawCircularImage(ctx,img,905,269,110,orange,7);
         if (!img) {
@@ -6803,7 +6808,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       ctx.font = '700 17px system-ui, sans-serif';
       ctx.fillStyle = '#a7f3d0';
-      ctx.fillText(dnaLabel(top3[0]), 404, 70, 270);
+      ctx.fillText(classicScoreLabel(top3[0]), 404, 70, 270);
 
       // Left column: Persona Archetype Title
       ctx.fillStyle = '#93c5fd';
@@ -6868,7 +6873,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         ctx.fillStyle = '#0f172a';
         ctx.font = '800 11.5px Inter, system-ui, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(`#1  ${state.lang === 'ko' ? '유사도' : 'MATCH'} · ${top3[0].overall.toFixed(0)}%`, heroCX, heroCY + heroR + 4);
+        ctx.fillText(roastTier(top3[0].overall, state.lang === 'ko'), heroCX, heroCY + heroR + 4, pillW - 12);
         ctx.textAlign = 'left';
       }
 
@@ -6899,16 +6904,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
         ctx.fillStyle = idx === 0 ? '#fde047' : '#94a3b8';
         ctx.font = '700 10px Inter, system-ui, sans-serif';
-        ctx.fillText(`#${idx + 1} ${tStyle(r.investor.style).toUpperCase()}`, cx + 80, startY + 30);
+        ctx.fillText(`#${idx + 1} ${tStyle(r.investor.style).toUpperCase()}`, cx + 80, startY + 44, 174);
 
         ctx.fillStyle = '#ffffff';
-        ctx.font = '800 28px Inter, system-ui, sans-serif';
-        ctx.fillText(`${r.overall.toFixed(0)}%`, cx + 80, startY + 62);
-
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = '700 13.5px Inter, system-ui, sans-serif';
-        const nm = r.investor.name.length > 18 ? r.investor.name.slice(0, 17) + '…' : r.investor.name;
-        ctx.fillText(nm, cx + 80, startY + 87);
+        ctx.font = '800 17px Inter, system-ui, sans-serif';
+        ctx.fillText(r.investor.name, cx + 80, startY + 74, 174);
       });
 
       // Bottom Footer Stats: Benchmark (with tiny emblem) + Shared Tickers + Watermark
@@ -6920,7 +6920,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         drawCircularImage(ctx, imgMega, 88, 461, 18, 'rgba(94, 234, 212, 0.55)', 2);
       }
 
-      const megaText = topMega ? `${topMega.investor.name} (${topMega.overall.toFixed(0)}%)` : '—';
+      const megaText = topMega ? topMega.investor.name : '—';
       const sharedText = top3[0] && top3[0].sharedTickers.length > 0 ? top3[0].sharedTickers.slice(0, 6).join(', ') : (state.lang === 'ko' ? '공통 종목 없음' : 'No shared tickers');
 
       ctx.fillStyle = '#94a3b8';
