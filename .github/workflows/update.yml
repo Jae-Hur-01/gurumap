@@ -72,3 +72,8 @@ jobs:
           done
           echo "::error::Could not publish signals after three attempts."
           exit 1
+
+      - name: Audit published match evidence against EDGAR
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)' }}
+        run: python3 scripts/audit_sec.py
