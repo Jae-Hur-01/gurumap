@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T07:16:14Z",
+  "updatedAt": "2026-12-30T08:59:35Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -66,6 +66,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "pershing-news-2026-12-30-13df5626a0242dc1b6f2",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Bill Ackman Warns of ‘Massive’ Cybersecurity Threat as CRWD, PANW, and OKTA Stocks Rise - TipRanks",
+      "source": "TipRanks",
+      "publishedAt": "2026-12-30T08:14:40+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcEVxREF2SWJZWTljemJ0TUhfQWFRLW0tQjVZdGdoQjBuS1JfcDdJclo5REUzcUh4NDBVUEpGZkU5U1luOTdnSG1tRVI4cjUzRDRJb3RNdHI1Y1Y5VVN1WWpqNDFkRWxURDVNRmlob3lEOEdzUXpLcVJYZmpubm5VWHdWanpyZmh2bU83ektTTjZPZFB5ckNqWjdkMk9UenVtMHB6UXR4NjFINmxSWVJUaVotQQ?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "빌 애크먼, CRWD·PANW·OKTA 주가 상승 속 '대규모' 사이버 보안 위협 경고 - TipRanks",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "nps-news-2026-12-30-90a4cd96dffc6e14ded1",
       "investorId": "nps",
       "entity_id": "nps",
@@ -84,6 +105,27 @@
       "linkLabel": "Read article",
       "title_ko": "National Pension Service Fund Return Rate Falls to 8.25% - 조선일보",
       "verificationStatus": "source_linked_not_independently_verified"
+    },
+    {
+      "id": "pershing-news-2026-12-30-1fe7f08ab65c9de15d07",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Bill Ackman Flags ‘Massive Global Cyber Security Problem’ As Palantir Security Chief Posts Tips After Google Gemini AI Hack — CRWD, PANW, OKTA Inch Higher - Stocktwits",
+      "source": "Stocktwits",
+      "publishedAt": "2026-12-30T06:44:00+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxQdTM3RlhvTmZXV1kzSjRQbEd5R2ZCdmtmVHVTUUNhZmUxYVhGVzJPNnhmRTl5d3U5a2xseUE0V3ZFRGx3X1RqQlJJem16WXNZUUcxbHhaeGNlN3lHVERZbXpQRWhfN0l4TURHczQ4cGtiaDllSDRFbHJnVm00ZVlIcGdJVUd6c01SVVNaVXVMZmZHY2prMnZvV0t4YVBsek16eGs1RmRSdWVoVmxRN2ZRZGZXRTRpMWMzSVdqczFkczRwR2ZCVUVhSFQwakp0d212VmVtUUotaWJRbjJUWHVOdkg1QjFESUxLS0czS1JOVjdlaXpYdzc2Qk1wWUFPS0huVS1wb1ZJMmMtQVdBQ05lNWR4Y2hXa09XVjQ0OHhYOC1TYWgwR2NoUmYyWXFYaDRVUDFoSU1jMA?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "빌 애크먼, 구글 제미나이 AI 해킹 후 팰런티어 보안 책임자가 팁 게시한 가운데 '대규모 글로벌 사이버 보안 문제' 지적… CRWD·PANW·OKTA 소폭 상승 - Stocktwits",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "icahn-news-2026-12-30-a2b2b22c6220d298a919",
@@ -888,27 +930,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "pershing-news-2026-12-27-065813f08b8b9886854a",
-      "investorId": "pershing",
-      "entity_id": "pershing",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Uber accounts for 11.5% of Pershing Square’s po... - Pluang",
-      "source": "Pluang",
-      "publishedAt": "2026-12-27T13:47:18+00:00",
-      "relativeDate": "Dec 27, 2026",
-      "dateISO": "2026-12-27",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNb0NvRi1lS0pBcF9Cckg2SGxHYkozTzRDd0NLU1hwRi1jWUZyVlhNbnBscV9XQmZYQ09mRmo4UmlSMnlYQmVpaVVTTDNkbTlwRUVZOWRlMkltZVNUMTdlNVpnWmtsdG9xT0RvZGpmemhsV25INUMwMjlBYkRPN0dtNXozejZncHJCRDZaM21qQkYtLWY5azd5M2RHU0E1QWFwSFE?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "우버는 퍼싱 스퀘어 포트폴리오의 11.5%를 차지합니다 - 플루앙",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "duquesne-news-2026-12-27-b4e4fcff50aa3f4c9a2e",
       "investorId": "duquesne",
       "entity_id": "duquesne",
@@ -1094,27 +1115,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "억만장자 스탠리 드러켄밀러 펀드, 약 140만 주 처분하고 미국 주요 항공사 2곳서 손 떼",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "oaktree-news-2026-12-26-b9af2d39cd148a6014e9",
-      "investorId": "oaktree",
-      "entity_id": "oaktree",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Brookfield Corp (HAM:V5T) Stock PDF (Updated: 2026/12/26) - GuruFocus",
-      "source": "GuruFocus",
-      "publishedAt": "2026-12-26T14:10:52+00:00",
-      "relativeDate": "Dec 26, 2026",
-      "dateISO": "2026-12-26",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBseGF1OUdmaWt5OFVrV1hFZUplU2J5WFVFMll2NWFmOFB3YTd2TlltdXBIcmlBWnNTbzlwYjVYOHhZcHlYRnQtQ0JUODI2UmVkR0dTd2VUcHVfQQ?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Brookfield Corp (HAM:V5T) 주식 PDF (업데이트: 2026/12/26) - GuruFocus",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
