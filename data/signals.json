@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T08:59:35Z",
+  "updatedAt": "2026-12-30T10:54:32Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -66,6 +66,26 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "pershing-news-2026-12-30-795ba63315c49286899f",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Billionaire investor Bill Ackman has a solution for global cybersecurity worries, says ‘This is not going - The Economic Times",
+      "source": "The Economic Times",
+      "publishedAt": "2026-12-30T09:43:17+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQUVZ5NXZ0R21FcTNKYXBEbUc3aWpudzhRUlVOQXlDV2VfbGNtNzV3eUFlczhkb2lYaU5EUm1TVjJXb0FVNmd3NGlqeXV3aHNRdS1Cdk5kUFU5endkbjdORVdyVHNFTUxRZ0I4UG5DdEZHY3FPNjNKR1NLYU9zSW9Pb2hTTUYtSjBkWUtYME5SY1ZfLUNLNGtmdWlDSlBheXlzMHp3Mm5XRm14QTd0dS1CM2tVMF9CdUpBZVlDbU5zYWtZT2pfTkZyLThIaFRITGRNRDdZNllETENRLXdHTUxZR1RCTHhGaFBvTjVYRnllTHJESHc0RzVvQTFfRFdTcUZhVF81MVNtd3JNTHA2YkhzaERodUthYkdVb0J1Q21heXVQQdIBpwJBVV95cUxOelFlSEdNbkZ4T290TUlzbFpNOXI5bmpvQ0RpX1pPdXZsY2N0bGRZaURaY3pYc3p6UnpJM1VKQmlfU25TT3BQTWtDRXl4MU9CLUFIT2hGR0hRZzNkdHZxNlFiUy1KNjViM2pRb2FUVTFSWG95RTJENlFpaXE3aktNSmVzSjdVZlVBd1otV0lWNXBOaXEzcXUzaW5DWDhVcFA5QlFYYzNYOVdBRGlHa1JBZzhRcWVmeDhiZVBKS0RjY0JTTkVZWXMwUEZxTWE1U3NrcTY0cWhSZGU5Q2NySy1zTTNCMlJ1TGlWUXJrX2lST0UtUkE2TnlMM1l4QjJ4SXBtaFMwbXc3WkVlN2dLZ3lyYUk0YVRSbXZHa2FhNXpLTnRiN09iTHlr?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "억만 장자 투자자 빌 Ackman은 글로벌 사이버 보안 걱정에 대한 해결책을 가지고, 말한다 '이것은 갈 것이다 - 경제 시간"
+    },
+    {
       "id": "pershing-news-2026-12-30-13df5626a0242dc1b6f2",
       "investorId": "pershing",
       "entity_id": "pershing",
@@ -85,6 +105,26 @@
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "빌 애크먼, CRWD·PANW·OKTA 주가 상승 속 '대규모' 사이버 보안 위협 경고 - TipRanks",
       "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "nps-news-2026-12-30-00b797fa934eed1c62b2",
+      "investorId": "nps",
+      "entity_id": "nps",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "South Korea's National Pension Service Fund Hits ₩1,591 Trillion, Return 8.25% — Domestic Stock Valuation Wipes Out ₩178 Trillion in Four Months - BigGo Finance",
+      "source": "BigGo Finance",
+      "publishedAt": "2026-12-30T06:55:00+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4yNDJORUtTSW5UMkw4LUZfalVTRUNCZDZ2TEpGbWxiZU1Ib05DczJZZHpjbUkzYXVKeF9SSzNNYjRYSEtHY2VMVXN4dmFwRkxWUWRNckRyQkd0d2NxVnVGRFZNWmptNWlVemlxaW5tUXJhRXgtZHc?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "한국 국립 연금 서비스 펀드 히트 1,591 Trillion, 반환 8.25% - 국내 주식 Valuation Wipes Out KRW178 Trillion 에 4 개월 - BigGo Finance"
     },
     {
       "id": "nps-news-2026-12-30-90a4cd96dffc6e14ded1",
@@ -471,6 +511,26 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "oaktree-news-2026-12-29-e963209b09a5f447004d",
+      "investorId": "oaktree",
+      "entity_id": "oaktree",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Brookfield Corp (BNPR-PX.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+      "source": "Yahoo! Finance Canada",
+      "publishedAt": "2026-12-29T14:30:00+00:00",
+      "relativeDate": "Dec 29, 2026",
+      "dateISO": "2026-12-29",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sc3V3eGlpQVh1Mm15MkllYmtmZkFzSkZfaXdMaFlSbDYzU01oQS1EaVlWQUVQSVI1SkhIT3hQZWh3aG8yWUI3QWdfaWtiRXBFUVFlNm9EYVVwZw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Brookfield Corp (BNPR-PX.TO) 재고 가격, 뉴스, 견적 및 역사 - Yahoo! 금융 캐나다"
+    },
+    {
       "id": "pershing-news-2026-12-29-2dff1225e14ae232536b",
       "investorId": "pershing",
       "entity_id": "pershing",
@@ -742,26 +802,6 @@
       "verificationStatus": "source_linked_not_independently_verified"
     },
     {
-      "id": "nps-news-2026-12-28-5286e1f58a936e33db0f",
-      "investorId": "nps",
-      "entity_id": "nps",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "FX authorities, National Pension Service extend $65b currency swap deal by one year - 헤럴드경제",
-      "source": "헤럴드경제",
-      "publishedAt": "2026-12-28T06:26:24+00:00",
-      "relativeDate": "Dec 28, 2026",
-      "dateISO": "2026-12-28",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE14dzdKRVVCdkpvcU1VTTlaeHpZLXZkNTlOSnpndHNTdlhPdFBJOHVhMHpmTGxjSk5kX1JMRzVtQWptUGNDaUU2ckkzeWY1VnY1WVRWU3hHUQ?oc=5",
-      "linkLabel": "Read article",
-      "title_ko": "FX authorities, National Pension Service extend $65b currency swap deal by one year - 헤럴드경제",
-      "verificationStatus": "source_linked_not_independently_verified"
-    },
-    {
       "id": "pershing-news-2026-12-27-af81952b1dc5fec07875",
       "investorId": "pershing",
       "entity_id": "pershing",
@@ -906,27 +946,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "피터 틸, 매수 후 팰런티어 주식으로 45% 수익 거둬 - cwibc.co.id",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "pershing-news-2026-12-27-0ee6408b194edb510649",
-      "investorId": "pershing",
-      "entity_id": "pershing",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Billionaire Bill Ackman's Largest Outside Holding Is Uber Stock. Here's Why. - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-27T13:50:02+00:00",
-      "relativeDate": "Dec 27, 2026",
-      "dateISO": "2026-12-27",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcS1IRkN5NTVzTndGRW1leTJhWFlKeFVsb09ROUU1dUxnMThFOEJlSWE5T29ramtNa04tM2FwS1NKNjQtZzBQU1M2Snd4QUhaZldoMm1JUTE1NVhSaGFMTFF3alVLZ0NWU1RaVlNweThMM1dBR215R1dUZm1YZVFLVS1tV093OWczNDc3enpDR19GOTg1dWh5dEV2X1VTMmNLQ01PN3AyUVo?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "억만장자 빌 아크먼의 최대 외부 보유 자산은 우버 주식... 그 이유는? - 야후 파이낸스",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1094,27 +1113,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "스탠리 드러켄밀러 펀드, 델타항공 지분 정리해…",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "duquesne-news-2026-12-26-c2f7cddad244a4d0b2be",
-      "investorId": "duquesne",
-      "entity_id": "duquesne",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Billionaire Stanley Druckenmiller’s Fund Dumped Nearly 1.4 Million Shares and Walked Away From 2 Major U.S. Airlines - AOL.com",
-      "source": "AOL.com",
-      "publishedAt": "2026-12-26T19:34:12+00:00",
-      "relativeDate": "Dec 26, 2026",
-      "dateISO": "2026-12-26",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTHlRMkVnZVA2UE1QVUxnd0IzNEtSSWNQTjVneTZEVUxieDM4X2FiYjczaU5xYk5JWEwtS1loLWZ3RTdkb2dOODVnRE5oLVNQZG9GR3lVd3U4OVZYdjd4SEtEWWdZOUFQdUtNdWZRRGtaZEs3d2xDZDhqR2R4dFI1UG95SnlUWnk2ekZlM2tBeFc3bms?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "억만장자 스탠리 드러켄밀러 펀드, 약 140만 주 처분하고 미국 주요 항공사 2곳서 손 떼",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
