@@ -66,3 +66,22 @@ class ReviewTests(unittest.TestCase):
             return f'<tr><td><a href="/Archives/edgar/data/1040273/{number}/ex99-3.htm">ex99-3.htm</a></td></tr>'.encode()
         self.assertIn("ex99-3.htm", next(check_exhibits(root, number, url, read, set())))
         self.assertFalse(list(check_exhibits(root, number, url, read, {(number, "ex99-3.htm")})))
+
+class RecoveryTests(unittest.TestCase):
+    def test_restore_and_retry(self):
+        case = CoverageTests()
+        case.setUp()
+        repairs = {}
+        def run():
+            return audit(case.entities, case.snapshots, case.archive, dt.date(2026, 12, 30),
+                         case.read, repairs=repairs)[1]
+        self.assertFalse(run())
+        self.assertEqual(len(repairs), 3)
+        case.archive.update(repairs)
+        repairs.clear()
+        self.assertFalse(run())
+        self.assertFalse(repairs)
+        case.archive.pop(next(iter(case.archive)))
+        next(iter(case.archive.values()))["activity"][0]["shares"] = "999"
+        self.assertEqual(len(run()), 2)
+        self.assertFalse(repairs)
