@@ -46,3 +46,23 @@ class CoverageTests(unittest.TestCase):
     def test_wrong_manager(self):
         self.entities[0]["cik"] = "2"
         self.assertIn("CIK mismatch", self.findings()[0])
+
+class ReviewTests(unittest.TestCase):
+    def test_amendment(self):
+        from audit_sec import amendment_matches, ET
+        root = ET.fromstring("<doc><dateOfOriginalSubmission>2026-11-12</dateOfOriginalSubmission><issuerCik>1</issuerCik></doc>")
+        trade = dict(kind="sell", date="2026-11-10", symbol="CTRI", shares="100")
+        originals = {("2026-11-12", "1"): [[trade]]}
+        self.assertTrue(amendment_matches(root, [trade], originals))
+        self.assertFalse(amendment_matches(root, [dict(trade, shares="101")], originals))
+        self.assertFalse(amendment_matches(root, [trade], {}))
+
+    def test_untracked_exhibit(self):
+        from audit_sec import check_exhibits, ET
+        number = "000089914026001108"
+        url = f"https://www.sec.gov/Archives/edgar/data/1040273/{number}/primary_doc.xml"
+        root = ET.fromstring("<doc><transactionDesc>Exhibit 99.3 describes purchases</transactionDesc></doc>")
+        def read(_):
+            return f'<tr><td><a href="/Archives/edgar/data/1040273/{number}/ex99-3.htm">ex99-3.htm</a></td></tr>'.encode()
+        self.assertIn("ex99-3.htm", next(check_exhibits(root, number, url, read, set())))
+        self.assertFalse(list(check_exhibits(root, number, url, read, {(number, "ex99-3.htm")})))
