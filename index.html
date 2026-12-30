@@ -985,7 +985,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <span data-i18n="match.includeSignals" class="text-xs font-bold text-slate-900 dark:text-white">Include recent post-13F signals (experimental)</span>
               <span id="signals-active-pill" data-i18n="match.adjusted" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">ESTIMATE</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400"><span data-i18n="match.deltaHelp">Compare a scenario with the original 13F match.</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400"><span data-i18n="match.deltaHelp">Compare overall matches before and after trades since the 13F reporting date.</span></p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-3">
@@ -2448,7 +2448,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       en: {
         'match.heroSuper': "Most Similar Superinvestor",
         'match.heroMega': "Closest Institutional Benchmark",
-        'match.deltaHelp': "Compare a scenario with the original 13F match.",
+        'match.deltaHelp': "Compare overall matches before and after trades since the 13F reporting date.",
         'match.blendHelp': "Split the weight remaining after themes between holdings and sectors.",
         'welcome.disclaimer': "Verified public reports where linked · Not investment advice.",
         'match.search': "Filter ranking list...",
@@ -2789,7 +2789,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       ko: {
         'match.heroSuper': "가장 유사한 슈퍼투자자",
         'match.heroMega': "가장 유사한 기관",
-        'match.deltaHelp': "기존 13F 매칭과 공시 이후 추정 매칭을 비교해요.",
+        'match.deltaHelp': "13F 보유 기준일 이후 거래를 반영한 종합 유사도와 기존 점수를 비교해요.",
         'match.blendHelp': "테마 반영 후 남은 비중을 종목과 섹터에 배분해요.",
         'welcome.disclaimer': "출처 링크는 독립 검증을 의미하지 않습니다 · 투자 자문 아님",
         'match.search': "순위 목록 검색...",
@@ -3652,6 +3652,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
         && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().startsWith(date);
     }
 
+    function holdingsCutoff(inv) {
+      // The holdings snapshot predates submission, sometimes by several weeks.
+      return validActivityDate(inv.reportDate) && inv.reportDate <= inv.filedDate
+        ? inv.reportDate : inv.filedDate;
+    }
+
     function activityHTML(inv, rows) {
       if (!validActivityDate(inv.filedDate) || inv.status === 'archived') return '';
       const ko = state.lang === 'ko';
@@ -3660,7 +3666,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const tier = inferSignalTier(s, inv);
         if (s.investorId !== inv.id || !Array.isArray(s.activity) || !validActivityDate(s.dateISO)) continue;
         for (const e of s.activity) {
-          if (!validActivityDate(e?.date) || e.date <= inv.filedDate || e.date > s.dateISO || !e.issuer) continue;
+          if (!validActivityDate(e?.date) || e.date <= holdingsCutoff(inv) || e.date > s.dateISO || !e.issuer) continue;
           let detail;
           if (tier === 'Form 4' && ['buy','sell'].includes(e.kind) && Number.isFinite(+e.shares) && +e.shares > 0) {
             const side = e.kind === 'buy' ? (ko?'매수':'Buy') : (ko?'매도':'Sell');
@@ -3676,7 +3682,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         }
       }
       if (!lines.length) return '';
-      const title = ko ? '13F 공시 이후 거래·지분 공시' : 'Trades and stakes since 13F filing';
+      const title = ko ? '13F 보유 기준일 이후 거래·지분 공시' : 'Trades and stakes since the 13F reporting date';
       const note = ko ? '거래일·지분 기준일 기준입니다. 기본 13F 매칭은 유지되며 수량 변화는 선택한 추정 매칭에만 쓰여요.'
                       : 'By transaction or event date. Share changes can affect optional estimates only, never the 13F baseline.';
       return '<details class="mb-3 text-xs leading-relaxed" style="overflow-wrap:anywhere"><summary class="cursor-pointer font-semibold">' +
@@ -3720,7 +3726,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           if (!validActivityDate(e?.date) || e.date>s.dateISO) continue;
           const form4 = options.form4 && tier === 'Form 4';
           const scheduleA = options.schedule && tier === 'Schedule 13D' && e.cusip;
-          if ((form4 || scheduleA) && e.date > inv.filedDate && ['buy','sell'].includes(e.kind)
+          if ((form4 || scheduleA) && e.date > holdingsCutoff(inv) && ['buy','sell'].includes(e.kind)
               && Number.isFinite(+e.shares) && +e.shares > 0) {
             const holding = unique(positions.filter(h => form4
               ? e.symbol && e.symbol !== 'NONE' && h.ticker === e.symbol
@@ -3767,7 +3773,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             label:[form4?'Form 4':'13D · Schedule A', e.date,
                    (e.kind==='buy'?'+':'−')+Number(e.shares).toLocaleString('en-US')+(ko?'주':' shares')].join(' · ')
           }));
-        } else if (latest && latest.e.date>inv.filedDate) {
+        } else if (latest && latest.e.date>holdingsCutoff(inv)) {
           const prior=snapshots.slice(1).reverse().find(({e})=>e.date<latest.e.date && e.date>=inv.reportDate &&
             e.reporter===latest.e.reporter && e.security===latest.e.security);
           if (!prior) continue;
@@ -4144,7 +4150,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ? scoreMaps(active.invTickerMap, active.invSectorMap)
           : baseScore;
 
-        const deltaVsBaseline = (Math.round(activeScore.overall*10)-Math.round(baseScore.overall*10))/10;
+        const deltaVsBaseline = Number((activeScore.overall - baseScore.overall).toFixed(3));
 
         return {
           investor: inv,
@@ -5970,8 +5976,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         document.querySelectorAll('[data-estimate]').forEach(el=>el.checked=state.signalOptions[el.dataset.estimate]);
         document.getElementById('estimate-news').textContent=koMode?'뉴스 (선택)':'News (optional)';
         document.getElementById('estimate-method').textContent=koMode
-          ? '기존 보유 종목만 가격 고정 후 비중을 다시 계산해요. Form 4와 13D 거래 내역은 중복을 제거해 합산하고, 거래 내역이 없으면 동일 보고자의 13D/G 보유 수량 변화를 우선해요. 뉴스는 매수·매도 방향에 따라 기존 비중의 ±5%를 가정해요. 실제 보유 비중이 아닙니다.'
-          : 'Estimates only. Existing positions at constant prices, then renormalized. Combine Form 4 and 13D trades once per execution. Otherwise use comparable 13D/G share changes, then optional news (±5% of the position).';
+          ? '13F 보유 기준일 이후 거래를 기존 종목에 반영하고 가격을 고정해 비중을 다시 계산해요. Form 4와 13D 거래 내역은 중복을 제거해 합산하고, 거래 내역이 없으면 동일 보고자의 13D/G 보유 수량 변화를 우선해요. 뉴스는 매수·매도 방향에 따라 기존 비중의 ±5%를 가정해요. 실제 보유 비중이 아닙니다.'
+          : 'Estimates only. Trades since the 13F reporting date on existing positions at constant prices, then renormalized. Combine Form 4 and 13D trades once per execution. Otherwise use comparable 13D/G share changes, then optional news (±5% of the position).';
         const changed=allResults.filter(r=>r.appliedReasons.length);
         document.getElementById('estimate-results').innerHTML=changed.map(r=>`
           <details class="rounded-lg bg-slate-50 dark:bg-slate-800 p-3">
@@ -6112,7 +6118,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 <div class="w-16 text-right shrink-0">
                   <div class="text-sm font-extrabold tabular-nums text-slate-900 dark:text-white">${r.overall.toFixed(1)}%</div>
                   ${state.includeSignalsInMatch && r.deltaVsBaseline !== 0
-                    ? `<div class="text-[9px] font-bold tabular-nums ${r.deltaVsBaseline > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}" title="Adjusted for: ${escapeHtml(r.appliedReasons.join(', '))}">${r.deltaVsBaseline > 0 ? '+' : ''}${r.deltaVsBaseline.toFixed(1)}% vs 13F</div>`
+                    ? `<div class="text-[9px] font-bold tabular-nums ${r.deltaVsBaseline > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}" title="Adjusted for: ${escapeHtml(r.appliedReasons.map(c => c.ticker).join(', '))}">${r.deltaVsBaseline > 0 ? '+' : ''}${r.deltaVsBaseline.toFixed(3)}${state.lang === 'ko' ? '%p' : ' pp'} vs 13F</div>`
                     : ''
                   }
                 </div>
@@ -6746,7 +6752,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
         mode: isQuickMatch() ? quickLabel() : holdings.some(isDemoPosition) ? pick('예시 포트폴리오','Demo portfolio') : pick('내 포트폴리오','My portfolio'),
         chemistry: chemistryLabel(best),
         investorName: best.investor.name,
-        basis: pick('업종별 투자 비중 기준', 'Based on sector weights'),
         note: pick('선택한 투자자 기준 · 재미로 보는 성향 점수', 'Just for fun · Traits vary by selected investor'),
         cta: pick('넌 누구랑 닮았어?', 'Who’s your match?'),
         prompt: isQuickMatch()
@@ -6756,7 +6761,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function roastText(m) {
-      return [m.title, m.mode, m.chemistry, m.investorName + ' · ' + m.tier, m.basis, '', ...m.joke, '', m.note,
+      return [m.title, m.mode, m.chemistry, m.investorName + ' · ' + m.tier, '', ...m.joke, '', m.note,
         ...m.meters.map(([name,n])=>name+' '+n+'/100'), '', m.cta, m.prompt, 'GuruMap · '+challengeURL].join('\n');
     }
 
@@ -6784,8 +6789,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       } else {
         type(m.chemistry,60,316,50,lime,690,900);
       }
-      type(m.investorName+' · '+m.tier,65,372,32,cream,700,700);
-      type(m.basis,65,415,28,muted,700,600);
+      type(m.investorName+' · '+m.tier,65,388,32,cream,700,700);
       if (m.best.overall>0) {
         drawCircularImage(ctx,img,905,269,110,orange,7);
         if (!img) {
@@ -6840,7 +6844,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const scores = representativeScores();
         const picker = document.getElementById('roast-target');
         const current = picker.value;
-        const choices = [...scores.superResults, ...scores.megaResults.filter(r=>roastProfiles[r.investor.id])];
+        const choices = [...scores.superResults, ...scores.megaResults.filter(r=>roastProfiles[r.investor.id])]
+          .sort((a,b) => b.sectorCosinePct - a.sectorCosinePct || b.overall - a.overall);
         picker.setAttribute('aria-label',state.lang==='ko'?'공시 비교 대상':'13F comparison');
         picker.replaceChildren(...choices.map(r=>new Option(r.investor.name+' · '+chemistryLabel(r),r.investor.id)));
         const selected = choices.find(r=>r.investor.id===current) || choices[0];
