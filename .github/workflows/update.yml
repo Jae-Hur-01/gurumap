@@ -11,6 +11,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   update-signals:
@@ -41,6 +42,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)' }}
         run: python3 scripts/fetch_signals.py
+
+      - name: Audit and recover missing SEC evidence
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)' }}
+        run: |
+          file="$RUNNER_TEMP/sec-findings.md"
+          python3 scripts/audit_sec.py --repair --findings-file "$file" || test -s "$file"
+          test -f "$file"
 
       - name: Validate data before publishing
         run: python scripts/validate_data.py
@@ -73,7 +82,31 @@ jobs:
           echo "::error::Could not publish signals after three attempts."
           exit 1
 
-      - name: Audit published match evidence against EDGAR
+      - name: Update SEC review issue
+        if: github.ref == 'refs/heads/main'
         env:
-          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)' }}
-        run: python3 scripts/audit_sec.py
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          title="[GuruMap] SEC filings requiring review"
+          file="$RUNNER_TEMP/sec-findings.md"
+          issue=$(gh api --paginate "repos/$GH_REPO/issues?state=open&per_page=100" |
+            jq -sr --arg title "$title" '[.[][] | select(.title == $title and .user.login == "github-actions[bot]" and (.pull_request | not))][0].number // empty')
+          if [[ ! -s "$file" ]]; then
+            if [[ -n "$issue" ]]; then
+              gh issue close "$issue" --comment "Latest SEC audit passed."
+            fi
+            exit 0
+          fi
+          body="$RUNNER_TEMP/sec-review.md"
+          head -c 50000 "$file" > "$body"
+          if [[ -z "$issue" ]]; then
+            gh issue create --title "$title" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file "$body"
+          else
+            current=$(gh issue view "$issue" --json body --jq .body)
+            if [[ "$current" != "$(cat "$body")" ]]; then
+              gh issue edit "$issue" --body-file "$body"
+              gh issue comment "$issue" --body "SEC findings changed. See $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID"
+            fi
+          fi
