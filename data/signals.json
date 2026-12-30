@@ -1,7 +1,49 @@
 {
-  "updatedAt": "2026-12-30T15:00:22Z",
+  "updatedAt": "2026-12-30T17:36:24Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
+    {
+      "id": "duquesne-news-2026-12-30-750a638d083e86ba43cd",
+      "investorId": "duquesne",
+      "entity_id": "duquesne",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Billionaire Investor Stanley Druckenmiller Eliminated His Fund's Position in Alphabet and Piled Into a Stock That Is Positioning Itself Like Shopify But for Videogames - Yahoo Fina",
+      "source": "Yahoo Finance",
+      "publishedAt": "2026-12-30T17:05:02+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUko4bkU1OWp6WEd5ckliY19PNXhCQkRpWFFoYUdySjhpbUZUTHhfTXJIcUN2MTFDT0lzUEE3djlxN0JxNUd1d3VGelg4UzJMYllkd1JOY2k4MDZMWnZLb3JfLWFqNGRpQ1liamRKa3I5MHlLRlpLRE5HaU9lTVlPZ1pXSkphQ2NJdE9Jd0dwbUlrdUJTNnBRS0hpY2txX1FMaUh1WDQ4RDlwMlBmRFlGZG80ZHkyZU5NUnc?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "억만장자 투자자 스탠리 드러켄밀러, 알파벳 지분 전량 매각하고 쇼피파이와 유사하게 비디오게임 시장 공략하는 종목에 대거 투자",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "icahn-news-2026-12-30-eb6ce051309fde892920",
+      "investorId": "icahn",
+      "entity_id": "icahn",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Top 3 penny stocks to buy in 2027: Icahn Enterprises, Plug Power, Grab Holdings - Invezz",
+      "source": "Invezz",
+      "publishedAt": "2026-12-30T15:06:37+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcy1oODh2VTFsWkRER0ZkZmhuSVlrZFlxY3o5cVJMY3JiczI4TnRyVlZJY1MybTJaaXZKbkxQZDZDZUxFRUV1N29jWEhqc2VHQWM5dnd0bHV2bUVodXhMZDVWSFh4RGZ3Q3FtNlRvTDhIR25yRDFtSmI3Z1FsT0ZLVXVxRnI3Z3ZoTFVCeUdDQnlpT3UtRjhrNnBkeXNrOU11ODNodWZsekdHQWdaRXNEOTJLZWRCZw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "2027년에 매수해야 할 상위 페니 스탁 3선: 아이칸 엔터프라이즈, 플러그 파워, 그랩 홀딩스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
     {
       "id": "ark-news-2026-12-30-1bef24c3e0855c45b385",
       "investorId": "ark",
@@ -24,7 +66,7 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "pershing-news-2026-12-30-138ec0ab0d7bd9b33abf",
+      "id": "pershing-news-2026-12-30-ee27e6ca6dc8b728b084",
       "investorId": "pershing",
       "entity_id": "pershing",
       "category": "media",
@@ -32,20 +74,20 @@
       "action": "MEDIA",
       "tier": "News",
       "deltaWeight": 0,
-      "headline": "Bill Ackman Took a $954 Million New Stake in Alcon Last Quarter. It Has Rallied 20% Since Sept. 30 - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-30T12:52:07+00:00",
+      "headline": "Bill Ackman Took a $954 Million New Stake in Alcon Last Quarter. It Has Rallied 20% Since Sept. 30 - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-30T14:16:27+00:00",
       "relativeDate": "Dec 30, 2026",
       "dateISO": "2026-12-30",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdVhNOWhSNzNTbzlob3JrdWNOWHNqWHRrNWpOY21xYklvbk5Nd3l1TFpvM2dsTU4yUWJfdmZ2cy1HeTJPNEtBdzZwa04wdFprWmpkOXVYWmlkaXVlWFBCc2JrSm5hamkxWnNmRjFYX3pfMmNIc1hoRE11c1dQVFA0QThoQlhsUGJoY2dzbExCRGo2R0FxWU9qUA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVG1nMVVyRjlQUmk5QjhJa3hXYXFqNmZCUTB4TmU2OFFNLUs3bHRmS0hkU1BtM1MzVTJUaEVwSHBfajVPdWRyWFpEREtGTTVJVkZySmZSU3JmZ2tERmhXS0JwVWtlRGl1Snk5UnRnRC04MTNPTG9paVZGd0FTbUtNQVktY0lWTHZFUnJBVEtraW9mdHgwSlBhNzZ5ZjhuTWd3YW9DcVRsUXlyQ2Q0OGZZcG8xTHRmVTBPNFluZ0hR?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "빌 애크먼, 지난 분기 Alcon 지분 $954 Million 새로 인수… 9월 30일 이후 20% 급등 - 야후 파이낸스",
+      "title_ko": "빌 애크먼, 지난 분기 알콘 지분 $954 Million 새로 인수. 9월 30일 이후 20% 급등",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "appaloosa-news-2026-12-30-f1fcced11ec46d458000",
+      "id": "appaloosa-news-2026-12-30-7e81c7ed832f6df3d59f",
       "investorId": "appaloosa",
       "entity_id": "appaloosa",
       "category": "media",
@@ -55,14 +97,14 @@
       "deltaWeight": 0,
       "headline": "David Tepper and Other Big Funds Piled Into Chip Stocks. Credo Is Down 54% Since. Time to Buy? - TIKR.com",
       "source": "TIKR.com",
-      "publishedAt": "2026-12-30T11:49:51+00:00",
+      "publishedAt": "2026-12-30T12:00:00+00:00",
       "relativeDate": "Dec 30, 2026",
       "dateISO": "2026-12-30",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNZTJ2NFBBX2VHTzZXYzE0WlJoUDk3TVE0Rl9SWDYzdnM4Y1drWjVoVnlTTWxydmlkby1hMTFjN1FYWVdwMVpkRzZVdC05cnVDQkhBblBhbTU4UHYzSXJtZnVxQmJta2JaLU5uaXJJV25VU2E2ZUJqcFRaTFRaV1NlUDBqMUJLNW9ydU1mRmVRdldIOEZGLW5RRkhiSGVRZG1xY0RIMTc1eHR2Q3hNak0yaVQ5bEpZSGZYU3JVU3Yxc3hiTXJLWTlKQXNoRU1OQjZhTWNiYmgxaG5aNjhfeFViYzd2al9ZeWxKWURqTFp3S2k2MFdveko3ODB5UQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNS2d5WElrc21kVGZFanZWdnotT1MxTFZHTnZmMTZOblRieE1hQU0wa3p4YTdPNDcwZThlLVE3REpCU2VMU2hXTjhzVmw0Smh3WWFGLWJqZ3VnWi1GeW9ROG1CUnZsamQyOHVFWmRCNWJqMjc3ZDZ1eXJVVS15cDA3dVo0aS12NXNYcTRsU0JtcXJKZlZjTnFFM2tsZXZmc2FzZEVBdjB3c1ZvT1J4R2g0WFpuZDJXeFlWay1mOTdjaXI3WjRJTXdzVnJGNU50bUhaVkNkQnpka0dseldqeWV3Z1piV0VhQTl2UmRWUDFR?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "데이비드 테퍼 및 대형 펀드들, 반도체 주식 대거 매수... 크레도 이후 54% 하락, 매수 시점인가? - TIKR.com",
+      "title_ko": "데이비드 테퍼를 비롯한 대형 펀드들, 반도체주에 대거 투자. 크레도는 이후 54% 하락. 지금이 매수 타이밍?",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -231,6 +273,48 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "캐시 우드의 ARK 인베스트, 사이버캡 인도가 MKBHD의 삭감 내기를 다시 조명받게 하면서 테슬라 주식 매각 - Benzinga",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oaktree-news-2026-12-30-1824f4d8400b1099133d",
+      "investorId": "oaktree",
+      "entity_id": "oaktree",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Interest Rate Pressures and Private Equity Dynamics Create Headwind for Brookfield Corporation (BN) - Yahoo Finance",
+      "source": "Yahoo Finance",
+      "publishedAt": "2026-12-30T16:31:04+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMjllUG5RSk9WMGdES1VocjJmT0RGNm5yNU1NNWhYa1J5YnpLSWRlNWZKVkVBMHVLTUVXd001b1NIUUFvSDVLSTRIbkgyb1gzNVY4MHpta3NXaDg0TXNqdnVBa3lmSkx5OVVYUzFYc3ZhZHNRdEpxdnd4MjlONjZWVG50RGZvN2lwV0swaGJoeGt6NTZTNG1SQXRlNm9uWm1wWVFueU9n?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "금리 압박과 사모펀드 역학 관계, 브룩필드 코퍼레이션(BN)의 악재로 작용",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "nps-news-2026-12-30-735784e4a4fa5d082d10",
+      "investorId": "nps",
+      "entity_id": "nps",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "South Korea's National Pension Service Names Choi Hyung-don Strategy Head in First Executive Shuffle Under CIO Lee Kyu-hong - BigGo Finance",
+      "source": "BigGo Finance",
+      "publishedAt": "2026-12-30T13:43:41+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE03WFdodGhPbmNGbGkwUVIzVU93MXZzbkduaFpxenFHZDN1S2hKMkpwdGY2aWdaZGVGWDhvQXBwR3N1R2RfTnpRNmduaUlzU3dIX2F2WGRTN0JyaWVKaXE5bkV5b0tzMnFJSEVWNE9QelhiLTE2OUE?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "국민연금, 이규홍 CIO 취임 후 첫 임원 인사에서 최형돈을 전략부문장에 임명",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -849,27 +933,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "icahn-news-2026-12-28-35b95d9cf4c5a12e58db",
-      "investorId": "icahn",
-      "entity_id": "icahn",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Carl Icahn is down $25 billion. Now creditors are closing in - Los Angeles Times",
-      "source": "Los Angeles Times",
-      "publishedAt": "2026-12-28T18:06:00+00:00",
-      "relativeDate": "Dec 28, 2026",
-      "dateISO": "2026-12-28",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPY0ZoZW1ZVG1JQ3F5aXIwd3JBZmhOS0M3YjV5WGRleFJ5dEZQYkJsZWNPQU1MLVo2Z0VuenZLYWlOWFpvbDMxX1pDYzNtUUFsbnV4YTVHbTUwdERsRzJyaHdCUXlfU2t2MmU2Q1UxejZNV0NnYlhtWGxlZGw5VDMwNWVDMHpMQVRlQTUyTjlIMFpDV1FNNXJ5Y0VFbHJWMWRhaWVVLXZURlg5SlpR?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "칼 아이칸은 $25 billion 손실을 보고 있다. 이제 채권단이 압박해 오고 있다 - Los Angeles Times",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "nps-news-2026-12-28-9601f3ad9d5fe18c4ea3",
       "investorId": "nps",
       "entity_id": "nps",
@@ -888,27 +951,6 @@
       "linkLabel": "Read article",
       "title_ko": "Foreign Exchange Authorities Extend National Pension Service Swap by One Year - 조선일보",
       "verificationStatus": "source_linked_not_independently_verified"
-    },
-    {
-      "id": "nps-news-2026-12-28-735784e4a4fa5d082d10",
-      "investorId": "nps",
-      "entity_id": "nps",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "South Korea's National Pension Service Names Choi Hyung-don Strategy Head in First Executive Shuffle Under CIO Lee Kyu-hong - BigGo Finance",
-      "source": "BigGo Finance",
-      "publishedAt": "2026-12-28T10:35:00+00:00",
-      "relativeDate": "Dec 28, 2026",
-      "dateISO": "2026-12-28",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE03WFdodGhPbmNGbGkwUVIzVU93MXZzbkduaFpxenFHZDN1S2hKMkpwdGY2aWdaZGVGWDhvQXBwR3N1R2RfTnpRNmduaUlzU3dIX2F2WGRTN0JyaWVKaXE5bkV5b0tzMnFJSEVWNE9QelhiLTE2OUE?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "국민연금, 이규홍 기금운용본부장 취임 후 첫 임원 인사이동서 최형돈 전략부문장 선임 - BigGo Finance",
-      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "baupost-news-2026-12-27-63f575fd865d152b8bd9",
@@ -1037,27 +1079,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "duquesne-news-2026-12-27-b4e4fcff50aa3f4c9a2e",
-      "investorId": "duquesne",
-      "entity_id": "duquesne",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Stanley Druckenmiller's Fund Exits Stakes in Delta and United Airlines - index.vn",
-      "source": "index.vn",
-      "publishedAt": "2026-12-27T12:50:00+00:00",
-      "relativeDate": "Dec 27, 2026",
-      "dateISO": "2026-12-27",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMUdSdG9RcC1kWFdOWEE2NWx2SER1NGFTc1puYUFJSHFJMnlsb3hTUkF1U255MUtfal85UmJ3Z3NqajRhb3RjWUtBckhEZXVvVmxXalJkeUN6YVYzb2pfYzlweHBXWUoybGVKWUkxajEyN2xsSHNKWFBRTG5OWmpacnpjMi1TSGh2cXprZzRhcGtFQWhfTXhBczVB?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "스탠리 드러켄밀러 펀드, 델타항공 및 유나이티드항공 지분 전량 매각 - index.vn",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "oaktree-news-2026-12-27-292259aad4fce664d615",
       "investorId": "oaktree",
       "entity_id": "oaktree",
@@ -1076,27 +1097,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "브룩필드 코퍼레이션 시가총액 - OTC:BKFOF - 트레이딩뷰",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "thiel-news-2026-12-27-e54884fb46f60b94fdae",
-      "investorId": "thiel",
-      "entity_id": "thiel",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Peter Thiel Gains 44.7 Percent on Palantir Shares - Demokratis.co.id",
-      "source": "Demokratis.co.id",
-      "publishedAt": "2026-12-27T05:01:57+00:00",
-      "relativeDate": "Dec 27, 2026",
-      "dateISO": "2026-12-27",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5WSTBwZ3hSdTk2YUhsaDVNWll2c0ZINTZPd1hFNVRleFlQX2dROEt1WklBNHJmTERRT1B1WDVGc1VUd3cyV3JmWHA5ZkhfcTFsdjV3U01fYzU2RmRJZmZaaTR0NGY?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "피터 틸, 팔란티어 주식으로 44.7% 수익 거둬",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -3929,6 +3929,994 @@
           "cusip": "15675D103",
           "owned": "3255801.00",
           "reporter": "Coatue Management, L.L.C.",
+          "security": "Class A common stock, $0.00001 par value per share"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526403089": {
+      "investorId": "berkshire",
+      "tier": "Form 4",
+      "dateISO": "2026-09-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526403089/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "buy",
+          "date": "2026-09-23",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "532993",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-24",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "399238",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-24",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "241692",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-25",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "313379",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-25",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "171723",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-23",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "1263",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-24",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "9415",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-24",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "2975",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-25",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "7022",
+          "security": "Class B Common Stock"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526397059": {
+      "investorId": "berkshire",
+      "tier": "Form 4",
+      "dateISO": "2026-09-21",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526397059/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "buy",
+          "date": "2026-09-17",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "267585",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-17",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "410164",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-18",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "1218429",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-18",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "51586",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-18",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "68760",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-18",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "7900",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-21",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "160275",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-21",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "483809",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-17",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "8959",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-17",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "8306",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-18",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "33122",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-18",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "390",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-18",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "710",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-18",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "500",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-21",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "4888",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-21",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN, LEN.B",
+          "shares": "18146",
+          "security": "Class B Common Stock"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526352910": {
+      "investorId": "berkshire",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526352910/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "DELTA AIR LINES, INC.",
+          "percent": "8.7",
+          "cusip": "247361702",
+          "owned": "57320000",
+          "reporter": "Berkshire Hathaway Inc.",
+          "security": "Common Stock, par value $0.0001"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526352904": {
+      "investorId": "berkshire",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526352904/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "LENNAR CORPORATION",
+          "percent": "6.2",
+          "cusip": "526057104",
+          "owned": "13111741",
+          "reporter": "Berkshire Hathaway Inc.",
+          "security": "Common Stock, par value $.10"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526333151": {
+      "investorId": "berkshire",
+      "tier": "Form 4",
+      "dateISO": "2026-08-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526333151/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "sell",
+          "date": "2026-07-31",
+          "issuer": "DAVITA INC.",
+          "symbol": "DVA",
+          "shares": "182980",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926105816": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-09-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926105816/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-08-31",
+          "issuer": "Twist Bioscience Corp",
+          "percent": "5.11",
+          "cusip": "90184D100",
+          "owned": "3385850.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926096964": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926096964/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "10x Genomics, Inc.",
+          "percent": "8.56",
+          "cusip": "88025U109",
+          "owned": "10003058.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Class A Common Stock, $0.00001 par value per share"
+        }
+      ]
+    },
+    "edgar-ark-000110465926096955": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926096955/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "Twist Bioscience Corp",
+          "percent": "7.31",
+          "cusip": "90184D100",
+          "owned": "4549803.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926096944": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926096944/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "908 Devices Inc.",
+          "percent": "5.32",
+          "cusip": "65443P102",
+          "owned": "2027920.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926096939": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926096939/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "Beam Therapeutics Inc.",
+          "percent": "9.95",
+          "cusip": "07373V105",
+          "owned": "10234862.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926096937": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926096937/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "Pacific Biosciences of California, Inc.",
+          "percent": "9.59",
+          "cusip": "69404D108",
+          "owned": "29781416.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926096930": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926096930/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "CERUS CORP",
+          "percent": "8.95",
+          "cusip": "157085101",
+          "owned": "17932099.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926092599": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926092599/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-31",
+          "issuer": "Brera Holdings PLC",
+          "percent": "4.87",
+          "cusip": "G13311108",
+          "owned": "536071.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Class B Ordinary Shares, $0.005 nominal value per share"
+        }
+      ]
+    },
+    "edgar-ark-000110465926092594": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926092594/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-31",
+          "issuer": "GeneDx Holdings Corp.",
+          "percent": "5.33",
+          "cusip": "81663L200",
+          "owned": "1581810.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926081890": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-07-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926081890/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "Brera Holdings PLC",
+          "percent": "5.45",
+          "cusip": "G13311108",
+          "owned": "600037.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Class B Ordinary Shares, $0.005 nominal value per share"
+        }
+      ]
+    },
+    "edgar-ark-000110465926081889": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-07-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926081889/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "Strata Critical Medical, Inc.",
+          "percent": "3.16",
+          "cusip": "092667104",
+          "owned": "2730855.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926081888": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-07-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926081888/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "Canton Strategic Holdings, Inc.",
+          "percent": "4.74",
+          "cusip": "432705309",
+          "owned": "3657548.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726002605": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-09-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726002605/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-23",
+          "issuer": "Icahn Enterprises L.P.",
+          "percent": "87.69",
+          "cusip": "451100101",
+          "owned": "658924537.00",
+          "reporter": "Carl C. Icahn",
+          "security": "Depositary Units Representing Limited Partner Interests"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726002326": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-08-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726002326/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-08-18",
+          "issuer": "JETBLUE AIRWAYS CORP",
+          "percent": "3.32",
+          "cusip": "477143101",
+          "owned": "12528346.00",
+          "reporter": "Carl C. Icahn",
+          "security": "Common Stock, par value $0.01 per share"
+        }
+      ]
+    },
+    "edgar-oaktree-000110465926086412": {
+      "investorId": "oaktree",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-07-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001085/000110465926086412/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-21",
+          "issuer": "BROOKFIELD INFRASTRUCTURE CORPORATION",
+          "percent": "9.6",
+          "cusip": "11276H106",
+          "owned": "13012789.00",
+          "reporter": "BROOKFIELD CORPORATION",
+          "security": "class A exchangeable subordinate voting shares, no par value"
+        }
+      ]
+    },
+    "edgar-oaktree-000110465926086411": {
+      "investorId": "oaktree",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-07-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001085/000110465926086411/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-21",
+          "issuer": "BROOKFIELD INFRASTRUCTURE PARTNERS L.P.",
+          "percent": "31.5",
+          "cusip": "G16252101",
+          "owned": "207999242.00",
+          "reporter": "BROOKFIELD CORPORATION",
+          "security": "Limited Partnership Units"
+        }
+      ]
+    },
+    "edgar-oaktree-000110465926086395": {
+      "investorId": "oaktree",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-07-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001085/000110465926086395/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-21",
+          "issuer": "Brookfield Renewable Corporation",
+          "percent": "24.1",
+          "cusip": "11285B108",
+          "owned": "44813835.00",
+          "reporter": "BROOKFIELD CORPORATION",
+          "security": "Class A exchangeable subordinate voting shares, no par value"
+        }
+      ]
+    },
+    "edgar-oaktree-000110465926086394": {
+      "investorId": "oaktree",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-07-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001085/000110465926086394/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-21",
+          "issuer": "BROOKFIELD RENEWABLE PARTNERS L.P.",
+          "percent": "47.1",
+          "cusip": "G16258108",
+          "owned": "320608493.00",
+          "reporter": "BROOKFIELD CORPORATION",
+          "security": "Limited Partnership Units"
+        }
+      ]
+    },
+    "edgar-oaktree-000119312526299516": {
+      "investorId": "oaktree",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-07-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001085/000119312526299516/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-01",
+          "issuer": "BROOKFIELD REAL ESTATE INCOME TRUST INC.",
+          "percent": "37.44",
+          "cusip": "000000000",
+          "owned": "35605670",
+          "reporter": "BROOKFIELD CORPORATION",
+          "security": "Class I, Class S, Class D and Class T common stock, par value $0.01 per share; Class C and Class E common stock, no par value per share"
+        }
+      ]
+    },
+    "edgar-situational-000093583626000500": {
+      "investorId": "situational",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-09-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/2045724/000093583626000500/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-15",
+          "issuer": "SharonAI Holdings Inc.",
+          "percent": "21.1",
+          "cusip": "778920306",
+          "owned": "8070950",
+          "reporter": "Situational Awareness LP",
+          "security": "Class A Ordinary Common Stock"
+        }
+      ]
+    },
+    "edgar-situational-000093583626000468": {
+      "investorId": "situational",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-08-28",
+      "url": "https://www.sec.gov/Archives/edgar/data/2045724/000093583626000468/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-08-27",
+          "issuer": "SharonAI Holdings Inc.",
+          "percent": "21.1",
+          "cusip": "778920306",
+          "owned": "8070950",
+          "reporter": "Situational Awareness LP",
+          "security": "Class A Ordinary Common Stock"
+        }
+      ]
+    },
+    "edgar-situational-000093583626000416": {
+      "investorId": "situational",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/2045724/000093583626000416/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "SharonAI Holdings Inc.",
+          "percent": "19.9",
+          "cusip": "778920306",
+          "owned": "7563029.00",
+          "reporter": "Situational Awareness LP",
+          "security": "Class A Ordinary Common Stock"
+        }
+      ]
+    },
+    "edgar-situational-000091957426004796": {
+      "investorId": "situational",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-08-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/2045724/000091957426004796/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-15",
+          "issuer": "Core Scientific, Inc.",
+          "percent": "4.4",
+          "cusip": "21874A106",
+          "owned": "14089395.00",
+          "reporter": "Situational Awareness LP",
+          "security": "Common Stock, par value $0.00001 per share"
+        }
+      ]
+    },
+    "edgar-gates-000110465926097179": {
+      "investorId": "gates",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1166559/000110465926097179/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "The Mexico Fund, Inc.",
+          "percent": "4.5",
+          "cusip": "592835102",
+          "owned": "647198.00",
+          "reporter": "Gates Foundation Trust",
+          "security": "Common Stock, $1.00 par value per share"
+        }
+      ]
+    },
+    "edgar-soros-000090266426003512": {
+      "investorId": "soros",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1029160/000090266426003512/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "Kodiak AI, Inc.",
+          "percent": "4.9",
+          "cusip": "500081104",
+          "owned": "9767037.00",
+          "reporter": "SOROS FUND MANAGEMENT LLC",
+          "security": "Common Stock, par value $0.0001 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000058": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000058/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "UTAH MEDICAL PRODUCTS INC",
+          "percent": "5.52",
+          "cusip": "917488108",
+          "owned": "175814",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common stock, $0.01 par value"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000057": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000057/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "USANA HEALTH SCIENCES INC",
+          "percent": "5.19",
+          "cusip": "90328M107",
+          "owned": "958520",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, Par Value $0.001 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000056": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000056/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-01",
+          "issuer": "TILLY'S, INC.",
+          "percent": "5.66",
+          "cusip": "886885102",
+          "owned": "1312712",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Class A Common Stock, $0.001 par value per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000055": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000055/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-05",
+          "issuer": "Stitch Fix, Inc.",
+          "percent": "5.08",
+          "cusip": "860897107",
+          "owned": "6003658",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Class A common stock, par value $0.00002 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000054": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000054/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "PETMED EXPRESS INC",
+          "percent": "5.29",
+          "cusip": "716382106",
+          "owned": "1131230",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, par value $.001 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000053": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000053/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-04-01",
+          "issuer": "Lifevantage Corp",
+          "percent": "5.31",
+          "cusip": "53222K205",
+          "owned": "669418",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, par value $0.0001"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000052": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000052/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-04-01",
+          "issuer": "HERBALIFE LTD.",
+          "percent": "4.79",
+          "cusip": "G4412G101",
+          "owned": "5024668",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Shares, par value $0.0005 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000051": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000051/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-04-01",
+          "issuer": "GeoPark Ltd",
+          "percent": "4.55",
+          "cusip": "G38327105",
+          "owned": "2953478",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common shares, par value US$0.001 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000050": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000050/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "ENNIS, INC.",
+          "percent": "4.87",
+          "cusip": "293389102",
+          "owned": "1231546",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, par value $2.50 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000049": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000049/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-29",
+          "issuer": "Commercial Vehicle Group, Inc.",
+          "percent": "5.20",
+          "cusip": "202608105",
+          "owned": "1956659",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, par value $.01 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000048": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000048/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-04-01",
+          "issuer": "CORCEPT THERAPEUTICS INC",
+          "percent": "4.90",
+          "cusip": "218352102",
+          "owned": "5261628",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, $0.001 par value"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000047": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000047/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-24",
+          "issuer": "Bolt Biotherapeutics, Inc.",
+          "percent": "5.13",
+          "cusip": "097702203",
+          "owned": "98625",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, $0.00001 par value"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000046": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000046/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-04-28",
+          "issuer": "AMERICAN PUBLIC EDUCATION INC",
+          "percent": "4.96",
+          "cusip": "02913V103",
+          "owned": "910620",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, $0.01 par value"
+        }
+      ]
+    },
+    "edgar-coatue-000091957426005578": {
+      "investorId": "coatue",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1135730/000091957426005578/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "Forgent Power Solutions, Inc.",
+          "percent": "7.5",
+          "cusip": "34631F102",
+          "owned": "20501387.00",
+          "reporter": "Coatue Management, L.L.C.",
+          "security": "Class A common stock, par value $0.00001 per share"
+        }
+      ]
+    },
+    "edgar-coatue-000091957426005577": {
+      "investorId": "coatue",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-08-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1135730/000091957426005577/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-06-30",
+          "issuer": "Cerebras Systems Inc.",
+          "percent": "7.1",
+          "cusip": "15675D103",
+          "owned": "7011028.00",
+          "reporter": "COATUE MANAGEMENT LLC",
           "security": "Class A common stock, $0.00001 par value per share"
         }
       ]
