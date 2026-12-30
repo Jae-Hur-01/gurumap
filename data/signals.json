@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T17:36:24Z",
+  "updatedAt": "2026-12-30T18:59:10Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -24,7 +24,7 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "icahn-news-2026-12-30-eb6ce051309fde892920",
+      "id": "icahn-news-2026-12-30-544731776bd4ebb11f08",
       "investorId": "icahn",
       "entity_id": "icahn",
       "category": "media",
@@ -34,14 +34,14 @@
       "deltaWeight": 0,
       "headline": "Top 3 penny stocks to buy in 2027: Icahn Enterprises, Plug Power, Grab Holdings - Invezz",
       "source": "Invezz",
-      "publishedAt": "2026-12-30T15:06:37+00:00",
+      "publishedAt": "2026-12-30T15:07:55+00:00",
       "relativeDate": "Dec 30, 2026",
       "dateISO": "2026-12-30",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcy1oODh2VTFsWkRER0ZkZmhuSVlrZFlxY3o5cVJMY3JiczI4TnRyVlZJY1MybTJaaXZKbkxQZDZDZUxFRUV1N29jWEhqc2VHQWM5dnd0bHV2bUVodXhMZDVWSFh4RGZ3Q3FtNlRvTDhIR25yRDFtSmI3Z1FsT0ZLVXVxRnI3Z3ZoTFVCeUdDQnlpT3UtRjhrNnBkeXNrOU11ODNodWZsekdHQWdaRXNEOTJLZWRCZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNeWtlRjJnRHljSFhlb1lvcURrVmotc2prYWtiUmpNRXdTSTg4TFZxODBOeU9oUFZrUVBFYkhtcjRfS24zWXJPMklUZ0ZUQmFrMWFsM1FMMWlmMXpYVk5zUGd1aTNLU09tWG40THhzclVUdGRudVh3NFRZQ2h3RHN1NXhZZDhOODQzMS10N2d0NWpWTjRKWUlkb0M0Vk0zZVdkckNLaG9ucjZfY2pYQnloWlR3?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "2027년에 매수해야 할 상위 페니 스탁 3선: 아이칸 엔터프라이즈, 플러그 파워, 그랩 홀딩스",
+      "title_ko": "2027년 매수해야 할 상위 페니 스톡 3선: 아이칸 엔터프라이즈, 플러그 파워, 그랩 홀딩스 - 인베즈",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -276,6 +276,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "pershing-news-2026-12-30-7d87f0949c1abb585ce1",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Billionaire Bill Ackman’s Firm Unloaded 6 Million Shares of This Investment Giant and Still Had Nearly $1.9 Billion Left - Yahoo Finance",
+      "source": "Yahoo Finance",
+      "publishedAt": "2026-12-30T18:20:02+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQOUhmRnRLZDRwVW5LdlRQMlYyLS00eExtMUpZcGg1RkV4WU5ZZXRaTFFPNV9sNTlpV3I4THRnOGE5VFl2b1ZSSjNQeW1LcGdaNXFZb1VrV2ZXYjRMbzlsUmNhVjNTTmxBSVJWVmlCeU9JVklRei0wVjJiM3FSQWxqWGVNdmtKSXVENWNBdXpfR1U1RWoycmtZc1FJRE16R0xWbXNsUw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "억만장자 빌 애크먼의 회사, 이 투자 거인의 주식 600만 주 매각하고도 여전히 $1.9 Billion 가까이 보유 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "oaktree-news-2026-12-30-1824f4d8400b1099133d",
       "investorId": "oaktree",
       "entity_id": "oaktree",
@@ -381,27 +402,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "pershing-news-2026-12-30-13df5626a0242dc1b6f2",
-      "investorId": "pershing",
-      "entity_id": "pershing",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Bill Ackman Warns of ‘Massive’ Cybersecurity Threat as CRWD, PANW, and OKTA Stocks Rise - TipRanks",
-      "source": "TipRanks",
-      "publishedAt": "2026-12-30T08:14:40+00:00",
-      "relativeDate": "Dec 30, 2026",
-      "dateISO": "2026-12-30",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcEVxREF2SWJZWTljemJ0TUhfQWFRLW0tQjVZdGdoQjBuS1JfcDdJclo5REUzcUh4NDBVUEpGZkU5U1luOTdnSG1tRVI4cjUzRDRJb3RNdHI1Y1Y5VVN1WWpqNDFkRWxURDVNRmlob3lEOEdzUXpLcVJYZmpubm5VWHdWanpyZmh2bU83ektTTjZPZFB5ckNqWjdkMk9UenVtMHB6UXR4NjFINmxSWVJUaVotQQ?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "빌 애크먼, CRWD·PANW·OKTA 주가 상승 속 '대규모' 사이버 보안 위협 경고 - TipRanks",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "nps-news-2026-12-30-e8f88d2f8775f533a6dd",
       "investorId": "nps",
       "entity_id": "nps",
@@ -420,6 +420,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "국민연금, 약 $1.2 Trillion 운용할 펀드 매니저 20명 공개 모집… 면접에 AI 부정행위 방지 도입 - 빅고",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "nps-news-2026-12-30-067f9c86bbead26a8ade",
+      "investorId": "nps",
+      "entity_id": "nps",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "National Pension Service to Hire 20 Fund Management Experts - Seoul Economic Daily",
+      "source": "Seoul Economic Daily",
+      "publishedAt": "2026-12-30T07:19:31+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYkFYZ2lYWXk4MzNpdkxqbGJ3YU13ZndfUzljdnc5N0d6SmNWZFY2cDZ3WXZjWm11OVktSVZoMURXZEtYdHN3dzB1YnZ0MmNTZHlUeGNRc2h2a05aOTFpcUVSY2h1b1hndl9oZEdFZDZ4OE54bGRqVW54TmJaOGZrUkJmSmlCc0syeWY3cDNQd3ZQUWJXd3E2ZFczQ2JxQQ?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "국민연금공단, 펀드 운용 전문가 20명 채용 - 서울경제",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -931,26 +952,6 @@
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "버크셔 해서웨이의 9대 핵심 주식 보유 종목, 작년에 $2.5 Billion 배당금 지급... 매수가 기준 10% 수익률 - Nasdaq",
       "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "nps-news-2026-12-28-9601f3ad9d5fe18c4ea3",
-      "investorId": "nps",
-      "entity_id": "nps",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Foreign Exchange Authorities Extend National Pension Service Swap by One Year - 조선일보",
-      "source": "조선일보",
-      "publishedAt": "2026-12-28T15:44:26+00:00",
-      "relativeDate": "Dec 28, 2026",
-      "dateISO": "2026-12-28",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPTjhITG52N1J4aEN1TXFUeUZHY0RRd3FsYk5Kb0tjVXZpNzdoUjVsaFRDYUJNazJPa0s4RnB1a0w3VElmZjl3ZzlseVNMeUltRzc2dGRBUGJqRnM0ZnpBWTAtc3EtMkdlTk1sclZsaDFNcklEMW9IMjVEUFYxa2tQN2hTT1VCWDRKY3kxYkJR?oc=5",
-      "linkLabel": "Read article",
-      "title_ko": "Foreign Exchange Authorities Extend National Pension Service Swap by One Year - 조선일보",
-      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "baupost-news-2026-12-27-63f575fd865d152b8bd9",
