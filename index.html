@@ -133,6 +133,8 @@
   }
   #portfolio-tbody td[data-label] { font-size:12px; line-height:1.3; }
   #portfolio-tbody .position-identity { grid-row:1; grid-column:1; }
+  #portfolio-tbody .position-price-source { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #portfolio-tbody .position-gain-rate { padding-block:0; }
   #portfolio-tbody .position-weight { grid-row:1; grid-column:2; text-align:right; font-size:14px; }
   #portfolio-tbody .position-actions {
     grid-row:1; grid-column:3; display:flex; align-items:center; justify-content:flex-end;
@@ -5336,12 +5338,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
               </td>
               <td data-label="${escapeHtml(t('th.shares'))}" class="px-4 py-2 text-right tabular-nums text-slate-700 dark:text-slate-200 font-medium">${item.shares.toLocaleString('en-US', { maximumFractionDigits: 4 })}</td>
               <td data-label="${escapeHtml(t('th.avgCost'))}" class="px-4 py-2 text-right tabular-nums text-slate-600 dark:text-slate-300">${fmtCurrency(item.avgCost)}</td>
-              <td data-label="${escapeHtml(t('th.currPrice'))}" class="px-4 py-2 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}${`<div class="text-[10px] font-normal text-slate-500">${escapeHtml(positionPriceLabel(item))}</div>`}</td>
+              <td data-label="${escapeHtml(t('th.currPrice'))}" class="px-4 py-2 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}${`<div class="position-price-source text-[10px] font-normal text-slate-500" title="${escapeHtml(positionPriceLabel(item))}">${escapeHtml(positionPriceLabel(item))}</div>`}</td>
               <td data-label="${escapeHtml(t('th.value'))}" class="px-4 py-2 text-right tabular-nums font-bold text-slate-900 dark:text-white">${fmtCurrency(item.value)}</td>
               <td data-label="${escapeHtml(t('th.weight'))}" class="position-weight px-4 py-2 text-right tabular-nums font-bold text-slate-900 dark:text-white">${item.weight.toFixed(1)}%</td>
               <td data-label="${escapeHtml(t('th.return'))}" class="px-4 py-2 text-right">
                 <div class="font-bold tabular-nums text-xs ${gPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${fmtCurrency(item.gainDollar, true)}</div>
-                <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums ${
+                <span class="position-gain-rate inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums ${
                   gPos ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'
                 }">${fmtPct(item.gainPct, 2, true)}</span>
               </td>
