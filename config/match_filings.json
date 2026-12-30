@@ -346,5 +346,41 @@
         "cusip": "30052F100"
       }
     ]
+  },
+  {
+    "investorId": "thirdpoint",
+    "tier": "Schedule 13D",
+    "dateISO": "2026-10-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1040273/000089914026001108/ex99-3.htm",
+    "activity": [
+      {
+        "kind": "buy",
+        "date": "2026-10-12",
+        "cusip": "092667104",
+        "shares": "38343",
+        "issuer": "Strata Critical Medical, Inc."
+      },
+      {
+        "kind": "buy",
+        "date": "2026-10-12",
+        "cusip": "092667104",
+        "shares": "20400",
+        "issuer": "Strata Critical Medical, Inc."
+      },
+      {
+        "kind": "buy",
+        "date": "2026-10-13",
+        "cusip": "092667104",
+        "shares": "42668",
+        "issuer": "Strata Critical Medical, Inc."
+      },
+      {
+        "kind": "buy",
+        "date": "2026-10-13",
+        "cusip": "092667104",
+        "shares": "25100",
+        "issuer": "Strata Critical Medical, Inc."
+      }
+    ]
   }
 ]

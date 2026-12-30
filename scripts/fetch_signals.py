@@ -619,6 +619,7 @@ def extract_recent_signals(
     cik10: str,
     payload: dict,
     cutoff_date: dt.date,
+    *, full_history=False,
 ) -> list[dict]:
     recent = payload.get("filings", {}).get("recent", {})
     forms = recent.get("form", [])
@@ -657,7 +658,7 @@ def extract_recent_signals(
         tier, action, form_label = TARGET_FORMS[form]
         # A burst of amendments can exceed the two-card feed limit between runs.
         limit = 12 if tier == "Schedule 13D" and investor_id in {"soros", "icahn"} else 2
-        if sum(row["tier"] == tier for row in out) >= limit:
+        if not full_history and sum(row["tier"] == tier for row in out) >= limit:
             continue
         ticker = "13F" if form.startswith("13F") else ("FORM4" if form == "4" else "13D/G")
         period_note = f" (period ended {rdate})" if rdate else ""
@@ -968,6 +969,9 @@ def main() -> int:
 
     schedules = {key: row for key, row in existing_doc.get("scheduleA", {}).items()
                  if row["dateISO"] >= cutoff.isoformat()}
+    archive = {key: row for key, row in existing_doc.get("filingActivity", {}).items()
+               if row["dateISO"] >= cutoff.isoformat()}
+    cached.update({key: row["activity"] for key, row in archive.items()})
     fetched: list[dict] = []
     successes = 0
 
@@ -978,16 +982,21 @@ def main() -> int:
             continue
         try:
             payload = fetch_edgar_submissions(cik10, user_agent)
-            items = extract_recent_signals(investor_id, name, firm, cik10, payload, cutoff)
-            # Previously archived exhibits outside the visible feed need no XML refresh.
-            schedule_ids = [row["id"] for row in items if row["tier"] == "Schedule 13D"]
-            extra = set(schedule_ids[2:])
-            pending = [row for row in items if row["id"] not in extra or row["id"] not in schedules]
-            enrich_activity(pending, ent, user_agent, cached)
+            history = extract_recent_signals(investor_id, name, firm, cik10, payload, cutoff, full_history=True)
+            enrich_activity(history, ent, user_agent, cached)
+            # Match evidence must survive both the per-tier and global feed limits.
+            counts = {}
+            items = []
+            for row in history:
+                if row.get("activity"):
+                    archive[row["id"]] = {key: row[key] for key in
+                                          ("investorId", "tier", "dateISO", "url", "activity")}
+                tier = row["tier"]
+                counts[tier] = counts.get(tier, 0) + 1
+                if counts[tier] <= 2:
+                    items.append(row)
             if investor_id in {"icahn", "soros"}:
-                collect_schedules(items, user_agent, schedules)
-                # Keep the existing feed allocation. The archive retains the extra exhibits.
-                items = [row for row in items if row["id"] not in extra]
+                collect_schedules(history, user_agent, schedules)
             fetched.extend(items)
             successes += 1
             print(f"[ok] {name} ({cik10}): {len(items)} recent filing(s)")
@@ -1038,9 +1047,11 @@ def main() -> int:
         "source": "source-linked filings and media; not independently verified",
         "signals": merged,
         "scheduleA": schedules,
+        "filingActivity": archive,
     }
 
-    if merged != existing_signals or translated > 0 or schedules != existing_doc.get("scheduleA", {}):
+    if (merged != existing_signals or translated > 0 or schedules != existing_doc.get("scheduleA", {})
+            or archive != existing_doc.get("filingActivity", {})):
         updated_doc["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         SIGNALS_PATH.parent.mkdir(parents=True, exist_ok=True)
         SIGNALS_PATH.write_text(json.dumps(updated_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

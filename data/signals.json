@@ -2485,5 +2485,1453 @@
         }
       ]
     }
+  },
+  "filingActivity": {
+    "edgar-berkshire-000119312526503585": {
+      "investorId": "berkshire",
+      "tier": "Form 4",
+      "dateISO": "2026-12-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "buy",
+          "date": "2026-12-16",
+          "issuer": "DELTA AIR LINES, INC.",
+          "symbol": "DAL",
+          "shares": "740290",
+          "security": "Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-12-17",
+          "issuer": "DELTA AIR LINES, INC.",
+          "symbol": "DAL",
+          "shares": "288396",
+          "security": "Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-12-17",
+          "issuer": "DELTA AIR LINES, INC.",
+          "symbol": "DAL",
+          "shares": "377258",
+          "security": "Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-12-18",
+          "issuer": "DELTA AIR LINES, INC.",
+          "symbol": "DAL",
+          "shares": "174381",
+          "security": "Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-12-18",
+          "issuer": "DELTA AIR LINES, INC.",
+          "symbol": "DAL",
+          "shares": "1961061",
+          "security": "Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-12-18",
+          "issuer": "DELTA AIR LINES, INC.",
+          "symbol": "DAL",
+          "shares": "274376",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526464219": {
+      "investorId": "berkshire",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526464219/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "VERISIGN, INC.",
+          "percent": "6.6",
+          "cusip": "92343E102",
+          "owned": "5922136.00",
+          "reporter": "Berkshire Hathaway Inc.",
+          "security": "Common Stock par value $0.01 per share"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526464218": {
+      "investorId": "berkshire",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526464218/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "BENDING SPOONS S.p.A.",
+          "percent": "6.4",
+          "cusip": "T19377109",
+          "owned": "20689655.00",
+          "reporter": "Berkshire Hathaway Inc.",
+          "security": "Ordinary Shares"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526464214": {
+      "investorId": "berkshire",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526464214/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "THE KROGER CO.",
+          "percent": "5.9",
+          "cusip": "501044101",
+          "owned": "35000000.00",
+          "reporter": "Berkshire Hathaway Inc.",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526464211": {
+      "investorId": "berkshire",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526464211/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "BANK OF AMERICA CORPORATION",
+          "percent": "6.6",
+          "cusip": "060505104",
+          "owned": "455860908.00",
+          "reporter": "Berkshire Hathaway Inc.",
+          "security": "Common Stock, par value $0.01 per share"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526464189": {
+      "investorId": "berkshire",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526464189/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "DELTA AIR LINES, INC.",
+          "percent": "9.8",
+          "cusip": "247361702",
+          "owned": "64450000.00",
+          "reporter": "Berkshire Hathaway Inc.",
+          "security": "Common Stock, par value $0.0001"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526445930": {
+      "investorId": "berkshire",
+      "tier": "Form 4",
+      "dateISO": "2026-11-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526445930/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "buy",
+          "date": "2026-10-30",
+          "issuer": "SIRIUS XM HOLDINGS INC.",
+          "symbol": "SIRI",
+          "shares": "743965",
+          "security": "Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-11-02",
+          "issuer": "SIRIUS XM HOLDINGS INC.",
+          "symbol": "SIRI",
+          "shares": "66968",
+          "security": "Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-11-03",
+          "issuer": "SIRIUS XM HOLDINGS INC.",
+          "symbol": "SIRI",
+          "shares": "113348",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526438090": {
+      "investorId": "berkshire",
+      "tier": "Form 4",
+      "dateISO": "2026-10-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526438090/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "sell",
+          "date": "2026-10-27",
+          "issuer": "DAVITA INC.",
+          "symbol": "DVA",
+          "shares": "382563",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526417254": {
+      "investorId": "berkshire",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-10-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526417254/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "LENNAR CORPORATION",
+          "percent": "12.5",
+          "cusip": "526057104",
+          "owned": "26034436",
+          "reporter": "Berkshire Hathaway Inc.",
+          "security": "Class A Common Stock, par value $.10"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526414744": {
+      "investorId": "berkshire",
+      "tier": "Form 4",
+      "dateISO": "2026-10-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526414744/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "buy",
+          "date": "2026-10-01",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "425869",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-01",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "92830",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-01",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "186991",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-02",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "448113",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-02",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "342553",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-02",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "842753",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-02",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "44300",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-02",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "20200",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-01",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "3802",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-01",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "950",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-01",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "100",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-02",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "2290",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-02",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "2452",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-02",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "5135",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-02",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "299",
+          "security": "Class B Common Stock"
+        }
+      ]
+    },
+    "edgar-berkshire-000119312526409451": {
+      "investorId": "berkshire",
+      "tier": "Form 4",
+      "dateISO": "2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526409451/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "buy",
+          "date": "2026-09-28",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "5200",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-29",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "12289",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-30",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "638813",
+          "security": "Class A Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-29",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "100",
+          "security": "Class B Common Stock"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-09-30",
+          "issuer": "LENNAR CORP /NEW/",
+          "symbol": "LEN",
+          "shares": "4008",
+          "security": "Class B Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926135264": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-12-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926135264/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-30",
+          "issuer": "Twist Bioscience Corp",
+          "percent": "4.95",
+          "cusip": "90184D100",
+          "owned": "3375378.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926135263": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-12-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926135263/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-30",
+          "issuer": "Personalis, Inc.",
+          "percent": "0.00",
+          "cusip": "71535D106",
+          "owned": "611.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926135261": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-12-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926135261/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-30",
+          "issuer": "10x Genomics, Inc.",
+          "percent": "4.31",
+          "cusip": "88025U109",
+          "owned": "5235011.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Class A Common Stock, $0.00001 par value per share"
+        }
+      ]
+    },
+    "edgar-ark-000110465926135260": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-12-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926135260/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-30",
+          "issuer": "908 Devices Inc.",
+          "percent": "4.78",
+          "cusip": "65443P102",
+          "owned": "1988805.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926126833": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126833/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Recursion Pharmaceuticals, Inc.",
+          "percent": "8.36",
+          "cusip": "75629V104",
+          "owned": "44745024.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Class A Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926126830": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126830/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Prime Medicine, Inc.",
+          "percent": "5.54",
+          "cusip": "74168J101",
+          "owned": "10043508.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926126828": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126828/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Personalis, Inc.",
+          "percent": "6.67",
+          "cusip": "71535D106",
+          "owned": "7119390.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926126827": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126827/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "GeneDx Holdings Corp.",
+          "percent": "6.42",
+          "cusip": "81663L200",
+          "owned": "1913123.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926126825": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126825/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "CRISPR Therapeutics AG",
+          "percent": "10.40",
+          "cusip": "H17182108",
+          "owned": "10056844.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926126824": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126824/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "CERUS CORP",
+          "percent": "10.18",
+          "cusip": "157085101",
+          "owned": "20508004.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926126822": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126822/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Beam Therapeutics Inc.",
+          "percent": "11.43",
+          "cusip": "07373V105",
+          "owned": "11805372.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926126821": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126821/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Absci Corp",
+          "percent": "6.95",
+          "cusip": "00091E109",
+          "owned": "11928917.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926123788": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926123788/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-10-31",
+          "issuer": "Tempus AI, Inc.",
+          "percent": "4.91",
+          "cusip": "88023B103",
+          "owned": "8607836.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Common Stock"
+        }
+      ]
+    },
+    "edgar-ark-000110465926114392": {
+      "investorId": "ark",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-10-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926114392/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "10x Genomics, Inc.",
+          "percent": "5.22",
+          "cusip": "88025U109",
+          "owned": "6272998.00",
+          "reporter": "ARK Investment Management LLC",
+          "security": "Class A Common Stock, $0.00001 par value per share"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003432": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003432/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-12-23",
+          "issuer": "Icahn Enterprises L.P.",
+          "percent": "88.92",
+          "cusip": "451100101",
+          "owned": "787059822.00",
+          "reporter": "Carl C. Icahn",
+          "security": "Depositary Units Representing Limited Partner Interests"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003365": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003365/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-12-15",
+          "issuer": "Centuri Holdings, Inc.",
+          "percent": "4.53",
+          "cusip": "155923105",
+          "owned": "4572918.00",
+          "reporter": "Carl C. Icahn",
+          "security": "Common Stock, par value $0.01 per share"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003364": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003364/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-12-15",
+          "issuer": "MONRO, INC.",
+          "percent": "0",
+          "cusip": "610236101",
+          "owned": "0.00",
+          "reporter": "Carl C. Icahn",
+          "security": "Common stock, par value $0.01 per share"
+        }
+      ]
+    },
+    "edgar-icahn-000119312526498040": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000119312526498040/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-12-15",
+          "issuer": "CVR Energy, Inc.",
+          "percent": "58.0",
+          "cusip": "12662P108",
+          "owned": "71201875",
+          "reporter": "CARL C ICAHN",
+          "security": "Common Stock, par value $0.01"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003324": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003324/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-12-09",
+          "issuer": "Centuri Holdings, Inc.",
+          "percent": "6.28",
+          "cusip": "155923105",
+          "owned": "6340570.00",
+          "reporter": "Carl C. Icahn",
+          "security": "Common Stock, par value $0.01 per share"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003274": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003274/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-12-04",
+          "issuer": "MONRO, INC.",
+          "percent": "7.27",
+          "cusip": "610236101",
+          "owned": "2278573.00",
+          "reporter": "Carl C. Icahn",
+          "security": "Common stock, par value $0.01 per share"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003273": {
+      "investorId": "icahn",
+      "tier": "Form 4",
+      "dateISO": "2026-12-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003273/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "sell",
+          "date": "2026-12-04",
+          "issuer": "MONRO, INC.",
+          "symbol": "MNRO",
+          "shares": "2800000",
+          "security": "Common Stock, $0.01 par value per share"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003272": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003272/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-12-04",
+          "issuer": "Centuri Holdings, Inc.",
+          "percent": "8.06",
+          "cusip": "155923105",
+          "owned": "8142310.00",
+          "reporter": "Carl C. Icahn",
+          "security": "Common Stock, par value $0.01 per share"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003146": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003146/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-30",
+          "issuer": "Centuri Holdings, Inc.",
+          "percent": "9.45",
+          "cusip": "155923105",
+          "owned": "9540353.00",
+          "reporter": "Carl C. Icahn",
+          "security": "Common Stock, par value $0.01 per share"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003145": {
+      "investorId": "icahn",
+      "tier": "Form 4",
+      "dateISO": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003145/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "sell",
+          "date": "2026-12-01",
+          "issuer": "Centuri Holdings, Inc.",
+          "symbol": "CTRI",
+          "shares": "377872",
+          "security": "Common Stock, $0.01 par value per share"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003130": {
+      "investorId": "icahn",
+      "tier": "Form 4",
+      "dateISO": "2026-11-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003130/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "sell",
+          "date": "2026-11-25",
+          "issuer": "Centuri Holdings, Inc.",
+          "symbol": "CTRI",
+          "shares": "594681",
+          "security": "Common Stock, $0.01 par value per share"
+        },
+        {
+          "kind": "sell",
+          "date": "2026-11-27",
+          "issuer": "Centuri Holdings, Inc.",
+          "symbol": "CTRI",
+          "shares": "180739",
+          "security": "Common Stock, $0.01 par value per share"
+        },
+        {
+          "kind": "sell",
+          "date": "2026-11-30",
+          "issuer": "Centuri Holdings, Inc.",
+          "symbol": "CTRI",
+          "shares": "1769233",
+          "security": "Common Stock, $0.01 par value per share"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726003035": {
+      "investorId": "icahn",
+      "tier": "Form 4",
+      "dateISO": "2026-11-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003035/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "sell",
+          "date": "2026-11-13",
+          "issuer": "Centuri Holdings, Inc.",
+          "symbol": "CTRI",
+          "shares": "163261",
+          "security": "Common Stock, $0.01 par value per share"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726002987": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726002987/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-11",
+          "issuer": "Centuri Holdings, Inc.",
+          "percent": "12.55",
+          "cusip": "155923105",
+          "owned": "12672350.00",
+          "reporter": "Carl C. Icahn",
+          "security": "Common Stock, par value $0.01 per share"
+        }
+      ]
+    },
+    "edgar-icahn-000153949726002941": {
+      "investorId": "icahn",
+      "tier": "Form 4",
+      "dateISO": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726002941/xslF345X06/ownership.xml",
+      "activity": [
+        {
+          "kind": "sell",
+          "date": "2026-11-09",
+          "issuer": "Centuri Holdings, Inc.",
+          "symbol": "CTRI",
+          "shares": "625570",
+          "security": "Common Stock, $0.01 par value per share"
+        },
+        {
+          "kind": "sell",
+          "date": "2026-11-10",
+          "issuer": "Centuri Holdings, Inc.",
+          "symbol": "CTRI",
+          "shares": "374430",
+          "security": "Common Stock, $0.01 par value per share"
+        },
+        {
+          "kind": "sell",
+          "date": "2026-11-11",
+          "issuer": "Centuri Holdings, Inc.",
+          "symbol": "CTRI",
+          "shares": "175733",
+          "security": "Common Stock, $0.01 par value per share"
+        },
+        {
+          "kind": "sell",
+          "date": "2026-11-12",
+          "issuer": "Centuri Holdings, Inc.",
+          "symbol": "CTRI",
+          "shares": "324700",
+          "security": "Common Stock, $0.01 par value per share"
+        }
+      ]
+    },
+    "edgar-icahn-000119312526451979": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-11-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000119312526451979/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-05",
+          "issuer": "CVR Energy, Inc.",
+          "percent": "64.1",
+          "cusip": "12662P108",
+          "owned": "71201875",
+          "reporter": "CARL C ICAHN",
+          "security": "Common Stock, par value $0.01"
+        }
+      ]
+    },
+    "edgar-icahn-000119312526445965": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-11-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000119312526445965/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-02",
+          "issuer": "CVR Energy, Inc.",
+          "percent": "70.8",
+          "cusip": "12662P108",
+          "owned": "71201875",
+          "reporter": "CARL C ICAHN",
+          "security": "Common Stock, par value $0.01"
+        }
+      ]
+    },
+    "edgar-oaktree-000110465926140597": {
+      "investorId": "oaktree",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001085/000110465926140597/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-12-22",
+          "issuer": "Brookfield Renewable Corporation",
+          "percent": "100",
+          "cusip": "11285B108",
+          "owned": "182992545.00",
+          "reporter": "BROOKFIELD CORPORATION",
+          "security": "Class A exchangeable subordinate voting shares, no par value"
+        }
+      ]
+    },
+    "edgar-oaktree-000110465926140596": {
+      "investorId": "oaktree",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001085/000110465926140596/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-12-22",
+          "issuer": "BROOKFIELD RENEWABLE PARTNERS L.P.",
+          "percent": "100",
+          "cusip": "G16258108",
+          "owned": "680264428.00",
+          "reporter": "BROOKFIELD CORPORATION",
+          "security": "Limited Partnership Units"
+        }
+      ]
+    },
+    "edgar-oaktree-000095014226003149": {
+      "investorId": "oaktree",
+      "tier": "Form 4",
+      "dateISO": "2026-11-24",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001085/000095014226003149/xslF345X06/es260859455_4-csqr.xml",
+      "activity": [
+        {
+          "kind": "buy",
+          "date": "2026-11-20",
+          "issuer": "Csquare, Inc.",
+          "symbol": "CSQR",
+          "shares": "297797",
+          "security": "Common stock, par value $0.01 per share"
+        }
+      ]
+    },
+    "edgar-oaktree-000110465926131062": {
+      "investorId": "oaktree",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-11-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001085/000110465926131062/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-19",
+          "issuer": "Brookfield Infrastructure Partners Inc.",
+          "percent": "26.4",
+          "cusip": "11275T101",
+          "owned": "207999442.00",
+          "reporter": "BROOKFIELD CORPORATION",
+          "security": "Class A subordinate voting shares, no par value"
+        }
+      ]
+    },
+    "edgar-oaktree-000110465926131061": {
+      "investorId": "oaktree",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-11-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001085/000110465926131061/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-19",
+          "issuer": "BROOKFIELD INFRASTRUCTURE CORPORATION",
+          "percent": "100",
+          "cusip": "11276H106",
+          "owned": "139867504.00",
+          "reporter": "BROOKFIELD CORPORATION",
+          "security": "class A exchangeable subordinate voting shares, no par value"
+        }
+      ]
+    },
+    "edgar-oaktree-000110465926131059": {
+      "investorId": "oaktree",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-11-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001085/000110465926131059/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-19",
+          "issuer": "BROOKFIELD INFRASTRUCTURE PARTNERS L.P.",
+          "percent": "100",
+          "cusip": "G16252101",
+          "owned": "789480066.00",
+          "reporter": "BROOKFIELD CORPORATION",
+          "security": "Limited Partnership Units"
+        }
+      ]
+    },
+    "edgar-situational-000093583626000604": {
+      "investorId": "situational",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/2045724/000093583626000604/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Nebius Group N.V.",
+          "percent": "3.4",
+          "cusip": "N97284108",
+          "owned": "8010000",
+          "reporter": "Situational Awareness LP",
+          "security": "Class A Ordinary Shares"
+        }
+      ]
+    },
+    "edgar-thirdpoint-000089914026001217": {
+      "investorId": "thirdpoint",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-11-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1040273/000089914026001217/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-11-03",
+          "issuer": "Third Point Private Capital Income Fund",
+          "percent": "100",
+          "cusip": "0000000000",
+          "owned": "161000",
+          "reporter": "Third Point LLC",
+          "security": "Common Shares of Beneficial Interest, par value $0.001 per share"
+        }
+      ]
+    },
+    "edgar-thirdpoint-000089914026001214": {
+      "investorId": "thirdpoint",
+      "tier": "Form 4",
+      "dateISO": "2026-11-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1040273/000089914026001214/xslF345X06/form4.xml",
+      "activity": [
+        {
+          "kind": "buy",
+          "date": "2026-11-03",
+          "issuer": "Third Point Private Capital Income Fund",
+          "symbol": "NONE",
+          "shares": "160000",
+          "security": "Common Shares"
+        }
+      ]
+    },
+    "edgar-thirdpoint-000089914026001213": {
+      "investorId": "thirdpoint",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-11-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1040273/000089914026001213/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-05-29",
+          "issuer": "Third Point Private Capital Partners",
+          "percent": "64.8",
+          "cusip": "000000000",
+          "owned": "1933159.65",
+          "reporter": "Third Point LLC",
+          "security": "Class I Common Shares, par value $0.001 per share"
+        }
+      ]
+    },
+    "edgar-thirdpoint-000089914026001212": {
+      "investorId": "thirdpoint",
+      "tier": "Form 4",
+      "dateISO": "2026-11-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1040273/000089914026001212/xslF345X06/form4.xml",
+      "activity": [
+        {
+          "kind": "buy",
+          "date": "2026-05-15",
+          "issuer": "Third Point Private Capital Partners",
+          "symbol": "NONE",
+          "shares": "46242.77",
+          "security": "Common Shares"
+        },
+        {
+          "kind": "buy",
+          "date": "2026-10-01",
+          "issuer": "Third Point Private Capital Partners",
+          "symbol": "NONE",
+          "shares": "285916.87",
+          "security": "Common Shares"
+        }
+      ]
+    },
+    "edgar-thirdpoint-000089914026001108": {
+      "investorId": "thirdpoint",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-10-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/1040273/000089914026001108/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-10-13",
+          "issuer": "Strata Critical Medical, Inc.",
+          "percent": "5.8",
+          "cusip": "092667104",
+          "owned": "5126511",
+          "reporter": "Third Point LLC",
+          "security": "Common Stock, par value $0.0001 per share"
+        }
+      ]
+    },
+    "edgar-gates-000110465926128343": {
+      "investorId": "gates",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1166559/000110465926128343/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Waste Management, Inc.",
+          "percent": "5.2",
+          "cusip": "94106L109",
+          "owned": "20513066.00",
+          "reporter": "Gates Foundation Trust",
+          "security": "Common Stock, $0.01 par value"
+        }
+      ]
+    },
+    "edgar-gates-000110465926128330": {
+      "investorId": "gates",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1166559/000110465926128330/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Morgan Stanley India Investment Fund, Inc.",
+          "percent": "7.1",
+          "cusip": "61745C105",
+          "owned": "658924.00",
+          "reporter": "Gates Foundation Trust",
+          "security": "Common Stock, $0.01 par value"
+        }
+      ]
+    },
+    "edgar-soros-000090266426004953": {
+      "investorId": "soros",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-12-22",
+      "url": "https://www.sec.gov/Archives/edgar/data/1029160/000090266426004953/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-12-15",
+          "issuer": "EVgo Inc.",
+          "percent": "5.8",
+          "cusip": "30052F100",
+          "owned": "8279424.00",
+          "reporter": "SOROS FUND MANAGEMENT LLC",
+          "security": "Class A Common Stock, par value $0.0001 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000072": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000072/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-01",
+          "issuer": "Xenetic Biosciences, Inc.",
+          "percent": "2.35",
+          "cusip": "984015602",
+          "owned": "55040",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, $0.001 par value per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000071": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000071/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-01",
+          "issuer": "WINMARK CORP",
+          "percent": "5.02",
+          "cusip": "974250102",
+          "owned": "178635",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, no par value per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000070": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000070/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "TILLY'S, INC.",
+          "percent": "4.95",
+          "cusip": "886885102",
+          "owned": "1151700",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Class A Common Stock, $0.001 par value per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000069": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000069/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Stitch Fix, Inc.",
+          "percent": "4.47",
+          "cusip": "860897107",
+          "owned": "5300458",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Class A common stock, par value $0.00002 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000068": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000068/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "RCM TECHNOLOGIES, INC.",
+          "percent": "5.36",
+          "cusip": "749360400",
+          "owned": "381277",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, par value $0.05 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000067": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000067/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-01",
+          "issuer": "PETMED EXPRESS INC",
+          "percent": "4.84",
+          "cusip": "716382106",
+          "owned": "1070630",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, par value $.001 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000066": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000066/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Hello Group Inc.",
+          "percent": "4.66",
+          "cusip": "423403104",
+          "owned": "6696210",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "American depositary shares (each American depositary share representing two Class A ordinary shares, par value US$0.0001 per share)"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000065": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000065/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-01",
+          "issuer": "StealthGas Inc.",
+          "percent": "4.77",
+          "cusip": "Y81669106",
+          "owned": "1796274",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, par value $0.01 per share"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000064": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000064/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-07-01",
+          "issuer": "CORE MOLDING TECHNOLOGIES INC",
+          "percent": "4.98",
+          "cusip": "218683100",
+          "owned": "425967",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, par value $0.01"
+        }
+      ]
+    },
+    "edgar-rentech-000103738926000063": {
+      "investorId": "rentech",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000063/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Bolt Biotherapeutics, Inc.",
+          "percent": "4.82",
+          "cusip": "097702203",
+          "owned": "92925",
+          "reporter": "Renaissance Technologies LLC",
+          "security": "Common Stock, $0.00001 par value"
+        }
+      ]
+    },
+    "edgar-coatue-000091957426008162": {
+      "investorId": "coatue",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1135730/000091957426008162/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Forgent Power Solutions, Inc.",
+          "percent": "0",
+          "cusip": "34631F102",
+          "owned": "0.00",
+          "reporter": "Coatue Management, L.L.C.",
+          "security": "Class A common stock, par value $0.00001 per share"
+        }
+      ]
+    },
+    "edgar-coatue-000091957426008160": {
+      "investorId": "coatue",
+      "tier": "Schedule 13G",
+      "dateISO": "2026-11-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1135730/000091957426008160/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "activity": [
+        {
+          "kind": "stake",
+          "date": "2026-09-30",
+          "issuer": "Cerebras Systems Inc.",
+          "percent": "2.2",
+          "cusip": "15675D103",
+          "owned": "3255801.00",
+          "reporter": "Coatue Management, L.L.C.",
+          "security": "Class A common stock, $0.00001 par value per share"
+        }
+      ]
+    }
   }
 }

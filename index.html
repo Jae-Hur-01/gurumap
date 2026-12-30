@@ -3770,7 +3770,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ratio = net / h.shares13F;
           sources = executions.sort((a,b)=>b.e.date.localeCompare(a.e.date)).map(({e,s,form4})=>({
             url:s.url,
-            label:[form4?'Form 4':'13D · Schedule A', e.date,
+            label:[form4?'Form 4':'13D · Exhibit', e.date,
                    (e.kind==='buy'?'+':'−')+Number(e.shares).toLocaleString('en-US')+(ko?'주':' shares')].join(' · ')
           }));
         } else if (latest && latest.e.date>holdingsCutoff(inv)) {
@@ -9018,7 +9018,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           // Retain reviewed evidence independently of the rolling 100-item feed.
           const reviewed = Array.isArray(matchRes.value) ? matchRes.value : [];
           const automatic = Object.values(data.scheduleA || {});
-          matchFilings = [...reviewed, ...automatic];
+          matchFilings = [...reviewed, ...automatic, ...Object.values(data.filingActivity || {})];
           const navBadge = document.getElementById('nav-signals-count');
           if (navBadge) navBadge.textContent = uniqueSignalCount();
           const mobNavSig = document.getElementById('mob-nav-signals-count');
