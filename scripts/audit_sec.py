@@ -1,5 +1,6 @@
 """Cross-check the match archive against EDGAR, independently of feed selection."""
 import datetime as dt
+from collections import Counter
 import json
 import os
 import pathlib
@@ -8,7 +9,7 @@ import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from fetch_signals import ROOT, LOOKBACK_DAYS, get_user_agent, parse_activity
+from fetch_signals import ROOT, LOOKBACK_DAYS, get_user_agent, parse_activity, exhibit_rows
 
 TIERS = {"4": "Form 4", "SCHEDULE 13D": "Schedule 13D", "SCHEDULE 13G": "Schedule 13G"}
 
@@ -38,7 +39,7 @@ def filings(entity, cutoff, read):
         raise ValueError("incomplete submission window")
     fields = ("form", "filingDate", "accessionNumber", "primaryDocument")
     for form, date, accession, document in zip(*(table[f] for f in fields), strict=True):
-        if date < cutoff or form == "4/A":
+        if date < cutoff:
             continue
         tier = TIERS.get(form.removesuffix("/A"))
         if not tier:
@@ -48,10 +49,50 @@ def filings(entity, cutoff, read):
         if not re.fullmatch(r"[0-9]{18}", number) or not re.fullmatch(r"[\w.-]+\.xml", name, re.I):
             raise ValueError(f"unexpected filing path for {accession}")
         url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{number}/{name}"
-        yield number, date, tier, url
+        yield number, date, tier, url, form
 
 
-def audit(entities, snapshots, archive, today, read=read_sec):
+def trade_keys(events):
+    return Counter((e["date"], e["kind"], e.get("symbol"), e.get("security"), float(e["shares"]))
+                   for e in events if e["kind"] in ("buy", "sell"))
+
+
+def amendment_matches(root, events, originals):
+    original_date = root.findtext(".//dateOfOriginalSubmission")
+    issuer = root.findtext(".//issuerCik")
+    candidates = originals.get((original_date, issuer), [])
+    return bool(issuer and trade_keys(events) and len(candidates) == 1
+                and trade_keys(events) == trade_keys(candidates[0]))
+
+
+def check_exhibits(root, number, url, read, covered):
+    """Look for transaction references even if the primary stake parser returned nothing."""
+    accession = f"{number[:10]}-{number[10:12]}-{number[12:]}"
+    directory = url.rsplit("/", 1)[0]
+    index = directory + "/" + accession + "-index.htm"
+    description = " ".join(n.text or "" for n in root.iter()
+                           if n.tag.split("}")[-1] == "transactionDesc")
+    references = re.findall(r"\b(?:exhibit|schedule|annex|appendix)\s+(?!13[DG]\b)([A-Z]\b|\d+(?:\.\d+)*)",
+                            description, re.I)
+    found = set()
+    for label, row in exhibit_rows(read(index)):
+        link = re.search(r"""href=["']/Archives/edgar/data/\d+/(\d{18})/([\w.-]+)["']""", row, re.I)
+        if not link or link[1] != number or "primary_doc.xml" in label:
+            continue
+        matching = {ref for ref in references if re.search(
+            r"\b(?:ex(?:hibit)?|schedule|annex|appendix)[\s._-]*" +
+            re.escape(ref).replace(r"\.", "[._-]") + r"(?!\w|\.\d)", label, re.I)}
+        if not matching and not re.search(r"\b(transactions?|trades?|purchases? and sales?|trading history)\b", label, re.I):
+            continue
+        found.update(matching)
+        target = directory + "/" + link[2]
+        if (number, link[2]) not in covered:
+            yield "unverified transaction exhibit · " + target
+    if set(references) - found:
+        yield "unresolved transaction reference · " + index
+
+
+def audit(entities, snapshots, archive, today, read=read_sec, exhibits=()):
     issues = []
     report = ["## SEC match coverage", "", "Manager | Since | XML checked | With activity | Findings",
               "---|---|---:|---:|---:"]
@@ -61,6 +102,10 @@ def audit(entities, snapshots, archive, today, read=read_sec):
         if entity.get("status") == "archived":
             report.append(f"{key} | archived | — | — | —")
             continue
+        originals = {}
+        amendments = []
+        covered = {tuple(row["url"].rsplit("/", 2)[-2:]) for row in exhibits if row.get("investorId") == key
+                   and row.get("tier") == "Schedule 13D" and trade_keys(row.get("activity", []))}
         start = len(issues)
         checked = expected = 0
         cutoff = floor
@@ -69,7 +114,7 @@ def audit(entities, snapshots, archive, today, read=read_sec):
             if date > today:
                 raise ValueError("future report date")
             cutoff = max(floor, date.isoformat())
-            for number, filed, tier, url in filings(entity, cutoff, read):
+            for number, filed, tier, url, form in filings(entity, cutoff, read):
                 try:
                     raw = read(url)
                     root = ET.fromstring(raw)
@@ -77,6 +122,14 @@ def audit(entities, snapshots, archive, today, read=read_sec):
                         raise ValueError("unexpected XML root")
                     events = parse_activity(raw, entity["cik"], tier, entity["firm"])
                     checked += 1
+                    if form == "4/A":
+                        amendments.append((root, events, url))
+                        continue
+                    if form == "4":
+                        originals.setdefault((filed, root.findtext(".//issuerCik")), []).append(events)
+                    if tier == "Schedule 13D":
+                        for message in check_exhibits(root, number, url, read, covered):
+                            issues.append(f"{key} {message}")
                     if not events:
                         continue
                     expected += 1
@@ -91,6 +144,11 @@ def audit(entities, snapshots, archive, today, read=read_sec):
                     issues.append(f"{key} unverified · {url} · {exc}")
         except (OSError, ValueError, LookupError, TypeError) as exc:
             issues.append(f"{key} submission check incomplete · {exc}")
+        for root, events, url in amendments:
+            if amendment_matches(root, events, originals):
+                report.append(f"{key} 4/A | [unchanged trade quantities]({url}) | — | — | 0")
+            else:
+                issues.append(f"{key} Form 4/A needs review · {url}")
         report.append(f"{key} | {cutoff} | {checked} | {expected} | {len(issues)-start}")
     return report, issues
 
@@ -102,9 +160,11 @@ def main():
     entities = load("config/entities.json")["superinvestors"]
     if not entities:
         raise ValueError("empty manager registry")
+    signals = load("data/signals.json")
+    exhibits = load("config/match_filings.json") + list(signals.get("scheduleA", {}).values())
     report, issues = audit(entities, load("data/holdings.json")["investors"],
-                           load("data/signals.json")["filingActivity"], dt.datetime.now(dt.timezone.utc).date())
-    report.extend(["", "Checks supported primary XML activity. Excludes Form 4/A and separate exhibits.",
+                           signals["filingActivity"], dt.datetime.now(dt.timezone.utc).date(), exhibits=exhibits)
+    report.extend(["", "Checks primary XML, Form 4/A trade changes and referenced 13D transaction exhibits.",
                    "", f"Findings: {len(issues)}", *[f"- {issue}" for issue in issues]])
     summary = "\n".join(report)
     print(summary)
@@ -116,3 +176,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
