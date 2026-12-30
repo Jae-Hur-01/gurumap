@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-29T22:46:00Z",
+  "updatedAt": "2026-12-30T01:08:35Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
-      "id": "appaloosa-news-2026-12-29-5f3f00e846915c5d0384",
+      "id": "appaloosa-news-2026-12-29-7a6432ff5941f9be5ec1",
       "investorId": "appaloosa",
       "entity_id": "appaloosa",
       "category": "media",
@@ -13,14 +13,14 @@
       "deltaWeight": 0,
       "headline": "Billionaire David Tepper Bought 2.5 Million Shares of One California Utility While Cutting His Stakes in 2 Power Giants - The Globe and Mail",
       "source": "The Globe and Mail",
-      "publishedAt": "2026-12-29T21:20:55+00:00",
+      "publishedAt": "2026-12-29T23:34:47+00:00",
       "relativeDate": "Dec 29, 2026",
       "dateISO": "2026-12-29",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxNOXVDN0M0VVItMlFzOUttZXRKMTNTMEdXa0pnTHFLdEQ4aFoyZ1JIcHdBZ1ZTdzdEaW9XWWJZSUNYSFhmMVRDMzJfOS1rdW05SWhkRVloSjhIeEpCS2NsT3hEdXpxcEZYaHRvRlhEeXRWV01YTjAyd05zZzRuMDFVUTBIUXl6QW9YaXZoOVJyc2E5OS1Feno5dW5GemNpd1FGUTdFVGduT0ExUE1RaGdWaThqWDJLdElRZU9UZ0NpLWhsRFNhUk5BVjRsZS0tYThHbzB3TkIxS015MnJYeF94bzhweUIwV1NOZjN6TElockRYaHREX09jY2MzMHB6anZmbmw0WTFGeEJzclJvaWNsZG5NSDBrMXBOM3hZN2FNYlljVFo2ZUF4ZU53?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxQekR4VGRQQWM3VGszeVNvYzlITndxUjJrZFhoVW40U1BZNXByVV9UOXdqYWk0dG9ndmxaeTVlN29Nc2tkWmlydS0xcC1ZaC0waW5BVWtGcUpmVEt0cXZydVh3aXlQUTBPX3JkekhlcnVGcWlxYXVSclczX2hHdHM1b096YkJpeDNrbjh2ckFJSlZKUWJmOEYxWVJHOURxVkRCY0FLN3pwRHluTlBFV1pLRGd1Ql9UaC1IRkNydVdaam43Y2tLLWZtUUljOTNrbnhTUkIwX1hyYUtsNV9FNDBBdGRNVUxVdVRfekxFZENBSTNSWV9sX2ZTbVd6MHllQVMyaE8tQ21zVmRFUWxnajFpQkNWTU9GalozNy1Ea1ZRVW5LSjNadUxCM2Rn?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "억만장자 데이비드 테퍼, 캘리포니아 유틸리티 주식 250만 주 매수하고 전력 거대 기업 2곳의 지분은 축소 - 힉 글로브 앤드 메일",
+      "title_ko": "억만장자 데이비드 테퍼, 캘리포니아 유틸리티 주식 250만 주 매수하고 전력 거대 기업 2곳 지분은 축소 - 힉스",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -609,6 +609,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "pershing-news-2026-12-27-af81952b1dc5fec07875",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Bill Ackman says permanent capital is the edge most managers can't buy — and plans to turn Howard Hughes into an 80% insurer - BigGo Finance",
+      "source": "BigGo Finance",
+      "publishedAt": "2026-12-27T21:18:49+00:00",
+      "relativeDate": "Dec 27, 2026",
+      "dateISO": "2026-12-27",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9vRDNkZ1U2LW9lOUx5RVNzNlA1WlU5dEdveE12NWdaLTF4VzVHSVhSYlFvNTRSbERLY25OeDhYUThmdF8xUkFLUmhmVG1hSnFaeXFneG4yTXp2SXM?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "빌 애크먼, 영구 자본은 대부분의 운용사들이 살 수 없는 우위라 밝히며 하워드 휴즈를 80% 보험사로 전환할 계획 - 빅고 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "baupost-news-2026-12-27-63f575fd865d152b8bd9",
       "investorId": "baupost",
       "entity_id": "baupost",
@@ -1068,27 +1089,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "소로스 펀드 매니지먼트는 9월 30일 마감된 분기에 메타 지분을 596% 늘리고 애플 지분을 26% 줄였습니다 - Pluang",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "baupost-news-2026-12-25-8c77d5e861f96cc0d786",
-      "investorId": "baupost",
-      "entity_id": "baupost",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Amazon Is Seth Klarman’s Biggest Position: $933 Million, 18% of His Stock Portfolio - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-25T13:52:30+00:00",
-      "relativeDate": "Dec 25, 2026",
-      "dateISO": "2026-12-25",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcXg4NWxucDdrZkhfSU54SHpNNjlKT1lpWHdTbVJ1YUNtSjJSa1BMdkxTWnl6dTJjdjg1M3ZGcDlpVWpPZWxyU1ZvcktsU0dRaWtQM3pNdkh4aERXZWJnZlBaUmV0bUloaHIwY0hRQXgzTVdDN0hPUkZ2ZUJkOGwtcG1XblY0YlZ4b1ZlSmpQNlpIaEJzZzNoREVzSE5KMmFJdXNwMVVjaw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "아마존은 세스 클라먼의 최대 보유 종목: $933 Million, 주식 포트폴리오의 18% - TIKR.com",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
