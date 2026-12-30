@@ -901,8 +901,33 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       <div id="match-formula-note" class="min-w-0 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3.5 py-2 leading-relaxed">
         <details><summary class="cursor-pointer py-1 text-xs text-slate-500 dark:text-slate-400" data-i18n="compact.formula">How is my match score calculated?</summary><div class="compact-details-content">
-        <p data-i18n="match.meaning" class="mb-1 text-xs text-slate-700 dark:text-slate-200">The score combines holdings and sector weights. It does not measure the percentage of identical holdings.</p>
-          <span data-i18n="match.formula">Investment Chemistry on the Roast card compares how much of each portfolio is invested in each industry sector. Default 35% holdings, 35% sectors, 30% themes. Holdings = min(1, 0.55 × shared minimum weights + 0.45 × 1.45 × Jaccard). Sectors and themes use cosine similarity. Each stock splits its weight equally across known themes. Style DNA = 45% sectors + 55% themes. Below 50% theme coverage on either side, DNA uses sectors and the slider divides 100% instead of 70%.</span></div></details>
+          <div style="font-size:12px;line-height:1.6;overflow-wrap:anywhere" class="text-slate-700 dark:text-slate-200">
+            <section style="margin:10px 0;border-inline-start:3px solid #10b981;padding-inline-start:10px">
+              <h4 class="font-bold" data-i18n="scoreGuide.chem">Investment Chemistry</h4>
+              <p class="" data-i18n="scoreGuide.chemDesc">The Roast card compares how you split your investments across sectors.</p>
+              <p class="font-semibold" data-i18n="scoreGuide.chemMix">100% sectors</p>
+            </section>
+            <section style="margin:10px 0;border-inline-start:3px solid #3b82f6;padding-inline-start:10px">
+              <h4 class="font-bold" data-i18n="scoreGuide.overall">Overall Match</h4>
+              <p class="" data-i18n="scoreGuide.overallDesc">The Classic card compares the stocks you hold, their weights, and the sectors and themes you invest in.</p>
+              <p class="font-semibold" data-i18n="scoreGuide.overallMix">Default weights · 35% holdings + 35% sectors + 30% themes</p>
+            </section>
+            <section style="margin:10px 0;border-inline-start:3px solid #a78bfa;padding-inline-start:10px">
+              <h4 class="font-bold" data-i18n="scoreGuide.dna">Style DNA</h4>
+              <p class="" data-i18n="scoreGuide.dnaDesc">Do you favor the same sectors and themes, even if you pick different stocks?</p>
+              <p class="font-semibold" data-i18n="scoreGuide.dnaMix">45% sectors + 55% themes</p>
+            </section>
+            <p class="" data-i18n="scoreGuide.example">For example, two portfolios heavy in tech can have high Investment Chemistry but a lower Overall Match if they hold different stocks.</p>
+            <details style="margin-top:8px">
+              <summary class="cursor-pointer py-2 font-semibold" data-i18n="scoreGuide.more">View detailed formulas</summary>
+              <p class="mb-2" data-i18n="scoreGuide.hold">Holdings score = min(1, 0.55 × weight overlap + 0.45 × 1.45 × Jaccard index).</p>
+              <p class="mb-2" data-i18n="scoreGuide.overlap">Weight overlap sums the smaller weight for each shared stock, expressed as a fraction. The Jaccard index divides the number of shared stocks by the number of distinct stocks across both portfolios. Investor positions of 0.01% or less are excluded from this score.</p>
+              <p class="mb-2" data-i18n="scoreGuide.cos">Sector and theme scores use cosine similarity between weight distributions. Each stock’s weight is split equally across its known themes.</p>
+              <p class="mb-2" data-i18n="scoreGuide.blend">The slider splits 70% of Overall Match between holdings and sectors. Themes account for the other 30%.</p>
+              <p class="mb-2" data-i18n="scoreGuide.fallback">If less than 50% of either portfolio’s weight has a known theme, the slider splits all 100% between holdings and sectors. Style DNA then uses sectors alone and appears as Sector DNA.</p>
+            </details>
+          </div>
+        </div></details>
       </div>
 
       <!-- Experimental Estimated match Toggle -->
@@ -2384,7 +2409,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.blendHelp': "Split the weight remaining after themes between holdings and sectors.",
         'welcome.disclaimer': "Verified public reports where linked · Not investment advice.",
         'match.search': "Filter ranking list...",
-        'match.meaning': "Similar sector or theme weights can raise your match even with no shared stocks.",
         'quick.title': "Quick Match",
         'quick.start': "Quick Match · Pick 3–7 stocks",
         'quick.hint': "No prices or quantities needed",
@@ -2402,7 +2426,22 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'quick.basis': "Quick Match uses your picks. Explore uses My Portfolio.",
         'quick.equal': "Quick Match · {n} × {w}%",
         'quick.remove': "Remove",
-        'match.formula': "Investment Chemistry on the Roast card compares how much of each portfolio is invested in each industry sector. Default 35% holdings, 35% sectors, 30% themes. Holdings = min(1, 0.55 × shared minimum weights + 0.45 × 1.45 × Jaccard). Sectors and themes use cosine similarity. Each stock splits its weight equally across known themes. Style DNA = 45% sectors + 55% themes. Below 50% theme coverage on either side, DNA uses sectors and the slider divides 100% instead of 70%.",
+        'scoreGuide.chem': "Investment Chemistry",
+        'scoreGuide.chemDesc': "The Roast card compares how you split your investments across sectors.",
+        'scoreGuide.chemMix': "100% sectors",
+        'scoreGuide.overall': "Overall Match",
+        'scoreGuide.overallDesc': "The Classic card compares the stocks you hold, their weights, and the sectors and themes you invest in.",
+        'scoreGuide.overallMix': "Default weights · 35% holdings + 35% sectors + 30% themes",
+        'scoreGuide.dna': "Style DNA",
+        'scoreGuide.dnaDesc': "Do you favor the same sectors and themes, even if you pick different stocks?",
+        'scoreGuide.dnaMix': "45% sectors + 55% themes",
+        'scoreGuide.example': "For example, two portfolios heavy in tech can have high Investment Chemistry but a lower Overall Match if they hold different stocks.",
+        'scoreGuide.more': "View detailed formulas",
+        'scoreGuide.hold': "Holdings score = min(1, 0.55 × weight overlap + 0.45 × 1.45 × Jaccard index).",
+        'scoreGuide.overlap': "Weight overlap sums the smaller weight for each shared stock, expressed as a fraction. The Jaccard index divides the number of shared stocks by the number of distinct stocks across both portfolios. Investor positions of 0.01% or less are excluded from this score.",
+        'scoreGuide.cos': "Sector and theme scores use cosine similarity between weight distributions. Each stock’s weight is split equally across its known themes.",
+        'scoreGuide.blend': "The slider splits 70% of Overall Match between holdings and sectors. Themes account for the other 30%.",
+        'scoreGuide.fallback': "If less than 50% of either portfolio’s weight has a known theme, the slider splits all 100% between holdings and sectors. Style DNA then uses sectors alone and appears as Sector DNA.",
         'explore.superDesc': "Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.",
         'explore.megaDesc': "Large asset managers, sovereign funds & quant shops — often mirror broad market weights rather than single-idea bets.",
         'gov.notice': 'GuruMap is independent, has no government affiliation and does not represent any government or political entity.',
@@ -2709,7 +2748,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'match.blendHelp': "테마 반영 후 남은 비중을 종목과 섹터에 배분해요.",
         'welcome.disclaimer': "출처 링크는 독립 검증을 의미하지 않습니다 · 투자 자문 아님",
         'match.search': "순위 목록 검색...",
-        'match.meaning': "공통 종목이 없어도 섹터나 테마 비중이 비슷하면 점수가 나올 수 있어요.",
         'quick.title': "퀵 매칭",
         'quick.start': "퀵 매칭 · 관심 종목 3~7개 선택",
         'quick.hint': "가격이나 수량 입력 없이 바로 비교하세요",
@@ -2727,7 +2765,22 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'quick.basis': "선택한 종목 기준 · 탐색은 내 포폴 기준",
         'quick.equal': "퀵 매칭 · {n}개 × {w}%",
         'quick.remove': "선택 해제",
-        'match.formula': "매운맛 카드의 투자 궁합은 두 포트폴리오의 업종별 투자 비중이 얼마나 비슷한지 보여줘요. 기본 종목 35% · 섹터 35% · 테마 30%. 종목 점수 = min(1, 0.55 × 공통 종목 최소 비중 합 + 0.45 × 1.45 × 자카드 지수). 섹터와 테마는 코사인 유사도로 비교하며 종목 비중은 해당 테마에 균등 배분합니다. 스타일 DNA는 섹터 45% + 테마 55%. 한쪽이라도 테마 분류 비중이 50% 미만이면 DNA는 섹터만 사용하며 슬라이더로 70% 대신 100%를 배분합니다.",
+        'scoreGuide.chem': "투자 궁합",
+        'scoreGuide.chemDesc': "매운맛 카드에서 업종별 투자 비중이 얼마나 비슷한지 보여줘요.",
+        'scoreGuide.chemMix': "섹터 100%",
+        'scoreGuide.overall': "종합 유사도",
+        'scoreGuide.overallDesc': "일반 카드에서 보유 종목과 비중, 투자한 업종과 테마를 종합해 비교해요.",
+        'scoreGuide.overallMix': "기본 비율 · 종목 35% + 섹터 35% + 테마 30%",
+        'scoreGuide.dna': "스타일 DNA",
+        'scoreGuide.dnaDesc': "보유 종목이 달라도 비슷한 업종과 테마에 투자하는지 보여줘요.",
+        'scoreGuide.dnaMix': "섹터 45% + 테마 55%",
+        'scoreGuide.example': "예를 들어 둘 다 기술주 비중이 높으면 투자 궁합은 높아도, 보유 종목이 다르면 종합 유사도는 낮을 수 있어요.",
+        'scoreGuide.more': "상세 계산 공식 보기",
+        'scoreGuide.hold': "종목 점수 = min(1, 0.55 × 비중 중복도 + 0.45 × 1.45 × 자카드 지수)",
+        'scoreGuide.overlap': "비중 중복도는 공통 종목마다 두 비중 중 작은 값을 더해 0~1로 나타낸 값이에요. 자카드 지수는 공통 종목 수를 양쪽 전체 종목 수(중복 제외)로 나눈 값이에요. 비교 대상 투자자의 비중이 0.01% 이하인 종목은 종목 점수 계산에서 제외해요.",
+        'scoreGuide.cos': "섹터와 테마 점수는 각각 비중 분포의 코사인 유사도로 계산해요. 한 종목에 여러 테마가 있으면 비중을 균등하게 나눠요.",
+        'scoreGuide.blend': "종합 유사도에서 테마 30%를 제외한 70%는 슬라이더로 종목과 섹터에 나눠 배분해요.",
+        'scoreGuide.fallback': "어느 한쪽이라도 테마가 확인된 종목의 비중이 50% 미만이면 슬라이더로 종목과 섹터에 100%를 배분해요. 이때 스타일 DNA는 섹터만으로 계산하고 ‘섹터 DNA’로 표시해요.",
         'explore.superDesc': "집중 투자 성향을 비교할 수 있도록 대형 인덱스 중심 운용사와 구분했습니다.",
         'explore.megaDesc': "대형 자산운용사, 국부펀드 및 퀀트 운용사입니다.",
         'gov.notice': 'GuruMap은 독립 서비스로 정부 기관과 제휴 관계가 없으며, 정부나 정치 단체를 대표하지 않습니다.',
