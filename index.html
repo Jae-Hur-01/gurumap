@@ -99,24 +99,51 @@
   }
   </style>
 <style>
-@media (max-width: 767px) {
-  #positions-table, #portfolio-tbody { display:block; }
+#portfolio-sector-summary:not([hidden]) { display:block; }
+.portfolio-sector-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+}
+.portfolio-sector-item {
+  min-width:0;
+  padding:4px 8px;
+  border-radius:8px;
+  overflow-wrap:anywhere;
+}
+#portfolio-tbody .position-weight { white-space:nowrap; }
+@media (max-width: 1023px) {
+  #positions-table { display:block; }
   #positions-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #portfolio-tbody { display:grid; gap:8px; padding:8px; }
   #portfolio-tbody tr {
-    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px;
-    margin:12px; padding:14px; border:1px solid #94a3b840; border-radius:14px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:4px 8px;
+    align-items:center;
+    min-width:0;
+    margin:0;
+    padding:6px 10px 9px;
+    border:1px solid #94a3b840;
+    border-radius:12px;
   }
   #portfolio-tbody td { padding:0; min-width:0; text-align:left; overflow-wrap:anywhere; }
-  #portfolio-tbody td:first-child { grid-column:1 / -1; }
-  #portfolio-tbody td:first-child div { min-width:0; flex-wrap:wrap; }
-  #portfolio-tbody td:first-child > div { flex-wrap:nowrap; }
   #portfolio-tbody td[data-label]::before {
-    content:attr(data-label); display:block; font-size:11px; font-weight:500; opacity:.75;
+    content:attr(data-label); display:block; font-size:10px; line-height:1.2; font-weight:500; opacity:.75;
   }
-  #portfolio-tbody td:nth-child(5) { font-size:16px; }
-  #portfolio-tbody td:last-child { display:flex; align-items:center; justify-content:flex-end; }
+  #portfolio-tbody td[data-label] { font-size:12px; line-height:1.3; }
+  #portfolio-tbody .position-identity { grid-row:1; grid-column:1; }
+  #portfolio-tbody .position-weight { grid-row:1; grid-column:2; text-align:right; font-size:14px; }
+  #portfolio-tbody .position-actions {
+    grid-row:1; grid-column:3; display:flex; align-items:center; justify-content:flex-end;
+  }
   #portfolio-tbody button { min-width:40px; min-height:40px; display:grid; place-items:center; }
   #portfolio-tbody button svg { width:16px; height:16px; }
+}
+@media (min-width: 700px) and (max-width: 1023px) {
+  #portfolio-tbody { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 767px) {
   main { padding-top: 8px !important; }
   #source-info:not([open]) + main { padding-top: 0 !important; }
   #data-freshness { margin-bottom: 8px; column-gap: 10px; row-gap: 2px; font-size: 10px; line-height: 1.35; }
@@ -512,6 +539,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
     <section id="tab-portfolio" class="tab-panel hidden space-y-5">
       <div id="sample-portfolio-notice" hidden role="note" class="px-3 py-2 rounded-lg border border-blue-200 bg-blue-50 text-xs leading-relaxed text-blue-800 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200"></div>
       <p data-i18n="port.pricePlan" class="text-xs text-slate-500 dark:text-slate-400">Prices · Manual entry / CSV</p>
+      <section id="portfolio-sector-summary" hidden aria-labelledby="portfolio-sector-title" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2.5">
+        <h3 id="portfolio-sector-title" data-i18n="port.sectorSummary" class="text-xs font-bold text-slate-900 dark:text-white mb-1.5">Sector Weights</h3>
+        <div id="portfolio-sector-primary" class="portfolio-sector-grid"></div>
+        <details id="portfolio-sector-more" hidden class="mt-1">
+          <summary data-i18n="port.moreSectors" class="cursor-pointer py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">More sectors</summary>
+          <div id="portfolio-sector-rest" class="portfolio-sector-grid"></div>
+        </details>
+      </section>
       <!-- Compact Mobile Summary Card (< 768px) -->
       <div class="md:hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 space-y-3">
         <div>
@@ -680,7 +715,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 <th data-i18n="th.actions" class="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody id="portfolio-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/70 text-sm"></tbody>
+            <tbody id="portfolio-tbody" class="lg:divide-y lg:divide-slate-100 dark:lg:divide-slate-800/70 text-sm"></tbody>
           </table>
         </div>
         <div id="portfolio-empty-state" class="hidden py-12 px-6 text-center">
@@ -2587,6 +2622,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'csv.toastImported': 'Imported {n} ticker{s} ({mode})',
         'port.addPosition': 'Add Position',
         'port.allocTitle': 'Allocation Breakdown',
+        'port.sectorSummary': 'Sector Weights',
+        'port.moreSectors': 'More sectors',
         'port.byTicker': 'By Ticker',
         'port.bySector': 'By Sector',
         'port.barReturnTitle': 'Return by Position (%)',
@@ -2926,6 +2963,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'csv.toastImported': '{n}종목 가져오기 완료 ({mode})',
         'port.addPosition': '종목 추가',
         'port.allocTitle': '자산 비중 분포',
+        'port.sectorSummary': '업종별 비중',
+        'port.moreSectors': '다른 업종 보기',
         'port.byTicker': '종목별',
         'port.bySector': '섹터별',
         'port.barReturnTitle': '종목별 수익률 (%)',
@@ -5248,6 +5287,21 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       // ETF look-through effective exposure (computed before table so rows can show Unwrapped badges)
       const eff = getEffectivePortfolioExposure(myStats);
+      const sectors = Object.entries(eff.sectorWeights).filter(([, weight]) => weight > 0)
+        .sort((a, b) => b[1] - a[1]);
+      const sectorChip = ([sector, weight]) => `
+        <div class="portfolio-sector-item bg-slate-50 dark:bg-slate-800">
+          <div class="text-[11px] leading-tight text-slate-600 dark:text-slate-300">
+            <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background:${getSectorColor(sector)}"></span>
+            ${escapeHtml(tSector(sector))}
+          </div>
+          <div class="text-xs font-bold tabular-nums text-slate-900 dark:text-white">${weight.toFixed(1)}%</div>
+        </div>`;
+      document.getElementById('portfolio-sector-summary').hidden = sectors.length === 0;
+      document.getElementById('portfolio-sector-primary').innerHTML = sectors.slice(0, 3).map(sectorChip).join('');
+      document.getElementById('portfolio-sector-more').hidden = sectors.length <= 3;
+      document.getElementById('portfolio-sector-rest').innerHTML = sectors.slice(3).map(sectorChip).join('');
+
       const tbody = document.getElementById('portfolio-tbody');
       const emptyState = document.getElementById('portfolio-empty-state');
 
@@ -5268,35 +5322,35 @@ body:not(.feed-pending) #feed-startup { display:none; }
             : '';
           return `
             <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="px-5 py-3">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-2 h-7 rounded-full shrink-0" style="background:${getSectorColor(item.sector)}"></span>
-                  <div>
-                    <div class="flex items-center gap-1.5">
+              <td class="position-identity px-5 py-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1 h-6 rounded-full shrink-0" style="background:${getSectorColor(item.sector)}"></span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-x-1.5">
                       <span class="font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(item.ticker)}</span>
                       ${etfBadge}
                     </div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.company || item.ticker)} · ${escapeHtml(tSector(item.sector))}</div>
+                    <div class="truncate text-[11px] text-slate-500 dark:text-slate-400" title="${escapeHtml(item.company || item.ticker)} · ${escapeHtml(tSector(item.sector))}">${escapeHtml(item.company || item.ticker)} · ${escapeHtml(tSector(item.sector))}</div>
                   </div>
                 </div>
               </td>
-              <td data-label="${escapeHtml(t('th.shares'))}" class="px-4 py-3 text-right tabular-nums text-slate-700 dark:text-slate-200 font-medium">${item.shares.toLocaleString('en-US', { maximumFractionDigits: 4 })}</td>
-              <td data-label="${escapeHtml(t('th.avgCost'))}" class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${fmtCurrency(item.avgCost)}</td>
-              <td data-label="${escapeHtml(t('th.currPrice'))}" class="px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}${`<div class="text-[10px] font-normal text-slate-500">${escapeHtml(positionPriceLabel(item))}</div>`}</td>
-              <td data-label="${escapeHtml(t('th.value'))}" class="px-4 py-3 text-right tabular-nums font-bold text-slate-900 dark:text-white">${fmtCurrency(item.value)}</td>
-              <td data-label="${escapeHtml(t('th.weight'))}" class="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">${item.weight.toFixed(1)}%</td>
-              <td data-label="${escapeHtml(t('th.return'))}" class="px-4 py-3 text-right">
+              <td data-label="${escapeHtml(t('th.shares'))}" class="px-4 py-2 text-right tabular-nums text-slate-700 dark:text-slate-200 font-medium">${item.shares.toLocaleString('en-US', { maximumFractionDigits: 4 })}</td>
+              <td data-label="${escapeHtml(t('th.avgCost'))}" class="px-4 py-2 text-right tabular-nums text-slate-600 dark:text-slate-300">${fmtCurrency(item.avgCost)}</td>
+              <td data-label="${escapeHtml(t('th.currPrice'))}" class="px-4 py-2 text-right tabular-nums font-semibold text-slate-900 dark:text-white">${fmtCurrency(item.currentPrice)}${`<div class="text-[10px] font-normal text-slate-500">${escapeHtml(positionPriceLabel(item))}</div>`}</td>
+              <td data-label="${escapeHtml(t('th.value'))}" class="px-4 py-2 text-right tabular-nums font-bold text-slate-900 dark:text-white">${fmtCurrency(item.value)}</td>
+              <td data-label="${escapeHtml(t('th.weight'))}" class="position-weight px-4 py-2 text-right tabular-nums font-bold text-slate-900 dark:text-white">${item.weight.toFixed(1)}%</td>
+              <td data-label="${escapeHtml(t('th.return'))}" class="px-4 py-2 text-right">
                 <div class="font-bold tabular-nums text-xs ${gPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${fmtCurrency(item.gainDollar, true)}</div>
                 <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums ${
                   gPos ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'
                 }">${fmtPct(item.gainPct, 2, true)}</span>
               </td>
-              <td data-label="${escapeHtml(t('th.guruOverlap'))}" class="px-4 py-3 text-center">
+              <td data-label="${escapeHtml(t('th.guruOverlap'))}" class="px-4 py-2 text-center">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                   guruCount > 0 ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                 }">${guruCount} / ${SUPERINVESTORS.length}</span>
               </td>
-              <td class="px-4 py-3 text-right whitespace-nowrap">
+              <td class="position-actions px-4 py-2 text-right whitespace-nowrap">
                 <button data-edit-idx="${item.index}" class="btn-edit-pos p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors" title="${state.lang === 'ko' ? '종목 수정' : 'Edit position'}">
                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                 </button>
