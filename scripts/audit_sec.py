@@ -1,4 +1,5 @@
 """Cross-check the match archive against EDGAR, independently of feed selection."""
+import argparse
 import datetime as dt
 from collections import Counter
 import json
@@ -49,7 +50,7 @@ def filings(entity, cutoff, read):
         if not re.fullmatch(r"[0-9]{18}", number) or not re.fullmatch(r"[\w.-]+\.xml", name, re.I):
             raise ValueError(f"unexpected filing path for {accession}")
         url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{number}/{name}"
-        yield number, date, tier, url, form
+        yield number, date, tier, url, form, document
 
 
 def trade_keys(events):
@@ -92,7 +93,7 @@ def check_exhibits(root, number, url, read, covered):
         yield "unresolved transaction reference · " + index
 
 
-def audit(entities, snapshots, archive, today, read=read_sec, exhibits=()):
+def audit(entities, snapshots, archive, today, read=read_sec, exhibits=(), repairs=None):
     issues = []
     report = ["## SEC match coverage", "", "Manager | Since | XML checked | With activity | Findings",
               "---|---|---:|---:|---:"]
@@ -102,6 +103,7 @@ def audit(entities, snapshots, archive, today, read=read_sec, exhibits=()):
         if entity.get("status") == "archived":
             report.append(f"{key} | archived | — | — | —")
             continue
+        pending = {}
         originals = {}
         amendments = []
         covered = {tuple(row["url"].rsplit("/", 2)[-2:]) for row in exhibits if row.get("investorId") == key
@@ -114,7 +116,7 @@ def audit(entities, snapshots, archive, today, read=read_sec, exhibits=()):
             if date > today:
                 raise ValueError("future report date")
             cutoff = max(floor, date.isoformat())
-            for number, filed, tier, url, form in filings(entity, cutoff, read):
+            for number, filed, tier, url, form, document in filings(entity, cutoff, read):
                 try:
                     raw = read(url)
                     root = ET.fromstring(raw)
@@ -134,7 +136,13 @@ def audit(entities, snapshots, archive, today, read=read_sec, exhibits=()):
                         continue
                     expected += 1
                     saved = archive.get(f"edgar-{key}-{number}")
-                    if not saved:
+                    if saved is None and repairs is not None and re.fullmatch(
+                            r"(?:xsl[\w-]+/)?[\w.-]+\.xml", document, re.I):
+                        # Use the same presentation URL as ingestion to avoid duplicate transactions.
+                        pending[f"edgar-{key}-{number}"] = dict(
+                            investorId=key, tier=tier, dateISO=filed, activity=events,
+                            url=url.rsplit("/", 1)[0] + "/" + document)
+                    elif not saved:
                         issues.append(f"{key} missing {tier} · {url}")
                     elif (saved.get("activity") != events or saved.get("dateISO") != filed
                           or saved.get("investorId") != key or saved.get("tier") != tier
@@ -149,11 +157,22 @@ def audit(entities, snapshots, archive, today, read=read_sec, exhibits=()):
                 report.append(f"{key} 4/A | [unchanged trade quantities]({url}) | — | — | 0")
             else:
                 issues.append(f"{key} Form 4/A needs review · {url}")
+        if pending:
+            if len(issues) == start:
+                repairs.update(pending)
+            else:
+                for row in pending.values():
+                    issues.append(f"{key} repair deferred pending review · {row['url']}")
         report.append(f"{key} | {cutoff} | {checked} | {expected} | {len(issues)-start}")
     return report, issues
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repair", action="store_true")
+    parser.add_argument("--findings-file", type=pathlib.Path)
+    args = parser.parse_args()
+
     def load(path):
         return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
@@ -162,8 +181,19 @@ def main():
         raise ValueError("empty manager registry")
     signals = load("data/signals.json")
     exhibits = load("config/match_filings.json") + list(signals.get("scheduleA", {}).values())
+    repairs = {} if args.repair else None
     report, issues = audit(entities, load("data/holdings.json")["investors"],
-                           signals["filingActivity"], dt.datetime.now(dt.timezone.utc).date(), exhibits=exhibits)
+                           signals["filingActivity"], dt.datetime.now(dt.timezone.utc).date(), exhibits=exhibits, repairs=repairs)
+    if repairs:
+        signals["filingActivity"].update(repairs)
+        signals["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        path = ROOT / "data/signals.json"
+        temp = path.with_suffix(".json.tmp")
+        temp.write_text(json.dumps(signals, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temp.replace(path)
+        report.extend(["", "Restored in candidate data:", *[f"- {key}" for key in repairs]])
+    if args.findings_file:
+        args.findings_file.write_text("\n".join(f"- {line}" for line in sorted(issues)), encoding="utf-8")
     report.extend(["", "Checks primary XML, Form 4/A trade changes and referenced 13D transaction exhibits.",
                    "", f"Findings: {len(issues)}", *[f"- {issue}" for issue in issues]])
     summary = "\n".join(report)
@@ -176,4 +206,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
