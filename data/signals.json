@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T05:02:51Z",
+  "updatedAt": "2026-12-31T07:18:51Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -24,6 +24,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "america_first-news-2026-12-31-d8391e0a3f7f6c247f29",
+      "investorId": "america_first",
+      "entity_id": "america_first",
+      "category": "media",
+      "ticker": "POLICY",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Copper Futures, Mining Stocks Surge On New Trump Tariff - Investor's Business Daily",
+      "source": "Investor's Business Daily",
+      "publishedAt": "2026-12-31T03:58:00+00:00",
+      "relativeDate": "Dec 31, 2026",
+      "dateISO": "2026-12-31",
+      "impactNote": "Theme coverage · Not holdings",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPOE9wRnVjakZvNGJuRkZ6aHJUQ1JwTDg5X0VkcThwSUg1QVljMTRuYWhtS1prQUJReUlQcUNPMkw2cFJkeXlkellUdkdKT2l5OEZ5X0hpR0RQQVF5dUFJR0FDd1RMY0xpMkZtc2lYZGxBRGhZRXpDSktHUU1mRll4a0FtMFlOUE1vTHlvbmlYSkd5X1VsRDBkbEx3?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "트럼프 새 관세에 구리 선물·광산주 급등 - Investor's Business Daily",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "bridgewater-news-2026-12-31-34789a7605af77c3f0b3",
       "investorId": "bridgewater",
       "entity_id": "bridgewater",
@@ -42,6 +63,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "레이 달리오, 한 번의 잘못된 베팅 이후 브릿지워터에 남은 유일한 직원였다… \"오지 않을 공황에 모든 것을 걸었다\" - 24/7 Wall St.",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oaktree-news-2026-12-31-0405da6fb47c9d3a5050",
+      "investorId": "oaktree",
+      "entity_id": "oaktree",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Brookfield Corporation Ltd. (BN) Stock Forecasts - Yahoo! Finance Canada",
+      "source": "Yahoo! Finance Canada",
+      "publishedAt": "2026-12-31T02:16:57+00:00",
+      "relativeDate": "Dec 31, 2026",
+      "dateISO": "2026-12-31",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQNWJVTzYxd2NaNFBhLVFJSnJnV1RsSnlILUJ2NTI2ZWJPUF9ad2x0YnNUOVZ3eW1XNDl6MnE0ZDZqTUY5cE5tbkVCMmlRYmJfQS1Nc0t6enJRT0FCS09tZi1aWVI5WGt1MEpMam1qcEFWeS1WdGxBcnhsRXprdURJX2lqbnNZbEVPVDlaTDZmblowTHc?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Brookfield Corporation Ltd. (BN) 주가 전망 - Yahoo! Finance Canada",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -381,27 +423,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "oaktree-news-2026-12-30-2b397579c133bb1dd7bc",
-      "investorId": "oaktree",
-      "entity_id": "oaktree",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Brookfield Corporation Ltd. (BN) Stock Forecasts - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-30T20:33:13+00:00",
-      "relativeDate": "Dec 30, 2026",
-      "dateISO": "2026-12-30",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUzVmUi1DRWM1ZUExbmZha0gxMUNsb0lXN3NFQ0NLR0tzQW5CSHBfVHJYMXpNSXpoSXNNZV9tMXNEZXNPTGZ3V25FNWVQMnJhN21udFFXMHFUTkxrdGpNQ1AzTGxlYmNrZGx0Z2haYU52Y295azRHcURpVXVEWW83dUxaSW5XM3Y1NDFLUTAwOA?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브룩필드 코퍼레이션(BN) 주가 전망 - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "pershing-news-2026-12-30-041f0cbb1fb81c3bf11e",
       "investorId": "pershing",
       "entity_id": "pershing",
@@ -567,6 +588,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "빌 애크먼, 구글 제미나이 AI 유출 사태 이후 강력한 경고 제기 - GuruFocus",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oaktree-news-2026-12-30-e963209b09a5f447004d",
+      "investorId": "oaktree",
+      "entity_id": "oaktree",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Brookfield Corp (BNPR-PX.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+      "source": "Yahoo! Finance Canada",
+      "publishedAt": "2026-12-30T09:44:48+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sc3V3eGlpQVh1Mm15MkllYmtmZkFzSkZfaXdMaFlSbDYzU01oQS1EaVlWQUVQSVI1SkhIT3hQZWh3aG8yWUI3QWdfaWtiRXBFUVFlNm9EYVVwZw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Brookfield Corp (BNPR-PX.TO) 주가, 뉴스, 호가 및 이력 - Yahoo! Finance Canada",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -972,27 +1014,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "브리지워터 뱅크셰어스 COO, 보통주 $24,560어치 매도 - Investing.com South Africa",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "oaktree-news-2026-12-29-e963209b09a5f447004d",
-      "investorId": "oaktree",
-      "entity_id": "oaktree",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Brookfield Corp (BNPR-PX.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "publishedAt": "2026-12-29T14:30:00+00:00",
-      "relativeDate": "Dec 29, 2026",
-      "dateISO": "2026-12-29",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sc3V3eGlpQVh1Mm15MkllYmtmZkFzSkZfaXdMaFlSbDYzU01oQS1EaVlWQUVQSVI1SkhIT3hQZWh3aG8yWUI3QWdfaWtiRXBFUVFlNm9EYVVwZw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브룩필드 코퍼레이션(BNPR-PX.TO) 주가, 뉴스, 호가 및 기록 - 야후 파이낸스 캐나다",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1659,27 +1680,6 @@
           "security": "Common Stock"
         }
       ]
-    },
-    {
-      "id": "america_first-news-2026-12-04-590d32684dce9d11cbad",
-      "investorId": "america_first",
-      "entity_id": "america_first",
-      "category": "media",
-      "ticker": "POLICY",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Walmart cut prices, TJX funded bonuses: How 19 companies are spending their Trump tariff refunds - Fortune",
-      "source": "Fortune",
-      "publishedAt": "2026-12-04T08:00:00+00:00",
-      "relativeDate": "Dec 4, 2026",
-      "dateISO": "2026-12-04",
-      "impactNote": "Theme coverage · Not holdings",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPbWYxNWltb0Z1QXYwNmUwVWRMS1ppWGhYaFFKbk1iMHRaQ2RtWWlzYUVBcGc5M3dhZXVtUkRrZml1bTVKV0M2em1SRS1GampxbkhXM1VTTWZOVlJRQjViR2ZMeGU4a0kteGFlNS1vcDRNaVRnWUhKTFU2eFBKZm1kQQ?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "월마트는 가격 인하, TJX는 보너스 재원 마련: 19개 기업의 트럼프 관세 환급금 지출 방식",
-      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "edgar-icahn-000153949726003145",
