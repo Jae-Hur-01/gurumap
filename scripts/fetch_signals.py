@@ -768,7 +768,7 @@ def _fetch_media_rss_news(
             "action": "MEDIA",
             "tier": "News",
             "deltaWeight": 0,
-            "headline": title[:180],
+            "headline": title,
             "source": (item.findtext("source") or source_label).strip(),
             "publishedAt": pdt.astimezone(dt.timezone.utc).isoformat() if pdt.tzinfo else pdt.replace(tzinfo=dt.timezone.utc).isoformat(),
             "relativeDate": format_display_date(fdate),
@@ -778,7 +778,7 @@ def _fetch_media_rss_news(
             "linkLabel": "Read article",
         }
         if is_korean or re.search(r"[\uac00-\ud7a3]", title):
-            entry["title_ko"] = title[:180]
+            entry["title_ko"] = title
         out.append(entry)
         if len(out) >= max_items:
             break
