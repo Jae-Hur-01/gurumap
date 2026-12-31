@@ -235,7 +235,7 @@ class InvestorNewsTests(unittest.TestCase):
         rows += [{"id":"america_first"+str(i),"investorId":"america_first","headline":"Market "+str(i),"tier":"News","dateISO":"2026-12-24"} for i in range(10)]
         result = f.merge_signals([],rows)
         self.assertEqual(sum(x["investorId"]=="america_first" for x in result),5)
-        self.assertEqual(sum(x["investorId"]!="america_first" for x in result),50)
+        self.assertEqual(sum(x["investorId"]!="america_first" for x in result),70)
 
 
 class TranslationReliabilityTests(unittest.TestCase):

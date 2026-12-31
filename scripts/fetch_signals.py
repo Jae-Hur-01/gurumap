@@ -886,13 +886,14 @@ def fetch_investor_news(ent: dict, cutoff_date: dt.date, user_agent: str) -> lis
     rows = _fetch_media_rss_news(investor_news_url(ent), ent["id"], "MEDIA",
         "Google News RSS", "Reported investment news; not an independently verified trade",
         cutoff_date, user_agent, max_items=40)
-    return deduplicate_news([row for row in rows if investor_news_matches(row, ent)])[:MAX_NEWS_PER_ENTITY]
+    cap = TRENDING_MIN_PER_ENTITY if ent["id"] in TRENDING_ENTITIES else MAX_NEWS_PER_ENTITY
+    return deduplicate_news([row for row in rows if investor_news_matches(row, ent)])[:cap]
 
 
 MAX_INVESTOR_NEWS = 80
 MAX_MEDIA_SIGNALS = 15
 MEDIA_ENTITY_IDS = set(THEMES)
-MAX_NEWS_PER_ENTITY = 10
+MAX_NEWS_PER_ENTITY = 5
 TRENDING_ENTITIES = {"scion", "ark", "berkshire", "pershing", "icahn", "situational"}
 TRENDING_MIN_PER_ENTITY = 10
 ENTITY_NEWS_CAP = {}
