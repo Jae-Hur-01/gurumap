@@ -4458,6 +4458,18 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return result.appliedCount ? result : null;
     }
 
+    function explorerChartHoldings(investor) {
+      const scenario = explorerScenario(investor);
+      if (!scenario?.appliedReasons.some(change => change.ratio)) return investor.holdings;
+      // Split a ticker total proportionally if the original filing has multiple rows.
+      const totals = new Map();
+      for (const h of investor.holdings) totals.set(h.ticker, (totals.get(h.ticker) || 0) + h.weight);
+      return investor.holdings.map(h => {
+        const weight = scenario.positionWeights[h.ticker] ?? 0;
+        return {...h, weight: weight * h.weight / (totals.get(h.ticker) || 1)};
+      }).filter(h => h.weight > 0);
+    }
+
     function weightComparison(h, scenario) {
       const base = h.weight.toFixed(1) + '%';
       if (!scenario) return base;
@@ -4501,7 +4513,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             `<a class="block py-2 underline" target="_blank" rel="noopener noreferrer" href="${escapeHtml(x.url)}">${escapeHtml(x.label)} ↗</a>`).join('');
           return `<details class="py-2" style="overflow-wrap:anywhere"><summary class="cursor-pointer"><b>${escapeHtml(c.ticker)}</b> <span class="rounded-lg px-2 py-1 ${buy?'bg-emerald-100 text-emerald-900':'bg-amber-100 text-amber-900'}">${label}</span> ${h?weightComparison(h,scenario):(ko?'비중 미상':'Weight unknown')}</summary>${links}</details>`;
         }).join('');
-        const note=ko?'Form 4·13D/G 기반 추정 비중입니다. 차트는 13F 기준입니다.':'Weights estimated from Form 4 and 13D/G. Charts use 13F.';
+        const note=ko?'차트에도 추정 비중을 반영해요. 변동폭 미상은 계산에서 제외해요.':'Charts include estimates. Changes of unknown size are excluded.';
         const news=ko?' 뉴스는 미확인 추정입니다. 금액이 있으면 기존 보유액 대비 최대 25%까지 반영합니다.':' News is unverified. Reported amounts are capped at 25% of position value.';
         panel.innerHTML=nav+(active==='base'?'':`<p>${note}${active==='news'?news:''}</p>`+
           (rows||(ko?'반영 가능한 변동이 없어요.':'No eligible changes.'))+
@@ -4523,7 +4535,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <input type="checkbox" ${state.includeSignalsInMatch?'checked':''}>
         ${ko?'추정 포트폴리오 보기 · 매칭과 연동':'Estimated portfolio · sync with Match'}</label>
         ${state.includeSignalsInMatch ? `<div class="flex flex-wrap gap-3">${controls}</div>
-          <p class="mb-2">${ko?'기존 종목의 추정 비중이에요. 종목을 펼치면 계산 근거를 볼 수 있어요. 차트는 13F 기준이에요.':'Existing positions only. Expand a ticker for assumptions and sources. Charts use filed weights.'}</p>
+          <p class="mb-2">${ko?'기존 종목의 추정 비중이에요. 종목을 펼치면 계산 근거를 볼 수 있어요. 차트에도 추정 비중을 반영해요.':'Existing positions only. Expand a ticker for assumptions and sources. Charts include estimated weights.'}</p>
           ${changes}` : ''}`;
       panel.onchange = event => {
         if (!event.target.dataset.source && !event.target.checked) state.exploreView=null;
@@ -4809,7 +4821,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
 
       // Sector legend
-      const sectorsUsed = [...new Set(investor.holdings.map(h => h.sector))];
+      const sectorsUsed = [...new Set(explorerChartHoldings(investor).map(h => h.sector))];
       document.getElementById('sector-legend').innerHTML = sectorsUsed.map(sec => `
         <span class="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-medium">
           <span class="w-2.5 h-2.5 rounded-sm inline-block shrink-0" style="background:${getSectorColor(sec)}"></span>
@@ -4902,7 +4914,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (!investor.holdings.length) return;
       svg.attr('viewBox', `0 0 ${width} ${height}`);
 
-      const root = d3.hierarchy({ children: investor.holdings })
+      const root = d3.hierarchy({ children: explorerChartHoldings(investor) })
         .sum(d => d.weight)
         .sort((a, b) => b.value - a.value);
 
@@ -5030,9 +5042,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const ctx = document.getElementById('investor-donut-canvas').getContext('2d');
       if (investorDonutChart) { investorDonutChart.destroy(); investorDonutChart = null; }
 
-      const all = [...investor.holdings].sort((a, b) => b.weight - a.weight);
+      const all = [...explorerChartHoldings(investor)].sort((a, b) => b.weight - a.weight);
       const unmapped = h => /^(CUSIP:|UNMAPPED$)/.test(h.ticker);
-      const top = all.filter(h => !unmapped(h) && h.ticker !== 'OTHER').slice(0, 10);
+      const eligible = h => !unmapped(h) && h.ticker !== 'OTHER';
+      // Keep previously visible holdings identifiable when estimates reorder the top ten.
+      const filedTop = new Set(investor.holdings.filter(eligible)
+        .sort((a,b)=>b.weight-a.weight).slice(0,10).map(h=>h.ticker));
+      const top = all.filter(eligible).filter((h,i)=>i<10 || filedTop.has(h.ticker));
       const rest = all.filter(h => !top.includes(h));
       const sorted = [...top];
       if (rest.length) sorted.push({ticker: state.lang === 'ko' ? '기타' : 'Others', company: state.lang === 'ko' ? '기타 종목' : 'Other holdings', sector: 'Other', weight: rest.reduce((s,h) => s+h.weight,0), aggregate: true});
