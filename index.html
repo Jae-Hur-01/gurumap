@@ -3720,7 +3720,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const scale = {billion:1e9,bn:1e9,b:1e9,million:1e6,m:1e6,thousand:1e3,k:1e3};
       const dollars = amount && Number(amount[1].replace(/,/g,'')) * (scale[amount[2]?.toLowerCase()] || 1);
       const fraction = dollars > 0 && holding.valueUSD > 0 ? Math.min(0.25,dollars/holding.valueUSD) : 0.05;
-      return {ticker:holding.ticker,dir,fraction,s};
+      return {ticker:holding.ticker,dir,fraction,s,priced:dollars>0 && holding.valueUSD>0};
     }
 
     function estimateChanges(inv, rows, options) {
@@ -3738,7 +3738,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const tier = inferSignalTier(s,inv);
         const after = s.dateISO > inv.filedDate;
         if (options.newsLoose && after && tier==='News' && s.category==='media') {
-          const hit = parseLooseNewsSignal(s, inv, positions);
+          const hit = parseLooseNewsSignal(s, inv, positions) ||
+            (options.candidates && parseLooseNewsSignal(s,inv,options.candidates));
           if (hit) {
             const previous = news.get(hit.ticker);
             if (!previous) news.set(hit.ticker, hit);
@@ -3785,11 +3786,16 @@ body:not(.feed-pending) #feed-startup { display:none; }
           }
         }
       }
+      if (options.candidates) for (const h of options.candidates) {
+        const hit=news.get(h.ticker);
+        if (hit?.dir>0) changes.push({ticker:h.ticker,ratio:0,direction:1,isNews:true,isNew:true,
+          sources:[{url:hit.s.url,label:hit.s.dateISO+' · '+hit.s.headline}]});
+      }
       for (const h of positions) {
         const ticker=h.ticker, group=trades.get(ticker), articles=news.get(ticker);
         const snapshots=(stakes.get(ticker)||[]).sort((a,b)=>b.e.date.localeCompare(a.e.date));
         const latest=snapshots[0];
-        let ratio=0, sources=[];
+        let ratio=0, sources=[], fromNews=false;
         if (group) {
           // Schedule A can repeat Form 4 executions. Match individual fills once,
           // preserving multiple identical fills within the same document.
@@ -3819,11 +3825,17 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ratio=(Number(latest.e.owned)-Number(prior.e.owned))/h.shares13F;
           sources=[prior,latest].map(({e,s})=>({url:s.url,label:s.tier+' · '+e.date+' · '+e.owned+(ko?'주':' shares')}));
         } else if (articles?.dir) {
+          if (options.candidates && !articles.priced) {
+            changes.push({ticker,ratio:0,direction:articles.dir,isNews:true,
+              sources:[{url:articles.s.url,label:articles.s.dateISO+' · '+articles.s.headline}]});
+            continue;
+          }
+          fromNews=true;
           ratio=articles.dir*(articles.fraction ?? 0.05);
           const label = articles.fraction ? (ko?'확장 뉴스 추정':'Expanded news estimate') : (ko?'뉴스 추정':'News estimate');
           sources=[{url:articles.s.url,label:[label,articles.s.dateISO,articles.s.headline].join(' · ')}];
         }
-        if (Number.isFinite(ratio) && ratio && ratio>=-1) changes.push({ticker,ratio,sources});
+        if (Number.isFinite(ratio) && ratio && ratio>=-1) changes.push({ticker,ratio,sources,isNews:fromNews});
       }
       return changes;
     }
@@ -3861,6 +3873,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
       if (scenario && filingMatch({investor})) {
         for (const change of estimateChanges(investor, [...matchFilings, ...getSignalsForInvestor(investor.id)], scenario)) {
+          if (!change.ratio) { appliedReasons.push(change); appliedCount++; continue; }
           weightMap[change.ticker] *= 1+change.ratio;
           if (!weightMap[change.ticker]) delete weightMap[change.ticker];
           appliedReasons.push(change);
@@ -4428,6 +4441,18 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function explorerScenario(investor) {
+      if (state.exploreView && state.exploreView!=='sync' && filingMatch({investor})) {
+        if (state.exploreView==='base') return null;
+        const opts={form4:true,schedule:true};
+        if (state.exploreView==='news') {
+          opts.newsLoose=true;
+          const held=new Set(investor.holdings.map(h=>h.ticker));
+          opts.candidates=Object.entries(TICKER_META).filter(([t])=>!held.has(t) && /^[A-Z]{3,5}$/.test(t))
+            .map(([ticker,[company]])=>({ticker,company}));
+        }
+        const result=buildAdjustedHoldingsMap(investor,false,opts);
+        return result.appliedCount ? result : null;
+      }
       if (!state.includeSignalsInMatch || !filingMatch({investor})) return null;
       const result = buildAdjustedHoldingsMap(investor, false, state.signalOptions);
       return result.appliedCount ? result : null;
@@ -4436,6 +4461,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
     function weightComparison(h, scenario) {
       const base = h.weight.toFixed(1) + '%';
       if (!scenario) return base;
+      const event=scenario.appliedReasons.find(c=>c.ticker===h.ticker);
+      if (event?.direction) return base+' · '+(state.lang==='ko'?'변동폭 미상':'change unknown');
       const next = Object.hasOwn(scenario.positionWeights, h.ticker) ? scenario.positionWeights[h.ticker] : 0;
       const precision = Math.abs(next - h.weight) < 0.1 ? 3 : 1;
       if (next.toFixed(precision) === h.weight.toFixed(precision)) return base;
@@ -4449,6 +4476,39 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (panel.hidden) return;
       const ko = state.lang === 'ko';
       const scenario = explorerScenario(investor);
+      const active=state.exploreView || (state.includeSignalsInMatch?'sync':'base');
+      const tabs=(ko?['공식 공시','검증된 변동','뉴스 기반 추정']:['Filed','SEC changes','News estimate'])
+        .map((label,i)=>{
+          const key=['base','sec','news'][i], on=active===key;
+          return `<button type="button" data-view="${key}" aria-pressed="${on}" class="flex-1 rounded-lg py-2 font-semibold ${on?'bg-indigo-600 text-white':''}">${label}</button>`;
+        }).join('');
+      const nav=`<div class="flex gap-1 mb-2" role="group" aria-label="Portfolio">${tabs}</div>`;
+      panel.onclick=e=>{
+        const button=e.target.closest('button[data-view]');
+        if (!button) return;
+        state.exploreView=button.dataset.view;
+        renderExplorer();
+        panel.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+      };
+      if (active!=='sync') {
+        const rows=(scenario?.appliedReasons || []).map(c=>{
+          const buy=(c.direction||c.ratio)>0;
+          const label=c.isNew?(ko?'신규 매수 추정':'Possible new buy'):c.isNews?
+            (ko?(buy?'매수 추정':'매도 추정'):(buy?'Possible buy':'Possible sale')):
+            (ko?(buy?'공시 증가':'공시 감소'):(buy?'SEC increase':'SEC decrease'));
+          const h=investor.holdings.find(x=>x.ticker===c.ticker);
+          const links=c.sources.filter(x=>safeHttpsUrl(x.url)).map(x=>
+            `<a class="block py-2 underline" target="_blank" rel="noopener noreferrer" href="${escapeHtml(x.url)}">${escapeHtml(x.label)} ↗</a>`).join('');
+          return `<details class="py-2" style="overflow-wrap:anywhere"><summary class="cursor-pointer"><b>${escapeHtml(c.ticker)}</b> <span class="rounded-lg px-2 py-1 ${buy?'bg-emerald-100 text-emerald-900':'bg-amber-100 text-amber-900'}">${label}</span> ${h?weightComparison(h,scenario):(ko?'비중 미상':'Weight unknown')}</summary>${links}</details>`;
+        }).join('');
+        const note=ko?'Form 4·13D/G 기반 추정 비중입니다. 차트는 13F 기준입니다.':'Weights estimated from Form 4 and 13D/G. Charts use 13F.';
+        const news=ko?' 뉴스는 미확인 추정입니다. 금액이 있으면 기존 보유액 대비 최대 25%까지 반영합니다.':' News is unverified. Reported amounts are capped at 25% of position value.';
+        panel.innerHTML=nav+(active==='base'?'':`<p>${note}${active==='news'?news:''}</p>`+
+          (rows||(ko?'반영 가능한 변동이 없어요.':'No eligible changes.'))+
+          (active==='news' && rows && !scenario.appliedReasons.some(c=>c.isNews)?(ko?'추가 뉴스 없음':'No additional news'):''))
+          +`<button type="button" data-view="sync" class="underline py-2">${ko?'매칭 설정과 연동':'Sync with Match'}</button>`;
+        return;
+      }
       const labels = {form4:'Form 4', schedule:'13D/G', news:ko?'뉴스 (엄격)':'News (strict)',
         newsLoose:ko?'느슨한 뉴스 매칭':'Expanded news'};
       const controls = Object.entries(labels).map(([key,label]) =>
@@ -4459,13 +4519,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const h = investor.holdings.find(row=>row.ticker===change.ticker);
         return `<details class="py-1"><summary class="cursor-pointer">${escapeHtml(change.ticker)} · ${weightComparison(h,scenario)}</summary><p>${ko?'보유 수량 가정':'Position assumption'} ${change.ratio>0?'+':''}${(change.ratio*100).toFixed(2)}%</p>${evidence}</details>`;
       }).join('') || (ko?'반영 가능한 변화가 없어요.':'No eligible changes.');
-      panel.innerHTML = `<label class="inline-flex items-center gap-2 py-2 font-semibold cursor-pointer">
+      panel.innerHTML = nav+`<label class="inline-flex items-center gap-2 py-2 font-semibold cursor-pointer">
         <input type="checkbox" ${state.includeSignalsInMatch?'checked':''}>
         ${ko?'추정 포트폴리오 보기 · 매칭과 연동':'Estimated portfolio · sync with Match'}</label>
         ${state.includeSignalsInMatch ? `<div class="flex flex-wrap gap-3">${controls}</div>
           <p class="mb-2">${ko?'기존 종목의 추정 비중이에요. 종목을 펼치면 계산 근거를 볼 수 있어요. 차트는 13F 기준이에요.':'Existing positions only. Expand a ticker for assumptions and sources. Charts use filed weights.'}</p>
           ${changes}` : ''}`;
       panel.onchange = event => {
+        if (!event.target.dataset.source && !event.target.checked) state.exploreView=null;
         setEstimateOption(event.target.dataset.source, event.target.checked);
         renderExplorer();
       };
