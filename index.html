@@ -827,6 +827,21 @@ body:not(.feed-pending) #feed-startup { display:none; }
             <span id="signals-result-count" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">Showing 18 signals</span>
           </div>
 
+          <!-- Row 2: Trending Figures Sub-filter (shown only when Investor News is active) -->
+          <div id="signals-investor-subfilter" class="hidden flex flex-wrap items-center gap-2">
+            <span data-i18n="sig.trendingSubLabel" class="text-[10px] font-semibold text-indigo-700 dark:text-indigo-300 uppercase tracking-wide">Trending:</span>
+            <div class="inline-flex flex-wrap items-center bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/50 p-1 rounded-xl text-[11px] font-semibold gap-0.5">
+              <button data-sig-inv-ent="all" data-i18n="common.all" class="sig-inv-ent-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-indigo-800 dark:text-indigo-200 shadow-sm whitespace-nowrap">All</button>
+              <button data-sig-inv-ent="trending" data-i18n="sig.trendingAll" class="sig-inv-ent-btn px-2.5 py-1 rounded-lg text-indigo-700/80 dark:text-indigo-300/80 hover:text-indigo-900 dark:hover:text-indigo-100 whitespace-nowrap">In the News</button>
+              <button data-sig-inv-ent="scion" data-i18n="sig.trendBurry" class="sig-inv-ent-btn px-2.5 py-1 rounded-lg text-indigo-700/80 dark:text-indigo-300/80 hover:text-indigo-900 dark:hover:text-indigo-100 whitespace-nowrap">Burry</button>
+              <button data-sig-inv-ent="ark" data-i18n="sig.trendArk" class="sig-inv-ent-btn px-2.5 py-1 rounded-lg text-indigo-700/80 dark:text-indigo-300/80 hover:text-indigo-900 dark:hover:text-indigo-100 whitespace-nowrap">Cathie Wood</button>
+              <button data-sig-inv-ent="berkshire" data-i18n="sig.trendBuffett" class="sig-inv-ent-btn px-2.5 py-1 rounded-lg text-indigo-700/80 dark:text-indigo-300/80 hover:text-indigo-900 dark:hover:text-indigo-100 whitespace-nowrap">Buffett</button>
+              <button data-sig-inv-ent="pershing" data-i18n="sig.trendAckman" class="sig-inv-ent-btn px-2.5 py-1 rounded-lg text-indigo-700/80 dark:text-indigo-300/80 hover:text-indigo-900 dark:hover:text-indigo-100 whitespace-nowrap">Ackman</button>
+              <button data-sig-inv-ent="icahn" data-i18n="sig.trendIcahn" class="sig-inv-ent-btn px-2.5 py-1 rounded-lg text-indigo-700/80 dark:text-indigo-300/80 hover:text-indigo-900 dark:hover:text-indigo-100 whitespace-nowrap">Icahn</button>
+              <button data-sig-inv-ent="situational" data-i18n="sig.trendLeopold" class="sig-inv-ent-btn px-2.5 py-1 rounded-lg text-indigo-700/80 dark:text-indigo-300/80 hover:text-indigo-900 dark:hover:text-indigo-100 whitespace-nowrap">Leopold</button>
+            </div>
+          </div>
+
           <!-- Row 2: Media & Fun Sub-filter (shown only when Media & Fun is active) -->
           <div id="signals-media-subfilter" class="hidden flex flex-wrap items-center gap-2">
             <span data-i18n="sig.mediaSubLabel" class="text-[10px] font-semibold text-amber-700 dark:text-amber-300 uppercase tracking-wide">Media Source:</span>
@@ -845,12 +860,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <!-- Row 3: Secondary Tier / Entity / Action Filters -->
           <div class="pt-1">
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Trust Tier Filter -->
-            <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
-              <button data-sig-tier="all" data-i18n="sig.allTiers" class="sig-tier-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">All Tiers</button>
-              <button data-sig-tier="official" data-i18n="sig.official" class="sig-tier-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Official Filings</button>
-              <button data-sig-tier="news" data-i18n="sig.news" class="sig-tier-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">News / Rumors</button>
-            </div>
             <!-- Category Filter -->
             <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
               <button data-sig-cat="all" data-i18n="common.all" class="sig-cat-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">All</button>
@@ -2669,6 +2678,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'theme.wall_street_tv': '📺 Jim Cramer Watch',
         'theme.kr_retail': '🇰🇷 Korean Retail Picks',
         'sig.mediaSubLabel': 'Theme',
+        'sig.trendingSubLabel': 'Trending',
+        'sig.trendingAll': 'In the News',
+        'sig.trendBurry': 'Burry',
+        'sig.trendArk': 'Cathie Wood',
+        'sig.trendBuffett': 'Buffett',
+        'sig.trendAckman': 'Ackman',
+        'sig.trendIcahn': 'Icahn',
+        'sig.trendLeopold': 'Leopold',
         'sig.allTiers': 'All Tiers',
         'sig.official': 'Official Filings',
         'sig.news': 'News / Rumors',
@@ -3010,6 +3027,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'theme.wall_street_tv': '📺 짐 크레이머 언급주',
         'theme.kr_retail': '🇰🇷 서학개미 인기주',
         'sig.mediaSubLabel': '테마',
+        'sig.trendingSubLabel': '화제',
+        'sig.trendingAll': '화제 인물',
+        'sig.trendBurry': '버리',
+        'sig.trendArk': '캐시 우드',
+        'sig.trendBuffett': '버핏',
+        'sig.trendAckman': '애크먼',
+        'sig.trendIcahn': '아이칸',
+        'sig.trendLeopold': '레오폴드',
         'sig.allTiers': '전체 등급',
         'sig.official': '공식 공시',
         'sig.news': '뉴스 / 루머',
@@ -3262,6 +3287,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       battleSelectedId: null,
       signalsFilterGroup: 'all', // 'all' | 'filing' | 'media'
       signalsFilterMediaEntity: 'all', // 'all' | 'america_first' | 'wall_street_tv' | 'kr_retail'
+      signalsFilterInvestorEntity: 'all', // 'all' | 'trending' | 'scion' | 'ark' | 'berkshire' | 'pershing' | 'icahn' | 'situational'
       signalsFilterTier: 'all', // 'all' | 'official' | 'news'
       signalsFilterCategory: 'all', // 'all' | 'superinvestor' | 'megafund'
       signalsFilterAction: 'all', // 'all' | 'buy' | 'sell' | 'rumor'
@@ -5891,6 +5917,19 @@ body:not(.feed-pending) #feed-startup { display:none; }
           : 'sig-group-btn px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
       });
 
+      // Toggle Trending Figures 2nd-row sub-filter bar (Investor News only)
+      const invSubRow = document.getElementById('signals-investor-subfilter');
+      if (invSubRow) {
+        invSubRow.classList.toggle('hidden', state.signalsFilterGroup !== 'investor');
+      }
+      document.querySelectorAll('.sig-inv-ent-btn').forEach(btn => {
+        const active = btn.dataset.sigInvEnt === state.signalsFilterInvestorEntity;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'sig-inv-ent-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-indigo-800 dark:text-indigo-200 shadow-sm whitespace-nowrap'
+          : 'sig-inv-ent-btn px-2.5 py-1 rounded-lg text-indigo-700/80 dark:text-indigo-300/80 hover:text-indigo-900 dark:hover:text-indigo-100 whitespace-nowrap';
+      });
+
       // Toggle Media & Fun 2nd-row sub-filter bar
       const mediaSubRow = document.getElementById('signals-media-subfilter');
       if (mediaSubRow) {
@@ -5939,7 +5978,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const sigGroup = getSignalCategory(s, inv);
         if (state.signalsFilterGroup === 'filing' && sigGroup !== 'filing') return false;
         const isEntertainment = ['america_first', 'wall_street_tv', 'kr_retail'].includes(String(s.entity_id || s.investorId || '').toLowerCase()) || inv.category === 'media';
-        if (state.signalsFilterGroup === 'investor' && (sigGroup !== 'media' || isEntertainment)) return false;
+        if (state.signalsFilterGroup === 'investor') {
+          if (sigGroup !== 'media' || isEntertainment) return false;
+          if (state.signalsFilterInvestorEntity === 'trending' && !['scion','ark','berkshire','pershing','icahn','situational'].includes(s.investorId)) return false;
+          if (!['all','trending'].includes(state.signalsFilterInvestorEntity) && s.investorId !== state.signalsFilterInvestorEntity) return false;
+        }
         if (state.signalsFilterGroup === 'media') {
           if (sigGroup !== 'media' || !isEntertainment) return false;
           if (state.signalsFilterMediaEntity !== 'all' && getSignalMediaEntity(s, inv) !== state.signalsFilterMediaEntity) return false;
@@ -5953,7 +5996,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         return true;
       }).sort((a, b) => getSignalTimestamp(b) - getSignalTimestamp(a)));
       const filtered = newsNewOnly ? grouped.filter(isNewStory) : grouped;
-      const filters = [newsNewOnly ? "new" : "all", newsFollowing ? "following" : "all", state.signalsFilterGroup, state.signalsFilterMediaEntity, state.signalsFilterTier, state.signalsFilterCategory, state.signalsFilterAction];
+      const filters = [newsNewOnly ? "new" : "all", newsFollowing ? "following" : "all", state.signalsFilterGroup, state.signalsFilterInvestorEntity, state.signalsFilterMediaEntity, state.signalsFilterTier, state.signalsFilterCategory, state.signalsFilterAction];
       const filterKey = JSON.stringify(filters);
       if (filterKey !== signalsPageFilter) { signalsPageFilter = filterKey; signalsPageLimit = 20; }
       const visible = visibleSignals(filtered, signalsPageLimit);
@@ -7805,7 +7848,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         renderExplorer();
       };
       function clearNewsCategories() {
-        state.signalsFilterGroup = state.signalsFilterMediaEntity = state.signalsFilterTier =
+        state.signalsFilterGroup = state.signalsFilterInvestorEntity = state.signalsFilterMediaEntity = state.signalsFilterTier =
           state.signalsFilterCategory = state.signalsFilterAction = 'all';
       }
       document.getElementById('news-new').onclick = () => {
@@ -8682,6 +8725,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
           state.signalsFilterCategory = 'all';
           state.signalsFilterAction = 'all';
           if (state.signalsFilterGroup !== 'media') state.signalsFilterMediaEntity = 'all';
+          if (state.signalsFilterGroup !== 'investor') state.signalsFilterInvestorEntity = 'all';
+          renderSignalsTab();
+        });
+      });
+      document.querySelectorAll('.sig-inv-ent-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.signalsFilterInvestorEntity = btn.dataset.sigInvEnt;
           renderSignalsTab();
         });
       });
