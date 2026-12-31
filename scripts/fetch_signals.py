@@ -110,7 +110,10 @@ def restore_usd(result, amounts):
 KO_NAME_GLOSSARY = (
     ("필리프 라퐁", "필립 라퐁"),
     ("댄 룹", "댄 롭"),
+    ("댄 로엡", "댄 롭"),
     ("씨게이트", "시게이트"),
+    ("브래德", "브래드"),
+    ("버크셔 하바웨이", "버크셔 해서웨이"),
 )
 
 
@@ -342,10 +345,16 @@ def enrich_korean_translations(existing: list[dict], merged: list[dict]) -> int:
             if not item.get("title_ko") and prev.get("title_ko"):
                 prev_src = str(prev.get("headline") or prev.get("title") or "").strip()
                 if prev_src == src_title:
-                    item["title_ko"] = prev["title_ko"]
+                    item["title_ko"] = normalize_ko_terms(prev["title_ko"])
             if src_summary and not item.get("summary_ko") and prev.get("summary_ko"):
                 if str(prev.get("summary") or "").strip() == src_summary:
-                    item["summary_ko"] = prev["summary_ko"]
+                    item["summary_ko"] = normalize_ko_terms(prev["summary_ko"])
+
+        # Re-normalize carried-forward or pre-populated Korean text
+        if item.get("title_ko"):
+            item["title_ko"] = normalize_ko_terms(item["title_ko"])
+        if item.get("summary_ko"):
+            item["summary_ko"] = normalize_ko_terms(item["summary_ko"])
 
         # Translate only missing Korean fields (preserve native Korean headlines cleanly)
         if src_title and not item.get("title_ko"):
