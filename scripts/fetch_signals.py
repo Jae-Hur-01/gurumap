@@ -107,9 +107,52 @@ def restore_usd(result, amounts):
     return result if USD_AMOUNT.findall(result) == amounts else None
 
 
+KO_NAME_GLOSSARY = (
+    ("필리프 라퐁", "필립 라퐁"),
+    ("댄 룹", "댄 롭"),
+    ("씨게이트", "시게이트"),
+)
+
+
+def format_usd_ko(amount: str) -> str:
+    m = re.fullmatch(r"\$\s*(\d+(?:,\d{3})*(?:\.\d+)?)\s*(trillion|billion|million|thousand|bn|[kmbt])?", amount.strip(), re.I)
+    if not m:
+        return amount
+    num = float(m.group(1).replace(",", ""))
+    unit = (m.group(2) or "").lower()
+    if not unit:
+        return f"{int(num):,}달러" if num.is_integer() else f"{num:,.2f}달러"
+    mult = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "bn": 1e9, "billion": 1e9, "t": 1e12, "trillion": 1e12}[unit]
+    total = round(num * mult)
+    parts = []
+    jo, rem = divmod(total, 10**12)
+    eok, rem = divmod(rem, 10**8)
+    man, won = divmod(rem, 10**4)
+    if jo:
+        parts.append(f"{jo:,}조")
+    if eok:
+        parts.append(f"{eok:,}억")
+    if man:
+        parts.append(f"{man:,}만")
+    if won and not (jo or eok or man):
+        return f"{total:,}달러"
+    if not parts:
+        return f"{total:,}달러"
+    return " ".join(parts) + " 달러"
+
+
+def normalize_ko_terms(text: str | None) -> str | None:
+    if not text:
+        return text
+    out = USD_AMOUNT.sub(lambda m: format_usd_ko(m.group()), text)
+    for src, dst in KO_NAME_GLOSSARY:
+        out = out.replace(src, dst)
+    return out
+
+
 def translate_to_ko(text: str) -> str | None:
     masked, amounts = mask_usd(text or "")
-    return restore_usd(_translate_masked(masked), amounts)
+    return normalize_ko_terms(restore_usd(_translate_masked(masked), amounts))
 
 
 def _translate_masked(text: str) -> str | None:
@@ -782,8 +825,12 @@ def _fetch_media_rss_news(
 
 
 def investor_news_url(ent: dict) -> str:
-    name = "Michael Burry" if ent["id"] == "scion" else ent["name"]
-    query = f'"{name}" (stock OR shares OR buys OR sells OR stake OR portfolio OR investment OR options) when:7d'
+    if ent["id"] == "bridgewater":
+        subject = '("Bridgewater Associates" OR "Ray Dalio")'
+    else:
+        name = "Michael Burry" if ent["id"] == "scion" else ent["name"]
+        subject = f'"{name}"'
+    query = f'{subject} (stock OR shares OR buys OR sells OR stake OR portfolio OR investment OR options) when:7d'
     return "https://news.google.com/rss/search?" + urlencode({"q": query, "hl": "en-US", "gl": "US", "ceid": "US:en"})
 
 
@@ -858,8 +905,17 @@ def deduplicate_news(rows: list[dict]) -> list[dict]:
     return kept
 
 
+ENTITY_EXCLUDE_RE = {
+    "bridgewater": re.compile(r"\b(bancshares|basketball|township|council|police|legal notices|local roads|high school|soccer|football|baseball)\b", re.I),
+}
+
+
 def investor_news_matches(item: dict, ent: dict) -> bool:
     """Require explicit headline evidence, not merely an RSS search match."""
+    raw_title = str(item.get("headline") or item.get("title") or "")
+    exclude = ENTITY_EXCLUDE_RE.get(ent["id"])
+    if exclude and exclude.search(raw_title):
+        return False
     title = news_title(item)
     aliases = {
         "berkshire": ["Warren Buffett", "Berkshire Hathaway"],
@@ -872,9 +928,12 @@ def investor_news_matches(item: dict, ent: dict) -> bool:
         "ark": ["Cathie Wood", "ARK Invest"],
         "situational": ["Aschenbrenner"],
     }
-    names = [ent.get("name", "")] + aliases.get(ent["id"], [])
-    if ent["id"] != "oaktree":
-        names.append(ent.get("firm", ""))
+    if ent["id"] == "bridgewater":
+        names = ["Bridgewater Associates", "Ray Dalio", "Dalio"]
+    else:
+        names = [ent.get("name", "")] + aliases.get(ent["id"], [])
+        if ent["id"] != "oaktree":
+            names.append(ent.get("firm", ""))
     for name in names:
         normalized = news_title({"headline": name})
         if normalized and re.search(r"(?<!\w)" + re.escape(normalized) + r"(?!\w)", title):
