@@ -5820,6 +5820,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             /\b(?:(?:buys?|bought|buying) (?:shares (?:of|in) )?|bets? big on )(?:broadcom|avgo)\b/.test(title)) return 'scion-broadcom-buy';
         if (row.investorId === 'berkshire' && /\bdelta air lines\b/.test(title) && /\bstake\b/.test(title)) return 'berkshire-delta-stake';
         if (row.investorId === 'pershing' && /\b(?:artificial intelligence|ai)\b/.test(title) && /\bstocks?\b/.test(title)) return 'pershing-ai-stocks';
+        if (row.investorId === 'icahn' && /\b(?:88\s+92|128(?:\s+1)?m|pik dividend|amendment 87)\b/.test(title)) return 'icahn-iep-128m';
         return '';
       }
       for (const row of rows) {
