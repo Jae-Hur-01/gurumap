@@ -1,7 +1,28 @@
 {
-  "updatedAt": "2026-12-31T13:01:23Z",
+  "updatedAt": "2026-12-31T15:00:06Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
+    {
+      "id": "situational-news-2026-12-31-421c02cc12980c36623b",
+      "investorId": "situational",
+      "entity_id": "situational",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Leopold Aschenbrenner Sold Every Nebius Share but Held $333 Million in Call Options at Sept. 30. It’s Down 63% Since - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-31T13:20:00+00:00",
+      "relativeDate": "Dec 31, 2026",
+      "dateISO": "2026-12-31",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPNnpKTUZYNlNuVUlIalB4OW9JeFlXcFZkZDRkbUdWQXQ3d2F0VnZKWHZTLWpqVUhBTWNpVV9TUU94bWJsNkhIcjl1d0xCUFpBUENTQ1dEazJrd2pxNmdfdkxTbDJyVzRXSWl0c1ROX045UW5HWHpWclJLNWowQUNhVzNhQW53bVFNdUdsel95Q1YwWTNwejlPeFF0NUNMTVowclFpVzEta0pVbWJjbU1IakxoOEVoQThTMVhFNVpVdmpZY2xqQm1FOWItbmhhbnJRbkc5Zw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "레오폴드 아셴브레너, Nebius 주식 전량 매도했으나 9월 30일 기준 33300만 달러 콜옵션은 보유… 이후 63% 하락 - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
     {
       "id": "scion-news-2026-12-31-557052be4d24e701e123",
       "investorId": "scion",
@@ -82,7 +103,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNckp0d3RZUWo2MkZlTFdfMUNYa3ZmcExCc1BrTW9CYVJCRloxdFI0NXJRWDdIdGRET0ZCdjN2R1BUTTI5MGF0eGQtMjVVNmVWd0tBZWJOY01iNE52dVVpMVFMMW5jeGw3Qm5ZT2l2YjFmZlZMaFNUSWVtQm02WUNaYjFnc0J4QV9id2lXbzlvSHFHUVpfQUtrbEs5Rzg1eUNKS3p0SXF2V1BGencwWkExVDEwZFh3T3JYeXI1Z1VMUTZ4MUhZaEVUMWd3YjZNLVRpYm91dzJkNGt5OFBiR2Q1U1M3MVhseG9BeGlFcGEyQmw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "워런 버핏의 후계자 그레그 아벨, 버크셔 해서웨이 3520억 달러 포트폴리오의 61%를 확실한 우량주 5개에 담은 채 2027년 맞이해 - The Motley Fool",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "pershing-news-2026-12-31-df8446c8369a9b855095",
@@ -124,6 +147,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "캐시 우드 동향 추적: 로켓랩 주식 81,680주 매수, 인투이티브 머신스 주식 516,418주 매도 - 무무",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "america_first-news-2026-12-31-d90c06809f34bd7e606f",
+      "investorId": "america_first",
+      "entity_id": "america_first",
+      "category": "media",
+      "ticker": "POLICY",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Copper prices surge as Trump puts 15% tariff on refined product - CNBC",
+      "source": "CNBC",
+      "publishedAt": "2026-12-31T12:52:18+00:00",
+      "relativeDate": "Dec 31, 2026",
+      "dateISO": "2026-12-31",
+      "impactNote": "Theme coverage · Not holdings",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAyblBzTS1ycnBSUHFMZ3g4aXBLS2NySU4xeW4xbHZMOGtaSW5DUk1OdkVUeGZINzVPN1hta0NYbm45Z3lqUDdWX2kxQ3g4UFBSeUNzOG9UVWRsUkt5Rnoyam5CSkhjM1ZaNVdVeDVxaWLSAXZBVV95cUxOWmdpdXdCZmVCZUJSam1wRWhyam84U3N3eDNxT0plbG9qZmwzRTZScTFxWHN3dENEX2hzTXdKSy1SLTdTMUVwaWJKY2MwMFhVWmNUQWI0anhjWFY4eHJIekhYY2dpcndwUjhGM3N4Zko5OXBFOFZR?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "트럼프, 정제 제품에 15% 관세 부과하면서 구리 가격 급등 - CNBC",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -332,9 +376,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVG1nMVVyRjlQUmk5QjhJa3hXYXFqNmZCUTB4TmU2OFFNLUs3bHRmS0hkU1BtM1MzVTJUaEVwSHBfajVPdWRyWFpEREtGTTVJVkZySmZSU3JmZ2tERmhXS0JwVWtlRGl1Snk5UnRnRC04MTNPTG9paVZGd0FTbUtNQVktY0lWTHZFUnJBVEtraW9mdHgwSlBhNzZ5ZjhuTWd3YW9DcVRsUXlyQ2Q0OGZZcG8xTHRmVTBPNFluZ0hR?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "빌 애크먼, 지난 분기 알콘 지분 95400만 달러 새로 인수… 9월 30일 이후 20% 급등 - TIKR.com",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "ark-news-2026-12-30-60119d48eb478cb3a49f",
@@ -353,9 +395,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPd0RhSlI5cldUM3hhU1dWSHRZS1ZtSWE5cWl0aXhFb2xrSU5DYldfTXhVLXBxTFZENDNXVkJpc2R3VFQzcy01Vll6RHFqd05BSjlYMUU0bTdWVW9PTHoyQjBGS1BycXdDZFRsOWxhVHEybmp3R2Z5Sk9UY3ItQUZmQW1TNEFYc3RUa3Bwb3BoNEYtQ2M2ckp5SFRVLXN6MUZBaUdQNmxfVkFGTXhWQ0ZoVnRlbnVUWldPcUVlUk1vYWlnTjFZQnc?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "캐시 우드, 52주 신고가 기록하기 전 쇼피파이 주식 1000만 달러 매각 - TradingView",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "berkshire-news-2026-12-30-8034db4ff1a87ee205d1",
@@ -941,9 +981,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNRHlORk90QkQ2XzBrblhCYlFIVHJGanRwTDVyZ25oQ1VLY2UxemFMR3ZSWGNwWXRCZXVZT3BESXBjSy0xNTU0ZnpCb3dOTmNSSFFEcVJZdUhrdXFuSzdEdVFwZzZtRnRra1VqempsTmtxTlV6eDdydjFxTnppei01ZkhWM1dRVzF2aUFONTJvZjZKeF9nSmhuU1E0TERJazVJaHVTZDA3WmZQak5DaHRpZVdmZTJlcUwzMXhwV002YWU3VTBaNncyTVRlbl9sZUJyOFF6dERybzVkSlR1VnotUk1CX2U4OFFNTzMtbEJLRExzR1BzM3NRWVk5SWpRa1o1NFV6U2JqMDR3a25IVU5pX3BDdjFYQ1Z5?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "레이 달리오, 코네티컷 어린이들을 위한 6000만 달러 규모의 기부로 트럼프 계좌 추진 동참… 스콧 베센트 \"아이들이 지분을 갖게 될 것…\" - TradingView",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "bridgewater-news-2026-12-30-7a51b3e5e3b7ad7236fb",
@@ -1025,8 +1063,27 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNXzhkZlBrTEJGci1BdVhLZW1sQWZZVm95eEJSWXc0N3RicENJWW5xMGtZeDExckNxOW01S0hGRzB6NXY5U2RYMlRBYUtqbUdxVWs3R0FhNWNhb0t0MXJaV1ZTODdTdnFkMm9GU0RHYW9WcTNRNjI5aUk2U2VoOU5vSnh3?oc=5",
       "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified"
+    },
+    {
+      "id": "oaktree-news-2026-12-30-6f1d5ecd6f264e33d50f",
+      "investorId": "oaktree",
+      "entity_id": "oaktree",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "BKFOF SEC Filings, Aug-Dec 2025 - Brookfield Corp Filing Archive - StockTitan",
+      "source": "StockTitan",
+      "publishedAt": "2026-12-30T21:12:40+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE00QTI5T1MtZTltMVFuNEItUmRyMHdZbVkyQ25HcVZfdXVPTHdLTGNhQUNDaktZU18yTDdqVUVyNHhkWkItWVZiSUg1bF95M1NLcW9ORWZjOHlGa0hUd1NqTThleTVRZ1k?oc=5",
+      "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "억만장자 필리프 라퐁의 이 AI 임대업체에 대한 15억 달러 투자, 연간 3000만 달러 배당금 창출할 수 있어 - AOL.com",
+      "title_ko": "BKFOF SEC 공시 양식, 2025년 8월~12월 - Brookfield Corp 공시 아카이브 - StockTitan",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1109,9 +1166,7 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1faXRsWm9ENFNLX0EtVzF6VUVMNWgtV2xBODVuYlNGMDR0QzI5T1RiRV9uZmhWcUJLbm10RHQ0NjdyWXRrekVLZ2NTbVRyamJ6S3RZS3lxZ3ZkLUFkbF9rQ2xMenJuR1d5bEpxRmlXTWVsMWxUOFE?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "국민연금, 약 1.2조 달러 운용할 펀드매니저 20명 공개 모집… 면접에 AI 부정행위 방지 도입 - BigGo",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "nps-news-2026-12-30-067f9c86bbead26a8ade",
@@ -1556,48 +1611,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPcVowT2VyUXdLOWlSMjBRb01YLXctZ2dmXzlyZGtOTVFwVlBnYjh0c2lOTlRiUnFweXk2TXc2bTJzZzZtUHBkS3c0bEcyUklodWduNk85VW9CWFNZN1NMVFlVZkpnWkF5TEg3M3R6c2pROW9sa2RoVTBMZjZNdjBkNHg4dFQxUDRaMmt0anlvbWhocTJjaEhMZEVWRDhRSWNzNWNnbGJXNlN1UC1YQm1aZy1vc01kVURXRFhGdA?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
-    },
-    {
-      "id": "altimeter-news-2026-12-29-5e526370a64abe22645d",
-      "investorId": "altimeter",
-      "entity_id": "altimeter",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Nvidia Will Move to Recurring Revenue “Just Like Apple Did,” per Brad Gerstner. Its Balance Sheet Pays for the Shift - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-29T23:04:11+00:00",
-      "relativeDate": "Dec 29, 2026",
-      "dateISO": "2026-12-29",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOMjJGa2VnS2JZY3RSME0yZ3I2Q3lRaGNJbmZ0dzBEbktjc1FfeEdxMm5sc1V6U2RwVHJ3SHUtaF9oNHEteGExSllOV00xT2FxZnY0WUhMUmtoTFNwRTl2aHJUWmRfZGM5ajlyLWpHa2ZOVUw5MXNrQUY0TlVaZ0tuRTI0S3FoTHRoZW9ITnRkd2FqdHBhbmtiVXJXTHNCMVBScDdOSlVvaDB4WG9YZDFTbXR2RUhscnMtRENNRUhQcF9IaXBtVGc3ajdWOUpSLVFqeVFHY0ZGMUw5eFo5Rno5cFczWTZrUQ?oc=5",
-      "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브래드 거스트너 \"엔비디아, 애플처럼 구독형 매출로 전환할 것… 재무구조가 전환 비용 충당\" - TIKR.com",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "altimeter-news-2026-12-29-75ba0dfcc56e8df5dd2e",
-      "investorId": "altimeter",
-      "entity_id": "altimeter",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Gift puts $250 into accounts of 240,000 Connecticut children, Brad Gerstner says - Traders Union",
-      "source": "Traders Union",
-      "publishedAt": "2026-12-29T19:05:59+00:00",
-      "relativeDate": "Dec 29, 2026",
-      "dateISO": "2026-12-29",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMjU1RGUxY0NWV2tsVFRhYzBfQkNwR1BOZlF2NU9MMldnN3BlU0g1WXNDeXE4UHByQk5FSTFvVDJ6c080aVRxTThlOTIyakl2LWxNTkdPRkNlM2VVMmFMTlZQVmp4Mlp6aWluZkJHUDVRZVhuMkVpSzkweTI2UVRYV0FIZFRpdjRJcXJkR20wX2Y5ckk?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "기부로 코네티컷주 어린이 24만 명의 계좌에 250달러가 들어간다고 브래드 거스트너가 밝혀 - 트레이더스 유니온",
+      "title_ko": "Third Point, 클라우드 분사를 앞두고 Flex 지분 16600만 달러 인수 - scanx.trade",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1617,7 +1632,9 @@
       "impactNote": "Theme coverage · Not holdings",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaC1NcXQtTU1pa0V3QTQ3eW9CMThMVUVWXzBVLUpkTlNCekpxQkxiQi1XZzI0X1VzZ2hNdXRjUzF5MVlzcm9zcnJRb3pRanp1TGJ1Mm02T0NDWXU0MXI1R3JmNHNKb3lnOWx2R0dpQjR2Rk9aNGowb0NNcXRpVWdQRmVoN1pndGhaLUxXc3d5d2R6RVlhVHlNbHd6c1RnZUdUNFp5YUl3OGF4VURrTjg00gG0AUFVX3lxTE5IUDFROHpDMGhZM1pRelFZelItOFlhYTk4ZlpZaVpwWjBuYUZoN2l4MFM2bjRFMDBjMEtyNXFsSF93eFBzcU43TW16XzNacEh1b0Vja0xRZkp5LTFMaE4wUUlfd1o4RUNsNkN0aWVtb1hQTHZELUtvR2N0QVROTjN2dF9JZW9QUVl6NzNTRVJFSDRKYy15WHRUMGxDNWNabzFvZGFSNlhHcnBtWlN3TnloUFZlbQ?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "트럼프 행정부, 관세 환급금으로 1000억 달러 지급 - ABC News - Breaking News, Latest News and Videos",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "berkshire-news-2026-12-28-bf6740521ce6a7c1b299",
@@ -1908,27 +1925,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "트럼프, AI 칩 수출 제한이 '대규모 무역 전쟁'을 초래할 위험이 있다고 경고한 것으로 전해져 - CNBC",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "america_first-news-2026-12-23-d5b7aa10971aa7dcdd56",
-      "investorId": "america_first",
-      "entity_id": "america_first",
-      "category": "media",
-      "ticker": "POLICY",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Exclusive | Trump Says Bill Restricting Chip Exports to China Will Likely Cause Trade War, Drive Stock Prices Down - WSJ",
-      "source": "WSJ",
-      "publishedAt": "2026-12-23T12:58:00+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Theme coverage · Not holdings",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUVhGQ0trY05yMXh0d3lLUUJZSGZIa25HWlloUXBQWlNBZmJIcWh2WFBMZlFwZzV2cjlpTzhaMEVFRndFdkxFTEZDSFZJbk9Zekg2SEIyR3NuVktOVnBrWVFSZzB3bVBYaW9Wa3ZfbnQxZ21qZHN0WXVUOFltNDlGdDVHVURoQzhfTlZlaDVjY0ZmM1pBak5vSDBMMldUSnZ3Qk9weU9mM3ZWVjNxV3c?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "단독 | 트럼프, 대중국 반도체 수출 제한 법안이 무역 전쟁 유발하고 주가 하락시킬 가능성 크다고 언급",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
