@@ -3708,20 +3708,26 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (!subject || ![inv.nameEn, inv.name, inv.firm, ...(aliases[inv.id] || [])].some(x=>x && normalize(x)===subject)) return null;
       const dir = /^(sell|sold|trim|cut|slash|reduc)/i.test(match[2]) ? -1 : 1;
       const amount = match[3].match(/^\$([\d,]+(?:\.\d+)?)\s*(billion|million|thousand|bn|m|k|b)?\s+(?:worth\s+)?(?:of\s+|in\s+)?/i);
-      const target = normalize(match[3].slice(amount?.[0].length || 0)
+      const units = match[3].match(/^(\d{1,3}(?:,\d{3})+|\d+)\s+shares?\s+(?:(?:of|in)\s+)?/i);
+      const rawTarget = match[3].slice(amount?.[0].length || units?.[0].length || 0);
+      const symbol = rawTarget.match(/^\$?([A-Z]{1,2})(?=\s|$)/)?.[1];
+      const target = normalize(rawTarget
         .replace(/^(?:more |(?:a |its )?(?:stake|position|holdings|shares) (?:in|of) |to (?:its )?(?:stake in |position in )?)/i,''));
       const hits = positions.filter(h => {
         const names = [h.ticker,h.company,h.sourceCompany].map(normalize)
           .map(x=>x.replace(/ (inc|corp|corporation|ltd|plc)$/, ''));
-        return names.some(x=>x.length>=3 && (target+' ').startsWith(x+' ') &&
+        return names.some((x,i)=>(x.length>=3 || (i===0 && symbol===h.ticker)) && (target+' ').startsWith(x+' ') &&
           /^(?:$|stock\b|shares\b|stake\b|position\b|as\b|before\b|after\b|ahead\b)/.test(target.slice(x.length).trim().replace(new RegExp('^'+normalize(h.ticker)+'\\b'),'').trim()));
       });
       if (hits.length !== 1) return null;
       const holding = hits[0];
       const scale = {billion:1e9,bn:1e9,b:1e9,million:1e6,m:1e6,thousand:1e3,k:1e3};
       const dollars = amount && Number(amount[1].replace(/,/g,'')) * (scale[amount[2]?.toLowerCase()] || 1);
-      const fraction = dollars > 0 && holding.valueUSD > 0 ? Math.min(0.25,dollars/holding.valueUSD) : 0.05;
-      return {ticker:holding.ticker,dir,fraction,s,priced:dollars>0 && holding.valueUSD>0};
+      const shares = units && Number(units[1].replace(/,/g,''));
+      const relative = shares > 0 && holding.shares13F > 0 ? shares / holding.shares13F
+        : dollars > 0 && holding.valueUSD > 0 ? dollars / holding.valueUSD : 0;
+      const fraction = relative > 0 ? Math.min(0.25, relative) : 0.05;
+      return {ticker:holding.ticker,dir,fraction,s,priced:relative>0};
     }
 
     function estimateChanges(inv, rows, options) {
@@ -3796,6 +3802,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const ticker=h.ticker, group=trades.get(ticker), articles=news.get(ticker);
         const snapshots=(stakes.get(ticker)||[]).sort((a,b)=>b.e.date.localeCompare(a.e.date));
         const latest=snapshots[0];
+        const prior=latest && latest.e.date>holdingsCutoff(inv) && snapshots.slice(1).reverse().find(({e})=>e.date<latest.e.date && e.date>=inv.reportDate &&
+            e.reporter===latest.e.reporter && e.security===latest.e.security);
         let ratio=0, sources=[], fromNews=false;
         if (group) {
           // Schedule A can repeat Form 4 executions. Match individual fills once,
@@ -3819,10 +3827,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             label:[form4?'Form 4':'13D · Exhibit', e.date,
                    (e.kind==='buy'?'+':'−')+Number(e.shares).toLocaleString('en-US')+(ko?'주':' shares')].join(' · ')
           }));
-        } else if (latest && latest.e.date>holdingsCutoff(inv)) {
-          const prior=snapshots.slice(1).reverse().find(({e})=>e.date<latest.e.date && e.date>=inv.reportDate &&
-            e.reporter===latest.e.reporter && e.security===latest.e.security);
-          if (!prior) continue;
+        } else if (prior) {
           ratio=(Number(latest.e.owned)-Number(prior.e.owned))/h.shares13F;
           sources=[prior,latest].map(({e,s})=>({url:s.url,label:s.tier+' · '+e.date+' · '+e.owned+(ko?'주':' shares')}));
         } else if (articles?.dir) {
@@ -4466,12 +4471,19 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }).filter(h => h.weight > 0);
     }
 
+    function displayWeight(h, scenario) {
+      const event = scenario?.appliedReasons.find(c => c.ticker === h.ticker);
+      if (!event || event.direction) return h.weight;
+      return Object.hasOwn(scenario.positionWeights, h.ticker) ? scenario.positionWeights[h.ticker] : 0;
+    }
+
     function weightComparison(h, scenario) {
       const base = h.weight.toFixed(1) + '%';
       if (!scenario) return base;
       const event=scenario.appliedReasons.find(c=>c.ticker===h.ticker);
-      if (event?.direction) return base+' · '+(state.lang==='ko'?'변동폭 미상':'change unknown');
-      const next = Object.hasOwn(scenario.positionWeights, h.ticker) ? scenario.positionWeights[h.ticker] : 0;
+      if (!event) return base;
+      if (event.direction) return base+' · '+(state.lang==='ko'?'변동폭 미상':'change unknown');
+      const next = displayWeight(h, scenario);
       const precision = Math.abs(next - h.weight) < 0.1 ? 3 : 1;
       if (next.toFixed(precision) === h.weight.toFixed(precision)) return base;
       return h.weight.toFixed(precision) + '% <span class="block text-indigo-600 dark:text-indigo-300">→ ' +
@@ -4509,7 +4521,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         return `<details class="py-2" style="overflow-wrap:anywhere"><summary class="cursor-pointer"><b>${escapeHtml(c.ticker)}</b> <span class="rounded-lg px-2 py-1 ${buy?'bg-emerald-100 text-emerald-900':'bg-amber-100 text-amber-900'}">${label}</span> ${h?weightComparison(h,scenario):(ko?'비중 미상':'Weight unknown')}</summary>${links}</details>`;
       }).join('');
       const note=ko?'차트에도 추정 비중을 반영해요. 변동폭 미상은 계산에서 제외해요.':'Charts include estimates. Changes of unknown size are excluded.';
-      const news=ko?' 뉴스는 미확인 추정입니다. 금액이 있으면 기존 보유액 대비 최대 25%까지 반영합니다.':' News is unverified. Reported amounts are capped at 25% of position value.';
+      const news=ko?' 뉴스는 미확인 추정입니다. 거래액이나 주식 수가 확인되면 기존 보유분의 최대 25%까지 반영합니다.':' News is unverified. Reported amounts or share counts are capped at 25% of the position.';
       panel.innerHTML=nav+(active==='base'?'':`<p>${note}${active==='news'?news:''}</p>`+
         (rows||(ko?'반영 가능한 변동이 없어요.':'No eligible changes.'))+
         (active==='news' && rows && !scenario.appliedReasons.some(c=>c.isNews)?(ko?'추가 뉴스 없음':'No additional news'):''));
@@ -5141,6 +5153,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function renderHoldingInspector(investor, myStats) {
+      const scenario = explorerScenario(investor);
       const container = document.getElementById('holding-inspector-content');
       const sorted = [...investor.holdings].sort((a, b) => b.weight - a.weight);
       const rank = Math.max(1, sorted.findIndex(h => h.ticker === state.selectedHoldingTicker) + 1);
@@ -5178,10 +5191,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <div>
             <div class="flex items-center justify-between text-xs mb-1.5">
               <span class="text-slate-500 dark:text-slate-400 font-medium">${holding.rangeLabel ? t('holding.estimated') : t('holding.weight')}</span>
-              <span class="text-lg font-extrabold text-slate-900 dark:text-white tabular-nums">${weightComparison(holding, explorerScenario(investor))}</span>
+              <span class="text-lg font-extrabold text-slate-900 dark:text-white tabular-nums">${weightComparison(holding, scenario)}</span>
             </div>
             <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full transition-all duration-300" style="width:${Math.min(100, holding.weight * 2.5)}%; background:${color}"></div>
+              <div class="h-full rounded-full transition-all duration-300" style="width:${Math.min(100, displayWeight(holding, scenario) * 2.5)}%; background:${color}"></div>
             </div>
           </div>
 
@@ -6126,8 +6139,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
           : 'Estimates only. Trades since the 13F reporting date on existing positions at constant prices, then renormalized. Combine Form 4 and 13D trades once per execution. Otherwise use comparable 13D/G share changes, then optional news (±5% of the position).';
         if (state.signalOptions.newsLoose) {
           document.getElementById('estimate-method').textContent = koMode
-            ? '공시를 우선해요. 뉴스는 기존 종목의 거래 금액을 13F 평가액과 비교해 최대 ±25%, 금액이 없으면 ±5%로 가정해요. 중복은 한 번만 반영하고 상충하면 제외해요. 이 설정은 매칭에만 적용돼요.'
-            : 'Filings take priority. Trade amounts are capped at ±25% of the 13F position, or ±5% without an amount. Repeats count once and conflicting reports are excluded. These settings only affect Match.';
+            ? '공시를 우선해요. 뉴스는 기존 종목의 거래액이나 주식 수를 13F 보유분과 비교해 최대 ±25%, 규모를 모르면 ±5%로 가정해요. 중복은 한 번만 반영하고 상충하면 제외해요. 이 설정은 매칭에만 적용돼요.'
+            : 'Filings take priority. Trade values or share counts are capped at ±25% of the 13F position, or ±5% if size is unknown. Repeats count once and conflicting reports are excluded. These settings only affect Match.';
         }
         const changed=allResults.filter(r=>r.appliedReasons.length);
         document.getElementById('estimate-results').innerHTML=changed.map(r=>`
