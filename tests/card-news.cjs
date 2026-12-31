@@ -33,7 +33,28 @@ vm.runInNewContext(app + `
   assert.equal(calc(sale,{investorId:'ark',tier:'Form 4',dateISO:'2026-12-02',
     url:'https://www.sec.gov/Archives/edgar/data/1/123456789012345678/doc.xml',
     activity:[{date:'2026-12-01',kind:'buy',symbol:'SHOP',shares:11}]})[0].ratio,0.11);
-  assert.match(weightComparison({ticker:'GOOG',weight:2},{appliedReasons:[],positionWeights:{GOOGL:4}}),/0.0%/);
+  const sold = {appliedReasons:[{ticker:'GOOG',ratio:-1}],positionWeights:{GOOGL:4}};
+  const row = {ticker:'GOOG',weight:2};
+  assert.match(weightComparison(row,sold),/0[.]0%/);
+  assert.equal(displayWeight(row,sold),0);
+  assert.equal(weightComparison({ticker:'GOOGL',weight:3.99},sold),'4.0%');
+  for(const ticker of ['O','F','V','KO']){
+    const positions=[{ticker,shares13F:1000000}];
+    const hit=parseLooseNewsSignal({headline:'ARK Invest sells 100,000 shares of '+ticker},inv,positions);
+    assert.equal(hit.fraction,0.1);
+    assert.equal(hit.priced,true);
+    assert.equal(hit.dir,-1);
+    assert.equal(parseLooseNewsSignal({headline:'ARK Invest buys '+ticker.toLowerCase()},inv,positions),null);
+  }
+  const stake=(date,owned)=>({investorId:'ark',tier:'Schedule 13D',dateISO:date,
+    url:'https://www.sec.gov/Archives/edgar/data/1/123456789012345678/'+date+'.xml',
+    activity:[{date,kind:'stake',cusip:'123456789',reporter:'ARK',security:'Common',owned}]});
+  inv.reportDate='2026-09-30';
+  inv.holdings[0].cusip='123456789';
+  const latest=stake('2026-11-30','100');
+  assert.equal(calc(latest,sale)[0].isNews,true);
+  assert.equal(calc(latest,stake('2026-10-01','100'),sale).length,0);
+  assert.equal(calc(latest,stake('2026-10-01','90'),sale)[0].ratio,0.1);
   const sample = {...inv,category:'superinvestor',verificationStatus:'xml_parsed',
     holdings:[...inv.holdings,{ticker:'TXG',weight:80,shares13F:200}]};
   matchFilings = [{investorId:'ark',tier:'Form 4',dateISO:'2026-12-02',
