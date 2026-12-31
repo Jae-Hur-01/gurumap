@@ -480,7 +480,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
             </div>
           </div>
 
-          <div id="explorer-activity"></div>
+          <div id="explorer-scenario" class="text-xs"></div>
+      <div id="explorer-activity"></div>
           <!-- Sector Legend -->
           <div id="sector-legend" class="flex flex-wrap gap-x-3 gap-y-1.5 mb-4 text-[11px]"></div>
 
@@ -1002,6 +1003,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <label class="cursor-pointer py-2"><input type="checkbox" data-estimate="form4"> Form 4</label>
           <label class="cursor-pointer py-2"><input type="checkbox" data-estimate="schedule"> 13D/G</label>
           <label class="cursor-pointer py-2"><input type="checkbox" data-estimate="news"> <span id="estimate-news"></span></label>
+          <label class="cursor-pointer py-2"><input type="checkbox" data-estimate="newsLoose"> <span id="estimate-loose"></span></label>
         </div>
         <p id="estimate-method" class="leading-relaxed text-slate-500 dark:text-slate-400"></p>
         <div id="estimate-results" class="space-y-2"></div>
@@ -3252,7 +3254,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       myChartMode: 'ticker',
       blendTickerWeight: 0.5,
       includeSignalsInMatch: false,
-      signalOptions: {form4:true,schedule:true,news:false},
+      signalOptions: {form4:true,schedule:true,news:false,newsLoose:false},
       unwrapETFs: false,
       showEtfPreview: false,
       battleTargetMode: 'match', // 'match' | 'top'
@@ -3691,6 +3693,36 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     // Scenario only: keep all prices fixed, never modify holdings or feed rows.
+    function parseLooseNewsSignal(s, inv, positions) {
+      const text = String(s.headline || '').replace(/\s+[-–|]\s+[^–|?-]+$/, '')
+        .replace(/;\s*\d+% (?:undervalued|overvalued)$/i,'');
+      if (/[?]|\b(ago|quarter|last|earlier|reportedly|may|could|rumor|13f|20\d\d|might|would|should|plans?|expected|denies|not|never|said|says|warns|according|previously|considering|if|will|why|how)\b/i.test(text)) return null;
+      const normalize = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+      const match = text.match(/^(.+?)\s+(?:just\s+)?(buys|bought|adds|added|purchases|purchased|boosts|boosted|raises|raised|loads up on|sells|sold|trims|trimmed|cuts|slashes|slashed|reduces|reduced)\s+(.+)$/i);
+      if (!match || /\b(and|or|buys|bought|sells|sold|adds|trims|cuts|while)\b|[;]/i.test(match[3])) return null;
+      const aliases = {ark:['Cathie Wood','ARK Invest','Cathie Wood’s ARK Invest','ARK Investment Management'],
+        berkshire:['Warren Buffett','Berkshire Hathaway'],thirdpoint:['Dan Loeb','Daniel Loeb','Third Point'],
+        duquesne:['Stanley Druckenmiller','Druckenmiller'],pershing:['Bill Ackman','Pershing Square']};
+      const subject = normalize(match[1].replace(/^(?:update|breaking|market news)\s*:\s*/i,''));
+      if (!subject || ![inv.nameEn, inv.name, inv.firm, ...(aliases[inv.id] || [])].some(x=>x && normalize(x)===subject)) return null;
+      const dir = /^(sell|sold|trim|cut|slash|reduc)/i.test(match[2]) ? -1 : 1;
+      const amount = match[3].match(/^\$([\d,]+(?:\.\d+)?)\s*(billion|million|thousand|bn|m|k|b)?\s+(?:worth\s+)?(?:of\s+|in\s+)?/i);
+      const target = normalize(match[3].slice(amount?.[0].length || 0)
+        .replace(/^(?:more |(?:a |its )?(?:stake|position|holdings|shares) (?:in|of) |to (?:its )?(?:stake in |position in )?)/i,''));
+      const hits = positions.filter(h => {
+        const names = [h.ticker,h.company,h.sourceCompany].map(normalize)
+          .map(x=>x.replace(/ (inc|corp|corporation|ltd|plc)$/, ''));
+        return names.some(x=>x.length>=3 && (target+' ').startsWith(x+' ') &&
+          /^(?:$|stock\b|shares\b|stake\b|position\b|as\b|before\b|after\b|ahead\b)/.test(target.slice(x.length).trim().replace(new RegExp('^'+normalize(h.ticker)+'\\b'),'').trim()));
+      });
+      if (hits.length !== 1) return null;
+      const holding = hits[0];
+      const scale = {billion:1e9,bn:1e9,b:1e9,million:1e6,m:1e6,thousand:1e3,k:1e3};
+      const dollars = amount && Number(amount[1].replace(/,/g,'')) * (scale[amount[2]?.toLowerCase()] || 1);
+      const fraction = dollars > 0 && holding.valueUSD > 0 ? Math.min(0.25,dollars/holding.valueUSD) : 0.05;
+      return {ticker:holding.ticker,dir,fraction,s};
+    }
+
     function estimateChanges(inv, rows, options) {
       const changes = [];
       if (!validActivityDate(inv.filedDate)) return changes;
@@ -3705,7 +3737,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
         seen.add(s.url);
         const tier = inferSignalTier(s,inv);
         const after = s.dateISO > inv.filedDate;
-        if (options.news && after && tier==='News' && s.category==='media') {
+        if (options.newsLoose && after && tier==='News' && s.category==='media') {
+          const hit = parseLooseNewsSignal(s, inv, positions);
+          if (hit) {
+            const previous = news.get(hit.ticker);
+            if (!previous) news.set(hit.ticker, hit);
+            else if (previous.dir !== hit.dir) previous.dir = 0;
+          }
+        } else if (options.news && after && tier==='News' && s.category==='media') {
           // Require a named subject immediately followed by a directional verb and a known position.
           const title = normalize(s.headline);
           if (/\?|\b(ago|quarter|last|earlier|reportedly|may|could|rumor|13f|20\d\d)\b/i.test(s.headline)) continue;
@@ -3780,8 +3819,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ratio=(Number(latest.e.owned)-Number(prior.e.owned))/h.shares13F;
           sources=[prior,latest].map(({e,s})=>({url:s.url,label:s.tier+' · '+e.date+' · '+e.owned+(ko?'주':' shares')}));
         } else if (articles?.dir) {
-          ratio=articles.dir*0.05;
-          sources=[{url:articles.s.url,label:(ko?'뉴스 추정':'News estimate')+' · '+articles.s.dateISO+' · '+articles.s.headline}];
+          ratio=articles.dir*(articles.fraction ?? 0.05);
+          const label = articles.fraction ? (ko?'확장 뉴스 추정':'Expanded news estimate') : (ko?'뉴스 추정':'News estimate');
+          sources=[{url:articles.s.url,label:[label,articles.s.dateISO,articles.s.headline].join(' · ')}];
         }
         if (Number.isFinite(ratio) && ratio && ratio>=-1) changes.push({ticker,ratio,sources});
       }
@@ -3838,7 +3878,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         const sec = sectorMap[t] || 'Other';
         invSectorMap[sec] = (invSectorMap[sec] || 0) + weightMap[t];
       });
-      return { invTickerMap: companyWeights(weightMap), invSectorMap, appliedCount, appliedReasons };
+      return { positionWeights: weightMap, invTickerMap: companyWeights(weightMap), invSectorMap, appliedCount, appliedReasons };
     }
 
     // ==================== PORTFOLIO & SIMILARITY CALCULATIONS ====================
@@ -4387,6 +4427,61 @@ body:not(.feed-pending) #feed-startup { display:none; }
         || document.getElementById('explore-following')).focus({preventScroll:true});
     }
 
+    function explorerScenario(investor) {
+      if (!state.includeSignalsInMatch || !filingMatch({investor})) return null;
+      const result = buildAdjustedHoldingsMap(investor, false, state.signalOptions);
+      return result.appliedCount ? result : null;
+    }
+
+    function weightComparison(h, scenario) {
+      const base = h.weight.toFixed(1) + '%';
+      if (!scenario) return base;
+      const next = Object.hasOwn(scenario.positionWeights, h.ticker) ? scenario.positionWeights[h.ticker] : 0;
+      const precision = Math.abs(next - h.weight) < 0.1 ? 3 : 1;
+      if (next.toFixed(precision) === h.weight.toFixed(precision)) return base;
+      return h.weight.toFixed(precision) + '% <span class="block text-indigo-600 dark:text-indigo-300">→ ' +
+        next.toFixed(precision) + '% ' + (state.lang === 'ko' ? '추정' : 'est.') + '</span>';
+    }
+
+    function renderExplorerScenario(investor) {
+      const panel = document.getElementById('explorer-scenario');
+      panel.hidden = !filingMatch({investor});
+      if (panel.hidden) return;
+      const ko = state.lang === 'ko';
+      const scenario = explorerScenario(investor);
+      const labels = {form4:'Form 4', schedule:'13D/G', news:ko?'뉴스 (엄격)':'News (strict)',
+        newsLoose:ko?'느슨한 뉴스 매칭':'Expanded news'};
+      const controls = Object.entries(labels).map(([key,label]) =>
+        `<label class="py-2 cursor-pointer"><input type="checkbox" data-source="${key}" ${state.signalOptions[key]?'checked':''}> ${label}</label>`).join('');
+      const changes = scenario?.appliedReasons.map(change => {
+        const evidence = change.sources.map(source =>
+          `<a href="${escapeHtml(source.url)}" class="block py-1 underline" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>`).join('');
+        const h = investor.holdings.find(row=>row.ticker===change.ticker);
+        return `<details class="py-1"><summary class="cursor-pointer">${escapeHtml(change.ticker)} · ${weightComparison(h,scenario)}</summary><p>${ko?'보유 수량 가정':'Position assumption'} ${change.ratio>0?'+':''}${(change.ratio*100).toFixed(2)}%</p>${evidence}</details>`;
+      }).join('') || (ko?'반영 가능한 변화가 없어요.':'No eligible changes.');
+      panel.innerHTML = `<label class="inline-flex items-center gap-2 py-2 font-semibold cursor-pointer">
+        <input type="checkbox" ${state.includeSignalsInMatch?'checked':''}>
+        ${ko?'추정 포트폴리오 보기 · 매칭과 연동':'Estimated portfolio · sync with Match'}</label>
+        ${state.includeSignalsInMatch ? `<div class="flex flex-wrap gap-3">${controls}</div>
+          <p class="mb-2">${ko?'기존 종목의 추정 비중이에요. 종목을 펼치면 계산 근거를 볼 수 있어요. 차트는 13F 기준이에요.':'Existing positions only. Expand a ticker for assumptions and sources. Charts use filed weights.'}</p>
+          ${changes}` : ''}`;
+      panel.onchange = event => {
+        setEstimateOption(event.target.dataset.source, event.target.checked);
+        renderExplorer();
+      };
+    }
+
+    function setEstimateOption(key, enabled) {
+      if (!key) {
+        state.includeSignalsInMatch = enabled;
+        if (enabled) state.signalOptions = {form4:true, schedule:true, news:false, newsLoose:false};
+        return;
+      }
+      if (enabled && key === 'newsLoose') state.signalOptions.news = false;
+      if (enabled && key === 'news') state.signalOptions.newsLoose = false;
+      state.signalOptions[key] = enabled;
+    }
+
     function renderExplorer() {
       const { allResults, myStats } = computeSimilarityScores(false);
       const scoreById = {};
@@ -4606,6 +4701,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
       // Render active entity visualization
       const investor = filtered.find(i => i.id === getSelectedExplorerId());
+      renderExplorerScenario(investor);
       document.getElementById('explorer-activity').innerHTML = activityHTML(investor, getSignalsForInvestor(investor.id));
       const invSim = scoreById[investor.id];
 
@@ -5034,7 +5130,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <div>
             <div class="flex items-center justify-between text-xs mb-1.5">
               <span class="text-slate-500 dark:text-slate-400 font-medium">${holding.rangeLabel ? t('holding.estimated') : t('holding.weight')}</span>
-              <span class="text-lg font-extrabold text-slate-900 dark:text-white tabular-nums">${holding.weight.toFixed(1)}%</span>
+              <span class="text-lg font-extrabold text-slate-900 dark:text-white tabular-nums">${weightComparison(holding, explorerScenario(investor))}</span>
             </div>
             <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
               <div class="h-full rounded-full transition-all duration-300" style="width:${Math.min(100, holding.weight * 2.5)}%; background:${color}"></div>
@@ -5152,6 +5248,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function renderExplorerTable(investor, myStats) {
+      const scenario = explorerScenario(investor);
       const holdings = [...investor.holdings];
       document.querySelector('option[value="weight-desc"]').textContent = state.lang === 'ko' ? '비중 (높은 순)' : 'Weight (High → Low)';
       document.querySelector('option[value="ticker-asc"]').textContent = state.lang === 'ko' ? '티커 (A → Z)' : 'Ticker (A → Z)';
@@ -5210,7 +5307,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               </div>
             </td>
             <td data-label="${escapeHtml(t('exp.thSector'))}" class="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(tSector(h.sector))}</td>
-            <td data-label="${escapeHtml(t('exp.thWeight'))}" class="px-4 py-3 text-right font-bold tabular-nums text-slate-900 dark:text-white text-xs sm:text-sm">${h.weight.toFixed(1)}%</td>
+            <td data-label="${escapeHtml(t('exp.thWeight'))}" class="px-4 py-3 text-right font-bold tabular-nums text-slate-900 dark:text-white text-xs sm:text-sm">${weightComparison(h, scenario)}</td>
             <td data-label="${escapeHtml(t('exp.thQtr'))}" class="px-4 py-3 text-right">${getQuarterBadgeHTML(h)}</td>
             <td data-label="${escapeHtml(t('exp.thInMine'))}" class="px-4 py-3 text-center">
               ${inMine
@@ -5974,10 +6071,16 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('estimate-panel').classList.toggle('hidden',!state.includeSignalsInMatch);
       if (state.includeSignalsInMatch) {
         document.querySelectorAll('[data-estimate]').forEach(el=>el.checked=state.signalOptions[el.dataset.estimate]);
-        document.getElementById('estimate-news').textContent=koMode?'뉴스 (선택)':'News (optional)';
+        document.getElementById('estimate-news').textContent=koMode?'뉴스 (엄격)':'News (strict)';
+        document.getElementById('estimate-loose').textContent=koMode?'느슨한 뉴스 매칭 (추정)':'Expanded news (estimate)';
         document.getElementById('estimate-method').textContent=koMode
           ? '13F 보유 기준일 이후 거래를 기존 종목에 반영하고 가격을 고정해 비중을 다시 계산해요. Form 4와 13D 거래 내역은 중복을 제거해 합산하고, 거래 내역이 없으면 동일 보고자의 13D/G 보유 수량 변화를 우선해요. 뉴스는 매수·매도 방향에 따라 기존 비중의 ±5%를 가정해요. 실제 보유 비중이 아닙니다.'
           : 'Estimates only. Trades since the 13F reporting date on existing positions at constant prices, then renormalized. Combine Form 4 and 13D trades once per execution. Otherwise use comparable 13D/G share changes, then optional news (±5% of the position).';
+        if (state.signalOptions.newsLoose) {
+          document.getElementById('estimate-method').textContent = koMode
+            ? '공시를 우선해요. 뉴스는 기존 종목의 거래 금액을 13F 평가액과 비교해 최대 ±25%, 금액이 없으면 ±5%로 가정해요. 중복은 한 번만 반영하고 상충하면 제외해요. 탐색에서 추정 비중을 볼 수 있어요.'
+            : 'Filings take priority. Trade amounts are capped at ±25% of the 13F position, or ±5% without an amount. Repeats count once and conflicting reports are excluded. See estimated weights in Explore.';
+        }
         const changed=allResults.filter(r=>r.appliedReasons.length);
         document.getElementById('estimate-results').innerHTML=changed.map(r=>`
           <details class="rounded-lg bg-slate-50 dark:bg-slate-800 p-3">
@@ -6515,7 +6618,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return [
         isQuickMatch() ? quickLabel() + ' · ' + myStats.items.map(p => p.ticker).join(', ') : myStats.items.some(isDemoPosition) ? (state.lang === 'ko' ? '예시 포트폴리오 · 데모' : 'DEMO · Example holdings') : '',
         state.lang === 'ko' ? `GuruMap 투자 유형 · ${persona.title}` : `GuruMap Investor Persona: ${persona.title}`,
-        persona.tagline, classicScoreLabel(top3[0]), top3[0].investor.name + ' · ' + roastTier(top3[0].overall, state.lang === 'ko'),
+        persona.tagline, top3[0] && classicScoreLabel(top3[0]), top3[0] && top3[0].investor.name + ' · ' + roastTier(top3[0].overall, state.lang === 'ko'),
         state.lang === 'ko' ? `유사도 상위 투자자 · ${topMatchesLine}` : `Top Superinvestor Matches: ${topMatchesLine}`,
         topMega ? `${state.lang === 'ko' ? '가장 비슷한 펀드 ·' : 'Closest Benchmark:'} ${topMega.investor.name}` : '',
          `${state.lang === 'ko' ? '공통 종목 ·' : 'Shared Tickers:'} ${sharedLine}`,
@@ -6610,10 +6713,23 @@ body:not(.feed-pending) #feed-startup { display:none; }
       situational: {"labels": [["AGI 확신도", "인류 낙관도", "AI 몰입도"], ["AGI faith", "Human optimism", "AI obsession"]], "traits": ["future", "calm", "focus"], "lines": [[["AI가 내 일자리를 뺏기 전에", "AI 회사 주주가 되기로 했다."], ["Before AI takes my job,", "I bought a seat at the table."]], [["AGI가 인류를 대체할까 봐", "일단 주식부터 샀다."], ["Worried AGI might replace us.", "Bought shares just in case."]], [["특이점은 곧 온다는데", "내 수익은 길을 잃었다."], ["The singularity is near.", "My profits missed the exit."]], [["데이터센터 전력은 걱정하면서", "내 폰 배터리는 1퍼센트."], ["Worried about grid capacity.", "Phone battery at one percent."]], [["AI한테 매수 이유를 물었다.", "자기 전기세가 필요하댄다."], ["Asked AI why I should buy.", "It needs help with the bills."]]], "tilt": [33, -38, 20]},
       thirdpoint: {"labels": [["서한 공격력", "개입 본능", "답장 인내심"], ["Letter power", "Intervention", "Reply patience"]], "traits": ["grip", "focus", "steady"], "lines": [[["공개서한을 준비했다.", "일단 익명 게시판에 올렸다."], ["Drafted an open letter.", "Posted anonymously."]], [["기업의 문제점을 정리했다.", "첫 줄은 내 매수가다."], ["Listed the company’s problems.", "First up: my entry price."]], [["대표에게 장문을 보냈다.", "자동 답장은 아주 빨랐다."], ["Sent the CEO a manifesto.", "Instant out-of-office reply."]], [["경영진에게 변화를 요구했다.", "내 계좌 색깔부터 바꿔 달라."], ["Demanded change from the CEO.", "Start with my chart color."]], [["주주가치 제고 방안 1호.", "내 주식 좀 비싸게 사 줘."], ["Plan to unlock value:", "Buy my shares at a premium."]]], "tilt": [27, 17, -29]},
     };
+    function chemistryCaption(best, ko) {
+      const {name, category} = best.investor;
+      const score = Number(best.sectorCosinePct.toFixed(1));
+      if (score >= 90 && category === 'superinvestor' && best.investor.id !== 'berkshire') {
+        return ko ? `혹시 ${name} 본인이세요?` : `${name}, is that you?`;
+      }
+      const level = score >= 90 ? 0 : score >= 75 ? 1 : score >= 50 ? 2 : score >= 25 ? 3 : 4;
+      const labels = ko
+        ? ['운용팀에 계시죠?', '관심 업종이 판박이네요', '투자 취향이 꽤 통하네요', '가끔 같은 곳을 보네요', '취향이 정반대네요']
+        : ['On the investment team?', 'Sector twins', 'Similar tastes', 'Some common ground', 'Worlds apart'];
+      return name + ' · ' + labels[level];
+    }
+
     function roastTier(score,ko) {
       const tier = score>=70 ? 0 : score>=50 ? 1 : score>=30 ? 2 : score>=10 ? 3 : 4;
-      return (ko ? ['잃어버린 쌍둥이','월가의 제자','어딘가 닮은 구석이 있음','같은 주식시장에 살고 있음','사실상 남남']
-        : ['Long-lost twins','Wall Street apprentice','A family resemblance','Same stock market, at least','Practically strangers'])[tier];
+      return (ko ? ['잃어버린 쌍둥이','투자 취향이 꽤 비슷해요','어딘가 닮은 구석이 있음','같은 주식시장에 살고 있음','사실상 남남']
+        : ['Long-lost twins','Similar tastes','A family resemblance','Same stock market, at least','Practically strangers'])[tier];
     }
 
     const roastLines = {
@@ -6746,12 +6862,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
       // Temper only the playful meters for smaller samples, never the match itself.
       const strength = isQuickMatch() ? Math.min(1, Math.sqrt(holdings.length / QUICK_RECOMMENDED)) : 1;
       return {
-        tier: roastTier(best.overall,ko),
+        caption: chemistryCaption(best, ko),
         title: names ? names[ko?0:1] : pick('월가의 미스터리','Wall Street Mystery'),
         best, joke, meters: labels.map((label,i)=>[label,Math.max(1,Math.min(99,Math.round(50 + (values[i]-50)*strength)))]),
         mode: isQuickMatch() ? quickLabel() : holdings.some(isDemoPosition) ? pick('예시 포트폴리오','Demo portfolio') : pick('내 포트폴리오','My portfolio'),
         chemistry: chemistryLabel(best),
-        investorName: best.investor.name,
         note: pick('선택한 투자자 기준 · 재미로 보는 성향 점수', 'Just for fun · Traits vary by selected investor'),
         cta: pick('넌 누구랑 닮았어?', 'Who’s your match?'),
         prompt: isQuickMatch()
@@ -6761,7 +6876,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function roastText(m) {
-      return [m.title, m.mode, m.chemistry, m.investorName + ' · ' + m.tier, '', ...m.joke, '', m.note,
+      return [m.title, m.mode, m.chemistry, m.caption, '', ...m.joke, '', m.note,
         ...m.meters.map(([name,n])=>name+' '+n+'/100'), '', m.cta, m.prompt, 'GuruMap · '+challengeURL].join('\n');
     }
 
@@ -6789,8 +6904,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       } else {
         type(m.chemistry,60,316,50,lime,690,900);
       }
-      type(m.investorName+' · '+m.tier,65,388,32,cream,700,700);
-      if (m.best.overall>0) {
+      type(m.caption,65,388,32,cream,700,700);
+      if (m.best.sectorCosinePct>0) {
         drawCircularImage(ctx,img,905,269,110,orange,7);
         if (!img) {
           ctx.textAlign='center';
@@ -6848,7 +6963,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           .sort((a,b) => b.sectorCosinePct - a.sectorCosinePct || b.overall - a.overall);
         picker.setAttribute('aria-label',state.lang==='ko'?'공시 비교 대상':'13F comparison');
         picker.replaceChildren(...choices.map(r=>new Option(r.investor.name+' · '+chemistryLabel(r),r.investor.id)));
-        const selected = choices.find(r=>r.investor.id===current) || choices[0];
+        const selected = choices.find(r=>r.investor.id===current) || scores.superResults[0] || choices[0];
         if (!selected) return false;
         picker.value = selected.investor.id;
         const m = roastModel({...scores,superResults:[selected]},offset);
@@ -8507,12 +8622,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
       });
 
       document.getElementById('toggle-include-signals').addEventListener('change', (e) => {
-        state.includeSignalsInMatch = e.target.checked;
-        if (e.target.checked) state.signalOptions={form4:true,schedule:true,news:false};
+        setEstimateOption(null, e.target.checked);
         renderMatcherTab();
       });
       document.querySelectorAll('[data-estimate]').forEach(el=>el.addEventListener('change',()=>{
-        state.signalOptions[el.dataset.estimate]=el.checked;
+        setEstimateOption(el.dataset.estimate, el.checked);
         renderMatcherTab();
       }));
       document.querySelectorAll('.sig-group-btn').forEach(btn => {
@@ -9069,7 +9183,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             inv.summaryKo += ' 故 짐 사이먼스 설립.';
           }
           inv.holdings = remote.holdings.map(resolveFilingHolding).map(h => ({
-            ticker: h.ticker, shares13F:Number(h.reportedSharesOrPrincipal), cusip:h.cusip,
+            ticker: h.ticker, valueUSD:Number(h.valueUSD), shares13F:Number(h.reportedSharesOrPrincipal), cusip:h.cusip,
             company: String(h.company || h.ticker || ''), sourceCompany: h.sourceCompany,
             sector: h.sector,
             weight: Number(h.weight) || 0,
