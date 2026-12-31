@@ -6953,13 +6953,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
         type(m.chemistry,60,316,50,lime,690,900);
       }
       type(m.caption,65,388,32,cream,700,700);
-      if (m.best.sectorCosinePct>0) {
-        drawCircularImage(ctx,img,905,269,110,orange,7);
-        if (!img) {
-          ctx.textAlign='center';
-          type(m.best.investor.initials || m.best.investor.name[0],905,295,76,cream,170);
-          ctx.textAlign='left';
-        }
+      drawCircularImage(ctx,img,905,269,110,orange,7);
+      if (!img) {
+        ctx.textAlign='center';
+        type(m.best.investor.initials || m.best.investor.name[0],905,295,76,cream,170);
+        ctx.textAlign='left';
       }
       box(60,448,960,280,44,orange);
       for(let i=0;i<2;i++) type(m.joke[i],108,565+i*88,61,'#1a1027',866,900);
