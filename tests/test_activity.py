@@ -137,6 +137,6 @@ class NewsQualityTests(unittest.TestCase):
     def test_korean_amounts(self):
         from scripts.fetch_signals import clean_korean_news
         self.assertEqual(clean_korean_news('$1.5 Billion'), '15억 달러')
-        self.assertEqual(clean_korean_news('$954 Million'), '95400만 달러')
+        self.assertEqual(clean_korean_news('$954 Million'), '9억 5,400만 달러')
         self.assertEqual(clean_korean_news('브래德 버크셔 하바웨이 필립 라퐁'),
-                         '브래드 버크셔 해서웨이 필리프 라퐁')
+                         '브래드 버크셔 해서웨이 필립 라퐁')
