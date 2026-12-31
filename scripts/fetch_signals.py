@@ -774,7 +774,7 @@ def news_priority(item: dict) -> tuple:
     is_noise = bool(NOISE_TITLE_RE.search(title))
     source = str(item.get("source", "")).lower()
     source_tier = 2 if source in TIER1_SOURCES else (1 if source in TIER2_SOURCES else 0)
-    return (not is_noise, transaction, source_tier, item.get("publishedAt", item.get("dateISO", "")))
+    return (not is_noise, item.get("dateISO", ""), transaction, source_tier, item.get("publishedAt", item.get("dateISO", "")))
 
 
 def news_title(item: dict) -> str:
