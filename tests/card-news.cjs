@@ -116,6 +116,20 @@ vm.runInNewContext(app + `
   const fallbackScores = computeSimilarityScores();
   const fbCard = roastModel({...fallbackScores,superResults:[targets[0]]},0);
   assert.equal(fbCard.joke,roastLines.general[0][state.lang==='ko'?0:1]);
+  // drawRoast renders avatar even when sectorCosinePct === 0 and overall === 0
+  let avatarDrawn = 0;
+  const zeroModel = roastModel({...fallbackScores,superResults:[{investor:{id:'berkshire',category:'superinvestor',name:'Buffett',initials:'WB'},overall:0,sectorCosinePct:0}]},0);
+  const noop = ()=>{};
+  const mockCtx = {
+    createLinearGradient:()=>({addColorStop:noop}),
+    fillRect:noop, beginPath:noop, moveTo:noop, lineTo:noop, arcTo:noop, quadraticCurveTo:noop, arc:noop,
+    closePath:noop, fill:noop, stroke:noop, save:noop, restore:noop, clip:noop,
+    fillText:noop, drawImage:()=>{avatarDrawn++;},
+    set fillStyle(v){}, set strokeStyle(v){}, set lineWidth(v){}, set font(v){}, set textAlign(v){},
+  };
+  drawChallengeQR = noop;
+  drawRoast(mockCtx,zeroModel,{width:224,height:224});
+  assert.equal(avatarDrawn,1);
 }
 `,{assert,URL,window:{addEventListener(){}},navigator:{language:'en'}});
 console.log('Card captions and expanded news estimates passed');
