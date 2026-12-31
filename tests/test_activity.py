@@ -124,3 +124,19 @@ class ScheduleATests(unittest.TestCase):
         self.assertEqual([(r['kind'], r['shares']) for r in events], [('sell','1014130')])
         with self.assertRaisesRegex(ValueError, 'unpaired'):
             parse_schedule_a(raw.replace(b'from A LP', b'from C LP'), '477143101', '2026-08-20')
+
+
+class NewsQualityTests(unittest.TestCase):
+    def test_bridgewater_identity(self):
+        from scripts.fetch_signals import investor_news_matches
+        ent=dict(id='bridgewater',name='Ray Dalio',firm='Bridgewater Associates')
+        for title in ['Bridgewater Legal Notices','Bridgewater basketball','Bridgewater local roads','Bridgewater Bancshares sells stock']:
+            self.assertFalse(investor_news_matches(dict(headline=title),ent))
+        self.assertTrue(investor_news_matches(dict(headline='Ray Dalio discusses markets'),ent))
+
+    def test_korean_amounts(self):
+        from scripts.fetch_signals import clean_korean_news
+        self.assertEqual(clean_korean_news('$1.5 Billion'), '15억 달러')
+        self.assertEqual(clean_korean_news('$954 Million'), '95400만 달러')
+        self.assertEqual(clean_korean_news('브래德 버크셔 하바웨이 필립 라퐁'),
+                         '브래드 버크셔 해서웨이 필리프 라퐁')

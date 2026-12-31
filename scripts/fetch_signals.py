@@ -395,6 +395,10 @@ def enrich_korean_translations(existing: list[dict], merged: list[dict]) -> int:
             for field in ("title_ko", "summary_ko"):
                 if isinstance(item.get(field), str):
                     item[field] = re.sub(r"(?:히말라야|힐말라야)\s*(?:캐피탈|캐피털|수도)(?:\s*매니지먼트)?", "Himalaya Capital", item[field])
+    for row in merged:
+        for field in ('title_ko','summary_ko'):
+            if row.get(field):
+                row[field] = clean_korean_news(row[field])
     missing = sum(1 for x in merged if isinstance(x, dict) and x.get("tier") == "News" and not x.get("title_ko"))
     print(f"[translation] {translated_count} new translations; {missing} news headlines pending")
     return translated_count
@@ -919,6 +923,19 @@ ENTITY_EXCLUDE_RE = {
 }
 
 
+def clean_korean_news(text):
+    text = str(text or "")
+    for old,new in {"브래德":"브래드", "버크셔 하바웨이":"버크셔 해서웨이",
+                    "버크셔 하웨이":"버크셔 해서웨이", "필립 라퐁":"필리프 라퐁"}.items():
+        text = text.replace(old,new)
+    def amount(m):
+        from decimal import Decimal
+        units={"million":Decimal(100), "billion":Decimal(10), "trillion":Decimal(1)}
+        value=Decimal(m[1].replace(",",""))*units[m[2].lower()]
+        return format(value.normalize(),'f') + {"million":"만 달러","billion":"억 달러","trillion":"조 달러"}[m[2].lower()]
+    return re.sub(r"\$([\d,]+(?:\.\d+)?)\s*(million|billion|trillion)\b",amount,text,flags=re.I)
+
+
 def investor_news_matches(item: dict, ent: dict) -> bool:
     """Require explicit headline evidence, not merely an RSS search match."""
     raw_title = str(item.get("headline") or item.get("title") or "")
@@ -926,6 +943,8 @@ def investor_news_matches(item: dict, ent: dict) -> bool:
     if exclude and exclude.search(raw_title):
         return False
     title = news_title(item)
+    if ent['id'] == 'bridgewater':
+        return bool(re.search(r"\b(?:ray dalio|bridgewater associates|bridgewater fund|bridgewater hedge fund)\b", title)) and not re.search(r"\b(?:bancshares|basketball|legal notices|local roads)\b", title)
     aliases = {
         "berkshire": ["Warren Buffett", "Berkshire Hathaway"],
         "scion": ["Burry"],
@@ -1178,3 +1197,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
