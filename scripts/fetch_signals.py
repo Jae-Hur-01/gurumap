@@ -32,7 +32,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SIGNALS_PATH = ROOT / "data" / "signals.json"
 ENTITIES_CONFIG_PATH = ROOT / "config" / "entities.json"
 
-MAX_SIGNALS = 100
+MAX_SIGNALS = 150
 REQUEST_DELAY_SEC = 0.2
 LOOKBACK_DAYS = 180
 
@@ -870,6 +870,7 @@ def investor_news_matches(item: dict, ent: dict) -> bool:
         "appaloosa": ["Appaloosa"],
         "baupost": ["Baupost"],
         "ark": ["Cathie Wood", "ARK Invest"],
+        "situational": ["Aschenbrenner"],
     }
     names = [ent.get("name", "")] + aliases.get(ent["id"], [])
     if ent["id"] != "oaktree":
@@ -884,17 +885,18 @@ def investor_news_matches(item: dict, ent: dict) -> bool:
 def fetch_investor_news(ent: dict, cutoff_date: dt.date, user_agent: str) -> list[dict]:
     rows = _fetch_media_rss_news(investor_news_url(ent), ent["id"], "MEDIA",
         "Google News RSS", "Reported investment news; not an independently verified trade",
-        cutoff_date, user_agent, max_items=30)
-    return deduplicate_news([row for row in rows if investor_news_matches(row, ent)])[:MAX_NEWS_PER_ENTITY]
+        cutoff_date, user_agent, max_items=40)
+    cap = TRENDING_MIN_PER_ENTITY if ent["id"] in TRENDING_ENTITIES else MAX_NEWS_PER_ENTITY
+    return deduplicate_news([row for row in rows if investor_news_matches(row, ent)])[:cap]
 
 
-MAX_INVESTOR_NEWS = 50
+MAX_INVESTOR_NEWS = 80
 MAX_MEDIA_SIGNALS = 15
 MEDIA_ENTITY_IDS = set(THEMES)
 MAX_NEWS_PER_ENTITY = 5
 TRENDING_ENTITIES = {"scion", "ark", "berkshire", "pershing", "icahn", "situational"}
-TRENDING_MIN_PER_ENTITY = 2
-ENTITY_NEWS_CAP = {"ark": 3, "berkshire": 3}
+TRENDING_MIN_PER_ENTITY = 10
+ENTITY_NEWS_CAP = {}
 
 
 CONGRESS_IDS = {"pelosi", "tuberville", "khanna", "crenshaw", "gottheimer"}
