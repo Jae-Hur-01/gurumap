@@ -1,7 +1,27 @@
 {
-  "updatedAt": "2026-12-30T22:49:35Z",
+  "updatedAt": "2026-12-31T02:59:22Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
+    {
+      "id": "bridgewater-news-2026-12-31-34789a7605af77c3f0b3",
+      "investorId": "bridgewater",
+      "entity_id": "bridgewater",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Ray Dalio Was the Only Employee Left at Bridgewater After One Bad Bet. \"I Bet Everything on a Depression That Never Came\" - 24/7 Wall St.",
+      "source": "24/7 Wall St.",
+      "publishedAt": "2026-12-31T02:37:00+00:00",
+      "relativeDate": "Dec 31, 2026",
+      "dateISO": "2026-12-31",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNV0trbjN0YVFwbm1aUk15clVlN1FyMnFiZkMwblNXMW5OYkZXYmFpZWtVc3JYZDF4MTZXRlBHblpDRTlnLVh2amNxbEdrR0tTYnhIZHUzTzZIbVVmdldpWW9BNEZyQXJxcGVLZVRwR243ZjYyTWNUOENPVkhIQmtWUHRLZC10V1I3YzZzQlg0RFhRcW5HdmdubzNkUldqRXZibzMxaVJZSDBidWJNQmlEa18waWRoRGdFdXBJeHZGdFRVb01UQlR6S0Q3akFqOTJqUmcxUktOR3JxQnYxLTZzUGdKbXFVaTU5S2thZUotalB6NGYy?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Ray Dalio는 Bridgewater에서 1 배 베팅 후 만 직원을 떠났습니다. \"나는 결코 Came하지 않는 우울증에 모두 베팅\"- 24/7 월 St."
+    },
     {
       "id": "duquesne-news-2026-12-30-3e55dfd80ffc663e95da",
       "investorId": "duquesne",
@@ -972,27 +992,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "버크셔 해서웨이(BRK-B) 주가, 뉴스, 호가 및 히스토리 - Yahoo Finance UK",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "bridgewater-news-2026-12-28-9ee32f2ef164606da624",
-      "investorId": "bridgewater",
-      "entity_id": "bridgewater",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Bridgewater Bancshares (NASDAQ:BWB) Stock: Insider Lisa Salazar Sells 1,298 Shares - MarketBeat",
-      "source": "MarketBeat",
-      "publishedAt": "2026-12-28T22:40:33+00:00",
-      "relativeDate": "Dec 28, 2026",
-      "dateISO": "2026-12-28",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQb0pieE44dWthMXF3bnJnQmxMWXo3TTQ2OXQ3RXdzT2hTakU0Z192U0ZhZUR0c2dzRDdoVV9FaVlic3NsbUktdXF0SHQ5UHYwU2ptRlE3US1pZkNvMVBXaTJtNGowdDdmdXFGRHhDZThzRGxnamoxbkc4aWZYLURFa1ljLTI4SjhKQ2FMb2QzbXdxZnJlcWh5SWJiSmlUcjRkSjk1c3BFOHR1cUJwQmdDLVVoaTNGMTl0MHE2RTZ2cW92XzJTZlFNNmhpU2NmWm5kZ25lRlF1VQ?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브리지워터 뱅크셰어스(NASDAQ:BWB) 주식: 내부자 리사 살라자르, 1,298주 매도 - MarketBeat",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
