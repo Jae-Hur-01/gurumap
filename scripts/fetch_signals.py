@@ -763,12 +763,18 @@ def investor_news_url(ent: dict) -> str:
     return "https://news.google.com/rss/search?" + urlencode({"q": query, "hl": "en-US", "gl": "US", "ceid": "US:en"})
 
 
+TIER1_SOURCES = {"cnbc", "reuters", "bloomberg", "the wall street journal", "financial times", "associated press"}
+TIER2_SOURCES = {"thestreet", "yahoo finance", "business insider", "barron's", "marketwatch", "seeking alpha"}
+NOISE_TITLE_RE = re.compile(r"\?|should you buy|better buy|is it time to buy", re.I)
+
+
 def news_priority(item: dict) -> tuple:
     title = str(item.get("headline", "")).lower()
     transaction = bool(re.search(r"\b(buy|buys|bought|sell|sells|sold|stake|position|invests|options|purchase|trimmed|exit)\b", title))
+    is_noise = bool(NOISE_TITLE_RE.search(title))
     source = str(item.get("source", "")).lower()
-    preferred = source in {"cnbc", "reuters", "bloomberg", "the wall street journal", "financial times", "associated press"}
-    return (transaction, preferred, item.get("publishedAt", item.get("dateISO", "")))
+    source_tier = 2 if source in TIER1_SOURCES else (1 if source in TIER2_SOURCES else 0)
+    return (not is_noise, transaction, source_tier, item.get("publishedAt", item.get("dateISO", "")))
 
 
 def news_title(item: dict) -> str:
@@ -862,6 +868,9 @@ MAX_INVESTOR_NEWS = 50
 MAX_MEDIA_SIGNALS = 15
 MEDIA_ENTITY_IDS = set(THEMES)
 MAX_NEWS_PER_ENTITY = 5
+TRENDING_ENTITIES = {"scion", "ark", "berkshire", "pershing", "icahn", "situational"}
+TRENDING_MIN_PER_ENTITY = 2
+ENTITY_NEWS_CAP = {"ark": 3, "berkshire": 3}
 
 
 CONGRESS_IDS = {"pelosi", "tuberville", "khanna", "crenshaw", "gottheimer"}
@@ -937,23 +946,34 @@ def merge_signals(existing: list[dict], fetched: list[dict], max_items: int = MA
         and (x.get("investorId") not in registry
              or investor_news_matches(x, registry[x["investorId"]]))
     ])
+    ranked_media = sorted(media, key=lambda x: (parse_sort_key(x), news_priority(x)), reverse=True)
     capped_media = []
     group_counts = {True: 0, False: 0}
     per_entity = {}
     seen_headlines = set()
-    for item in sorted(media, key=lambda x: (parse_sort_key(x), news_priority(x)), reverse=True):
+
+    def _add_media(item: dict, limit: int) -> bool:
         eid = item.get("investorId")
         is_media = eid in MEDIA_ENTITY_IDS
         if group_counts[is_media] >= (MAX_MEDIA_SIGNALS if is_media else MAX_INVESTOR_NEWS):
-            continue
-        headline = news_title(item)
-        key = (eid, headline)
-        if key in seen_headlines or per_entity.get(eid, 0) >= MAX_NEWS_PER_ENTITY:
-            continue
+            return False
+        key = (eid, news_title(item))
+        if key in seen_headlines or per_entity.get(eid, 0) >= limit:
+            return False
         seen_headlines.add(key)
         per_entity[eid] = per_entity.get(eid, 0) + 1
         capped_media.append(item)
         group_counts[is_media] += 1
+        return True
+
+    # Pass 1: reserve slots for trending figures so lower-priority outlets still appear
+    for item in ranked_media:
+        if item.get("investorId") in TRENDING_ENTITIES:
+            _add_media(item, TRENDING_MIN_PER_ENTITY)
+    # Pass 2: fill remaining quota with per-entity caps for high-volume issuers
+    for item in ranked_media:
+        eid = item.get("investorId")
+        _add_media(item, ENTITY_NEWS_CAP.get(eid, MAX_NEWS_PER_ENTITY))
     capped_filings = filings[: max(0, max_items - len(capped_media))]
     result = capped_filings + capped_media
     result.sort(key=parse_sort_key, reverse=True)
