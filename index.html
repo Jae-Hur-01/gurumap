@@ -431,7 +431,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             <button type="button" class="follow-filter" id="explore-following"></button>
             <span id="explorer-filter-count" class="font-medium text-slate-600 dark:text-slate-300 tabular-nums">Showing 13 of 13</span>
             <span class="hidden sm:inline text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
-            <span data-i18n="explore.badgeCaption" class="text-[10px] sm:text-[11px]">Badge shows live similarity % vs. My Portfolio</span>
+            <span data-i18n="explore.badgeCaption" class="text-[10px] sm:text-[11px]">Badge shows portfolio similarity (%)</span>
           </div>
           <label class="inline-flex items-center gap-1.5 shrink-0">
             <span data-i18n="explore.sortLabel" class="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400">Sort</span>
@@ -481,7 +481,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           </div>
 
           <div id="explorer-scenario" class="text-xs"></div>
-      <div id="explorer-activity"></div><div id="explorer-news"></div>
+      <div id="explorer-activity"></div>
           <!-- Sector Legend -->
           <div id="sector-legend" class="flex flex-wrap gap-x-3 gap-y-1.5 mb-4 text-[11px]"></div>
 
@@ -817,7 +817,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
               <button data-sig-group="all" data-i18n="sig.groupAll" class="sig-group-btn px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">All</button>
               <button data-sig-group="filing" data-i18n="sig.groupFilings" class="sig-group-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm whitespace-nowrap">SEC Filings</button>
-              <button data-sig-group="investor" data-i18n="sig.groupInvestor" class="sig-group-btn px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Investor News</button>
+              <button data-sig-group="investor" data-i18n="sig.groupInvestor" class="sig-group-btn px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">News</button>
               <button data-sig-group="media" data-i18n="sig.groupMedia" class="sig-group-btn px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Media &amp; Fun</button>
             </div>
             <div class="flex gap-2 flex-wrap">
@@ -866,13 +866,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <button data-sig-cat="superinvestor" data-i18n="ret.catSuper" class="sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Superinvestors</button>
               <button data-sig-cat="megafund" data-i18n="ret.catMega" class="sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Mega Funds</button>
               <button data-sig-cat="congress" data-i18n="ret.catCongress" class="sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Congress</button>
-            </div>
-            <!-- Action Filter -->
-            <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
-              <button data-sig-action="all" data-i18n="sig.allMoves" class="sig-action-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">All Moves</button>
-              <button data-sig-action="buy" data-i18n="sig.buys" class="sig-action-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Buys</button>
-              <button data-sig-action="sell" data-i18n="sig.sells" class="sig-action-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Sells</button>
-              <button data-sig-action="rumor" data-i18n="sig.rumors" class="sig-action-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Rumors</button>
             </div>
           </div>
           </div>
@@ -1342,7 +1335,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="form-ticker" data-i18n="pos.ticker" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Ticker *</label>
-            <input id="form-ticker" type="text" required placeholder="e.g. AAPL" maxlength="10" class="w-full uppercase px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+            <input id="form-ticker" type="text" required placeholder="e.g. AAPL" maxlength="40" class="w-full uppercase px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/40" /><div id="position-ticker-suggestions" class="flex flex-wrap gap-1 mt-1"></div>
           </div>
           <div>
             <label for="form-sector" data-i18n="pos.sector" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Sector</label>
@@ -1518,7 +1511,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           </div>
           <div class="flex flex-col items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
             <i data-lucide="newspaper" class="w-4 h-4" aria-hidden="true"></i>
-            <span data-i18n="welcome.chip2" style="word-break:keep-all">Investor News</span>
+            <span data-i18n="welcome.chip2" style="word-break:keep-all">News</span>
           </div>
           <div class="flex flex-col items-center gap-1.5 text-violet-700 dark:text-violet-300">
             <i data-lucide="share-2" class="w-4 h-4" aria-hidden="true"></i>
@@ -1700,8 +1693,14 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     // GuruMap activity groups for comparisons. Preserve the source feed's SIC and tickers.
     function comparisonSector(ticker, sector) {
-      if (['CLSK','IREN','BTDR','CNTY','UAN'].includes(ticker)) return TICKER_META[ticker][1];
+      if (['CLSK','IREN','BTDR','CNTY','UAN','LLYVA','LLYVK'].includes(ticker)) return TICKER_META[ticker][1];
       return sector;
+    }
+
+    function readableIssuer(name) {
+      if (!name || !/^[A-Z0-9 &.,'()-]+$/.test(name)) return name;
+      return name.replace(/[A-Z]+/g, word => /^(ETF|ADR|REIT|SPDR|iSHARES|USA|US|LP|LLC|PLC)$/.test(word)
+        ? word : word[0] + word.slice(1).toLowerCase());
     }
 
     function resolveFilingHolding(h) {
@@ -1714,7 +1713,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       // Keep the source issuer for matching headlines even when displaying a clearer name.
       const useName = meta && (ticker !== raw || /^[A-Z0-9 &.,'()-]+$/.test(h.company || ''));
       return { ...h, ticker, sector: comparisonSector(ticker, sector),
-        sourceCompany: h.company, company: useName ? meta[0] : h.company };
+        sourceCompany: h.sourceCompany || h.company, company: useName ? readableIssuer(meta[0]) : readableIssuer(h.company) };
     }
 
     const TICKER_META = {
@@ -1783,7 +1782,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       'MNRO': ["Monro, Inc.", 'Consumer Discretionary'],
       'CASY': ["CASEYS GEN STORES INC", 'Consumer Staples'],
       'PFGC': ["PERFORMANCE FOOD GROUP CO", 'Consumer Staples'],
-      'LLYVK': ["LIBERTY LIVE HOLDINGS INC", 'Communication Services'],
+      'LLYVA': ['Liberty Live Holdings Class A', 'Communication Services'],
+      'LLYVK': ['Liberty Live Holdings Class C', 'Communication Services'],
       'NYT': ["NEW YORK TIMES CO MTN BE", 'Communication Services'],
       'LYV': ["LIVE NATION ENTERTAINMENT IN", 'Communication Services'],
       'GOOGM': ["Alphabet Series A depositary shares", 'Communication Services'],
@@ -2578,7 +2578,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'media.bannerTitle': 'Just for Fun · NOT SEC 13F Filings:',
         'media.banner': 'Equal weights. Policy and retail baskets use up to 10 tickers from 30 days of headlines or linked starter examples. Mad Money uses episode titles and summaries or a dated starter episode. No affiliation or endorsement.',
         'explore.searchPh': 'Search name, firm, or ticker (e.g. AAPL)...',
-        'explore.badgeCaption': 'Badge shows live similarity % vs. My Portfolio',
+        'explore.badgeCaption': 'Badge shows portfolio similarity (%)',
         'explore.sortLabel': 'Sort',
         'explore.sortFeatured': 'Featured',
         'explore.sortAum': '13F Reported Value',
@@ -2671,7 +2671,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.verified': 'SOURCE LINKS',
         'sig.groupAll': 'All',
         'sig.groupFilings': 'Official Filings',
-        'sig.groupInvestor': 'Investor News',
+        'sig.groupInvestor': 'News',
         'sig.groupMedia': 'Media & Fun',
         'sig.mediaBadge': 'Media',
         'theme.america_first': '🇺🇸 Trump Policy Watch',
@@ -2734,7 +2734,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'next.pro.body': "An optional paid plan could offer automatic price updates and deeper performance analysis.",
         'welcome.title': 'What’s your investing DNA?',
         'welcome.chip1': 'Guru Portfolios',
-        'welcome.chip2': 'Investor News',
+        'welcome.chip2': 'News',
         'welcome.chip3': 'Share Match Cards',
         'welcome.ctaPort': 'Build my portfolio',
         'welcome.ctaExplore': 'View Top Investors’ Portfolios',
@@ -2927,7 +2927,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'media.bannerTitle': '재미용 · 공식 13F 공시 아님:',
         'media.banner': '정책·서학개미는 최근 30일 기사 제목의 언급 상위 최대 10종목 또는 초기 예시, 크레이머는 방송 제목·소개문 또는 초기 방송 회차 기준입니다. 모두 균등 비중이며 인물·기관과 제휴 관계가 없습니다.',
         'explore.searchPh': '이름, 운용사, 티커 검색 (예: AAPL)...',
-        'explore.badgeCaption': '배지는 내 포트폴리오와의 실시간 일치율(%)입니다',
+        'explore.badgeCaption': '배지는 포트폴리오 유사도(%)를 표시합니다',
         'explore.sortLabel': '정렬',
         'explore.sortFeatured': '인기순',
         'explore.sortAum': '13F 공시 평가액순',
@@ -3020,15 +3020,15 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'sig.verified': '출처 링크',
         'sig.groupAll': '전체',
         'sig.groupFilings': '공식 공시',
-        'sig.groupInvestor': '투자자 뉴스',
+        'sig.groupInvestor': '뉴스',
         'sig.groupMedia': '미디어 & 재미',
         'sig.mediaBadge': '미디어',
         'theme.america_first': '🇺🇸 트럼프 정책 관련주',
         'theme.wall_street_tv': '📺 짐 크레이머 언급주',
         'theme.kr_retail': '🇰🇷 서학개미 인기주',
         'sig.mediaSubLabel': '테마',
-        'sig.trendingSubLabel': '화제',
-        'sig.trendingAll': '화제 인물',
+        'sig.trendingSubLabel': '트렌딩',
+        'sig.trendingAll': '트렌딩',
         'sig.trendBurry': '버리',
         'sig.trendArk': '캐시 우드',
         'sig.trendBuffett': '버핏',
@@ -3083,7 +3083,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'next.pro.body': "자동 시세 갱신과 심화 수익률 분석을 담은 선택형 유료 플랜을 검토하고 있어요.",
         'welcome.title': '당신의 투자 DNA는?',
         'welcome.chip1': '거장 포트폴리오',
-        'welcome.chip2': '투자자 뉴스',
+        'welcome.chip2': '뉴스',
         'welcome.chip3': '매칭 카드 공유',
         'welcome.ctaPort': '내 포트폴리오 만들기',
         'welcome.ctaExplore': '주식 거장 포트폴리오 보기',
@@ -3290,7 +3290,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
       signalsFilterInvestorEntity: 'all', // 'all' | 'trending' | 'scion' | 'ark' | 'berkshire' | 'pershing' | 'icahn' | 'situational'
       signalsFilterTier: 'all', // 'all' | 'official' | 'news'
       signalsFilterCategory: 'all', // 'all' | 'superinvestor' | 'megafund'
-      signalsFilterAction: 'all', // 'all' | 'buy' | 'sell' | 'rumor'
       matchScope: 'superinvestor',
       matcherSearch: '',
       comparedInvestorId: null,
@@ -3349,7 +3348,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function quickSearch(catalog, input) {
       const query = quickSymbol(input) || input.trim().toUpperCase();
-      const aliases = {SOXL:'속슬 쏙슬 반도체', SNDK:'샌디스크', WDC:'웨스턴디지털', SOXS:'속스 반도체'};
+      const aliases = {AAPL:'애플', NVDA:'엔비디아', TSLA:'테슬라', MSFT:'마이크로소프트', AMZN:'아마존', GOOG:'구글 알파벳', GOOGL:'구글 알파벳', META:'메타', AMD:'에이엠디', KO:'코카콜라 코카 콜라', LLYVA:'리버티 라이브', LLYVK:'리버티 라이브', SOXL:'속슬 쏙슬 반도체', SNDK:'샌디스크', WDC:'웨스턴디지털', SOXS:'속스 반도체'};
       const rows = [...catalog.values()].filter(h => h.ticker.includes(query) ||
         h.company.toUpperCase().includes(query) || aliases[h.ticker]?.includes(query));
       if (query) {
@@ -3579,7 +3578,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (holding.qChange < 0) {
         return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300 tabular-nums">${holding.qChange.toFixed(1)}%</span>`;
       }
-      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">${Number.isFinite(holding.qChange) ? (state.lang === "ko" ? "변동 없음" : "Unchanged") : "N/A"}</span>`;
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">${Number.isFinite(holding.qChange) ? (state.lang === "ko" ? "변동 없음" : "Unchanged") : (state.lang === "ko" ? "비교 자료 없음" : "No prior data")}</span>`;
     }
 
     function showToast(message, type = 'success') {
@@ -4285,7 +4284,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function switchTab(tabId, preview = null) {
-      state.matchPreview = tabId === 'matcher' && Array.isArray(preview) ? preview : null;
+      const nextPreview = tabId === 'matcher' && Array.isArray(preview) ? preview : null;
+      if (nextPreview !== state.matchPreview) state.comparedInvestorId = null;
+      state.matchPreview = nextPreview;
       if (tabId === 'rankings') tabId = 'explore';
       if (tabId === 'superinvestors') {
         state.explorerCategory = 'superinvestor';
@@ -4791,12 +4792,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const investor = filtered.find(i => i.id === getSelectedExplorerId());
       renderExplorerScenario(investor);
       document.getElementById('explorer-activity').innerHTML = activityHTML(investor, getSignalsForInvestor(investor.id));
-      const news = groupDuplicateNews(getSignalsForInvestor(investor.id).filter(row => inferSignalTier(row, investor) === 'News'));
-      document.getElementById('explorer-news').innerHTML =
-        '<h3 class="font-bold mt-4 mb-2">' + (state.lang==='ko'?'투자자 뉴스':'Investor news') + '</h3>' +
-        (news.length ? news.map(row => '<a class="block border rounded-lg p-3 mb-2" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(getSignalExternalLink(row,investor).url)+'">'+escapeHtml(newsHeadline(row))+'<span class="block text-xs">'+escapeHtml(row.dateISO || '')+' · '+escapeHtml(newsSource(row) || '')+'</span></a>').join('') :
-        '<p class="text-sm">'+(state.lang==='ko'?'최근 수집된 뉴스가 없어요.':'No recent news available.')+'</p>');
-
       const invSim = scoreById[investor.id];
 
       const heading = document.getElementById('explorer-investor-name');
@@ -5250,7 +5245,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 holding.isNew || holding.qChange > 0 ? 'text-emerald-600 dark:text-emerald-400'
                   : holding.qChange < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-600 dark:text-slate-300'
               }">
-                ${holding.isNew ? t('holding.new') : (holding.qChange === null || holding.qChange === undefined) ? 'N/A' : state.lang === 'ko' ? (holding.qChange === 0 ? t('holding.unchanged') : `${Math.abs(holding.qChange).toFixed(1)}% ${holding.qChange > 0 ? '증가' : '감소'}`) : holding.qChange > 0 ? `Added ${holding.qChange.toFixed(1)}%` : holding.qChange < 0 ? `Trimmed ${Math.abs(holding.qChange).toFixed(1)}%` : t('holding.unchanged')}
+                ${holding.isNew ? t('holding.new') : !Number.isFinite(holding.qChange) ? (state.lang === 'ko' ? '비교 자료 없음' : 'No prior data') : state.lang === 'ko' ? (holding.qChange === 0 ? t('holding.unchanged') : `${Math.abs(holding.qChange).toFixed(1)}% ${holding.qChange > 0 ? '증가' : '감소'}`) : holding.qChange > 0 ? `Added ${holding.qChange.toFixed(1)}%` : holding.qChange < 0 ? `Trimmed ${Math.abs(holding.qChange).toFixed(1)}%` : t('holding.unchanged')}
               </div>
             </div>
           </div>
@@ -5355,7 +5350,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const hasQuarter = holdings.some(h => Number.isFinite(h.qChange));
       if (qOption) {
         qOption.disabled = !hasQuarter;
-        qOption.textContent = state.lang === 'ko' ? (hasQuarter ? '분기 변화' : '분기 변화 (N/A)') : (hasQuarter ? 'Quarterly Change' : 'Quarterly Change (N/A)');
+        qOption.textContent = state.lang === 'ko' ? (hasQuarter ? '분기 변화' : '분기 비교 자료 없음') : (hasQuarter ? 'Quarterly Change' : 'Quarter comparison unavailable');
         if (!hasQuarter && state.explorerSort === 'qchange-desc') {
           state.explorerSort = 'weight-desc';
           qOption.parentElement.value = 'weight-desc';
@@ -5388,6 +5383,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
       const mySet = new Set(myStats.items.map(i => i.ticker));
 
+      const filingRanks = new Map([...available].sort((a,b) => b.weight - a.weight)
+        .map((holding,index) => [holding,index+1]));
       const tbody = document.getElementById('explorer-holdings-tbody');
       tbody.innerHTML = visible.map(h => {
         const isSelected = h.ticker === state.selectedHoldingTicker;
@@ -5401,7 +5398,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 <span class="w-2 h-6 rounded-full shrink-0" style="background:${getSectorColor(h.sector)}"></span>
                 <div>
                   <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm flex flex-wrap items-center gap-1">${escapeHtml(h.ticker.startsWith("CUSIP:") ? (state.lang === "ko" ? "티커 미확인" : "Unmapped ticker") : h.ticker)}${h.ticker.startsWith("CUSIP:") ? `<details class="text-[10px] font-normal"><summary class="cursor-pointer">CUSIP</summary>${escapeHtml(h.ticker.slice(6))}</details>` : ""}${h.isOptions ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">${t('holding.options')}</span>` : ''}${h.isSpouse ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">${t('holding.spouse')}</span>` : ''}${getInlineSignalPillHTML(investor.id, h.ticker)}</div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(h.company)}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(h.company)}${filingMatch({investor}) ? ' · #' + filingRanks.get(h) : ''}</div>
                 </div>
               </div>
             </td>
@@ -5783,6 +5780,25 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function koreanNewsTitle(row) {
       let title = String(row.title_ko || row.headline_ko || '');
+      title = title.replace(/필리프 라퐁/g, '필립 라퐁').replace(/씨게이트/g, '시게이트').replace(/브래德/g, '브래드');
+      const scales = {thousand:1e3,k:1e3,million:1e6,m:1e6,billion:1e9,bn:1e9,b:1e9,trillion:1e12,t:1e12};
+      const format = value => {
+        const parts = [];
+        let remainder = value;
+        for (const [scale,unit] of [[1e12,'조'],[1e8,'억'],[1e4,'만']]) {
+          const count = Math.floor(remainder / scale);
+          if (count) parts.push(count.toLocaleString('ko-KR') + unit);
+          remainder %= scale;
+        }
+        if (remainder || !parts.length) parts.push(remainder.toLocaleString('ko-KR',{maximumFractionDigits:2}));
+        return parts.join(' ') + ' 달러';
+      };
+      title = title.replace(/\$\s*(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s*(trillion|billion|million|thousand|bn|[kmbt])(?![a-z]))?/gi,
+        (_, number, unit) => format(Number(number.replace(/,/g,'')) * (scales[unit?.toLowerCase()] || 1)))
+        .replace(/(?<![\d,억조])\b([\d,]{5,})만 달러/g, (whole, count) => {
+          const value = Number(count.replace(/,/g,''));
+          return value >= 10000 ? format(value * 1e4) : whole;
+        });
       title = title.replace(/조로스/g, '소로스');
       title = title.replace(/드[라러루]켄\s*밀러/g, '드러켄밀러');
       title = title.replace(/버크셔\s*[하해]서웨이/g, '버크셔 해서웨이');
@@ -5967,7 +5983,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       });
       const catFilterRow = document.getElementById('signals-category-filter');
       if (catFilterRow) {
-        catFilterRow.classList.toggle('hidden', state.signalsFilterGroup === 'investor');
+        catFilterRow.classList.toggle('hidden', ['investor','media'].includes(state.signalsFilterGroup));
       }
       document.querySelectorAll('.sig-cat-btn').forEach(btn => {
         const active = btn.dataset.sigCat === state.signalsFilterCategory;
@@ -5976,14 +5992,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
         btn.className = active
           ? 'sig-cat-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
           : 'sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
-      });
-      document.querySelectorAll('.sig-action-btn').forEach(btn => {
-        const active = btn.dataset.sigAction === state.signalsFilterAction;
-        btn.setAttribute('aria-pressed', String(active));
-        if (active && state.signalsFilterAction !== 'all') selectedFilters.push(btn.textContent.trim());
-        btn.className = active
-          ? 'sig-action-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
-          : 'sig-action-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
       });
 
       document.getElementById('active-news-filters').textContent =
@@ -6006,14 +6014,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
         }
         if (state.signalsFilterTier === 'official' && sigGroup !== 'filing') return false;
         if (state.signalsFilterTier === 'news' && sigGroup !== 'media') return false;
-        if (state.signalsFilterCategory !== 'all' && inv.category !== state.signalsFilterCategory) return false;
-        if (state.signalsFilterAction === 'buy' && !['New Buy', 'Added'].includes(s.action)) return false;
-        if (state.signalsFilterAction === 'sell' && !['Trimmed', 'Sold'].includes(s.action)) return false;
-        if (state.signalsFilterAction === 'rumor' && s.action !== 'Rumor/Watch') return false;
+        if (state.signalsFilterGroup !== 'media' && state.signalsFilterCategory !== 'all' && inv.category !== state.signalsFilterCategory) return false;
         return true;
       }).sort((a, b) => getSignalTimestamp(b) - getSignalTimestamp(a)));
       const filtered = newsNewOnly ? grouped.filter(isNewStory) : grouped;
-      const filters = [newsNewOnly ? "new" : "all", newsFollowing ? "following" : "all", state.signalsFilterGroup, state.signalsFilterInvestorEntity, state.signalsFilterMediaEntity, state.signalsFilterTier, state.signalsFilterCategory, state.signalsFilterAction];
+      const filters = [newsNewOnly ? "new" : "all", newsFollowing ? "following" : "all", state.signalsFilterGroup, state.signalsFilterInvestorEntity, state.signalsFilterMediaEntity, state.signalsFilterTier, state.signalsFilterCategory];
       const filterKey = JSON.stringify(filters);
       if (filterKey !== signalsPageFilter) { signalsPageFilter = filterKey; signalsPageLimit = 20; }
       const visible = visibleSignals(filtered, signalsPageLimit);
@@ -6172,6 +6177,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         return;
       }
       const demo = matchPositions().some(isDemoPosition);
+      if (demo) document.getElementById('compare-mine-title').textContent = state.lang === 'ko' ? '데모 포트폴리오' : 'Demo portfolio';
       document.getElementById('match-demo').hidden = !demo;
       document.getElementById('match-demo-text').textContent = state.lang === 'ko' ? '예시 종목으로 계산한 데모 결과입니다.' : 'Demo match based on example holdings.';
       document.getElementById('match-demo-exit').textContent = state.lang === 'ko' ? '내 포트폴리오 보기' : 'View my portfolio';
@@ -6312,7 +6318,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             }">
               <div class="flex items-center gap-3 min-w-0">
                 ${filing
-                  ? `<span class="w-7 text-center text-xs font-extrabold tabular-nums ${rankNum === 1 ? 'text-amber-500' : 'text-slate-400'}">#${rankNum}</span>`
+                  ? `<span class="shrink-0 w-7 text-center text-xs font-extrabold tabular-nums ${rankNum === 1 ? 'text-amber-500' : 'text-slate-400'}">#${rankNum}</span>`
                   : `<span class="shrink-0 w-7 text-center text-[10px] font-semibold leading-tight tabular-nums text-slate-500 dark:text-slate-400">${state.lang === 'ko' ? '참고' : 'Ref.'}<br>${rankNum}${state.lang === 'ko' ? '위' : ''}</span>`}
                 ${listAvatar(r.investor)}
                 <div class="min-w-0">
@@ -6524,6 +6530,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('modal-position-title').textContent = editIndex >= 0 ? (state.lang === 'ko' ? `${data.ticker} 편집` : `Edit ${data.ticker}`) : (state.lang === 'ko' ? '종목 추가' : 'Add Position');
       document.getElementById('form-edit-index').value = String(editIndex);
       document.getElementById('form-ticker').value = data ? data.ticker : '';
+      document.getElementById('position-ticker-suggestions').replaceChildren();
       document.getElementById('form-company').value = data ? (data.company || '') : '';
       document.getElementById('form-sector').value = data ? (data.sector || 'Other') : 'Other';
       document.getElementById('form-shares').value = data ? data.shares : '';
@@ -7866,7 +7873,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       };
       function clearNewsCategories() {
         state.signalsFilterGroup = state.signalsFilterInvestorEntity = state.signalsFilterMediaEntity = state.signalsFilterTier =
-          state.signalsFilterCategory = state.signalsFilterAction = 'all';
+          state.signalsFilterCategory = 'all';
       }
       document.getElementById('news-new').onclick = () => {
         newsNewOnly = !newsNewOnly;
@@ -8008,7 +8015,23 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('btn-cancel-position').addEventListener('click', closePositionModal);
 
       document.getElementById('form-ticker').addEventListener('input', (e) => {
-        const t = e.target.value.toUpperCase().trim();
+        if (e.isComposing) return;
+        const query = e.target.value.trim();
+        const matches = query && !positionTickerMeta(query.toUpperCase())
+          ? quickSearch(quickCatalog(), query).slice(0, 6) : [];
+        document.getElementById('position-ticker-suggestions').replaceChildren(...matches.map(row => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'rounded border px-2 py-1 text-xs';
+          button.textContent = row.ticker + ' · ' + row.company;
+          button.onclick = () => {
+            e.target.value = row.ticker;
+            e.target.dispatchEvent(new Event('input'));
+            e.target.focus();
+          };
+          return button;
+        }));
+        const t = query.toUpperCase();
         const meta = positionTickerMeta(t);
         document.getElementById('form-company').value = meta ? meta[0] : '';
         document.getElementById('form-sector').value = meta ? meta[1] : 'Other';
@@ -8018,7 +8041,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
         err.textContent = state.lang === 'ko' ? '내부 종목 목록에 없는 티커입니다. 종목 정보를 확인해 주세요.' : 'Ticker not found in local reference data. Verify the symbol.';
         const duplicate = state.portfolio.some((row,i)=>i!==Number(document.getElementById('form-edit-index').value) && row.ticker===t);
         if (duplicate) err.textContent = state.lang==='ko' ? t+' 이미 목록에 있는 종목입니다. 기존 수량을 확인하세요.' : t+' is already listed. Check the existing quantity.';
-        err.classList.toggle('hidden', !duplicate && (!!meta || !t));
+        err.classList.toggle('hidden', !duplicate && (!!meta || !t || matches.length > 0));
+      });
+
+      document.getElementById('form-ticker').addEventListener('compositionend', event => {
+        event.target.dispatchEvent(new Event('input'));
       });
 
       document.getElementById('position-form').addEventListener('submit', (e) => {
@@ -8668,6 +8695,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
             }
           });
         }
+        state.matchPreview = null;
+        state.comparedInvestorId = null;
         savePortfolio();
         closeCsvModal();
         document.getElementById('csv-textarea').value = '';
@@ -8740,7 +8769,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
           state.signalsFilterGroup = btn.dataset.sigGroup;
           state.signalsFilterTier = 'all';
           state.signalsFilterCategory = 'all';
-          state.signalsFilterAction = 'all';
           if (state.signalsFilterGroup !== 'media') state.signalsFilterMediaEntity = 'all';
           if (state.signalsFilterGroup !== 'investor') state.signalsFilterInvestorEntity = 'all';
           renderSignalsTab();
@@ -8763,9 +8791,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
       });
       document.querySelectorAll('.sig-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => { state.signalsFilterCategory = btn.dataset.sigCat; renderSignalsTab(); });
-      });
-      document.querySelectorAll('.sig-action-btn').forEach(btn => {
-        btn.addEventListener('click', () => { state.signalsFilterAction = btn.dataset.sigAction; renderSignalsTab(); });
       });
       document.getElementById('btn-reset-signals-filter').addEventListener('click', () => {
         newsFollowing = newsNewOnly = false;
