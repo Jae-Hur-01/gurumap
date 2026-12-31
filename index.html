@@ -861,7 +861,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <div class="pt-1">
           <div class="flex flex-wrap items-center gap-2">
             <!-- Category Filter -->
-            <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
+            <div id="signals-category-filter" class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
               <button data-sig-cat="all" data-i18n="common.all" class="sig-cat-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">All</button>
               <button data-sig-cat="superinvestor" data-i18n="ret.catSuper" class="sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Superinvestors</button>
               <button data-sig-cat="megafund" data-i18n="ret.catMega" class="sig-cat-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Mega Funds</button>
@@ -5952,6 +5952,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
           ? 'sig-tier-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
           : 'sig-tier-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
       });
+      const catFilterRow = document.getElementById('signals-category-filter');
+      if (catFilterRow) {
+        catFilterRow.classList.toggle('hidden', state.signalsFilterGroup === 'investor');
+      }
       document.querySelectorAll('.sig-cat-btn').forEach(btn => {
         const active = btn.dataset.sigCat === state.signalsFilterCategory;
         btn.setAttribute('aria-pressed', String(active));
