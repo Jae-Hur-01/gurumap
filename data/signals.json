@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:06:02Z",
+  "updatedAt": "2026-12-31T09:19:57Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -21,6 +21,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "마이클 버리, 엔비디아 주식 투자자들에게 강력한 신호 보낸다 - TheStreet",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pershing-news-2026-12-31-df8446c8369a9b855095",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "‘Very Good Idea’: Bill Ackman Urges Trump, Scott Bessent to Back Housing Proposal to Ease Tax Rules for R - Benzinga",
+      "source": "Benzinga",
+      "publishedAt": "2026-12-31T09:08:30+00:00",
+      "relativeDate": "Dec 31, 2026",
+      "dateISO": "2026-12-31",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOVHVyZ0QxNzBneXVib1Nnd1kzVmtVWng2ZlFqTHRXNnFKNnlSYXFGalVxWmJ6bkp5MUYwaE5xeFlLMlctaEtqRFlnNDkwZ2lROHRfQWpib21HZ0J1WklDX3F4ZUMxN09ZM3UwU0lKa0J1V1hZQ1ZxOTU0ajI2a283RTBPSDBneVlvRUJheW9heHRnTzdxOVpmVVNOQndEX3F2eVktU2FyNnFkVjdreGR5bWlScm5yM1ZPUktnNVlqLUdaRTRIZUl3ZVU5VFFDblMtbHNueUJfQkhXcnBxd3hjVVJBd2NLMFloX2ZYNEtnTGhSZk9DR1V1emJWYmdmNTNjM3BwWkdRMVBaUDQ?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "\"매우 좋은 생각\": 빌 애크먼, 트럼프와 스콧 베센트에 세제 완화 주택 정책 지지 촉구 - 벤징가",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -83,7 +104,8 @@
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQNWJVTzYxd2NaNFBhLVFJSnJnV1RsSnlILUJ2NTI2ZWJPUF9ad2x0YnNUOVZ3eW1XNDl6MnE0ZDZqTUY5cE5tbkVCMmlRYmJfQS1Nc0t6enJRT0FCS09tZi1aWVI5WGt1MEpMam1qcEFWeS1WdGxBcnhsRXprdURJX2lqbnNZbEVPVDlaTDZmblowTHc?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Brookfield Corporation Ltd. (BN) 주식 예측 - Yahoo! 금융 캐나다"
+      "title_ko": "브룩필드 코퍼레이션(BN) 주가 전망 - 야후 파이낸스 캐나다",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "bridgewater-news-2026-12-31-c74dff324ee59ab87982",
@@ -102,7 +124,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMlJ5ZDRLYzJRNUVuM1V5Q1VXSnUtT3pyVkZzLV90Q3B2Rm5VUFZDNVUzc3NEMUNxREFmeW1YMkl5X0FMcXZRSjlRUFZzNDd3WUhhb2ZJUUZNSkk4QU00Q2tsSXcteXhsejRNa1VpaWRiNmVPY3VlU3ozZ25TM3NMalJTd3g1c2JmNWhnQktGZWtCcTVIbXEtNmVnb2EyUk52eVFURlFZc2Jqa2hTcEE?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "레이 달리오의 $60M 증여로 코네티컷주 어린이 약 23만 명의 트럼프 계좌에 $250 적립 - 하트퍼드 비즈니스 저널",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "duquesne-news-2026-12-31-29ba50f2a59612f970cf",
@@ -205,7 +229,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVG1nMVVyRjlQUmk5QjhJa3hXYXFqNmZCUTB4TmU2OFFNLUs3bHRmS0hkU1BtM1MzVTJUaEVwSHBfajVPdWRyWFpEREtGTTVJVkZySmZSU3JmZ2tERmhXS0JwVWtlRGl1Snk5UnRnRC04MTNPTG9paVZGd0FTbUtNQVktY0lWTHZFUnJBVEtraW9mdHgwSlBhNzZ5ZjhuTWd3YW9DcVRsUXlyQ2Q0OGZZcG8xTHRmVTBPNFluZ0hR?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "빌 애크먼, 지난 분기 알콘 지분 95400만 달러 신규 취득… 9월 30일 이후 20% 급등 - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-30-60119d48eb478cb3a49f",
@@ -224,7 +250,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPd0RhSlI5cldUM3hhU1dWSHRZS1ZtSWE5cWl0aXhFb2xrSU5DYldfTXhVLXBxTFZENDNXVkJpc2R3VFQzcy01Vll6RHFqd05BSjlYMUU0bTdWVW9PTHoyQjBGS1BycXdDZFRsOWxhVHEybmp3R2Z5Sk9UY3ItQUZmQW1TNEFYc3RUa3Bwb3BoNEYtQ2M2ckp5SFRVLXN6MUZBaUdQNmxfVkFGTXhWQ0ZoVnRlbnVUWldPcUVlUk1vYWlnTjFZQnc?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "캐시 우드, 52주 신고가 기록 전 쇼피파이 주식 1000만 달러 매도 - 트레이딩뷰",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "berkshire-news-2026-12-30-8034db4ff1a87ee205d1",
@@ -244,7 +272,8 @@
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPVGJRZEJwX05pSkVNM0tqRHlCNXB3UzREcnJ2QS1WQlItM2VrLXY4Y1lWYXJuUUtOb3VBb01wX01ReG40c19yMmxrZU80d28xQnpOcjhjem9hQzdzVU02aGRKRWpRRmNfenA3UlZ3eFE5bkEwRjhjN0NtMVMyME1jUnBNMjIxSU4tNVE?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "4 Berkshire Hathaway는 그 수확량 2%에서 4%를 구입하는 주식을 분배합니다 - Nasdaq"
+      "title_ko": "2%~4% 배당수익률을 기록 중인 매수 추천 버크셔 해서웨이 배당주 4선 - 나스닥",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "icahn-news-2026-12-30-b342a8b21bd13d3ad343",
@@ -306,7 +335,8 @@
       "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQajVEQlYyU18tbl8xQ21MV0RfaTFOOFphVko5ZlhDb2pnN3hISkdSNTZCaU5Wc2xMY19xVFpaNHRyV2pvdTBZNEZEbi11RmxOanJreTBOMGFZRzhsd3ZVV1BmdXh6OTlLeFBJVV9DcUVxeUF6NFBHdkt3VEZnejJKNlNSaVNxaUJQelV6SHFPcU9BSE1Xc2VySkdwM1M2aGQydGNSRmwyZEVWeW91QUVNc01aQ1JQSWtWMHRab2haT1NTUlVIWDA3V29tcG5mY3M1UDlfNDBjRUJUV2RpRzZKSGJJRk9qUjRNZ3ZKZk9ZRm96ZURSOFlrUGhlWnFRTmdh?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie Wood’s ARK Invest는 Tesla Shares as Cybercab Delivery Puts MKBHD의 Head-Shaving Bet Back을 Spotlight에서 판매합니다. TradingView"
+      "title_ko": "캐시 우드 장의 ARK 인베스트, 사이버캡 인도가 MKBHD의 삭발 내기를 다시 주목받게 하는 가운데 테슬라 주식 매도 - 트레이딩뷰",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "pershing-news-2026-12-30-041f0cbb1fb81c3bf11e",
@@ -346,7 +376,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQOUhmRnRLZDRwVW5LdlRQMlYyLS00eExtMUpZcGg1RkV4WU5ZZXRaTFFPNV9sNTlpV3I4THRnOGE5VFl2b1ZSSjNQeW1LcGdaNXFZb1VrV2ZXYjRMbzlsUmNhVjNTTmxBSVJWVmlCeU9JVklRei0wVjJiM3FSQWxqWGVNdmtKSXVENWNBdXpfR1U1RWoycmtZc1FJRE16R0xWbXNsUw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "억만장자 빌 애크먼의 회사, 이 투자 거인의 주식 600만 주 처분하고도 여전히 19억 달러 가까이 보유 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-30-fd62c0b7bf903b854550",
@@ -366,7 +398,8 @@
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQk9FRG1oNTNkSHl1YWNXSmZHMnphRW4yVnV5NnFoNVdhdHVmdE1aSGNHLTJ3Zk9WaVZsV2dpU2hXWDVFeklPZUFGekpYVnJDbWgzX3JjcG9WSVN3Z3FZSjNsbjZpcHFxd1lDV1ZvMjZLVGV4VnU4QkgyV1hsbi1KMXNSSHhyYzlQYkxFQ1dQRWxvT0o1aW5LSWE4SEw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie Wood의 Flagship Fund는 여전히 Tesla에게 가장 큰 베팅을 만듭니다. 주식은 아래로 14% 이 해, 하지만 Baird 참조 2 2027 촉매 - Yahoo Finance"
+      "title_ko": "캐시 우드의 플래그십 펀드, 여전히 테슬라를 최대 투자처로 유지… 올해 주가 14% 하락했지만 배어드는 2027년 두 가지 촉매제 주목 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "berkshire-news-2026-12-30-af653e40930be8b20f11",
@@ -385,7 +418,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONC1PRTNIZ3UxdnF5bWlHVkd0N2tFQXdPcEdiQjFvbU94U0ltam5mVGVqdUtyUTRMbVVkTUJiWUFiRHlocVJZeTJwd25BX0NVYzB6LTljeHNfbjdERXV2UXF3dWw4V2Z4OWZBLVFmelZCRFU5YWlKY2x6QlFmMnoxdWtHMGt0TUpscU9mVmk5VDVwbmpBendpMWg0Z3lnR1VP?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "버크셔 해서웨이 포트폴리오의 46.3%, 2026년 동안 이 복합기업에 $1.6 Billion의 배당금을 안긴 3개 종목에 집중 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "scion-news-2026-12-30-bcffb1345b238267c665",
@@ -426,7 +461,8 @@
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUk5hZmQtb1FuNFp5elhBeFBSY1lWRV9FRV9GVWZGOFlxQll3VHJKeWZNZlRaSmY2M25OTExKTUxkbDlTcVdYLU81Ymw1WWEwdTdMdHFmNldNaTFORkhYV1Y2VElLR2UySkhBb2tIRFlsZWpWZWFrZXQzOWZhS0kxSXZFNXcxbGsxcXhnbXkzWEs0S0JNMEFvY09wMHFXLWxJa0tQQzdBUnc?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Berkshire Hathaway는 2027 접근법으로 명확한 경고를 전송합니다. 3 가지 투자자는 야후 금융을해야합니다."
+      "title_ko": "버크셔 해서웨이, 2027년 앞두고 명확한 경고 보내… 투자자가 해야 할 3가지 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "berkshire-news-2026-12-30-5fbba30005b6965e73bd",
@@ -466,7 +502,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQ21tc3BYc1lDX2JHV1psSXdrMEpiNVZvWHIxb3FvNkloTDNNb1VqVDVfaTY3VmtaNUxqeFdyZVZNV0FzTWFQcjRvX1dhX1Z2aW5XbnNXeGRHeUp4ejRhSmNzejVoODlXS1NycDJadHZVQ3VSR0NMTlFUQVJ1N0JDUmQ3UmpUOGVRWlBxNVlhdW5zQVJkNnM5NWlHRFYwcXhqZ0tmUXcydDE5Nkc0UTFhZlBibFAxcnhEY3NzTg?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "캐시 우드의 330만 달러 테슬라 주식 매도에 숨겨진 큰 반전 - 트레이딩뷰",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "scion-news-2026-12-30-60284296ef2632225520",
@@ -485,7 +523,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQWThiZWZTSHh2bm1faUJRV2hrM3VsNFBLaTF3dFRmMFpKRWNBR0FMeU1pT2NWWVRKN0Z6b0IyNW9LY0JuRXpfUUdqMjVZNThVRThkZ0VvQ3JVY0JucTJ6LVBhZkF4WnJ4a0FxdnpqeGFBTmx1RVlJS3pSNUJ0M1NvWTJJcmNfdmY5RDBHa2Qzbk9SYmY4N1NUZUFfLU81Zk1McnQtWjRFZDhYQldDZzlTMDBHX0k2MTlRV00wVGd0X09yWWdMbldwSFVETQ?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "마이클 버리, $208 규모로 팔란티어 주식 공매도… 주가 1년 최고가 기록 - 트레이딩뷰",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "pershing-news-2026-12-30-dade18895cddadd4be2b",
@@ -526,7 +566,8 @@
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbkpObjRsa3N6dEo1cUcwZVhMVFE4M2M4Nnk1ckZLNWIycTRVVmh2MTNqRmpDd2IxWGxXaHhkSzdXTHhHYkJOcV82bG5naEJ2SVBfd0J6eV9YNl8yR0xZVFc3TkRpUWNnT0UwTlQwbFBmTDJ1TkwxS0htUzRVVXhGNHJUZWNGb3pfdDZ6RDBZZTRhbm5zLVJsU2FuUlJzS3d4SndITkRJVFA5NXRHN0tZN09R?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Bill Ackman Warns of Growing AI 사이버 보안 위협 - TradingView"
+      "title_ko": "빌 애크먼, 증가하는 AI 사이버 보안 위협 경고 - 트레이딩뷰",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "situational-news-2026-12-30-3e40a81d2d7c67a55496",
@@ -546,7 +587,8 @@
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNYTdxbmNGOEZIdHk0c2lxd1lkUlV1Znl5TWc4MjB0SlAwNmJEYnpoYjdLUi1IaGhvYWJBMUNjaXQyMHdHOTI2eFVjQXBZQi1ZRjVfSDVQdEZwbGdESm5PVWJEU2dnRG1CcVlOZHZtT1N6bFN3MTdPVFJoXzVzUmFPNU44T2VYaFJIM3NFbmpUaGExWHhsbUVOUm12MjAtRXBlTnlGZjl1Y3RUN0RpZ0ZoOWNnS09HRE84?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Aschenbrenner의 펀드는 IREN를 94% 삭감했습니다; SharonAI는 지금 1 - 4WeekMBA입니다"
+      "title_ko": "아셴브레너 펀드, IREN 94% 축소… 샤론AI가 이제 1위 - 포위크MBA",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "situational-news-2026-12-30-bca9a5ef122eb4206488",
@@ -567,6 +609,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "레오폴드 아셴브레너 AI 브리프 - finance.biggo.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pershing-news-2026-12-30-e2a13cc1857e8a3c3ccc",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "This Is Not Going to End Well’: Bill Ackman Calls for ‘DEFCON 1’ Response to ‘Massive’ AI Cybersecurity Threat, Urges Security Execs to Unite Against Hackers - NewsBreak: Local New",
+      "source": "NewsBreak: Local News & Alerts",
+      "publishedAt": "2026-12-30T12:14:21+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxNYVZVZlcyZEMwM2dra1ppOER2Vmd4WGZNUk5UdTUzVFlDcG5SNzhDaDc2clVYbERHUUtGSzMyTElWazFJbWp0MjNGc2F0aEQxSzdLc2RiUVZIWk9jVnFubGNMTlh4ck5ELVRQU25uTTR5NXp6YUZRdXJQUlZsX0EtT2J6QVFLaHpuU2RrZ1Zaek1KQ3BKcU5ndUh6SHFONzZxTlFFVWNVRlN0TWQyZExuWWNWazJCd0pBWE5qVjJRZDRoejh3N29lNEk3cTlkdEpDQVRnNGo3OXU5VmVSaW8yb3YxTTlHRVhCOHZCNlNfYWozMHNOWGhqemFVd184Yk1iZmNLaDVSbURTU2N5ajJSOWN1cy1JU21SMzBFUEhJS01Od1BsZmZEb0UwMzNGOEU?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "\"이대로 가면 끝이 안 좋다\": 빌 애크먼, '대규모' AI 사이버 보안 위협에 'DEFCON 1' 수준 대응 촉구 및 보안 임원들에게 해커 대응 연합 촉구 - 뉴스브레이크",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -608,7 +671,8 @@
       "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxOV0ZldHdUUHZ3SjlUb0I5Y3ZBXzlQa2tBaF9ScnRhcWZCTTVIZjZLOUk1ZkpWWEI3d0xIWnlYbktuZWhpSU16QUhPbGU5cVBqUkpNa1I1V0NsT1lXNHRfNXByVURBR0x5aHhXU08zMzJtNUQtZGhTR01LUjdMYWQ2TFpQa3BRU0piYjVWVkZydDhkU2w4TU5hTnQwejBGUDhyX1NnZ2l0dG1JdUNDUFFJSDBHUjAtLWVybmJFX1RSNVZiVkRIeG9lajFSNGJFUXpwUHowVGVDd1d1WmFPR2pRS0w4YnQ2bmZ4VFpuZDFXLU9NMWw2dm9HLUNnNVBUVG8tY3V1VVdGYXdnajRyNFhNeV81WVVqeEI2Qkg1SDBrZ0RJYk1xSVJQd2lsUQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "이것은 잘 끝나지 않습니다. 빌 Ackman은 'DEFCON 1'에 대한 응답 'Massive'AI Cybersecurity T - Benzinga"
+      "title_ko": "\"이대로 가면 끝이 안 좋다\": 빌 애크먼, '대규모' AI 사이버 보안 위협에 'DEFCON 1' 수준 대응 촉구 - 벤징가",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "scion-news-2026-12-30-cf8f4ae1e82f335af9e5",
@@ -627,7 +691,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOY0ptcElMcG9oS25rSk9scUhRelpzTk55a1pibEt4eEhYajU4N19hOWpoZnJfSExoMlhCXzRnZGt5VU1KS0otZ0Z1ZTJmeFUtM1lhTEY5dVVsX0dJcVB2aXdjeGVZNFhlbGZFSk1NSmMwVGt4b1REa2Rjc0NoLVNtSnROVXQ2MXNsY3pRdXJ4enc0WWJsSTU2ZTBJcE5ST1JZQkJuZElSX1lTbDdyUnJZaDBaUFVVQXQ1Ty1LUlJYZWNQdnhC?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "마이클 버리, 팔로알토 주식 하락 베팅… 주가 $500 넘어 마감 - 트레이딩뷰",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "pershing-news-2026-12-30-795ba63315c49286899f",
@@ -647,7 +713,8 @@
       "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQUVZ5NXZ0R21FcTNKYXBEbUc3aWpudzhRUlVOQXlDV2VfbGNtNzV3eUFlczhkb2lYaU5EUm1TVjJXb0FVNmd3NGlqeXV3aHNRdS1Cdk5kUFU5endkbjdORVdyVHNFTUxRZ0I4UG5DdEZHY3FPNjNKR1NLYU9zSW9Pb2hTTUYtSjBkWUtYME5SY1ZfLUNLNGtmdWlDSlBheXlzMHp3Mm5XRm14QTd0dS1CM2tVMF9CdUpBZVlDbU5zYWtZT2pfTkZyLThIaFRITGRNRDdZNllETENRLXdHTUxZR1RCTHhGaFBvTjVYRnllTHJESHc0RzVvQTFfRFdTcUZhVF81MVNtd3JNTHA2YkhzaERodUthYkdVb0J1Q21heXVQQdIBpwJBVV95cUxOelFlSEdNbkZ4T290TUlzbFpNOXI5bmpvQ0RpX1pPdXZsY2N0bGRZaURaY3pYc3p6UnpJM1VKQmlfU25TT3BQTWtDRXl4MU9CLUFIT2hGR0hRZzNkdHZxNlFiUy1KNjViM2pRb2FUVTFSWG95RTJENlFpaXE3aktNSmVzSjdVZlVBd1otV0lWNXBOaXEzcXUzaW5DWDhVcFA5QlFYYzNYOVdBRGlHa1JBZzhRcWVmeDhiZVBKS0RjY0JTTkVZWXMwUEZxTWE1U3NrcTY0cWhSZGU5Q2NySy1zTTNCMlJ1TGlWUXJrX2lST0UtUkE2TnlMM1l4QjJ4SXBtaFMwbXc3WkVlN2dLZ3lyYUk0YVRSbXZHa2FhNXpLTnRiN09iTHlr?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "억만 장자 투자자 빌 Ackman은 글로벌 사이버 보안 걱정에 대한 해결책을 가지고, 말한다 '이것은하지 않습니다 - 경제 시간"
+      "title_ko": "억만장자 투자자 빌 애크먼, 글로벌 사이버 보안 우려에 대한 해법 제시하며 \"이대로 가면 끝이 안 좋다\" 발언 - 더 에코노믹 타임즈",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "scion-news-2026-12-30-7b3b037a88fbaec1d97a",
@@ -669,26 +736,6 @@
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "마이클 버리, 넷플릭스의 나쁜 인수합병 우려… 내가 덜 걱정하는 이유 - The Motley Fool",
       "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "pershing-news-2026-12-30-13df5626a0242dc1b6f2",
-      "investorId": "pershing",
-      "entity_id": "pershing",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Bill Ackman Warns of ‘Massive’ Cybersecurity Threat as CRWD, PANW, and OKTA Stocks Rise - TipRanks",
-      "source": "TipRanks",
-      "publishedAt": "2026-12-30T08:14:40+00:00",
-      "relativeDate": "Dec 30, 2026",
-      "dateISO": "2026-12-30",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcEVxREF2SWJZWTljemJ0TUhfQWFRLW0tQjVZdGdoQjBuS1JfcDdJclo5REUzcUh4NDBVUEpGZkU5U1luOTdnSG1tRVI4cjUzRDRJb3RNdHI1Y1Y5VVN1WWpqNDFkRWxURDVNRmlob3lEOEdzUXpLcVJYZmpubm5VWHdWanpyZmh2bU83ektTTjZPZFB5ckNqWjdkMk9UenVtMHB6UXR4NjFINmxSWVJUaVotQQ?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Bill Ackman Warns of 'Massive' Cybersecurity Threat as CRWD, PANW, OKTA Stock Rise - 팁랭크"
     },
     {
       "id": "icahn-news-2026-12-30-a2b2b22c6220d298a919",
@@ -770,7 +817,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNRHlORk90QkQ2XzBrblhCYlFIVHJGanRwTDVyZ25oQ1VLY2UxemFMR3ZSWGNwWXRCZXVZT3BESXBjSy0xNTU0ZnpCb3dOTmNSSFFEcVJZdUhrdXFuSzdEdVFwZzZtRnRra1VqempsTmtxTlV6eDdydjFxTnppei01ZkhWM1dRVzF2aUFONTJvZjZKeF9nSmhuU1E0TERJazVJaHVTZDA3WmZQak5DaHRpZVdmZTJlcUwzMXhwV002YWU3VTBaNncyTVRlbl9sZUJyOFF6dERybzVkSlR1VnotUk1CX2U4OFFNTzMtbEJLRExzR1BzM3NRWVk5SWpRa1o1NFV6U2JqMDR3a25IVU5pX3BDdjFYQ1Z5?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "레이 달리오, 스콧 베센트가 코네티컷 아이들을 위해 6000만 달러 가까운 기부금으로 트럼프 계좌 추진 동참… \"아이들이 지분을 갖게 될 것\" - 트레이딩뷰",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "bridgewater-news-2026-12-30-7a51b3e5e3b7ad7236fb",
@@ -790,7 +839,8 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRDhjaXRGMVVERUxESk16Mlk3b1hCVWI1V1pCMTUyNFNsb2RGcWI4QlNvbXZmRWdSeGZITDJXNXBEV3NwNFBGNzFmRDU0R05FcU9kWDJ3YlBHRUllZFBHS3BTYWQ3Y1Ntc0hnYnNMdGVWdklMell3Y2h2SndNZjkwOC05VzNTLXlBd0VOVjJXOU9WTWlrR2c?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Ray Dalio Says America 의지 지불 그 Debts 하지만 달러 그것 지불 와 의지 있다 더 적은 - Yahoo Finance"
+      "title_ko": "레이 달리오 \"미국은 부채를 갚겠지만 지급하는 달러의 가치는 하락할 것\" - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "oaktree-news-2026-12-30-1824f4d8400b1099133d",
@@ -830,7 +880,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPcTZlUHBST3E4bVlFUm9nN3lsbXVGeVA4dTZfSnVsT3JZbFBHSnkxNTY2SmxXYzFLWVpFMjVPM1hmMmIwRDBlU3BMMVdtc1NSYzFqRlZqa3lTMFNjN2dKb0JyU0ZmMHNoOW5tX1FqREFKU256ckE0UjVaMm41aHlZMDg3UXRVSjVNNjJjUkxtOGdpUG5YVEoteWt3MWtSdTg?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "억만장자 레이 달리오, 고향 주의 어린이들을 위한 트럼프 계정에 6000만 달러 기부 - 비즈니스 인사이더",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "altimeter-news-2026-12-30-1c7a7ec12ae33b9aa5ae",
@@ -849,7 +901,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNkZ2V2FISjZNRXRuZ0laMk1SMEw3Q3pMZGctV3hNSHR5WVRHNjZlVnJVbDNvcUtrR0M3aUlwMEdZTVFnY3FFdi1uNTY3Z0Z4VHI3VWhUUGtPX3lOMlJHdGxqTGRDZVVTNVRGU0FnanRDRlVCaFFhdGxrekZlbXNKaENKYXkxRG9qcllRZ19WbVJaMHI0R1VZQlhZT0s3aUU?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "브래드 거스트너, $50 매칭으로 트럼프 계정에 신규 후원… 어린이 1만 5,000명 이미 자격 충족 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "coatue-news-2026-12-30-0d3564b0b79fd42de46b",
@@ -868,7 +922,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNXzhkZlBrTEJGci1BdVhLZW1sQWZZVm95eEJSWXc0N3RicENJWW5xMGtZeDExckNxOW01S0hGRzB6NXY5U2RYMlRBYUtqbUdxVWs3R0FhNWNhb0t0MXJaV1ZTODdTdnFkMm9GU0RHYW9WcTNRNjI5aUk2U2VoOU5vSnh3?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "억만장자 필리프 라퐁의 이 AI 리츠에 대한 15억 달러 베팅, 연간 3000만 달러 배당금 창출 가능 - AOL.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "altimeter-news-2026-12-30-ccf293b0111a8e03b688",
@@ -887,7 +943,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObFhzd3JaZ3dqUE15LWhpVFBVVnpxaTlYZTQxV2tPOENLamozbXZXU21mMjBmMzVJdi10M2VkMUFGa01Vb19XaTNEUUJDZ0RZT0didXlqR3Zlb241WGFxVUw3N19jSDRyWEYwd1I1Z0I3V2ZORXdvMURFaVB5RndDUEJDOWlDSTI1bENlb3F6UmZpT3p6RnZNT0lmcXZoMktLZDdnRFJCM2oxcFFWTmxCVDZDVDY?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "브래드 거스트너의 $50 트럼프 계정 매칭, 1만 5,000명 달성 - 저널아르타",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "nps-news-2026-12-30-735784e4a4fa5d082d10",
@@ -948,7 +1006,9 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1faXRsWm9ENFNLX0EtVzF6VUVMNWgtV2xBODVuYlNGMDR0QzI5T1RiRV9uZmhWcUJLbm10RHQ0NjdyWXRrekVLZ2NTbVRyamJ6S3RZS3lxZ3ZkLUFkbF9rQ2xMenJuR1d5bEpxRmlXTWVsMWxUOFE?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "국민연금, 약 1.2조 달러 운용할 펀드매니저 20명 공개 모집… 면접에 AI 부정행위 방지 도입 - 빅고",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "nps-news-2026-12-30-067f9c86bbead26a8ade",
@@ -1184,7 +1244,8 @@
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZ3M5Ry11NHNBazRoUGxlaXo1dzFydFJqNURrVnl3bllRa2xMOF9hblFXWnpaSk1mLU04M0F3c3hWTmdpbEFKSWRSUEYtcnlQV3JyWFlIWEQ0d3FWQXR2Yy1FX0JDWGlmVy0zVGl6VmFtRXJWZXZyOTA0aVhTX1ItN1hNUGUydWd0YVI4RmVVQ2lBSlpzSjM1YkFTSm1UYk5y?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Greg Abel의 첫 해 운영하는 Berkshire Hathaway는 거의 위에 있습니다. 새해에 대한 내 탑 구매입니다. - Yahoo 금융"
+      "title_ko": "그렉 아벨의 버크셔 해서웨이 경영 첫해 거의 저물어… 새해 최고의 매수 종목은 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-29-f23481fffc53e427cd0e",
@@ -1204,7 +1265,8 @@
       "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxOMnNVcEN1LUhBb2wyRjRTejFxN0V0QWgwZ0NFQXdYZHY1RXZUdi1hUFJJXzl5S0J4c3k1LWpjMnBaWUJxdkVLYWNkQ3FWaTRKdXJUSmNKV2x6SW9jdm1SQnN1dWhGSTNQeFk1cGFackVXQ0VaY0ZaN2hRZWxSejZWOV9Ub0NkOFl5RHQ1QWtOdGUyTTlRTGlLYlpwNHVYQ0J0V1g3RVJUV0lCNHlJd3N6WnVVSDdzVUoyUGtoSXh2WHJWYkZsb3ZydG9wcjR4amlkcEJvWHFMbHc0WGM0Y2FLalFkTFNHTHRTUENBUFQ2YnBhdFVNNG1Wc09aYjhodFhxZXhJOWQ3cG5VNTRVb3pLOHRKaGFQb1BNN09lZlFR?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie Wood's ARK는 TSMC가 2주 동안 29%를 섭취했습니다. 이제 TSMC는 칩 가격을 최대 10 %까지 올리는 계획을보고 주식은 15 % 올해 - 24 / 7 월 St."
+      "title_ko": "캐시 우드의 ARK, 2주 만에 TSMC 지분 29% 확대… TSMC, 칩 가격 최대 10% 인상 계획 전해지며 올해 주가 15% 급등 - 24/7 월스트리트",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "berkshire-news-2026-12-29-a72d25a96214888802c0",
@@ -1224,7 +1286,8 @@
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPT1N4TnNValhFWVpnOE5wRE9KSW9qWmp3VVQ1XzFNTDNPb1hlck5wWi1VbWUyNDNMT1RROUhFZm5IenpWLVJMSTZ5VkFrTVNNTXUtRVdDYVRiX2hiNTBhVW5Ca0xwZDZIbXkxd19DX1VCb3BsN0FDS19Ya2Y0VjBLTWFDVnA0ZTNhNnRHcUg5T2NBeGFxVUp6NzU5Nm9pNGRiOTVFb01YOGxKa1U?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Berkshire Hathaway는 Nine-Session Rally Toward Buy Point를 타고 - 투자자의 비즈니스 일"
+      "title_ko": "버크셔 해서웨이, 매수 시점 향해 9거래일 연속 상승세 - 인베스터스 비즈니스 데일리",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "scion-news-2026-12-29-1fb0c9fa05985e20b538",
@@ -1244,7 +1307,8 @@
       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQc2FRRG1WT09JeTNza3psTWVBZlEwOFFQbXlwbDN0Tm82Q2xJeUJCeU5WdkFldmgwNHVNQ09KWVNFT0F2RjA4M29YaDFOTEV0UXRyWXRJSEFubGFpaFNwLWJoQ0NXUkVpa3U0NkN1LUszRDJHYTVIa1lTazFxcURtR1lhdXRPeVVXVkR5NXJ5OFg0bHNRZzRnR0RncUZKSEhsS1UyWkw3cl91bENxaXBlUDlRUXg4V1J1Qlgza2tJemU5THJzMVZrUFN6bHJ5NXhYeG9r?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Barratt 주식은 마이클 버리 (Michael Burry)가 U.K. housebuilder의 말뚝을 드러냅니다. Investing.com"
+      "title_ko": "마이클 버리의 영국 주택 건설업체 지분 보유 공개 후 배럿 주가 상승세 확대 - 인베스팅닷컴",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-29-94f23e2d87bfeaa309e9",
@@ -1283,7 +1347,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNbFdFRzFzcV9JeHBiS2RWVWEtNE50T19IbUpwM3N0cjZhbDV1amQtTWR3bHBzWnU1NXBKVF9lM05iazZXeXhPYVZ5eXU2ZUhqMktJVk5yWXRFSkxLSDVROEpaS3FKRi1FUnBMNUd5SVhkZGNoV0ktR1Y1TEc2eTB6aHk0dkJYUEt6QTk3eHN6Q2RWRGlGS0prWVc0dmx2S1RBNGh5VA?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Michael Burry Warns 에 Nvidia 으로 그것의 보증 도달 1,180억 달러 - Yahoo Finance"
     },
     {
       "id": "scion-news-2026-12-29-18186472b444a00ebfa7",
@@ -1364,7 +1429,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWU54SzZxa0JVbXNyQmE0S1pULURTc0JEc000S3BrSzFxb1lVbG43RmEzMy0zSGJSNHp0enFqaERPeG91MGVDMEFIa1g1ZkVMSjNwblc5REkxekd3LWdId0ZCRDJXV2h1WnlHNXFSTVZUcUJIU3p1MXR2WFRpS1oydEZRbjJxUUQ2ZHFHU2pmWHY3N19zNEFXOEZhNkk3WUZ0blE?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Cathie Wood's Futurist 기대 Tesla-SpaceX는 Valuation Gap Hits 5,730억 달러 - Yahoo Finance로 Restart에 이야기"
     },
     {
       "id": "berkshire-news-2026-12-29-c64f648fe2d7a2df0b95",
@@ -1403,26 +1469,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNQ1BpOFVYMkJGOVhzUV9xaEJOOGljQWpGTW1iODBxRVlmTERqRzhoX3RPMC1OS2x6b0hUNVlyM2JuWVRhb3pvdmVobTAzMS1NMkhJeFFMUkJuY1I4UUJmMmRYc2RaSjRDVl9LVW1lbS00dmpFZ2Q0TG4xNW1waTNQcDNuRy1odzIyeHFvM2Z5X2M2cFN3Z01SSGdhZjJ4ZUJBdXRmV3lEMnRUMWp5VE1oaHd2cTJzaElqUUpoUXhRMmxIT2NaZGo0LXBSSnpNaGlOZG1JTWFiaGlTUTVWaENOeDBhSi1RcDNSeldYN090WlpDZFlXSE1SSENzZWZCTXNhQlpMVDE2WklPSEU?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
-    },
-    {
-      "id": "pershing-news-2026-12-29-40f87d36039fae49d352",
-      "investorId": "pershing",
-      "entity_id": "pershing",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Bill Ackman Dumped Netflix at $22.62 in 2022. It’s $64.60 Now, and Cheap Again - 24/7 Wall St.",
-      "source": "24/7 Wall St.",
-      "publishedAt": "2026-12-29T13:22:00+00:00",
-      "relativeDate": "Dec 29, 2026",
-      "dateISO": "2026-12-29",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPN2tUa2tUQlBlOTVJMUY3azZlRDhIVjJJUm5KempiU2VHdFVxUXhwQVZwVk5wQmZzMnJEa2FHNXlfZXA1MlNMZ2Z0ME85VWNBSXJyaGp6YXdoaHdhRks1Qy1BVVJvQUdPdXV0UXRqRGFUT0psZU1VdnMzNEx5NkFCSndwWmdMN1lWNkIxLTczQ1BHSE51Ni1nN3FDR214aUlwLVVLdjNCRklGbGZfRTJDZnJyVDh5LTl4?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Cathie Wood Bet 500만 달러 on Herself at the Age when Most Americans Are Planning for Retirement - 지구와 메일"
     },
     {
       "id": "appaloosa-news-2026-12-29-7a6432ff5941f9be5ec1",
@@ -1462,7 +1510,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPcVowT2VyUXdLOWlSMjBRb01YLXctZ2dmXzlyZGtOTVFwVlBnYjh0c2lOTlRiUnFweXk2TXc2bTJzZzZtUHBkS3c0bEcyUklodWduNk85VW9CWFNZN1NMVFlVZkpnWkF5TEg3M3R6c2pROW9sa2RoVTBMZjZNdjBkNHg4dFQxUDRaMmt0anlvbWhocTJjaEhMZEVWRDhRSWNzNWNnbGJXNlN1UC1YQm1aZy1vc01kVURXRFhGdA?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "세 번째 포인트는 클라우드 스핀오프 앞 Flex에서 1억 6,600만 달러 지분 인수 - scanx. 거래 계좌"
     },
     {
       "id": "altimeter-news-2026-12-29-5e526370a64abe22645d",
@@ -1502,7 +1551,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMjU1RGUxY0NWV2tsVFRhYzBfQkNwR1BOZlF2NU9MMldnN3BlU0g1WXNDeXE4UHByQk5FSTFvVDJ6c080aVRxTThlOTIyakl2LWxNTkdPRkNlM2VVMmFMTlZQVmp4Mlp6aWluZkJHUDVRZVhuMkVpSzkweTI2UVRYV0FIZFRpdjRJcXJkR20wX2Y5ckk?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "선물은 240,000 Connecticut 어린이의 계정으로 250달러를 넣어, Brad Gerstner는 말한다 - 상인 동맹"
     },
     {
       "id": "america_first-news-2026-12-29-e9e15d7d256b19ea5977",
@@ -1521,7 +1571,8 @@
       "impactNote": "Theme coverage · Not holdings",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaC1NcXQtTU1pa0V3QTQ3eW9CMThMVUVWXzBVLUpkTlNCekpxQkxiQi1XZzI0X1VzZ2hNdXRjUzF5MVlzcm9zcnJRb3pRanp1TGJ1Mm02T0NDWXU0MXI1R3JmNHNKb3lnOWx2R0dpQjR2Rk9aNGowb0NNcXRpVWdQRmVoN1pndGhaLUxXc3d5d2R6RVlhVHlNbHd6c1RnZUdUNFp5YUl3OGF4VURrTjg00gG0AUFVX3lxTE5IUDFROHpDMGhZM1pRelFZelItOFlhYTk4ZlpZaVpwWjBuYUZoN2l4MFM2bjRFMDBjMEtyNXFsSF93eFBzcU43TW16XzNacEh1b0Vja0xRZkp5LTFMaE4wUUlfd1o4RUNsNkN0aWVtb1hQTHZELUtvR2N0QVROTjN2dF9JZW9QUVl6NzNTRVJFSDRKYy15WHRUMGxDNWNabzFvZGFSNlhHcnBtWlN3TnloUFZlbQ?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "트럼프 행정은 관세 환급의 1,000억 달러를 지불 - ABC 뉴스 - 뉴스, 최신 뉴스 및 동영상 파괴"
     },
     {
       "id": "berkshire-news-2026-12-28-bf6740521ce6a7c1b299",
@@ -1540,7 +1591,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUlFlRUR4R3RZSTNmYlRBUnFfSUhmWWctWXdlZjJFU2dEc1FKYVZyV3FkMmFyZjU3UmIwM0QxWVJWajlhNUxCbHpYbFJ5ZUVLN2czV3hnbW81Qmd0OHNUZnpWZTJzQ1BGNm9GMWYzSHN1TWNFQWw1aURKdUhhOVlBUGZ6WjNTcjQ3STFVVFMwa2tUMlFabmtyYU9VVXV5VThUdFJWZWlVOWhKY2FjN3F4MEdVUEtIci12ZFpyTkdn?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Berkshire Hathaway의 9 핵심 주식 보유는 작년에 Dividends에 25억 달러를 지불했습니다, 무엇에 10% 수확량 - Nasdaq"
     },
     {
       "id": "berkshire-news-2026-12-28-3225c431909f434b5bf8",
@@ -1579,7 +1631,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPY0ZoZW1ZVG1JQ3F5aXIwd3JBZmhOS0M3YjV5WGRleFJ5dEZQYkJsZWNPQU1MLVo2Z0VuenZLYWlOWFpvbDMxX1pDYzNtUUFsbnV4YTVHbTUwdERsRzJyaHdCUXlfU2t2MmU2Q1UxejZNV0NnYlhtWGxlZGw5VDMwNWVDMHpMQVRlQTUyTjlIMFpDV1FNNXJ5Y0VFbHJWMWRhaWVVLXZURlg5SlpR?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Carl Icahn은 250억 달러 다운입니다. 지금 신청은 종료됩니다 - 로스 앤젤레스 타임스"
     },
     {
       "id": "icahn-news-2026-12-28-50b9491914d630551ab8",
@@ -1618,7 +1671,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPaEFLM185Y2NhbkplOW5TZEFMOEUzOFNvbXZsa04wdzNtQjZ4WmZ0OWx3M0ljMXZHQ1k4dERRTGdGMGVXRUJZSVcwRFd0U05ueHhhNGgtZmkzMmk0bDE1Q3VSVTVUVDZMdVdPam80QUE5N3EwQUlUZDA1dmJGWlpxVjFNZ2J3aDhtaGhxc0NJN3hXMkJCZmppN3FZUElCbXpyU2lzTm9iWkRwckVBTGJ4NnJkamN4Mi1jcjJpLU1INF9TWUFuMFl6Ty1WalBMeS1McUVONU5yeVV6aDRQVURRYlUyYnlKS0JTaElCbW84SmtKYmtXSG9PWndhLWg5cUhj?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "억만 장자 Carl Icahn은 200억 달러 SpaceX Deal을 64%로 인수했습니다 - 글로브와 메일"
     },
     {
       "id": "berkshire-news-2026-12-27-1b185817121669689e82",
@@ -1657,7 +1711,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWU95MldMYmhJNzV5VXVwdDBXMndkWWJPUVdkMk1vanlaMzZCaElhd2NJSUdtOHB4Si1sblJXczRib2h1OGJNS01zRVhRcjZ2d054NGhmSFcwWGp1d3FSdERkQUxVNHBnUkVrYVAzbmstVF92czZWeGwwd3M1TUdkQTY5WGZpVy1VOVBDd1VoY25UWEdWLThvT0ljLVN1Zw?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Carl Icahn, Fortune의 96 퍼센트, 아래로 9억 3,200만 달러 - 업데이 트 뉴스"
     },
     {
       "id": "icahn-news-2026-12-27-86bef7603bba40715150",
@@ -1738,7 +1793,8 @@
       "impactNote": "Reported investment news; not an independently verified trade",
       "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOM3JvS0ZJM3l2ZTEtMmI5VXdGVzdFVFp2YS1yN1RwVG1ONUhSemwwSjd5c3NIVmkwMkFWUjhpR0F0czd1bk5ydzlLSmpjS0lxTDVUTkk2cTJqOE9GZHBYd2NSVjQ5eVBJLVduZVBqeEowc3l1amtOeUVpZjNWcDZIZmpTLVNqM1FfSEc2X1NWeUYwTWp5MmNpZ2lHLVVDVlF4QUFCZ1lOM2dyMVM3VFl6NTlNUG9TeGlheDlSdHk1eGFFOFpBOXA5NEVUWTZwOElxYm1nZUxTLUpOclh1b21oeVAzUng0Q2lk?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Anthropic 그냥 얻을 92% 달에. Aschenbrenner의 기금은 Run-Rate Revenue \"Plausibly Approaching 1조 달러\"를 참조하십시오. 이익을 가져 오거나 더 많은 것을 사십시오. (주)티코"
     },
     {
       "id": "america_first-news-2026-12-24-c1a6b4f646aede22a1b1",
