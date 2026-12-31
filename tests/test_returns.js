@@ -235,7 +235,7 @@ vm.runInContext(`
     const card = roastModel(scores);
     assert.equal(card.best.overall,scores.superResults[0].overall);
     assert.equal(card.mode,quickLabel());
-    assert(roastModel(scores,1).joke.join(' ').includes(lang==='ko'?'반도체':'chips'));
+    assert(roastModel(scores,0).joke.join(' ').includes(lang==='ko'?'반도체':'chips'));
     assert(card.meters.every(([,n])=>n>=0 && n<=100));
     assert(roastText(card).endsWith('https://jae-hur-01.github.io/gurumap/#quick-match'));
     assert(!roastText(card).includes('NVDA'));
@@ -261,7 +261,7 @@ vm.runInContext(`
       state.portfolio=[{ticker,shares:1,currentPrice:10,avgCost:10,sector:'Technology'}];
       const scores=computeSimilarityScores();
       const first=roastModel(scores);
-      assert.equal(roastModel(scores,1).joke,roastLines[key][0][i]);
+      assert.equal(first.joke,roastLines[key][0][i]);
       const next=roastModel(scores,1);
       assert.notEqual(first.joke,next.joke);
       assert.deepEqual(first.meters,next.meters);
@@ -285,7 +285,7 @@ vm.runInContext(`
   state.lang='en';
   state.matchPreview=quickRows(['SOXL','SNDK','WDC','MU','STX'],catalog);
   assert(state.matchPreview.every(h=>h.weight===20));
-  assert.equal(roastModel(computeSimilarityScores(),1).joke,roastLines.soxl[0][1]);
+  assert.equal(roastModel(computeSimilarityScores(),0).joke,roastLines.soxl[0][1]);
 }
 `,quickContext);
 console.log('Quick Match extended catalog and SOXL card passed');
@@ -337,7 +337,7 @@ vm.runInContext(`
     assert.equal(card.best.investor.id,inv.id);
     assert.equal(card.best.sharedTickers.length,5);
     assert.equal(card.title,lang==='ko'?'특이점 선발대':'The Singularity Scout');
-    assert.equal(card.joke,roastProfiles.situational.lines[0][lang==='ko'?0:1]);
+    assert.equal(roastModel(computeSimilarityScores(),1).joke,roastProfiles.situational.lines[0][lang==='ko'?0:1]);
   }
 }
 `,quickContext);
@@ -358,7 +358,7 @@ vm.runInContext(`
       state.lang=lang;
       const scores={...computeSimilarityScores(),superResults:[{investor,overall:38.2,sectorCosinePct:94.1}]};
       const m=roastModel(scores);
-      assert.equal(m.joke,profile.lines[0][lang==='ko'?0:1]);
+      assert.equal(roastModel(scores,1).joke,profile.lines[0][lang==='ko'?0:1]);
       assert(roastText(m).includes(m.caption));
       assert.equal(m.chemistry,lang==='ko'?'투자 궁합 94.1%':'Investment Chemistry 94.1%');
       assert(!roastText(m).includes('38.2%'));
