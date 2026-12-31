@@ -348,7 +348,7 @@ vm.runInContext(`
   assert.equal(Object.keys(roastProfiles).length,22);
   assert.equal(new Set(Object.values(investorArt)).size,24);
   assert.deepEqual([0,9.9,10,29.9,30,49.9,50,69.9,70,100].map(x=>roastTier(x,true)),
-    ['사실상 남남','사실상 남남','같은 주식시장에 살고 있음','같은 주식시장에 살고 있음','어딘가 닮은 구석이 있음','어딘가 닮은 구석이 있음','월가의 제자','월가의 제자','잃어버린 쌍둥이','잃어버린 쌍둥이']);
+    ['사실상 남남','사실상 남남','같은 주식시장에 살고 있음','같은 주식시장에 살고 있음','어딘가 닮은 구석이 있음','어딘가 닮은 구석이 있음','투자 취향이 꽤 비슷해요','투자 취향이 꽤 비슷해요','잃어버린 쌍둥이','잃어버린 쌍둥이']);
   for (const investor of SUPERINVESTORS) {
     const profile=roastProfiles[investor.id];
     assert(investorArt[investor.id].startsWith('data:image/webp;base64,'));
@@ -359,9 +359,9 @@ vm.runInContext(`
       const scores={...computeSimilarityScores(),superResults:[{investor,overall:38.2,sectorCosinePct:94.1}]};
       const m=roastModel(scores);
       assert.equal(m.joke,profile.lines[0][lang==='ko'?0:1]);
-      assert(roastText(m).includes(m.tier));
+      assert(roastText(m).includes(m.caption));
       assert.equal(m.chemistry,lang==='ko'?'투자 궁합 94.1%':'Investment Chemistry 94.1%');
-      assert(m.match.endsWith('38.2%'));
+      assert(!roastText(m).includes('38.2%'));
       assert.deepEqual(m.meters,roastModel(scores,4).meters);
       assert(m.meters.every(([,value])=>Number.isInteger(value)&&value>=1&&value<=99));
       cards.push(m.meters.map(([,value])=>value));
@@ -655,7 +655,7 @@ vm.runInContext(`
       assert(best.styleDNA>0 && best.styleDNA<=100 && best.themePct>0);
       const card=roastModel({...scores,superResults:[best]});
       assert(card.meters.every(([,v])=>Number.isFinite(v)));
-      assert(roastText(card).includes(dnaLabel(best)));
+      assert(roastText(card).includes(chemistryLabel(best)));
     }
   }
 }
@@ -724,8 +724,9 @@ vm.runInContext(`
     return result.length ? Math.round(result[0].ratio*shares13F) : 0;
   }
   assert.equal(netShares('ark','PSNL','71535D106',7119390,'2026-11-13'), -7118779);
-  assert.equal(netShares('soros','EVGO','30052F100',5518564,'2026-11-13'), 1595934);
-  assert.equal(netShares('soros','EVGO','30052F100',5518564,'2026-12-22'), 0);
+  // Snapshot is Sep 30. Include the three November buys (1,164,926) before filing.
+  assert.equal(netShares('soros','EVGO','30052F100',5518564,'2026-11-13'), 1595934 + 1164926);
+  assert.equal(netShares('soros','EVGO','30052F100',5518564,'2026-12-22'), 2760860);
   assert.equal(netShares('icahn','MNRO','610236101',5078573,'2026-11-13'), -5078573);
   assert.equal(netShares('icahn','CTRI','155923105',14336044,'2026-11-13'), -8099432);
   assert.equal(netShares('icahn','CTRI','155923105',14336044,'2026-11-13',{form4:true}), -2922525);
