@@ -39,7 +39,27 @@ vm.runInNewContext(app + `
   matchFilings = [{investorId:'ark',tier:'Form 4',dateISO:'2026-12-02',
     url:'https://www.sec.gov/Archives/edgar/data/1/123456789012345678/test.xml',
     activity:[{date:'2026-12-01',kind:'sell',symbol:'TXG',shares:100}]}];
-  state.exploreView='sync';
+  const panel={querySelector:()=>null};
+  globalThis.document={getElementById:()=>panel};
+  renderExplorer=()=>renderExplorerScenario(sample);
+  assert.equal(state.exploreView,'base');
+  assert.equal(explorerScenario(sample),null);
+  for(const lang of ['ko','en']){
+    state.lang=lang;
+    const before=JSON.stringify(state.signalOptions);
+    renderExplorer();
+    for(const view of ['sec','news','base','sec']){
+      panel.onclick({target:{closest:()=>({dataset:{view}})}});
+      assert.equal((panel.innerHTML.match(/data-view=/g)||[]).length,3);
+      assert(panel.innerHTML.includes('data-view="'+view+'" aria-pressed="true"'));
+      assert(panel.innerHTML.includes(lang==='ko'?'뉴스 기반 추정':'News estimate'));
+      assert(!/checkbox|sync/i.test(panel.innerHTML));
+      assert.equal(JSON.stringify(state.signalOptions),before);
+      assert(state.includeSignalsInMatch);
+    }
+  }
+  setEstimateOption(null,false);
+  assert.equal(state.exploreView,'sec');
   const rows=explorerChartHoldings(sample);
   assert(Math.abs(rows.find(h=>h.ticker==='TXG').weight-100*40/60)<1e-8);
   assert(Math.abs(rows.reduce((sum,h)=>sum+h.weight,0)-100)<1e-8);
