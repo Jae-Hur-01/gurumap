@@ -22,10 +22,16 @@ vm.runInNewContext(app + `
     return estimateChanges(inv,titles.map((headline,i)=>typeof headline==='string' ?
       {headline,investorId:'ark',category:'media',url:'https://example.org/'+i,dateISO:'2026-12-01'}:headline),state.signalOptions);
   }
+  for(const headline of ['ARK Invest buys Shopify shares - rumor','ARK Invest buys Shopify shares after selling Tesla'])
+    assert.equal(parseLooseNewsSignal({headline},inv,inv.holdings),null);
+  assert.equal(parseLooseNewsSignal({headline:'ARK Invest sells 1.2M shares of Shopify'},inv,
+    [{ticker:'SHOP',company:'Shopify',shares13F:10000000}]).fraction,0.12);
   const sale='Cathie Wood Sells $10 Million of Shopify Stock';
   const buy='ARK Invest buys SHOP';
   assert.equal(calc(sale,sale)[0].ratio,-0.02);
-  assert.equal(calc(buy)[0].ratio,0.05);
+  assert.equal(calc(buy)[0].ratio,0);
+  assert.equal(calc('ARK Invest sells SHOP',sale)[0].ratio,calc(sale,'ARK Invest sells SHOP')[0].ratio);
+  assert.equal(calc(buy)[0].direction,1);
   assert.equal(calc('ARK Invest buys $1 billion of Shopify')[0].ratio,0.25);
   assert.equal(calc(buy,sale,buy).length,0);
   for(const title of [sale+'?', 'Someone buys SHOP','ARK Invest may buy SHOP','ARK Invest buys SHOP and TSLA','ARK Invest buys SHOP last quarter'])
@@ -133,3 +139,4 @@ vm.runInNewContext(app + `
 }
 `,{assert,URL,window:{addEventListener(){}},navigator:{language:'en'}});
 console.log('Card captions and expanded news estimates passed');
+
