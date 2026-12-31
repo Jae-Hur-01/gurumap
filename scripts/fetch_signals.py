@@ -8,6 +8,19 @@ and Korean retail headlines into English (title_en) with local Argos.
 
 from __future__ import annotations
 
+try:
+    from .news_parser import (news_priority, news_title, news_event_tokens, same_news_event,
+                              deduplicate_news, investor_news_matches, NOISE_TITLE_RE)
+    from .news_translation import (USD_AMOUNT, mask_usd, restore_usd, normalize_ko_terms,
+                                   format_usd_ko, clean_korean_news)
+except ImportError:
+    from news_parser import (news_priority, news_title, news_event_tokens, same_news_event,
+                             deduplicate_news, investor_news_matches, NOISE_TITLE_RE)
+    from news_translation import (USD_AMOUNT, mask_usd, restore_usd, normalize_ko_terms,
+                                  format_usd_ko, clean_korean_news)
+
+
+
 import datetime as dt
 import hashlib
 import html
@@ -84,73 +97,6 @@ def translate_local_ko(cleaned: str) -> str | None:
     except Exception as exc:
         print(f"[warn] Local translation failed: {exc}", file=sys.stderr)
     return None
-
-
-USD_AMOUNT = re.compile(r"\$\s*\d+(?:,\d{3})*(?:\.\d+)?(?:\s*(?:trillion|billion|million|thousand|bn|[kmbt])(?![a-z]))?", re.I)
-
-
-def mask_usd(text):
-    amounts = []
-    def token(match):
-        amounts.append(match.group())
-        return f"USDAMT{len(amounts)}X"
-    return USD_AMOUNT.sub(token, text), amounts
-
-
-def restore_usd(result, amounts):
-    if not result or not amounts:
-        return result
-    if re.findall(r"USDAMT\d+X", result) != [f"USDAMT{i+1}X" for i in range(len(amounts))]:
-        return None
-    for i, amount in enumerate(amounts, 1):
-        result = result.replace(f"USDAMT{i}X", amount)
-    return result if USD_AMOUNT.findall(result) == amounts else None
-
-
-KO_NAME_GLOSSARY = (
-    ("필리프 라퐁", "필립 라퐁"),
-    ("댄 룹", "댄 롭"),
-    ("댄 로엡", "댄 롭"),
-    ("씨게이트", "시게이트"),
-    ("브래德", "브래드"),
-    ("버크셔 하바웨이", "버크셔 해서웨이"),
-)
-
-
-def format_usd_ko(amount: str) -> str:
-    m = re.fullmatch(r"\$\s*(\d+(?:,\d{3})*(?:\.\d+)?)\s*(trillion|billion|million|thousand|bn|[kmbt])?", amount.strip(), re.I)
-    if not m:
-        return amount
-    num = float(m.group(1).replace(",", ""))
-    unit = (m.group(2) or "").lower()
-    if not unit:
-        return f"{int(num):,}달러" if num.is_integer() else f"{num:,.2f}달러"
-    mult = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "bn": 1e9, "billion": 1e9, "t": 1e12, "trillion": 1e12}[unit]
-    total = round(num * mult)
-    parts = []
-    jo, rem = divmod(total, 10**12)
-    eok, rem = divmod(rem, 10**8)
-    man, won = divmod(rem, 10**4)
-    if jo:
-        parts.append(f"{jo:,}조")
-    if eok:
-        parts.append(f"{eok:,}억")
-    if man:
-        parts.append(f"{man:,}만")
-    if won and not (jo or eok or man):
-        return f"{total:,}달러"
-    if not parts:
-        return f"{total:,}달러"
-    return " ".join(parts) + " 달러"
-
-
-def normalize_ko_terms(text: str | None) -> str | None:
-    if not text:
-        return text
-    out = USD_AMOUNT.sub(lambda m: format_usd_ko(m.group()), text)
-    for src, dst in KO_NAME_GLOSSARY:
-        out = out.replace(src, dst)
-    return out
 
 
 def translate_to_ko(text: str) -> str | None:
@@ -385,7 +331,9 @@ def enrich_korean_translations(existing: list[dict], merged: list[dict]) -> int:
                     ko = ko.replace("68,268만 9천 달러", "$682,689")
                 if "Berkshire Hathaway" in source:
                     ko = ko.replace("버크셔 하웨이", "버크셔 해서웨이").replace("버크셔 하서웨이", "버크셔 해서웨이")
-                if USD_AMOUNT.findall(source) != USD_AMOUNT.findall(ko):
+                if (USD_AMOUNT.findall(source) != USD_AMOUNT.findall(ko)
+                        and not all(format_usd_ko(amount) in normalize_ko_terms(ko)
+                                    for amount in USD_AMOUNT.findall(source))):
                     item.pop(field, None)
                     if field == "title_ko":
                         item.pop("titleKoProvider", None)
@@ -847,128 +795,6 @@ def investor_news_url(ent: dict) -> str:
     return "https://news.google.com/rss/search?" + urlencode({"q": query, "hl": "en-US", "gl": "US", "ceid": "US:en"})
 
 
-TIER1_SOURCES = {"cnbc", "reuters", "bloomberg", "the wall street journal", "financial times", "associated press"}
-TIER2_SOURCES = {"thestreet", "yahoo finance", "business insider", "barron's", "marketwatch", "seeking alpha"}
-NOISE_TITLE_RE = re.compile(r"\?|should you buy|better buy|is it time to buy", re.I)
-
-
-def news_priority(item: dict) -> tuple:
-    title = str(item.get("headline", "")).lower()
-    transaction = bool(re.search(r"\b(buy|buys|bought|sell|sells|sold|stake|position|invests|options|purchase|trimmed|exit)\b", title))
-    is_noise = bool(NOISE_TITLE_RE.search(title))
-    source = str(item.get("source", "")).lower()
-    source_tier = 2 if source in TIER1_SOURCES else (1 if source in TIER2_SOURCES else 0)
-    return (not is_noise, item.get("dateISO", ""), transaction, source_tier, item.get("publishedAt", item.get("dateISO", "")))
-
-
-def news_title(item: dict) -> str:
-    title = str(item.get("headline") or item.get("title") or "").strip()
-    source = str(item.get("source") or "").strip()
-    if source and title.lower().endswith(" - " + source.lower()):
-        title = title[:-(len(source) + 3)]
-    return re.sub(r"[^a-z0-9가-힣]+", " ", title.lower()).strip()
-
-
-def news_event_tokens(item: dict) -> set[str]:
-    aliases = {"buys":"buy", "bought":"buy", "purchases":"buy", "purchased":"buy",
-               "sells":"sell", "sold":"sell", "shares":"share", "stocks":"stock"}
-    stop = {"a","an","the","of","in","on","to","for","as","and","with","by","is","says","that"}
-    return {aliases.get(w,w) for w in news_title(item).split() if w not in stop}
-
-
-def same_news_event(a: dict, b: dict) -> bool:
-    if a.get("investorId") != b.get("investorId"):
-        return False
-    ta, tb = news_title(a), news_title(b)
-    if ta and ta == tb:
-        return True
-    try:
-        da = dt.date.fromisoformat(str(a.get("publishedAt") or a.get("dateISO") or "")[:10])
-        db = dt.date.fromisoformat(str(b.get("publishedAt") or b.get("dateISO") or "")[:10])
-    except ValueError:
-        return False
-    if abs((da-db).days) > 3:
-        return False
-    x,y = news_event_tokens(a),news_event_tokens(b)
-    # A repeated specific transaction can be described with different wording.
-    # Require the same investor, asset, direction and exact dollar amount.
-    def meta_stake_signature(item):
-        title = str(item.get("headline") or item.get("title") or "").lower()
-        if not re.search(r"\bmeta\b", title) or not re.search(r"\b(?:opened|new|initiated)\b", title):
-            return None
-        amount = re.search(r"\$\s*(\d+(?:\.\d+)?)\s*(million|m)\b\s+(?:meta\b|stake\b)", title)
-        if not amount or not re.search(r"\b(?:stake|position)\b", title):
-            return None
-        return ("META", "new", float(amount.group(1)))
-    sa, sb = meta_stake_signature(a), meta_stake_signature(b)
-    if sa and sa == sb:
-        return True
-    if (x & {"buy","sell"}) != (y & {"buy","sell"}):
-        return False
-    if {w for w in x if w.isdigit()} != {w for w in y if w.isdigit()}:
-        return False
-    return len(x & y) >= 5 and len(x & y) / max(1,len(x | y)) >= 0.72
-
-
-def deduplicate_news(rows: list[dict]) -> list[dict]:
-    kept = []
-    for row in sorted(rows, key=news_priority, reverse=True):
-        if not any(same_news_event(row, prev) for prev in kept):
-            kept.append(row)
-    return kept
-
-
-ENTITY_EXCLUDE_RE = {
-    "bridgewater": re.compile(r"\b(bancshares|basketball|township|council|police|legal notices|local roads|high school|soccer|football|baseball)\b", re.I),
-}
-
-
-def clean_korean_news(text):
-    text = str(text or "")
-    for old,new in {"브래德":"브래드", "버크셔 하바웨이":"버크셔 해서웨이",
-                    "버크셔 하웨이":"버크셔 해서웨이", "필립 라퐁":"필리프 라퐁"}.items():
-        text = text.replace(old,new)
-    def amount(m):
-        from decimal import Decimal
-        units={"million":Decimal(100), "billion":Decimal(10), "trillion":Decimal(1)}
-        value=Decimal(m[1].replace(",",""))*units[m[2].lower()]
-        return format(value.normalize(),'f') + {"million":"만 달러","billion":"억 달러","trillion":"조 달러"}[m[2].lower()]
-    return re.sub(r"\$([\d,]+(?:\.\d+)?)\s*(million|billion|trillion)\b",amount,text,flags=re.I)
-
-
-def investor_news_matches(item: dict, ent: dict) -> bool:
-    """Require explicit headline evidence, not merely an RSS search match."""
-    raw_title = str(item.get("headline") or item.get("title") or "")
-    exclude = ENTITY_EXCLUDE_RE.get(ent["id"])
-    if exclude and exclude.search(raw_title):
-        return False
-    title = news_title(item)
-    if ent['id'] == 'bridgewater':
-        return bool(re.search(r"\b(?:ray dalio|bridgewater associates|bridgewater fund|bridgewater hedge fund)\b", title)) and not re.search(r"\b(?:bancshares|basketball|legal notices|local roads)\b", title)
-    aliases = {
-        "berkshire": ["Warren Buffett", "Berkshire Hathaway"],
-        "scion": ["Burry"],
-        "thirdpoint": ["Daniel Loeb"],
-        "duquesne": ["Druckenmiller", "Duquesne"],
-        "oaktree": ["Brookfield"],
-        "appaloosa": ["Appaloosa"],
-        "baupost": ["Baupost"],
-        "ark": ["Cathie Wood", "ARK Invest"],
-        "situational": ["Aschenbrenner"],
-    }
-    if ent["id"] == "bridgewater":
-        names = ["Bridgewater Associates", "Ray Dalio", "Dalio"]
-    else:
-        names = [ent.get("name", "")] + aliases.get(ent["id"], [])
-        if ent["id"] != "oaktree":
-            names.append(ent.get("firm", ""))
-    for name in names:
-        normalized = news_title({"headline": name})
-        if normalized and re.search(r"(?<!\w)" + re.escape(normalized) + r"(?!\w)", title):
-            return True
-    return False
-
-
 def fetch_investor_news(ent: dict, cutoff_date: dt.date, user_agent: str) -> list[dict]:
     rows = _fetch_media_rss_news(investor_news_url(ent), ent["id"], "MEDIA",
         "Google News RSS", "Reported investment news; not an independently verified trade",
@@ -1197,4 +1023,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
