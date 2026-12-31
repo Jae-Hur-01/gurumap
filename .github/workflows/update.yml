@@ -54,30 +54,43 @@ jobs:
       - name: Validate data before publishing
         run: python scripts/validate_data.py
 
-      - name: Commit updated data/signals.json if changed
+      - name: Publish signals with regeneration on concurrent updates
+        env:
+          GURUMAP_LOCAL_TRANSLATION: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'GuruMap/1.0 (https://jae-hur-01.github.io/gurumap/)' }}
         run: |
-          if git diff --quiet data/signals.json; then
-            echo "No changes to data/signals.json"
-            exit 0
-          fi
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/signals.json
-          git commit -m "chore: update SEC EDGAR signals"
-          # PR merges can advance the branch outside our data-write concurrency group.
           branch="$GITHUB_REF_NAME"
+          regenerate() {
+            # This is the disposable Actions checkout, never a developer workspace.
+            git reset --hard FETCH_HEAD
+            python3 scripts/fetch_signals.py
+            file="$RUNNER_TEMP/sec-findings.md"
+            rm -f "$file"
+            python3 scripts/audit_sec.py --repair --findings-file "$file" || test -s "$file"
+            test -f "$file"
+            python scripts/validate_data.py
+          }
           for attempt in 1 2 3; do
             git fetch origin "refs/heads/$branch"
-            if ! git diff --quiet HEAD^ FETCH_HEAD -- data/signals.json; then
-              echo "::error::Signals changed upstream. Regenerate from the latest checkout."
-              exit 1
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+              echo "Upstream changed. Regenerating signals using the latest code and data."
+              regenerate
             fi
-            git rebase FETCH_HEAD
+            if git diff --quiet -- data/signals.json; then
+              echo "Signals are already current."
+              exit 0
+            fi
             python scripts/validate_data.py
+            git add data/signals.json
+            git commit -m "chore: update SEC EDGAR signals"
             if git push origin "HEAD:refs/heads/$branch"; then
               exit 0
             fi
-            if [ "$attempt" -lt 3 ]; then sleep "$((attempt * 2))"; fi
+            # Fetch and regenerate on the next attempt, including code-only merges.
           done
           echo "::error::Could not publish signals after three attempts."
           exit 1
