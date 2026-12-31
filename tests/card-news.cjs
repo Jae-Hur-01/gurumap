@@ -33,7 +33,18 @@ vm.runInNewContext(app + `
   assert.equal(calc(sale,{investorId:'ark',tier:'Form 4',dateISO:'2026-12-02',
     url:'https://www.sec.gov/Archives/edgar/data/1/123456789012345678/doc.xml',
     activity:[{date:'2026-12-01',kind:'buy',symbol:'SHOP',shares:11}]})[0].ratio,0.11);
-  assert.match(weightComparison({ticker:'GOOG',weight:2},{positionWeights:{GOOGL:4}}),/0.0%/);
+  assert.match(weightComparison({ticker:'GOOG',weight:2},{appliedReasons:[],positionWeights:{GOOGL:4}}),/0.0%/);
+  const sample = {...inv,category:'superinvestor',verificationStatus:'xml_parsed',
+    holdings:[...inv.holdings,{ticker:'TXG',weight:80,shares13F:200}]};
+  matchFilings = [{investorId:'ark',tier:'Form 4',dateISO:'2026-12-02',
+    url:'https://www.sec.gov/Archives/edgar/data/1/123456789012345678/test.xml',
+    activity:[{date:'2026-12-01',kind:'sell',symbol:'TXG',shares:100}]}];
+  state.exploreView='sync';
+  const rows=explorerChartHoldings(sample);
+  assert(Math.abs(rows.find(h=>h.ticker==='TXG').weight-100*40/60)<1e-8);
+  assert(Math.abs(rows.reduce((sum,h)=>sum+h.weight,0)-100)<1e-8);
+  state.exploreView='base';
+  assert.equal(explorerChartHoldings(sample)[1].weight,80);
   setEstimateOption('newsLoose',false);
   assert.equal(calc(sale).length,0);
 }
