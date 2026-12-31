@@ -510,7 +510,7 @@ def exhibit_rows(raw):
 def schedule_a_url(index, accession):
     links = []
     for label, row in exhibit_rows(index):
-        if not re.match(r"^\d+ SCHEDULE A(?: \(TRANSACTIONS\))? ", label, re.I):
+        if not re.match(r"^\d+ (?:SCHEDULE A(?: \(TRANSACTIONS\))?|TRADING DATA|TRANSACTIONS IN THE PAST 60 DAYS) ", label, re.I):
             continue
         link = re.search(r"""href=["'](/Archives/edgar/data/\d+/\d{18}/[\w.-]+\.html?)["']""", row, re.I)
         if link and link[1].split("/")[-2] == accession:
@@ -521,11 +521,14 @@ def schedule_a_url(index, accession):
 def parse_schedule_a(raw, cusip, filed):
     """Accept a complete supported common-stock table, including repeated fills."""
     headers = {
+        "Trade Date Shares Purchased (Sold) Price Per Share ($)": "signed",
         "Trade Date Shares Purchased (Sold) Price Per Share ($) Price Range ($)": "signed",
         "Reporting Person Date Nature Shares of Common Stock Price": "labeled",
+        "Entity Trade Date Buy/Sell No. of Shares / Quantity Unit Cost / Proceeds Security": "trading",
     }
     layout = None
     trades = []
+    transfers = {}
     for row, _ in exhibit_rows(raw):
         if row in headers:
             if layout:
@@ -537,22 +540,43 @@ def parse_schedule_a(raw, cusip, filed):
         if row.startswith("*") and not re.search(r"\d+/\d+/", row):
             continue
         if layout == "signed":
-            match = re.fullmatch(r"(\d+/\d+/\d{4}) (\([\d,]+\)|[\d,]+)\*? \d+(?:\.\d+)?(?: \d+(?:\.\d+)? - \d+(?:\.\d+)?)?", row)
+            match = re.fullmatch(r"(\d+/\d+/\d{4})\*? (\([\d,]+\)|[\d,]+)\*? \d+(?:\.\d+)?(?: \d+(?:\.\d+)? - \d+(?:\.\d+)?)?", row)
             if not match:
                 raise ValueError("unknown signed trade row")
             date, amount = match.groups()
             kind = "sell" if amount.startswith("(") else "buy"
+        elif layout == "trading":
+            match = re.fullmatch(r".+? (\d+/\d+/\d{4}) (Buy|Sell) ([\d,]+) \$\d+(?:\.\d+)? Common Stock", row)
+            if not match:
+                raise ValueError("unknown Trading Data row")
+            date, direction, amount = match.groups()
+            kind = direction.lower()
         else:
-            match = re.fullmatch(r".+? (\d+/\d+/\d{4}) (Sale|Purchase) of (?:Shares of )?Common Stock .*?([\d,]+) \$[\d.]+", row)
+            # A paired internal transfer is not a market trade. Require both legs.
+            sent = re.fullmatch(r"(.+?) (\d+/\d+/\d{4}) Contribution of Shares of Common Stock by \1 to (.+?) \(([\d,]+)\) --", row)
+            received = re.fullmatch(r"(.+?) (\d+/\d+/\d{4}) Receipt of Shares of Common Stock from (.+?) ([\d,]+) --", row)
+            if sent or received:
+                party, day, other, count = (sent or received).groups()
+                date = dt.datetime.strptime(day, "%m/%d/%Y").date().isoformat()
+                if date > filed or not re.fullmatch(r"(?:[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)", count):
+                    raise ValueError("invalid transfer")
+                key = (date, party if sent else other, other if sent else party, count)
+                transfers[key] = transfers.get(key, 0) + (1 if sent else -1)
+                continue
+            match = re.fullmatch(r".+? (\d+/\d+/\d{4}) (Sale|Purchase) of (?:Shares of )?Common Stock .*? (\([\d,]+\)|[\d,]+) \$[\d.]+", row)
             if not match:
                 raise ValueError("unknown trade description")
             date, direction, amount = match.groups()
             kind = "sell" if direction == "Sale" else "buy"
+            if kind == "buy" and amount.startswith("("):
+                raise ValueError("inconsistent purchase quantity")
         date = dt.datetime.strptime(date, "%m/%d/%Y").date().isoformat()
         amount = amount.strip("()")
         if date > filed or not re.fullmatch(r"(?:[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)", amount):
             raise ValueError("invalid date or quantity")
         trades.append(dict(kind=kind, shares=amount.replace(",", ""), date=date, cusip=cusip))
+    if any(transfers.values()):
+        raise ValueError("unpaired internal transfer")
     if not trades:
         raise ValueError("unrecognized or empty Schedule A")
     return trades
@@ -657,7 +681,7 @@ def extract_recent_signals(
 
         tier, action, form_label = TARGET_FORMS[form]
         # A burst of amendments can exceed the two-card feed limit between runs.
-        limit = 12 if tier == "Schedule 13D" and investor_id in {"soros", "icahn"} else 2
+        limit = 12 if tier == "Schedule 13D" else 2
         if not full_history and sum(row["tier"] == tier for row in out) >= limit:
             continue
         ticker = "13F" if form.startswith("13F") else ("FORM4" if form == "4" else "13D/G")
@@ -997,8 +1021,8 @@ def main() -> int:
 
     for ent in load_superinvestors():
         investor_id, name, firm, cik10 = ent["id"], ent["name"], ent["firm"], ent["cik"]
-        if ent.get("status") == "archived":
-            print(f"[skip] {name} ({cik10}): archived entity")
+        if ent.get("status", "active") != "active":
+            print(f"[skip] {name} ({cik10}): inactive entity")
             continue
         try:
             payload = fetch_edgar_submissions(cik10, user_agent)
@@ -1015,8 +1039,8 @@ def main() -> int:
                 counts[tier] = counts.get(tier, 0) + 1
                 if counts[tier] <= 2:
                     items.append(row)
-            if investor_id in {"icahn", "soros"}:
-                collect_schedules(history, user_agent, schedules)
+            # Use every active manager’s full filing history, before feed truncation.
+            collect_schedules(history, user_agent, schedules)
             fetched.extend(items)
             successes += 1
             print(f"[ok] {name} ({cik10}): {len(items)} recent filing(s)")

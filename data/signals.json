@@ -2485,6 +2485,126 @@
           "cusip": "30052F100"
         }
       ]
+    },
+    "edgar-icahn-000153949726002326": {
+      "investorId": "icahn",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-08-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726002326/n2779_x402-exh1.htm",
+      "activity": [
+        {
+          "kind": "sell",
+          "shares": "1014130",
+          "date": "2026-08-17",
+          "cusip": "477143101"
+        },
+        {
+          "kind": "sell",
+          "shares": "2073606",
+          "date": "2026-08-18",
+          "cusip": "477143101"
+        },
+        {
+          "kind": "sell",
+          "shares": "2421326",
+          "date": "2026-08-19",
+          "cusip": "477143101"
+        },
+        {
+          "kind": "sell",
+          "shares": "2620771",
+          "date": "2026-08-20",
+          "cusip": "477143101"
+        }
+      ]
+    },
+    "edgar-situational-000091957426004796": {
+      "investorId": "situational",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-08-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000091957426004796/p15041452ex99_2.htm",
+      "activity": [
+        {
+          "kind": "sell",
+          "shares": "134011",
+          "date": "2026-07-14",
+          "cusip": "21874A106"
+        },
+        {
+          "kind": "sell",
+          "shares": "265989",
+          "date": "2026-07-15",
+          "cusip": "21874A106"
+        },
+        {
+          "kind": "sell",
+          "shares": "5759539",
+          "date": "2026-08-03",
+          "cusip": "21874A106"
+        },
+        {
+          "kind": "sell",
+          "shares": "5759539",
+          "date": "2026-08-03",
+          "cusip": "21874A106"
+        }
+      ]
+    },
+    "edgar-thirdpoint-000089914026001108": {
+      "investorId": "thirdpoint",
+      "tier": "Schedule 13D",
+      "dateISO": "2026-10-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/1040273/000089914026001108/ex99-3.htm",
+      "activity": [
+        {
+          "kind": "sell",
+          "shares": "8300",
+          "date": "2026-08-31",
+          "cusip": "092667104"
+        },
+        {
+          "kind": "buy",
+          "shares": "8300",
+          "date": "2026-08-31",
+          "cusip": "092667104"
+        },
+        {
+          "kind": "sell",
+          "shares": "35200",
+          "date": "2026-09-30",
+          "cusip": "092667104"
+        },
+        {
+          "kind": "buy",
+          "shares": "35200",
+          "date": "2026-09-30",
+          "cusip": "092667104"
+        },
+        {
+          "kind": "buy",
+          "shares": "38343",
+          "date": "2026-10-12",
+          "cusip": "092667104"
+        },
+        {
+          "kind": "buy",
+          "shares": "20400",
+          "date": "2026-10-12",
+          "cusip": "092667104"
+        },
+        {
+          "kind": "buy",
+          "shares": "42668",
+          "date": "2026-10-13",
+          "cusip": "092667104"
+        },
+        {
+          "kind": "buy",
+          "shares": "25100",
+          "date": "2026-10-13",
+          "cusip": "092667104"
+        }
+      ]
     }
   },
   "filingActivity": {
