@@ -6892,34 +6892,21 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const names = profile && roastNames[id];
       const personal = profile ? profile.lines : [];
       const specific = categories.flatMap(key=>roastLines[key]);
-      // Lead with the match. Alternate applicable holdings jokes before the general pool.
+      // Lead with the user's portfolio joke (or general fallback). Alternate investor jokes after.
+      const primary = specific.length ? specific : roastLines.general;
       const choices = [];
-      for (let i=0;i<Math.max(personal.length,specific.length);i++) {
+      for (let i=0;i<Math.max(primary.length,personal.length);i++) {
+        if (primary[i]) choices.push(primary[i]);
         if (personal[i]) choices.push(personal[i]);
-        if (specific[i]) choices.push(specific[i]);
       }
-      if (!profile || !specific.length) choices.push(...roastLines.general);
       const joke = choices[offset % choices.length][ko?0:1];
-      const labels = profile ? profile.labels[ko?0:1] :
-        pick(['섹터 집중력','ETF 애착','야수의 심장'],['Sector focus','ETF affinity','Nerves of steel']);
-      // Playful proxies. These never enter the actual match score.
-      const conviction = best.overall;
-      const ai = share(/^(SHAZ|CLSK|FRMI|IREN|BTDR|NBIS|CRWV|NVDA|AMD|AVGO|PLTR|AI)$/);
+      const labels = pick(['섹터 집중력','종목 몰빵도','야수의 심장'],['Sector focus','Concentration','Nerves of steel']);
+      // Pure portfolio-based playful proxies. Independent of the selected investor.
+      const focusScore = 12 + focus*.56 + largest*.36;
+      const top3 = holdings.map(p => p.weight).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
+      const concentration = largest*.62 + top3*.38;
       const thrill = 6 + leverage*1.2 + tech*.36 + chips*.22 + largest*.24;
-      const traits = {
-        steady: 56 + conviction*.37 + funds*.21 - leverage*.9 - tech*.16,
-        grip: 29 + largest*.43 + focus*.28 + conviction*.33 - funds*.18,
-        focus: 12 + focus*.46 + largest*.32 + conviction*.24,
-        spread: 101 - focus*.58 - largest*.32 + funds*.17,
-        calm: 93 - thrill*.82 - conviction*.18,
-        hedge: 24 + conviction*.54 + share(/^(SQQQ|SOXS|SPXS|SH|PSQ)$/)*1.5 + focus*.2,
-        future: 25 + tech*.38 + ai*.4 + conviction*.35,
-        thrill, funds
-      };
-      // A stronger match gives more weight to the character's comic exaggeration.
-      const values = profile
-        ? profile.traits.map((key,i)=>traits[key]+profile.tilt[i]*(0.45+0.55*conviction/100))
-        : [traits.focus,funds,thrill];
+      const values = [focusScore, concentration, thrill];
       // Temper only the playful meters for smaller samples, never the match itself.
       const strength = isQuickMatch() ? Math.min(1, Math.sqrt(holdings.length / QUICK_RECOMMENDED)) : 1;
       return {
@@ -6928,7 +6915,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         best, joke, meters: labels.map((label,i)=>[label,Math.max(1,Math.min(99,Math.round(50 + (values[i]-50)*strength)))]),
         mode: isQuickMatch() ? quickLabel() : holdings.some(isDemoPosition) ? pick('예시 포트폴리오','Demo portfolio') : pick('내 포트폴리오','My portfolio'),
         chemistry: chemistryLabel(best),
-        note: pick('선택한 투자자 기준 · 재미로 보는 성향 점수', 'Just for fun · Traits vary by selected investor'),
+        note: pick('내 포트폴리오 기준 · 재미로 보는 성향 점수', 'Based on your portfolio · Just for fun'),
         cta: pick('넌 누구랑 닮았어?', 'Who’s your match?'),
         prompt: isQuickMatch()
           ? pick(`나도 ${holdings.length}종목으로 해보기`, `Try it with ${holdings.length} stocks!`)

@@ -88,6 +88,34 @@ vm.runInNewContext(app + `
   assert.equal(explorerChartHoldings(sample)[1].weight,80);
   setEstimateOption('newsLoose',false);
   assert.equal(calc(sale).length,0);
+  // Roast card separation: meters & default joke stay invariant across targets
+  state.matchPreview = null;
+  state.portfolio = [
+    {ticker:'NVDA',company:'NVIDIA',shares:1,currentPrice:50,avgCost:50,weight:50,sector:'Technology'},
+    {ticker:'AAPL',company:'Apple',shares:1,currentPrice:50,avgCost:50,weight:50,sector:'Technology'},
+  ];
+  const baseScores = computeSimilarityScores();
+  const targets = [
+    {investor:{id:'situational',category:'superinvestor',name:'Leopold'},overall:42,sectorCosinePct:96.4},
+    {investor:{id:'berkshire',category:'superinvestor',name:'Buffett'},overall:18,sectorCosinePct:22.1},
+    {investor:{id:'icahn',category:'superinvestor',name:'Icahn'},overall:9,sectorCosinePct:11.5},
+  ];
+  const cards = targets.map(sr => roastModel({...baseScores,superResults:[sr]},0));
+  assert.deepEqual(cards[0].meters,cards[1].meters);
+  assert.deepEqual(cards[0].meters,cards[2].meters);
+  assert.equal(cards[0].joke,cards[1].joke);
+  assert.equal(cards[0].joke,cards[2].joke);
+  assert.notEqual(cards[0].title,cards[1].title);
+  assert.notEqual(cards[0].caption,cards[1].caption);
+  assert.notEqual(cards[0].chemistry,cards[1].chemistry);
+  // Empty specific fallback leads with roastLines.general[0]
+  state.portfolio = [
+    {ticker:'JNJ',company:'Johnson & Johnson',shares:1,currentPrice:100,avgCost:100,weight:50,sector:'Healthcare'},
+    {ticker:'PG',company:'Procter & Gamble',shares:1,currentPrice:100,avgCost:100,weight:50,sector:'Consumer Defensive'},
+  ];
+  const fallbackScores = computeSimilarityScores();
+  const fbCard = roastModel({...fallbackScores,superResults:[targets[0]]},0);
+  assert.equal(fbCard.joke,roastLines.general[0][state.lang==='ko'?0:1]);
 }
 `,{assert,URL,window:{addEventListener(){}},navigator:{language:'en'}});
 console.log('Card captions and expanded news estimates passed');
