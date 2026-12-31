@@ -481,7 +481,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           </div>
 
           <div id="explorer-scenario" class="text-xs"></div>
-      <div id="explorer-activity"></div>
+      <div id="explorer-activity"></div><div id="explorer-news"></div>
           <!-- Sector Legend -->
           <div id="sector-legend" class="flex flex-wrap gap-x-3 gap-y-1.5 mb-4 text-[11px]"></div>
 
@@ -4791,6 +4791,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const investor = filtered.find(i => i.id === getSelectedExplorerId());
       renderExplorerScenario(investor);
       document.getElementById('explorer-activity').innerHTML = activityHTML(investor, getSignalsForInvestor(investor.id));
+      const news = groupDuplicateNews(getSignalsForInvestor(investor.id).filter(row => inferSignalTier(row, investor) === 'News'));
+      document.getElementById('explorer-news').innerHTML =
+        '<h3 class="font-bold mt-4 mb-2">' + (state.lang==='ko'?'투자자 뉴스':'Investor news') + '</h3>' +
+        (news.length ? news.map(row => '<a class="block border rounded-lg p-3 mb-2" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(getSignalExternalLink(row,investor).url)+'">'+escapeHtml(newsHeadline(row))+'<span class="block text-xs">'+escapeHtml(row.dateISO || '')+' · '+escapeHtml(newsSource(row) || '')+'</span></a>').join('') :
+        '<p class="text-sm">'+(state.lang==='ko'?'최근 수집된 뉴스가 없어요.':'No recent news available.')+'</p>');
+
       const invSim = scoreById[investor.id];
 
       const heading = document.getElementById('explorer-investor-name');
