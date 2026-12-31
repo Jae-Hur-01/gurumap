@@ -113,3 +113,14 @@ class ScheduleATests(unittest.TestCase):
         events = parse_schedule_a(raw, '21874A106', '2026-08-04')
         self.assertEqual([(e['kind'], e['date'], e['shares']) for e in events],
                          [('sell', '2026-08-03', '5759539')]*2)
+
+    def test_paired_transfers_do_not_hide_open_market_sales(self):
+        from scripts.fetch_signals import parse_schedule_a
+        raw = b"""<tr><td>Reporting Person Date Nature Shares of Common Stock Price</td></tr>
+        <tr><td>A LP 8/16/2026 Contribution of Shares of Common Stock by A LP to B LP (10,167,730) --</td></tr>
+        <tr><td>B LP 8/16/2026 Receipt of Shares of Common Stock from A LP 10,167,730 --</td></tr>
+        <tr><td>B LP 8/17/2026 Sale of Shares of Common Stock in the Open Market (1,014,130) $5.28</td></tr>"""
+        events = parse_schedule_a(raw, '477143101', '2026-08-20')
+        self.assertEqual([(r['kind'], r['shares']) for r in events], [('sell','1014130')])
+        with self.assertRaisesRegex(ValueError, 'unpaired'):
+            parse_schedule_a(raw.replace(b'from A LP', b'from C LP'), '477143101', '2026-08-20')
