@@ -29,6 +29,7 @@ KO_NAME_GLOSSARY = (
     ("씨게이트", "시게이트"),
     ("브래德", "브래드"),
     ("버크셔 하바웨이", "버크셔 해서웨이"),
+    ("버크셔 하웨이", "버크셔 해서웨이"),
 )
 
 
@@ -52,8 +53,8 @@ def format_usd_ko(amount: str) -> str:
         parts.append(f"{eok:,}억")
     if man:
         parts.append(f"{man:,}만")
-    if won and not (jo or eok or man):
-        return f"{total:,}달러"
+    if won:
+        parts.append(f"{won:,}")
     if not parts:
         return f"{total:,}달러"
     return " ".join(parts) + " 달러"
@@ -68,16 +69,5 @@ def normalize_ko_terms(text: str | None) -> str | None:
     return out
 
 
-def clean_korean_news(text):
-    text = str(text or "")
-    for old,new in {"브래德":"브래드", "버크셔 하바웨이":"버크셔 해서웨이",
-                    "버크셔 하웨이":"버크셔 해서웨이", "필립 라퐁":"필리프 라퐁"}.items():
-        text = text.replace(old,new)
-    def amount(m):
-        from decimal import Decimal
-        units={"million":Decimal(100), "billion":Decimal(10), "trillion":Decimal(1)}
-        value=Decimal(m[1].replace(",",""))*units[m[2].lower()]
-        return format(value.normalize(),'f') + {"million":"만 달러","billion":"억 달러","trillion":"조 달러"}[m[2].lower()]
-    return re.sub(r"\$([\d,]+(?:\.\d+)?)\s*(million|billion|trillion)\b",amount,text,flags=re.I)
-
-
+def clean_korean_news(text: str | None) -> str:
+    return normalize_ko_terms(text) or ""
