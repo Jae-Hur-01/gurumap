@@ -528,6 +528,7 @@ def parse_schedule_a(raw, cusip, filed):
     }
     layout = None
     trades = []
+    transfers = {}
     for row, _ in exhibit_rows(raw):
         if row in headers:
             if layout:
@@ -551,16 +552,31 @@ def parse_schedule_a(raw, cusip, filed):
             date, direction, amount = match.groups()
             kind = direction.lower()
         else:
-            match = re.fullmatch(r".+? (\d+/\d+/\d{4}) (Sale|Purchase) of (?:Shares of )?Common Stock .*?([\d,]+) \$[\d.]+", row)
+            # A paired internal transfer is not a market trade. Require both legs.
+            sent = re.fullmatch(r"(.+?) (\d+/\d+/\d{4}) Contribution of Shares of Common Stock by \1 to (.+?) \(([\d,]+)\) --", row)
+            received = re.fullmatch(r"(.+?) (\d+/\d+/\d{4}) Receipt of Shares of Common Stock from (.+?) ([\d,]+) --", row)
+            if sent or received:
+                party, day, other, count = (sent or received).groups()
+                date = dt.datetime.strptime(day, "%m/%d/%Y").date().isoformat()
+                if date > filed or not re.fullmatch(r"(?:[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)", count):
+                    raise ValueError("invalid transfer")
+                key = (date, party if sent else other, other if sent else party, count)
+                transfers[key] = transfers.get(key, 0) + (1 if sent else -1)
+                continue
+            match = re.fullmatch(r".+? (\d+/\d+/\d{4}) (Sale|Purchase) of (?:Shares of )?Common Stock .*? (\([\d,]+\)|[\d,]+) \$[\d.]+", row)
             if not match:
                 raise ValueError("unknown trade description")
             date, direction, amount = match.groups()
             kind = "sell" if direction == "Sale" else "buy"
+            if kind == "buy" and amount.startswith("("):
+                raise ValueError("inconsistent purchase quantity")
         date = dt.datetime.strptime(date, "%m/%d/%Y").date().isoformat()
         amount = amount.strip("()")
         if date > filed or not re.fullmatch(r"(?:[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)", amount):
             raise ValueError("invalid date or quantity")
         trades.append(dict(kind=kind, shares=amount.replace(",", ""), date=date, cusip=cusip))
+    if any(transfers.values()):
+        raise ValueError("unpaired internal transfer")
     if not trades:
         raise ValueError("unrecognized or empty Schedule A")
     return trades
