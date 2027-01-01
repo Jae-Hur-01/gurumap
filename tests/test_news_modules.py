@@ -33,3 +33,27 @@ class NewsModuleTests(unittest.TestCase):
         self.assertIn("주당 208달러에", clean_korean_news(translated, original))
         self.assertEqual(clean_korean_news(translated, "A sale worth $208"), translated)
         self.assertEqual(normalize_ko_terms("$1.2 Trillion"), "1조 2,000억 달러")
+
+    def test_bridgewater_feed_quality(self):
+        from scripts.news_parser import repair_news_headline
+        ent = {"id": "bridgewater", "name": "Ray Dalio", "firm": "Bridgewater Associates"}
+        def article(headline, source="Yahoo Finance", day="2026-12-31"):
+            return dict(headline=f"{headline} - {source}", source=source, dateISO=day,
+                        investorId="bridgewater", tier="News", category="media")
+
+        full = article("Ray Dalio Was the Only Employee Left at Bridgewater After One Bad Bet")
+        clipped = article("Ray Dalio Was the Only Employee Left at Bridgewater After...", "LSBR", "2027-01-01")
+        self.assertEqual(deduplicate_news([clipped, full]), [full])
+        unrelated_recap = article("Ray Dalio Was the Only Employee Left at Bridgewater After a Restructuring")
+        self.assertEqual(len(deduplicate_news([clipped, unrelated_recap])), 2)
+        self.assertFalse(investor_news_matches(article(
+            "Ray Dalio: Habits shape life experiences and manage negative emotions", "Traders Union"), ent))
+        self.assertFalse(investor_news_matches(article(
+            "Ray Dalio and others on Superintelligence｜Sourcery", "finance.biggo.com"), ent))
+        self.assertTrue(investor_news_matches(article("Ray Dalio discusses US debt markets", "Traders Union"), ent))
+        toi = article("Ray Dalio announces nearly $60 million gift for Connecticut children through Trump Accoun",
+                      "The Times of India")
+        corrected = repair_news_headline(toi)
+        self.assertTrue(corrected["headline"].endswith("Trump Accounts - The Times of India"))
+        self.assertEqual(repair_news_headline(corrected), corrected)
+        self.assertTrue(toi["headline"].endswith("Trump Accoun - The Times of India"))
