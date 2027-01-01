@@ -1411,8 +1411,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
         <div class="flex items-center justify-between gap-2">
           <p class="text-[11px] text-slate-500 dark:text-slate-400"><span data-i18n="csv.orPaste">Or paste rows directly:</span> <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-[10px]">ticker, shares, avgCost, currentPrice</code></p>
-          <button id="btn-fill-csv-sample" type="button" data-i18n="csv.insertExample" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline shrink-0">Insert Example</button>
+          <button id="btn-fill-csv-sample" type="button" data-i18n="csv.insertExample" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline shrink-0">Try a demo match</button>
         </div>
+        <p class="text-xs text-slate-500" data-i18n="csv.saveHint">Import saves holdings in this browser. Demo match opens separately.</p>
         <textarea id="csv-textarea" rows="5" placeholder="NVDA, 15, 110.00, 138.40&#10;TSLA, 10, 240.00, 325.50&#10;BRK.B, 8, 410.00, 462.20" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500/40"></textarea>
 
         <div id="csv-detected-msg" class="hidden text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 dark:bg-blue-900/35 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60"></div>
@@ -1698,9 +1699,13 @@ body:not(.feed-pending) #feed-startup { display:none; }
     }
 
     function readableIssuer(name) {
-      if (!name || !/^[A-Z0-9 &.,'()-]+$/.test(name)) return name;
-      return name.replace(/\bFINL\b/g,'FINANCIAL').replace(/[A-Z]+/g, word => /^(ETF|ADR|REIT|SPDR|iSHARES|USA|US|LP|LLC|PLC)$/.test(word)
-        ? word : word[0] + word.slice(1).toLowerCase());
+      if (!name) return name;
+      const expansions = {FINL:'Financial', HLDGS:'Holdings', HLDG:'Holding', INTL:'International', INDS:'Industries'};
+      if (!/^[A-Z0-9 &.,'()-]+$/.test(name)) {
+        return name.replace(/\b(?:FINL|HLDGS|HLDG|INTL|INDS)\b/gi, word => expansions[word.toUpperCase()]);
+      }
+      return name.replace(/[A-Z]+/g, word => expansions[word] || (/^(ETF|ADR|REIT|SPDR|USA|US|LP|LLC|PLC)$/.test(word)
+        ? word : word[0] + word.slice(1).toLowerCase()));
     }
 
     function resolveFilingHolding(h) {
@@ -2627,7 +2632,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'csv.dropTitle': 'Choose a .csv / .tsv file or drag & drop',
         'csv.dropSub': 'Brokerage Positions CSV with prices and cost basis, or 4-column CSV',
         'csv.orPaste': 'Or paste rows directly:',
-        'csv.insertExample': 'Insert Example',
+        'csv.insertExample': 'Try a demo match',
+        'csv.saveHint': 'Import saves holdings in this browser. Demo match opens separately.',
         'csv.modeAppend': 'Append / Merge',
         'csv.modeReplace': 'Replace Portfolio',
         'csv.cancel': 'Cancel',
@@ -2976,7 +2982,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'csv.dropTitle': '.csv / .tsv 파일 선택 또는 드래그 앤 드롭',
         'csv.dropSub': '가격과 매입 단가가 포함된 증권사 보유종목 CSV 또는 4열 CSV',
         'csv.orPaste': '또는 직접 붙여넣기:',
-        'csv.insertExample': '예시 채우기',
+        'csv.insertExample': '데모 매칭 보기',
+        'csv.saveHint': '가져오기를 누르면 이 브라우저에 보유 종목을 저장해요. 데모 매칭은 따로 열려요.',
         'csv.modeAppend': '추가 / 병합',
         'csv.modeReplace': '전체 교체',
         'csv.cancel': '취소',
@@ -3485,7 +3492,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function filingTrustLabel(investor) {
       const ko = state.lang === 'ko';
-      if (filingMatch({investor})) return ko ? 'SEC 13F 순위' : 'SEC 13F · Ranked';
+      if (filingMatch({investor})) return ko ? 'SEC 13F 공시' : 'SEC 13F filing';
       if (investor.status === 'archived') return ko ? '참고 · 과거 공시' : 'Reference · Archived';
       if (investor.stale) return ko ? '참고 · 갱신 지연' : 'Reference · Stale';
       if (investor.valueUnitValidation?.status === 'suspected_thousands')
@@ -3494,7 +3501,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return ko ? '참고 · 미검증' : 'Reference · Unverified';
     }
 
-    function getEntityStatusBadgeHtml(investor, compact = false) {
+    function getEntityStatusBadgeHtml(investor, compact = false, rank = null) {
       if (!investor) return '';
       const reg = ENTITY_META_REGISTRY[investor.id] || {};
       const note = investor.note || reg.note || '';
@@ -3511,7 +3518,10 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
       const tone = filingMatch({investor}) ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900';
       const tip = [filerLabel, investor.staleReason || note].filter(Boolean).join(' · ');
-      return `<span title="${escapeHtml(tip)}" class="inline-flex items-center ${pad} rounded-full font-semibold ${tone}">${escapeHtml(filingTrustLabel(investor))}</span>`;
+      const label = filingMatch({investor}) && Number.isInteger(rank)
+        ? (state.lang === 'ko' ? 'SEC 13F ' + rank + '위' : 'SEC 13F · #' + rank)
+        : filingTrustLabel(investor);
+      return `<span title="${escapeHtml(tip)}" class="inline-flex items-center ${pad} rounded-full font-semibold ${tone}">${escapeHtml(label)}</span>`;
 
     }
 
@@ -5812,6 +5822,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
       title = title.replace(/드[라러루]켄\s*밀러/g, '드러켄밀러');
       title = title.replace(/버크셔\s*[하해]서웨이/g, '버크셔 해서웨이');
       const original = row.headline || row.title || '';
+      if (/\bMichael Burry Shorted Palantir Stock at \$208\b/i.test(original)) {
+        title = title.replace(/208\s*달러\s*규모(?:로|의)?/g, '주당 208달러에');
+      }
       if (/\bCapital One\b/i.test(original)) title = title.replace(/캐피[털탈]\s*오네/g, '캐피털 원');
       if (/\bBrookfield Corp\b/i.test(original)) title = title.replace(/브룩필드 코퍼레이트/g, '브룩필드 코퍼레이션');
       return title;
@@ -6303,9 +6316,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
       } else {
         const ranks = new Map();
         let filingRank = 0, referenceRank = 0;
-        for (const row of scopedList) ranks.set(row, filingMatch(row) ? ++filingRank : ++referenceRank);
+        for (const row of scopedList) ranks.set(row.investor.id, filingMatch(row) ? ++filingRank : ++referenceRank);
         listEl.innerHTML = displayRows.map((r, index) => {
-          const rankNum = ranks.get(r);
+          const rankNum = ranks.get(r.investor.id);
           const filing = filingMatch(r);
           const section = filing
             ? (state.lang === 'ko' ? 'SEC 13F 순위' : 'SEC 13F rankings')
@@ -6330,7 +6343,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             }">
               <div class="flex items-center gap-3 min-w-0">
                 ${filing
-                  ? `<span class="shrink-0 w-7 text-center text-xs font-extrabold tabular-nums ${rankNum === 1 ? 'text-amber-500' : 'text-slate-400'}">${state.lang === 'ko' ? rankNum + '위' : '#' + rankNum}</span>`
+                  ? `<span class="shrink-0 min-w-[2rem] whitespace-nowrap text-center text-xs font-extrabold tabular-nums ${rankNum === 1 ? 'text-amber-500' : 'text-slate-400'}">${state.lang === 'ko' ? rankNum + '위' : '#' + rankNum}</span>`
                   : `<span class="shrink-0 w-7 text-center text-[10px] font-semibold leading-tight tabular-nums text-slate-500 dark:text-slate-400">${state.lang === 'ko' ? '참고' : 'Ref.'}<br>${rankNum}${state.lang === 'ko' ? '위' : ''}</span>`}
                 ${listAvatar(r.investor)}
                 <div class="min-w-0">
@@ -6342,7 +6355,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                         : isMega ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'
                         : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                     }">${isMedia ? (state.lang === 'ko' ? r.investor.badgeKo : r.investor.badgeEn) : isCongress ? (state.lang === 'ko' ? '미 의회 · 샘플' : 'Congress · Sample') : isMega ? (state.lang === 'ko' ? '메가 펀드' : 'Mega') : tStyle(r.investor.style)}</span>
-                    ${!isMedia && !isCongress ? getEntityStatusBadgeHtml(r.investor, true) : ''}
+                    ${!isMedia && !isCongress ? getEntityStatusBadgeHtml(r.investor, true, rankNum) : ''}
                     ${isCompared ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">${state.lang === "ko" ? "비교 중" : "COMPARING"}</span>` : ''}
                   </div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(r.investor.firm)} · ${state.lang === "ko" ? "공통 종목 " + r.sharedTickers.length + "개" : r.sharedTickers.length + " shared"}${state.includeSignalsInMatch && r.appliedSignalsCount > 0 ? ` · <span class="text-blue-600 dark:text-blue-400 font-semibold">${state.lang==='ko'?'추정':'Est.'} · 13F ${r.baselineOverall.toFixed(1)}%</span>` : ''}</div>
@@ -8145,7 +8158,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('btn-open-csv').addEventListener('click', openCsvModal);
       document.getElementById('btn-close-csv-modal').addEventListener('click', closeCsvModal);
       document.getElementById('btn-cancel-csv').addEventListener('click', closeCsvModal);
-      let exampleInserted = false;
       const csvExample = [
           'ticker, shares, avgCost, currentPrice',
           'NVDA, 10, 118.00, 138.40',
@@ -8154,8 +8166,9 @@ body:not(.feed-pending) #feed-startup { display:none; }
           'PLTR, 40, 29.50, 62.40'
         ].join('\n');
       document.getElementById('btn-fill-csv-sample').addEventListener('click', () => {
-        exampleInserted = true;
-        document.getElementById('csv-textarea').value = csvExample;
+        const {rows} = parseSmartPortfolioCSV(csvExample);
+        closeCsvModal();
+        switchTab('matcher', rows.map(row => ({...row, isSample:true, priceSource:'sample'})));
       });
 
       // ---- Smart Client-Side CSV / TSV / Brokerage Parser ----
@@ -8669,23 +8682,6 @@ body:not(.feed-pending) #feed-startup { display:none; }
           errEl.classList.remove('hidden');
           return;
         }
-        // The built-in example is a preview, never a write to the user's positions.
-        const exampleRows = csvExample.split('\n').slice(1).map(line => line.replace(/\s/g, ''));
-        const lines = raw.split(/\r?\n/).map(line => line.replace(/\s/g, ''));
-        const unchanged = exampleInserted ? exampleRows.filter(line => lines.includes(line)).length : 0;
-        if (unchanged && (unchanged !== exampleRows.length || res.rows.length !== exampleRows.length)) {
-          errEl.textContent = state.lang === 'ko' ? '예시 행이 남아 있습니다. 예시 행을 지운 후 내 종목만 가져오세요.' : 'Remove the remaining example rows before importing personal holdings.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        if (unchanged === exampleRows.length) {
-          closeCsvModal();
-          document.getElementById('csv-textarea').value = '';
-          exampleInserted = false;
-          switchTab('matcher', res.rows.map(row => ({ ...row, isSample: true, priceSource: 'sample' })));
-          return;
-        }
-        exampleInserted = false;
         const mode = document.querySelector('input[name="csv-mode"]:checked').value;
         if (mode === 'append' && res.mode === 'positions' && res.rows.some(row => personalPositions(state.portfolio).some(p => p.ticker === row.ticker))) {
           if (!window.confirm(state.lang === 'ko' ? '중복 종목의 수량이 합산됩니다. 동일 계좌의 최신 파일이라면 전체 교체를 선택하세요. 계속할까요?' : 'Overlapping positions will be added together. For a new snapshot of the same account, choose Replace instead. Continue?')) return;
