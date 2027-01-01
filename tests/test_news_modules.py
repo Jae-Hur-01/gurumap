@@ -24,3 +24,12 @@ class NewsModuleTests(unittest.TestCase):
         row=dict(headline='Ray Dalio discusses markets',investorId='bridgewater',source='Reuters',dateISO='2026-12-31')
         self.assertEqual(deduplicate_news([row,row]),[row])
         self.assertIs(f.investor_news_matches,investor_news_matches)
+
+
+    def test_share_price_semantics_and_trillion_conversion(self):
+        from scripts.news_translation import clean_korean_news, normalize_ko_terms
+        original = "Michael Burry Shorted Palantir Stock at $208. It Just Hit a One-Year High"
+        translated = "마이클 버리, 208달러 규모로 팔란티어 주식 공매도"
+        self.assertIn("주당 208달러에", clean_korean_news(translated, original))
+        self.assertEqual(clean_korean_news(translated, "A sale worth $208"), translated)
+        self.assertEqual(normalize_ko_terms("$1.2 Trillion"), "1조 2,000억 달러")
