@@ -3,13 +3,13 @@ name: Sync 13F Holdings XML
 on:
   push:
     branches: [main]
-    paths: ['config/entities.json', '.github/workflows/update_13f.yml']
+    paths: ['config/entities.json', 'scripts/fetch_13f.py', '.github/workflows/update_13f.yml']
   schedule:
     - cron: '0 14 * * 1'
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.event_name == 'push' && 'gurumap-registry' || 'gurumap-data-writes' }}
+  group: gurumap-data-writes
   cancel-in-progress: false
 
 permissions:
