@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T22:47:07Z",
+  "updatedAt": "2027-01-01T01:15:38Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -20,7 +20,8 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWUVzdGhhRFB2a0lwOEpydEtxZG94U0dueFpGdE5vWmFsdUhBM2RZUHJFRHBmZS1mMkV2cDRJdnlPNGdoUTlHTDhqbG9nMXFJZHMtcjg0THM2Mk9VdV9rQlAtUklHZU9RbTdjTUg2a0xXenlFa1RURDFkRjNGaGZ6cU1fV2U0ZG40M1hfeV9uX00tS1ItOHc?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie Wood's ARK는 이번 주 두 번째 판매에서 8,682 Tesla 주식을 판매합니다 - PrimeXBT"
+      "title_ko": "캐시 우드의 ARK, 이번 주 두 번째 매도로 테슬라 주식 8,682주 매각 - PrimeXBT",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-31-33ab455440e87441d03f",
@@ -40,7 +41,8 @@
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOeXdjUWxJQXJNekJ2cXlnNW1QbWU1MDI3SzMzWHNmbUZGRXhNZkxkOXF1dXpXV0FXRklaWXp1RU9ESDQ0aHFXcW1ROXdETkRGTVRCZjA3RFJVMWJ6NG5yX0w3X2F2QTJqdDZnYkIyRGxXNE0wLW5nRDVON1ZOSVhqZVRLdDBxemdCeTlMU085NTdQTWN1cS1xV0xBSGFzdGxzNmJteEMtWXdCSXBWeHc?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie 나무의 ARK 주식은 CRISPR Therapeutics를 더 구입합니다 - Investing.com"
+      "title_ko": "캐시 우드의 ARK 주식, 크리스퍼 테라퓨틱스 추가 매수 - Investing.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-31-eb436fc04bd70a6e8333",
@@ -60,7 +62,8 @@
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVHJsZjlLQ1lUcEhfX1FYdTM5SUZzV0tCNkRsUV9fZXZCWGR6UmNBZWFVSVdRSTRUY2c0c1dmbmNIbWR1Mnp6LU5OUml0ZlAtcWU1MFY5WTFEWmEySWJ6XzYxUzBBOGZzNnB5Y2FzNE5RS0RweW9DdHRDUXpIeWt1M3ZFUWRMRmpVSGU5R043YzVxaHdTNkNCQ0U2UjNHbmF3WmNxSTlHLTVRd09PQ0FCLW5iWC1Wdw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie Wood의 ARK는 Tesla Stock amid 지속적인 divestment를 판매 - Investing.com"
+      "title_ko": "지속적인 지분 매각 속에서 캐시 우드의 ARK, 테슬라 주식 매각 - Investing.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-31-bd30c38473b4eb7137ce",
@@ -80,10 +83,11 @@
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxORXVPekxJUG5oUHlNZWVGSFF1b1Q1Q1IzVUpKbFllR1dHZXJqcHRMY0lKbExmcmUxTXA1SGhkXzlZSWxlZ2FxQjhIUnQ1b09uX2gzb0wySURoYk9GSmRXcldQNFNkb2ZTaVc2R0ZydXpLeW5HNjlDc3NCeERaSDdDVVFTMDl2eXdJVXBMLU5uN3F4bGp3RWlydzRuTFBqTHRFS3ZfbzBJUmR0TFlTdDg1MXMwU3dZNHpWd1dkQQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie Wood의 ARK는 직관적 인 기계 주식을 판매, Rocket Lab을 구입 - Investing.com"
+      "title_ko": "캐시 우드의 ARK, 인투이티브 머신스 주식 매각 및 로켓랩 매수 - Investing.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "ark-news-2026-12-31-a915855d11649cd893ba",
+      "id": "ark-news-2026-12-31-02c7c4438e130292c211",
       "investorId": "ark",
       "entity_id": "ark",
       "category": "media",
@@ -91,16 +95,16 @@
       "action": "MEDIA",
       "tier": "News",
       "deltaWeight": 0,
-      "headline": "Cathie Wood Buys 81,680 Rocket Lab Shares, Cuts Lunar Stock - TradingView",
-      "source": "TradingView",
-      "publishedAt": "2026-12-31T15:48:00+00:00",
+      "headline": "Cathie Wood Buys 81,680 Rocket Lab Shares, Cuts Lunar Stock - GuruFocus",
+      "source": "GuruFocus",
+      "publishedAt": "2026-12-31T16:20:39+00:00",
       "relativeDate": "Dec 31, 2026",
       "dateISO": "2026-12-31",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOckt3dm5BWm1tSC1WOFcycXdoWnl4SDJUVFNGOWJnOWxYNXNPMlVHblZIdEo3aEJ4aFZXdnFLRHNSS0lKZ2ktaDkyYzhRN3JsRFZBbGh5dEN3RTZkdWFIWDJaSjZBVmwxcXZ2Y0lTVGp3dGUzS2NWRXNmbHJCSzY0em41TFdWb1FOeW9abENyOHRTLU9iNHQ0Um1aSlI0clZXMVlBc0JXYV9MWWFfcHl2YVEtU2hFeV8xSWc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRmxkc2RPNjhzZFk3M2F4QVdaVDVJQ2JjQUhRckdPQlRKdUlzdVpKWnBZakItamdyTGtwSFFvRnE0Q0ZlckM5MDZ4R0J2MGhiR0ZBX3puOEl3LUVXYkFMTmtaUkVxU0pMaVM4Q1ExVXhfenVpby02c0ptOEVEUGxNb0w5Z2JZNjh4RkFyWnI2YmYyQzdkRDRONEFCdng?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "캐시 우드, 로켓랩 주식 81,680주 매수 및 루나 주식 축소 - 트레이딩뷰",
+      "title_ko": "캐시 우드, 로켓랩 주식 81,680주 매수 및 달 관련 주식 축소 - GuruFocus",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -122,6 +126,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "레오폴드 아슈켄브레너, Nebius 주식 전량 매도했으나 9월 30일 기준 콜옵션 내 3억 3,300만 달러은 보유… 이후 63% 하락 - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "scion-news-2026-12-31-ee71b40c5d5a5f7e16f9",
+      "investorId": "scion",
+      "entity_id": "scion",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Michael Burry just reopened a bet against one of 2026’s hottest stocks - TheStreet",
+      "source": "TheStreet",
+      "publishedAt": "2026-12-31T21:37:00+00:00",
+      "relativeDate": "Dec 31, 2026",
+      "dateISO": "2026-12-31",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE44TkNxTlFETmExX09RRU4zTjVfUTAxaF9ncU5hOXVZRlRjUEFrOFRXM1k2SVNZQmo0SjJFcUgxS1B0Wk1BdHQ4dE9fTDU0MnZmWUZiOC01RDVVR285WERaZ2ZFaHEyQ3FqT3dxcjFvbjdHaHJYVHp2MA?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "마이클 버리, 2026년 가장 주목받는 주식 중 하나에 대한 하락 베팅 재개 - TheStreet",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -209,6 +234,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "pershing-news-2026-12-31-199dc57135a203fa2590",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Bill Ackman Warns of “a Massive Global Cyber Security Problem.” That’s Great News for Palo Alto - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-31T23:15:39+00:00",
+      "relativeDate": "Dec 31, 2026",
+      "dateISO": "2026-12-31",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPRlNOTUxEVWRpUDVqLUx1SUNFVDlfY2VUaUJNbk1HOFpLVG9TWnByeUlkLUtWLUswTExOSHd4ZEdWUjhQbm8wX18wcFJqRGVnSHl3M195Y19nTnVsX0JuWko0bUJ2b01hd01iWU5XaXFWTFotRmo4NnF3aGVJNVlLYXpPR0lCMmhoeFFIM0RtNGtFZUk5b3QzOS05YVhoWS05TjZ4MUxyUTJJMFdjWW5tT0RjZXNadzhFNWRmMmFZeml1a2NfQTVqYzQ0ZmhILUxlbWo5b0pPc2FrRHJjYUpCUE04MnYwTUFMODlXcmVrdw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "빌 애크먼, \"대규모 글로벌 사이버 보안 문제\" 경고. 팔로 알토에는 엄청난 호재 - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "berkshire-news-2026-12-31-bd2bcc82cd9a54b92a58",
       "investorId": "berkshire",
       "entity_id": "berkshire",
@@ -226,7 +272,8 @@
       "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPTEs1RngyTnE4OXpILS1YM2pmN2VRTnFnOVQzZ21xRmUta2xRTFRzdDRPQXBzSUs1ZUdyTUpPaEZXUmNFbklsVnFtckJUaDc1ZGxueEJZTWRqeVFZbWN2RGI1RTZIcjdpUVNBdjRpSmdfajh3T2RqVGYteWlIZnI5WWN6YnZhcTRuaHd5Q092THRBN2YzOVd6T0JMMXlJMnNvd3FSbnVaZkFzOFFyMDlWZndGSlZZQVoyaWVFNENYTk1HYmRvRXFWcUdlV1JGblhXWTV3cWNGdjFVTThQWG9xcmNidkZQa2MxeFhWQTJ6WQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Greg Abel는 첫 해 리드 Berkshire Hathaway에서 S & P 500을 이길 : 어떻게 최고 재고 선택 수행 - Benzinga"
+      "title_ko": "그렉 아벨, 버크셔 해서웨이 이끈 첫해 S&P 500 능가: 주요 종목 선정 성과 - Benzinga",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2026-12-31-bdd39dc22519b93ecad2",
@@ -477,7 +524,8 @@
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZk9qTzhuRTdHOWptSDJrVWlVVWNHVWUzT1NJTTNqZ1JBVVl0Z3BqRFBTWW1PVFlJUlFSM3NfRTZ3MUFlczZSd0xPU1lIemIyLTV5QnNibXJPaEZnTkdCRjBxSFNON2pTWDJkdEcxcGZsV0xsRl95c2x0S0JLWHZLZUttdUJMcFE1dFlWSVFXN0NLa091S054bWJXYk9WbTNp?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Billionaire Chase Coleman의 기금은 43%에 의해 한 아마존 라이벌에 스테이크를 잘라 내고 거의 60 %로 또 다른 증가 - Yahoo Finance"
+      "title_ko": "억만장자 체이스 콜먼의 펀드, 아마존 라이벌 중 한 곳의 지분 43% 축소하고 다른 곳은 거의 60% 확대 - Yahoo Finance",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "altimeter-news-2026-12-31-eada939cdc6c0132ef91",
@@ -560,7 +608,8 @@
       "url": "https://news.google.com/rss/articles/CBMinANBVV95cUxNeDlPc3M3cV9ESmxGZU5FYXBTYVdoOXdFUkdxYTNwUHNmd1FIVWROY2xLZ20zbmhwNmlWOUdXWHo5ODhLMkxoZmpXTGhDZk5xQ1E4eG1seXRhRFhJQ2MwQzRQUndfOHYtR1VEUTRPZkY1VVVOWTM3bC0zWUJQcWZqTTJRS1hEUldFMFE4Q1Y5YUE3S2FrallIUGZLOExYNzIwSGxDdjY1emg2MDF4NHJCb0NhM19iTnFmcnc0dkZKOU9HSkpjNWRDWkJtVk11dXhJRVVTdElxYndzclZmLUlEX0dyWGppNzA3bWNPNy1PaGJMa3kyYXctN1FTNlVicW5LN25KclVSeHBkbXhsS2FyU1VNWWRQS25zWW5JTGM0amRyNzVWd3o2ZnJqS3lGVHpIaDlXb3EwdUpxcUp3aXZxQU1KRGwwUzVSbkhsSzJKOXNmOElxcDQyTmZkcXppTy15MC1ET1BvODRuWFU4UXgtdUp0cmx6MzZnQWQzWkJmaUprakM2N20tNDEyTFdXMmJ2SFB5R1NBNnMxa2Rf0gGiA0FVX3lxTE9QcWhKblFrLVl1S2tDOGYtcVIyazlxSzNtWEFRNlFyekJEdkdVUGxXSVBhakM2WUxZemwtMldhcWtaRXhxdG5pLWw1ZjZ4cUIxbDFabFJVSmxCT19iRi1zTDdSSFY5RUtidmJpX0ZuWHNLN21vM3FJNzFQemM5MVQ0WFpsM2ZsQi01MW5BWS10WTVxMnNaQWdCUXpyQXRKZU5GMUc2MkN5YTBnbS04OWJKY1hlamlUUVkzVkVOdlUxSzdrU18xRmJIQVZwNmR5VkFmM1FVMXJQNzQxWS1BN1VPRmsxYWt5LWpaSEgzZVBxTi1sS0Utem1OWHF2Y3pnZEtpUnctUEQtdUU1SHR5OHZ4VU04bmhDZFYyWF9RUzB4UTVHNHJub2lKT2w5OWFqYWZGbmFqREE3T0pfc1Qtb2hTWUllUUllUEFEamZhME9fOWEzU2hqSTBzTWcxZHM0V0xPc1B4Z1M2M0d4Z1RGOVVYZlZmRlp0TmJGQmRDODhzV1RRYlMxQ1lKMVlHMURTSEc2TmdvRjk4eFp0cFdPSUpmZlE?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Ray Dalio와 아내 바바라는 Trump Accoun을 통해 Connecticut 아이들을위한 거의 6,000만 달러 선물을 발표 - 인도의 시간"
+      "title_ko": "레이 달리오와 아내 바바라, 트럼프 계정을 통해 코네티컷 아이들에게 6,000만 달러 규모의 기부 발표 - The Times of India",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "altimeter-news-2026-12-31-73045c7f3cb87e51acc0",
@@ -685,7 +734,8 @@
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPRkxZTm5keGpGcHBnVHdfRTlLaWJ1dURPdUh6cjc3LTluSURVQUNxNkZHc09rSldiMGlxS3hHTGRmZ1U2MXJaTDJzWUVhWUNlT3ppX3otNmo0QnNUWm5waktQeDFRLVd3WElKZWFidDhGenROR091Y2Fwa1NBaTJSRFRnVk8?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Ray Dalio : Habits 모양 생활 경험과 부정적인 감정을 관리 - Traders Union"
+      "title_ko": "레이 달리오: 습관이 삶의 경험을 형성하고 부정적 감정 관리해 - 트레이더스 유니온",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "duquesne-news-2026-12-31-29ba50f2a59612f970cf",
@@ -1171,27 +1221,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "pershing-news-2026-12-30-b74d3776b4609b5cde22",
-      "investorId": "pershing",
-      "entity_id": "pershing",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Bill Ackman Issues Stark Warning After Google Gemini AI Breach - GuruFocus",
-      "source": "GuruFocus",
-      "publishedAt": "2026-12-30T11:51:56+00:00",
-      "relativeDate": "Dec 30, 2026",
-      "dateISO": "2026-12-30",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNOVJ3aks4TmtHVGlmQkt1VkJLajhpcXVLcWlqTEI5NlpmblFaRnV1SFVLc0gtTjdpY3FFLWZnN0tjYS1IcWJHb1Y3RnNJRG9YWF9STHlmSUVyV2JZV1YzWVZHdTJFcWxVamp1Rld1aHFzV2FvZDlNczlPMVBGUWMyZ3VROGRwSWhjaHdOdTA2Q01EZWg2ZHdOX1FWNzJ3cndiUnhR?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "빌 애크먼, 구글 제미나이 AI 유출 사태 이후 강력한 경고 제기 - GuruFocus",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "scion-news-2026-12-30-cf8f4ae1e82f335af9e5",
       "investorId": "scion",
       "entity_id": "scion",
@@ -1637,27 +1666,6 @@
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "Icahn Enterprises — SEC 4 공시 기록 확인 (보고 기간 종료일: 2026-12-23)",
       "titleKoProvider": "filing-template-v1"
-    },
-    {
-      "id": "scion-news-2026-12-29-1fb0c9fa05985e20b538",
-      "investorId": "scion",
-      "entity_id": "scion",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Barratt shares extend gains after Michael Burry reveals stake in U.K. housebuilder - Investing.com",
-      "source": "Investing.com",
-      "publishedAt": "2026-12-29T11:01:41+00:00",
-      "relativeDate": "Dec 29, 2026",
-      "dateISO": "2026-12-29",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQc2FRRG1WT09JeTNza3psTWVBZlEwOFFQbXlwbDN0Tm82Q2xJeUJCeU5WdkFldmgwNHVNQ09KWVNFT0F2RjA4M29YaDFOTEV0UXRyWXRJSEFubGFpaFNwLWJoQ0NXUkVpa3U0NkN1LUszRDJHYTVIa1lTazFxcURtR1lhdXRPeVVXVkR5NXJ5OFg0bHNRZzRnR0RncUZKSEhsS1UyWkw3cl91bENxaXBlUDlRUXg4V1J1Qlgza2tJemU5THJzMVZrUFN6bHJ5NXhYeG9r?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "마이클 버리의 영국 주택 건설업체 지분 보유 공개 후 배럿 주가 상승세 확대 - 인베스팅닷컴",
-      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "america_first-news-2026-12-29-e9e15d7d256b19ea5977",
