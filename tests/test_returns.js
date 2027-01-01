@@ -487,6 +487,25 @@ vm.runInContext(`
   assert.equal(tiny.tickerOverlapPct,0);
   assert.equal(comparisonWeight(tiny.invTickerMap.SPOT),'<0.1%');
   assert(explainMatch(tiny,0.5,true).summary.includes(dnaLabel(tiny)));
+  const oldLang=state.lang;
+  const oldThemes=new Map(themesByTicker);
+  themesByTicker.clear();
+  for(const symbol of ['MSFT','KO','AAPL']) themesByTicker.set(symbol,['test']);
+  for(const coverage of [49.9,50]) {
+    SUPERINVESTORS[0].holdings=makeHoldings([['MSFT',coverage],['SPOT',100-coverage]]);
+    const score=computeSimilarityScores(false).superResults.find(r=>r.investor===SUPERINVESTORS[0]);
+    assert.equal(score.themePct==null,coverage<50);
+    for(const lang of ['ko','en']) {
+      state.lang=lang;
+      assert(chemistryLabel(score).startsWith(lang==='ko'?'투자 궁합':'Investment Chemistry'));
+      if(coverage<50) assert.equal(dnaLabel(score),chemistryLabel(score));
+      else assert(dnaLabel(score).startsWith(lang==='ko'?'스타일 DNA':'Style DNA'));
+      assert(!formatMatchShared(score).includes('%'));
+    }
+  }
+  state.lang=oldLang;
+  themesByTicker.clear();
+  oldThemes.forEach((tags,key)=>themesByTicker.set(key,tags));
   SUPERINVESTORS[0].holdings=saved;
 }
 `,quickContext);
