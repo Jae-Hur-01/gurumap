@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T07:21:12Z",
+  "updatedAt": "2027-01-01T08:58:21Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -21,6 +21,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "캐시 우드의 ARK, 지속적인 지분 매각 속 테슬라 주식 매도 - Investing.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "ark-news-2027-01-01-f92053801d709f643c31",
+      "investorId": "ark",
+      "entity_id": "ark",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Cathie Wood’s ARK sells Amazon stock, buys Bullish and Coinbase - Investing.com",
+      "source": "Investing.com",
+      "publishedAt": "2027-01-01T01:22:35+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQXNpTHk1UzljVE51TFFmWDVMSXo0Q2pZTXgxd2YzT3I3c3habE5IODNIVFZGY25mTGJqTjVhaEZrQlUyNTdMNUoyUlVBcGROdm04TmdIc3phVW1DX0V2QzlNb1czSk00MmNjdW8zQWlqU0IwM19QZUZaTDhIbU4tTmpSc2RlSEdpbWd0dmM3TFo4UDVOeFVIWXU4dXhwTGdDNnVZUHlCcWpQNFNjVEZPSVFBakltd0EtaFE?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "캐시 우드의 ARK, 아마존 주식 매도 후 불리시 및 코인베이스 매수 - Investing.com",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -84,6 +105,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "버크셔 해서웨이(BRK.A) 주식, 적정 가치 대비 할인된 가격에 거래 중 - Yahoo Finance",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "scion-news-2027-01-01-899ad321a3551347be86",
+      "investorId": "scion",
+      "entity_id": "scion",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Michael Burry Thinks AI’s Biggest Boom Is Already Over — Nvidia Is at the Center of His Warning - Yahoo Finance",
+      "source": "Yahoo Finance",
+      "publishedAt": "2027-01-01T01:30:00+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMXMwMncyUWEyMlY4UU5ybThxMjloV081NjFBTmpoVk12aFFiSzFPel80OEt4SWJfNVJIR2Q1ZVJBZXpUT2NBWWJVbnN5bjVadkw5THVUcElsaEF6ZmVMU2N6RDJCbWJnVnJjNUNEam5vQUVJTGMteXNlTlJXN2RlLWQ1U3Y0SUxWcG5yX1YwX1VHb08yRnFobEVqRQ?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "마이클 버리, AI 최대 호황 이미 끝났다 진단… 엔비디아가 경고의 중심에 - 야후 파이낸스",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -546,27 +588,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "마이클 버리의 공스프가 압박받는 가운데 팔란티어 사상 최고가 마감 테스트: 공매도 추적기 - Moomoo",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "ark-news-2026-12-31-2f8702da62ba5b61812d",
-      "investorId": "ark",
-      "entity_id": "ark",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "RKLB, LUNR: Cathie Wood Loads Up on One Space Stock, Trims the Other - TipRanks",
-      "source": "TipRanks",
-      "publishedAt": "2026-12-31T13:51:01+00:00",
-      "relativeDate": "Dec 31, 2026",
-      "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE55R0xETkdqdUhIcWlwVkZBdm5qbmd2YXpkMWJmWVpaLS1rcmVwUXhLODdLVDd2ZW5Jb0pXdUNBVWVlMXVQWHJhWVY4ZndfOV9TaGtUYm8yQ3ZXOG91aHlNSmlud3lKSlhHc2paTGs4VDhUbWJIZllObGJB?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "RKLB, LUNR: 캐시 우드, 한 우주 주식은 대거 매수하고 다른 주식은 축소 - 팁랭크스",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1176,27 +1197,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "버크셔 해서웨이, 2027년 앞두고 명확한 경고 보내… 투자자가 해야 할 3가지 - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "scion-news-2026-12-30-e25431061a239bc2c83f",
-      "investorId": "scion",
-      "entity_id": "scion",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Michael Burry Worries Netflix Will Make a Bad Acquisition. Here's Why I'm Less Concerned. - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-30T09:02:01+00:00",
-      "relativeDate": "Dec 30, 2026",
-      "dateISO": "2026-12-30",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSUd5enFNT2NBSzNEalZERGFSSGlQR2gzZzBRWTVuMU5QVllueUdzR2JNbDMwclh2RUFNNXhmbEF0SUh3Rm1IYTFVNHJmeWxIWXhObTZ3bDIxSDNMRURmbEN4bU1ENGN0NkQ3V0RzYmdXeWhGUjE4UXVwSzNRUnVjaWFiZEpDdWg1UUg5VnB5czhSUk1kSlctSTlRTHBXMDA?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "마이클 버리, 넷플릭스의 나쁜 인수합병 우려… 내가 덜 걱정하는 이유 - Yahoo Finance",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -2155,6 +2155,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "크레이머의 라이트닝 라운드: '레드와이어는 좋아 보이지 않는다' - CNBC",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "wall_street_tv-news-2026-12-13-964773d157a48a420bd7",
+      "investorId": "wall_street_tv",
+      "entity_id": "wall_street_tv",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "'Buy and Hold Is Not a Strategy,' Jim Cramer Just Warned Investors Who Never Check Their Stocks. Here's What $100,000 Left Alone in an S&P 500 Index Fund Did Since 'Mad Money' Began - 24/7 Wall St.",
+      "source": "24/7 Wall St.",
+      "publishedAt": "2026-12-13T08:00:00+00:00",
+      "relativeDate": "Dec 13, 2026",
+      "dateISO": "2026-12-13",
+      "impactNote": "Theme coverage · Not holdings",
+      "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQVU9JOEZEcUdFaVNaNkI0SEtURDdSQlZvWWgwM2hTT0hHakVIVG9YVGpvQnRpZll2cVF5N29QNV9aLW1HVktEMjQ4clN2c3pRWjJBOUVBckpGMkVpWTQ5R2pmTG43QUhiZGoyeUNCMjFsT0lkeVpOeHZSOUg4RWpRbkU2MTBUUFBZV3g3MGlVeTlHSHR4Vm9QbGFPbWlaTFB4T19TOWdNRl90QjNmYUtaNTVvYXhCWTVkQ3paZGdPeGJtLXktQUlGTGxHOVBzUmhyQ2ZCQ1B0VGZlT2NRelZmdE9xYnlTSVZTTk9tV1Nva3NCakk2ZnM5LXYyZk9vOG4tZ0ljbzdHUkN5NW16ZXN5eUVZNm9Ld2dYNHNpcjNjSkNDeE52Z2FfdldRdFdDb3c4OGdCU0FvbEVuaU0?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "'매수 후 보유는 전략이 아니다' 주식 안 보는 투자자들에게 경고한 짐 크레이머. '매드 머니' 시작 이래 S&P 500 인덱스 펀드에 100,000달러을 내버려 둔 결과는 - 24/7 월스트리트",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -3259,25 +3280,6 @@
       "linkLabel": "SEC Filing",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "Soros Fund Management LLC — SEC 13F-HR 공시 기록 확인 (보고 기간 종료일: 2026-09-30)",
-      "titleKoProvider": "filing-template-v1"
-    },
-    {
-      "id": "edgar-nps-000119312526456954",
-      "investorId": "nps",
-      "ticker": "13F",
-      "action": "Filed",
-      "tier": "13F-HR",
-      "deltaWeight": 0,
-      "headline": "National Pension Service EDGAR record includes SEC Form 13F-HR (period ended 2026-09-30).",
-      "source": "SEC EDGAR · Form 13F-HR",
-      "relativeDate": "Nov 12, 2026",
-      "dateISO": "2026-11-12",
-      "impactNote": "Quarterly 13F-HR",
-      "category": "filing",
-      "url": "https://www.sec.gov/Archives/edgar/data/1608046/000119312526456954/xslForm13F_X02/primary_doc.xml",
-      "linkLabel": "SEC Filing",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "National Pension Service — SEC 13F-HR 공시 기록 확인 (보고 기간 종료일: 2026-09-30)",
       "titleKoProvider": "filing-template-v1"
     }
   ],
