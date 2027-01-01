@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T18:56:43Z",
+  "updatedAt": "2027-01-01T20:48:13Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -231,6 +231,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "마이클 버리, AI 최대 호황 이미 끝났다 진단… 엔비디아가 경고의 중심에 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pershing-news-2027-01-01-c08a813e22cc86062182",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Uber Stock Flashes a Death Cross, Putting Bill Ackman’s Big Bet to the Test - Benzinga",
+      "source": "Benzinga",
+      "publishedAt": "2027-01-01T20:00:05+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPamlYWU5ORGpLM3VpZEtUQzJ4U2JIZk9PSDM2UEdPb0tIbzMyc3V3TlBmelE4TUR4ZWVMS2JOc2pEbzIzQlJnMnptRkxNTXZ5elhCbnRZZVhtQWUxcWdKVHlKMTZuVUFfSWJTVzRVVmRCU2VFY3E5Y1U1eXU5blRETXcwU0ZfMzMzZ0hzRTRPenhzUGZ1aURIYmdlSGFFbmY3eTJjc18wU2NpNEFkdjN2aHo2SUlHU2h5ZlhxLXpyem5qdXhab2NFa0VR?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "우버 주식, 데드 크로스 발생하며 빌 아크먼의 대규모 베팅 시험대에 올라 - 벤징가",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -546,6 +567,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "스탠리 드러켄밀러, 저렴한 주택을 공급하는 기업 2곳의 지분 각각 40% 이상 확대 - AOL.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "tci-news-2027-01-01-ff7929df0700438e2b79",
+      "investorId": "tci",
+      "entity_id": "tci",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Britain's Warren Buffett, Chris Hohn, Holds Just 12 Stocks… - Longbridge",
+      "source": "Longbridge",
+      "publishedAt": "2027-01-01T16:21:58+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1KdEl0VjZNdWZfaEd3UjRVaWlCeXlvN3RrUnZ2SzJtRDJnTmM5a3RvdldreDlMb1NScE81Sm45Qzc0VDlnMWg3dmR3MDF2Q3JEbWc?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "영국의 워런 버핏 크리스 횬, 단 12개 종목만 보유… - 롱브리지",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1137,6 +1179,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "oaktree-news-2026-12-31-6b260b2c37f12c812fec",
+      "investorId": "oaktree",
+      "entity_id": "oaktree",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Brookfield Corp (BNPR-PN.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+      "source": "Yahoo! Finance Canada",
+      "publishedAt": "2026-12-31T18:58:08+00:00",
+      "relativeDate": "Dec 31, 2026",
+      "dateISO": "2026-12-31",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBENVhIZTRPVFBSdThNeEFELXlQSFk1anZrNjd0ZVN3SHpaLV83ODd2VHlERjRReGI4dkdmRWhjRTcteVdmem1VUEtxcHVOY2M1MTJVN1JqYWtoWVhDTHdITFpBd3lxOHhE?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "브룩필드 코퍼레이션(BNPR-PN.TO) 주가, 뉴스, 호가 및 히스토리 - 야후 파이낸스 캐나다",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "altimeter-news-2026-12-31-73045c7f3cb87e51acc0",
       "investorId": "altimeter",
       "entity_id": "altimeter",
@@ -1155,27 +1218,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "브래드 거스트너: 미국은 2026년에 소유 사회가 되었다 - 트레이더스 유니온",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "oaktree-news-2026-12-31-7c92b0f3cb0de50dac35",
-      "investorId": "oaktree",
-      "entity_id": "oaktree",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Brookfield Corp (BNPR-PM.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "publishedAt": "2026-12-31T08:42:56+00:00",
-      "relativeDate": "Dec 31, 2026",
-      "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5nd2t4dlJZTDNuUHZ1NkgwOUlRaFhRckFHTFU4MUEzcGs4VGNIWE1tY0ZMVVpycjZjTi1wRUZHOHFMNHZsUXZoV29vTkFieE1pZWg1VnV6YjlGSV9zZEpsR21OWjg?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브룩필드 코퍼레이션(BNPR-PM.TO) 주가, 뉴스, 호가 및 이력 - Yahoo! Finance Canada",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1281,27 +1323,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "2027년 매수해야 할 상위 페니 스톡 3선: 아이칸 엔터프라이즈, 플러그 파워, 그랩 홀딩스 - 인베즈",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "pershing-news-2026-12-30-ee27e6ca6dc8b728b084",
-      "investorId": "pershing",
-      "entity_id": "pershing",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Bill Ackman Took a $954 Million New Stake in Alcon Last Quarter. It Has Rallied 20% Since Sept. 30 - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-30T14:16:27+00:00",
-      "relativeDate": "Dec 30, 2026",
-      "dateISO": "2026-12-30",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVG1nMVVyRjlQUmk5QjhJa3hXYXFqNmZCUTB4TmU2OFFNLUs3bHRmS0hkU1BtM1MzVTJUaEVwSHBfajVPdWRyWFpEREtGTTVJVkZySmZSU3JmZ2tERmhXS0JwVWtlRGl1Snk5UnRnRC04MTNPTG9paVZGd0FTbUtNQVktY0lWTHZFUnJBVEtraW9mdHgwSlBhNzZ5ZjhuTWd3YW9DcVRsUXlyQ2Q0OGZZcG8xTHRmVTBPNFluZ0hR?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "빌 애크먼, 지난 분기 알콘 신규 지분 9억 5,400만 달러 인수. 9월 30일 이후 20% 급등 - TIKR.com",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1596,27 +1617,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "억만장자 필립 라퐁의 이 AI 임대업체에 대한 15억 달러 베팅, 연간 3,000만 달러 배당금 창출할 수 있어 - AOL.com",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "nps-news-2026-12-30-735784e4a4fa5d082d10",
-      "investorId": "nps",
-      "entity_id": "nps",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "South Korea's National Pension Service Names Choi Hyung-don Strategy Head in First Executive Shuffle Under CIO Lee Kyu-hong - BigGo Finance",
-      "source": "BigGo Finance",
-      "publishedAt": "2026-12-30T13:43:41+00:00",
-      "relativeDate": "Dec 30, 2026",
-      "dateISO": "2026-12-30",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE03WFdodGhPbmNGbGkwUVIzVU93MXZzbkduaFpxenFHZDN1S2hKMkpwdGY2aWdaZGVGWDhvQXBwR3N1R2RfTnpRNmduaUlzU3dIX2F2WGRTN0JyaWVKaXE5bkV5b0tzMnFJSEVWNE9QelhiLTE2OUE?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "국민연금, 이규홍 CIO 취임 후 첫 임원 인사에서 최형돈을 전략부문장에 임명",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -2175,7 +2175,9 @@
       "impactNote": "Theme coverage · Not holdings",
       "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQVU9JOEZEcUdFaVNaNkI0SEtURDdSQlZvWWgwM2hTT0hHakVIVG9YVGpvQnRpZll2cVF5N29QNV9aLW1HVktEMjQ4clN2c3pRWjJBOUVBckpGMkVpWTQ5R2pmTG43QUhiZGoyeUNCMjFsT0lkeVpOeHZSOUg4RWpRbkU2MTBUUFBZV3g3MGlVeTlHSHR4Vm9QbGFPbWlaTFB4T19TOWdNRl90QjNmYUtaNTVvYXhCWTVkQ3paZGdPeGJtLXktQUlGTGxHOVBzUmhyQ2ZCQ1B0VGZlT2NRelZmdE9xYnlTSVZTTk9tV1Nva3NCakk2ZnM5LXYyZk9vOG4tZ0ljbzdHUkN5NW16ZXN5eUVZNm9Ld2dYNHNpcjNjSkNDeE52Z2FfdldRdFdDb3c4OGdCU0FvbEVuaU0?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "짐 크레이머 “매수 후 보유는 전략이 아니다”… ‘매드 머니’ 시작 때 S&P 500 인덱스 펀드에 10만 달러를 넣고 보유했다면? - 24/7 Wall St.",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "wall_street_tv-news-2026-12-10-7b8b8a4f67fd47f192aa",
