@@ -31,6 +31,24 @@ def news_event_tokens(item: dict) -> set[str]:
     return {aliases.get(w,w) for w in news_title(item).split() if w not in stop}
 
 
+BRIDGEWATER_RECAP_PREFIX = "ray dalio was the only employee left at bridgewater after"
+BRIDGEWATER_OFF_TOPIC = re.compile(
+    r"habits shape life experiences and manage negative emotions|"
+    r"on superintelligence\s+sourcery", re.I
+)
+
+
+def repair_news_headline(row: dict) -> dict:
+    """Repair the verified clipped ending of the Times of India headline."""
+    if row.get("investorId") != "bridgewater" or row.get("source") != "The Times of India":
+        return row
+    headline = str(row.get("headline") or "")
+    if headline.endswith("Trump Accoun - The Times of India") and "gift for Connecticut children" in headline:
+        return {**row, "headline": headline.removesuffix("Trump Accoun - The Times of India")
+                + "Trump Accounts - The Times of India"}
+    return row
+
+
 def same_news_event(a: dict, b: dict) -> bool:
     if a.get("investorId") != b.get("investorId"):
         return False
@@ -44,6 +62,9 @@ def same_news_event(a: dict, b: dict) -> bool:
         return False
     if abs((da-db).days) > 3:
         return False
+    if a.get("investorId") == "bridgewater" and BRIDGEWATER_RECAP_PREFIX in (ta, tb):
+        complete = tb if ta == BRIDGEWATER_RECAP_PREFIX else ta
+        return complete.startswith(BRIDGEWATER_RECAP_PREFIX + " one bad bet")
     x,y = news_event_tokens(a),news_event_tokens(b)
     # A repeated specific transaction can be described with different wording.
     # Require the same investor, asset, direction and exact dollar amount.
@@ -67,7 +88,11 @@ def same_news_event(a: dict, b: dict) -> bool:
 
 def deduplicate_news(rows: list[dict]) -> list[dict]:
     kept = []
-    for row in sorted(rows, key=news_priority, reverse=True):
+    def priority(row):
+        clipped = row.get("investorId") == "bridgewater" and news_title(row) == BRIDGEWATER_RECAP_PREFIX
+        return (not clipped, news_priority(row))
+
+    for row in sorted(map(repair_news_headline, rows), key=priority, reverse=True):
         if not any(same_news_event(row, prev) for prev in kept):
             kept.append(row)
     return kept
@@ -86,6 +111,8 @@ def investor_news_matches(item: dict, ent: dict) -> bool:
         return False
     title = news_title(item)
     if ent['id'] == 'bridgewater':
+        if BRIDGEWATER_OFF_TOPIC.search(title):
+            return False
         return bool(re.search(r"\b(?:ray dalio|bridgewater associates|bridgewater fund|bridgewater hedge fund)\b", title)) and not re.search(r"\b(?:bancshares|basketball|legal notices|local roads)\b", title)
     aliases = {
         "berkshire": ["Warren Buffett", "Berkshire Hathaway"],
