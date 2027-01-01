@@ -57,3 +57,23 @@ class NewsModuleTests(unittest.TestCase):
         self.assertTrue(corrected["headline"].endswith("Trump Accounts - The Times of India"))
         self.assertEqual(repair_news_headline(corrected), corrected)
         self.assertTrue(toi["headline"].endswith("Trump Accoun - The Times of India"))
+
+    def test_reviewed_trade_direction_survives_updates(self):
+        from scripts.news_translation import REVIEWED_KO_HEADLINES, clean_korean_news
+        original = next(x for x in REVIEWED_KO_HEADLINES if x.startswith('SPCX Stock Dethrones'))
+        rows = [dict(tier='News', category='media', headline=original,
+                     dateISO='2027-01-01', title_ko='드러켄밀러가 지분을 매도')]
+        with patch.object(f, 'enrich_gemini_headlines', return_value=0):
+            for _ in range(2):
+                f.enrich_korean_translations(rows, rows)
+                self.assertIn('신규 매수', rows[0]['title_ko'])
+                self.assertIn('1,600% 이상 확대', rows[0]['title_ko'])
+                self.assertNotIn('매도', rows[0]['title_ko'])
+                self.assertEqual(rows[0]['headline'], original)
+        # A different quantity or direction must not inherit a reviewed translation.
+        changed = original.replace('1,600%', '900%')
+        self.assertEqual(clean_korean_news('다른 기사', changed), '다른 기사')
+        self.assertEqual(normalize_ko_terms('레오폴드 아슈켄브레너 · 어션브레너'),
+                         '레오폴드 아센브레너 · 아센브레너')
+        for source, ko in REVIEWED_KO_HEADLINES.items():
+            self.assertEqual(clean_korean_news(ko, source), ko)
