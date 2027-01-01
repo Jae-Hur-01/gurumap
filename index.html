@@ -1699,7 +1699,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function readableIssuer(name) {
       if (!name || !/^[A-Z0-9 &.,'()-]+$/.test(name)) return name;
-      return name.replace(/[A-Z]+/g, word => /^(ETF|ADR|REIT|SPDR|iSHARES|USA|US|LP|LLC|PLC)$/.test(word)
+      return name.replace(/\bFINL\b/g,'FINANCIAL').replace(/[A-Z]+/g, word => /^(ETF|ADR|REIT|SPDR|iSHARES|USA|US|LP|LLC|PLC)$/.test(word)
         ? word : word[0] + word.slice(1).toLowerCase());
     }
 
@@ -1782,6 +1782,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       'MNRO': ["Monro, Inc.", 'Consumer Discretionary'],
       'CASY': ["CASEYS GEN STORES INC", 'Consumer Staples'],
       'PFGC': ["PERFORMANCE FOOD GROUP CO", 'Consumer Staples'],
+      'ALLY': ['Ally Financial Inc.', 'Financials'],
       'LLYVA': ['Liberty Live Holdings Class A', 'Communication Services'],
       'LLYVK': ['Liberty Live Holdings Class C', 'Communication Services'],
       'NYT': ["NEW YORK TIMES CO MTN BE", 'Communication Services'],
@@ -2469,7 +2470,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'quick.help': "Pick 3–7 stocks or ETFs. We recommend 5. Each gets equal weight. Your saved portfolio stays unchanged.",
         'quick.cancel': "Cancel",
         'quick.edit': "Edit picks",
-        'quick.search': "Search ticker or company",
+        'quick.search': "Search ticker or company (Korean or English)",
         'quick.empty': "No matching tickers",
         'welcome.roast': '🌶️ Roast my picks',
         'welcome.roastRecommended': 'Start here!',
@@ -2516,7 +2517,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'holding.new': "New Position",
         'holding.unchanged': "Unchanged",
         'holding.sector': "Sector",
-        'holding.qAction': "Est. Qtr Action",
+        'holding.qAction': "Quarterly weight change",
         'holding.add': "+ Add to Mine",
         'match.rankSuper': "Superinvestors Ranked ({n})",
         'match.rankMega': "Mega Funds Ranked ({n})",
@@ -2761,7 +2762,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'exp.thHolding': 'Holding',
         'exp.thSector': 'Sector',
         'exp.thWeight': 'Weight %',
-        'exp.thQtr': 'Qtr Change',
+        'exp.thQtr': 'Qtr Weight Change',
         'exp.thInMine': 'In My Portfolio',
         'port.activeBadge': 'ACTIVE',
         'port.etfHelper': 'Compare the underlying stocks of VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX and ARKK using illustrative weights.',
@@ -2818,7 +2819,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'quick.help': "3~7개를 골라주세요. 5개를 추천해요! 모두 같은 비중으로 비교해요. ETF도 한 종목으로 계산하며 내 포트폴리오는 바뀌지 않아요.",
         'quick.cancel': "취소",
         'quick.edit': "종목 변경",
-        'quick.search': "티커 또는 영문 회사명 검색",
+        'quick.search': "티커 또는 회사명 검색 (한글·영문)",
         'quick.empty': "일치하는 종목이 없어요",
         'welcome.roast': '🌶️ 내 투자 성향 팩폭 받기',
         'welcome.roastRecommended': '처음이라면 추천!',
@@ -2865,7 +2866,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'holding.new': "신규 편입",
         'holding.unchanged': "변동 없음",
         'holding.sector': "섹터",
-        'holding.qAction': "분기 변동 추정",
+        'holding.qAction': "분기별 비중 변화",
         'holding.add': "+ 내 포트폴리오에 추가",
         'match.rankSuper': "슈퍼투자자 순위 ({n})",
         'match.rankMega': "메가 펀드 순위 ({n})",
@@ -3110,7 +3111,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'exp.thHolding': '종목',
         'exp.thSector': '섹터',
         'exp.thWeight': '비중 %',
-        'exp.thQtr': '분기 변동',
+        'exp.thQtr': '분기 비중 변화',
         'exp.thInMine': '내 포폴 보유',
         'port.activeBadge': '활성',
         'port.etfHelper': 'VOO, SPY, QQQ, VTI, SCHD, SMH, SOXX, ARKK의 구성 종목을 예시 비중으로 반영해요.',
@@ -3409,9 +3410,12 @@ body:not(.feed-pending) #feed-startup { display:none; }
       state.portfolio = demoPositions();
     }
 
-    function savePortfolio() {
+    function savePortfolio(rows = state.portfolio) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rows)); }
+      catch (_) { return false; }
+      state.portfolio = rows;
       state.excludedDemo = false;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.portfolio)); } catch (e) {}
+      return true;
     }
 
     function isDarkMode() {
@@ -3481,7 +3485,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
 
     function filingTrustLabel(investor) {
       const ko = state.lang === 'ko';
-      if (filingMatch({investor})) return ko ? 'SEC 13F · 공시 순위' : 'SEC 13F · Ranked';
+      if (filingMatch({investor})) return ko ? 'SEC 13F 순위' : 'SEC 13F · Ranked';
       if (investor.status === 'archived') return ko ? '참고 · 과거 공시' : 'Reference · Archived';
       if (investor.stale) return ko ? '참고 · 갱신 지연' : 'Reference · Stale';
       if (investor.valueUnitValidation?.status === 'suspected_thousands')
@@ -4290,15 +4294,19 @@ body:not(.feed-pending) #feed-startup { display:none; }
       if (tabId === 'rankings') tabId = 'explore';
       if (tabId === 'superinvestors') {
         state.explorerCategory = 'superinvestor';
+        state.selectedHoldingTicker = null;
         tabId = 'explore';
       } else if (tabId === 'megafunds') {
         state.explorerCategory = 'megafund';
+        state.selectedHoldingTicker = null;
         tabId = 'explore';
       } else if (tabId === 'congress') {
         state.explorerCategory = 'congress';
+        state.selectedHoldingTicker = null;
         tabId = 'explore';
       } else if (tabId === 'media') {
         state.explorerCategory = 'media';
+        state.selectedHoldingTicker = null;
         tabId = 'explore';
       }
       state.activeTab = tabId;
@@ -4719,7 +4727,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
       for (const id of ['explorer-visualization', 'explorer-holdings']) {
         document.getElementById(id).classList.toggle('hidden', !filtered.length);
       }
-      if (filtered.length === 0) {
+      const selected = filtered.find(inv => inv.id === getSelectedExplorerId()) || filtered[0];
+      if (!selected) {
         grid.innerHTML = '';
         emptyFilter.classList.remove('hidden');
         emptyFilter.querySelector('span').textContent = exploreFollowing && !pool.some(inv => followed.has(inv.id))
@@ -4729,11 +4738,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
         return;
       } else {
         emptyFilter.classList.add('hidden');
-        if (!filtered.some(inv => inv.id === getSelectedExplorerId())) {
-          setSelectedExplorerId(filtered[0].id);
+        if (selected.id !== getSelectedExplorerId()) {
+          setSelectedExplorerId(selected.id);
           state.selectedHoldingTicker = null;
         }
-        const currentId = getSelectedExplorerId();
+        const currentId = selected.id;
         grid.innerHTML = filtered.map(inv => {
           const active = inv.id === currentId;
           const sim = scoreById[inv.id];
@@ -4741,7 +4750,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           const followLabel = (state.lang === 'ko' ? '관심 등록' : 'Follow') + ' · ' + inv.name;
           return `
             <div class="follow-card">
-            <button data-investor-id="${inv.id}" class="investor-card text-left p-2.5 rounded-xl border transition-all ${
+            <button data-investor-id="${inv.id}" aria-pressed="${active}" class="investor-card text-left p-2.5 rounded-xl border transition-all ${
               active
                 ? 'bg-blue-50/70 dark:bg-blue-950/40 border-blue-500 ring-1 ring-blue-500/30 shadow-sm'
                 : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-600'
@@ -4789,7 +4798,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       }
 
       // Render active entity visualization
-      const investor = filtered.find(i => i.id === getSelectedExplorerId());
+      const investor = selected;
       renderExplorerScenario(investor);
       document.getElementById('explorer-activity').innerHTML = activityHTML(investor, getSignalsForInvestor(investor.id));
       const invSim = scoreById[investor.id];
@@ -5245,7 +5254,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 holding.isNew || holding.qChange > 0 ? 'text-emerald-600 dark:text-emerald-400'
                   : holding.qChange < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-600 dark:text-slate-300'
               }">
-                ${holding.isNew ? t('holding.new') : !Number.isFinite(holding.qChange) ? (state.lang === 'ko' ? '비교 자료 없음' : 'No prior data') : state.lang === 'ko' ? (holding.qChange === 0 ? t('holding.unchanged') : `${Math.abs(holding.qChange).toFixed(1)}% ${holding.qChange > 0 ? '증가' : '감소'}`) : holding.qChange > 0 ? `Added ${holding.qChange.toFixed(1)}%` : holding.qChange < 0 ? `Trimmed ${Math.abs(holding.qChange).toFixed(1)}%` : t('holding.unchanged')}
+                ${holding.isNew ? t('holding.new') : !Number.isFinite(holding.qChange) ? (state.lang === 'ko' ? '비교 자료 없음' : 'No prior data') : state.lang === 'ko' ? (holding.qChange === 0 ? t('holding.unchanged') : `${Math.abs(holding.qChange).toFixed(1)}% ${holding.qChange > 0 ? '증가' : '감소'}`) : holding.qChange > 0 ? `+${holding.qChange.toFixed(1)}%` : holding.qChange < 0 ? `−${Math.abs(holding.qChange).toFixed(1)}%` : t('holding.unchanged')}
               </div>
             </div>
           </div>
@@ -5811,9 +5820,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
     function newsHeadline(row) {
       const original = row.headline || row.title || '';
       if (state.lang === 'ko') return koreanNewsTitle(row) || original;
-      if (row.title_en) return row.title_en;
-      return (row.investorId || row.entity_id) === 'kr_retail' && /[가-힣]/.test(original)
-        ? 'Korean retail news · English translation pending' : original;
+      const english = row.title_en || original;
+      return (row.investorId || row.entity_id) === 'kr_retail' && !row.title_en && /[가-힣]/.test(original)
+        ? 'Korean retail news · English translation pending'
+        : english.replace(/(\$\s*\d[\d,.]*)\s*(thousand|million|billion|trillion|[kmbt])\b/gi,
+            (_, amount, unit) => amount.replace(/\s/g,'') + unit[0].toUpperCase());
     }
 
     function newsSource(row) {
@@ -6165,6 +6176,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('quick-exit').hidden = !quick;
       document.getElementById('quick-basis').hidden = !quick;
       document.querySelector('[data-i18n="match.sideBySide"]').textContent = quick ? t('quick.title') + ' vs.' : t('match.sideBySide');
+      document.getElementById('match-demo').hidden = !matchPositions().some(isDemoPosition);
       const empty = !matchPositions().length;
       document.getElementById('tab-matcher').classList.toggle('empty-match', empty);
       const heading = document.getElementById('empty-match-title');
@@ -6296,7 +6308,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           const rankNum = ranks.get(r);
           const filing = filingMatch(r);
           const section = filing
-            ? (state.lang === 'ko' ? 'SEC 13F 공시 기반 순위' : 'SEC 13F rankings')
+            ? (state.lang === 'ko' ? 'SEC 13F 순위' : 'SEC 13F rankings')
             : (state.lang === 'ko' ? '참고 순위 · 공시 기반 순위에서 제외' : 'Reference rankings · Excluded from SEC 13F rankings');
           const isCompared = r.investor.id === state.comparedInvestorId;
           const isMega = r.investor.category === 'megafund';
@@ -6318,7 +6330,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
             }">
               <div class="flex items-center gap-3 min-w-0">
                 ${filing
-                  ? `<span class="shrink-0 w-7 text-center text-xs font-extrabold tabular-nums ${rankNum === 1 ? 'text-amber-500' : 'text-slate-400'}">#${rankNum}</span>`
+                  ? `<span class="shrink-0 w-7 text-center text-xs font-extrabold tabular-nums ${rankNum === 1 ? 'text-amber-500' : 'text-slate-400'}">${state.lang === 'ko' ? rankNum + '위' : '#' + rankNum}</span>`
                   : `<span class="shrink-0 w-7 text-center text-[10px] font-semibold leading-tight tabular-nums text-slate-500 dark:text-slate-400">${state.lang === 'ko' ? '참고' : 'Ref.'}<br>${rankNum}${state.lang === 'ko' ? '위' : ''}</span>`}
                 ${listAvatar(r.investor)}
                 <div class="min-w-0">
@@ -7931,7 +7943,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       });
 
       document.getElementById('inspector-jump-match').addEventListener('click', () => {
-        const currentId = getSelectedExplorerId();
+        const currentId = selected.id;
         state.comparedInvestorId = currentId;
         state.matchScope = state.explorerCategory;
         switchTab('matcher');
@@ -8679,28 +8691,34 @@ body:not(.feed-pending) #feed-startup { display:none; }
           if (!window.confirm(state.lang === 'ko' ? '중복 종목의 수량이 합산됩니다. 동일 계좌의 최신 파일이라면 전체 교체를 선택하세요. 계속할까요?' : 'Overlapping positions will be added together. For a new snapshot of the same account, choose Replace instead. Continue?')) return;
         }
         res.rows = res.rows.map(row => ({...row, priceSource: 'csv_snapshot', importedAt: new Date().toISOString()}));
+        let nextPortfolio;
         if (mode === 'replace') {
-          state.portfolio = res.rows;
+          nextPortfolio = res.rows;
         } else {
-          state.portfolio = personalPositions(state.portfolio);
+          nextPortfolio = personalPositions(state.portfolio);
           res.rows.forEach(row => {
-            const idx = state.portfolio.findIndex(p => p.ticker === row.ticker);
+            const idx = nextPortfolio.findIndex(p => p.ticker === row.ticker);
             if (idx >= 0) {
-              const ex = state.portfolio[idx];
+              const ex = nextPortfolio[idx];
               const totalShares = ex.shares + row.shares;
               const newAvg = (ex.shares * ex.avgCost + row.shares * row.avgCost) / totalShares;
-              state.portfolio[idx] = { ...ex, shares: Number(totalShares.toFixed(4)), avgCost: Number(newAvg.toFixed(2)), currentPrice: res.mode === 'positions' ? row.currentPrice : (getLivePrice(row.ticker) || ex.currentPrice || row.currentPrice), priceSource: row.priceSource, importedAt: row.importedAt };
+              nextPortfolio[idx] = { ...ex, shares: Number(totalShares.toFixed(4)), avgCost: Number(newAvg.toFixed(2)), currentPrice: res.mode === 'positions' ? row.currentPrice : (getLivePrice(row.ticker) || ex.currentPrice || row.currentPrice), priceSource: row.priceSource, importedAt: row.importedAt };
             } else {
-              state.portfolio.push(row);
+              nextPortfolio.push(row);
             }
           });
         }
+        if (!savePortfolio(nextPortfolio)) {
+          errEl.textContent = state.lang === 'ko' ? '브라우저에 저장할 수 없어요. 사이트 저장 공간 설정을 확인해 주세요.' : 'Could not save to this browser. Check site storage settings.';
+          errEl.classList.remove('hidden');
+          return;
+        }
         state.matchPreview = null;
         state.comparedInvestorId = null;
-        savePortfolio();
         closeCsvModal();
         document.getElementById('csv-textarea').value = '';
         if (csvFileInput) csvFileInput.value = '';
+        switchTab('portfolio');
         renderAll();
         const modeLabel = res.mode === 'robinhood_cdiv'
           ? (state.lang === 'ko' ? 'Robinhood 배당 추정' : 'Robinhood CDIV Est.')

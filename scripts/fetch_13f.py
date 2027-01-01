@@ -469,6 +469,32 @@ def find_latest_13f(submissions: dict) -> tuple[str, str, str] | None:
     return None
 
 
+def previous_quarter_filing(submissions: dict, report_date: str) -> str | None:
+    current = dt.date.fromisoformat(report_date)
+    quarter_start = current.replace(month=((current.month - 1) // 3) * 3 + 1, day=1)
+    previous = (quarter_start - dt.timedelta(days=1)).isoformat()
+    recent = submissions.get("filings", {}).get("recent", {})
+    for form, date, accession in zip(recent.get("form", []), recent.get("reportDate", []),
+                                    recent.get("accessionNumber", [])):
+        if form == "13F-HR" and date == previous and accession:
+            return accession
+    return None
+
+
+def apply_quarter_comparison(current: dict, previous: dict) -> None:
+    # Compare reported portfolio weights by security, independent of ticker mappings.
+    weights = {h["cusip"]: h["weight"] for h in previous["holdings"] if h.get("cusip")}
+    for holding in current["holdings"]:
+        cusip = holding.get("cusip")
+        if not cusip:
+            continue
+        weight = weights.get(cusip)
+        if weight and weight > 0:
+            holding["change"] = round((holding["weight"] / weight - 1) * 100, 4)
+        elif previous.get("allHoldingsStored") and cusip not in weights:
+            holding["isNew"] = True
+
+
 def select_figi_ticker(result: dict) -> str | None:
     """Accept only unambiguous US listed equity symbols."""
     candidates = set()
@@ -744,6 +770,22 @@ def main() -> int:
                 print(f"[warn] {name}: XML parsed empty; preserving existing entry")
                 continue
 
+            prior_acc = previous_quarter_filing(sub, report_date)
+            if prior_acc:
+                try:
+                    prior_base = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{prior_acc.replace('-', '')}"
+                    prior_index = http_get_json(f"{prior_base}/index.json", user_agent)
+                    time.sleep(REQUEST_DELAY_SEC)
+                    prior_file = pick_infotable_xml(prior_index)
+                    if prior_file:
+                        prior_xml = http_get_bytes(f"{prior_base}/{prior_file}", user_agent, "application/xml,text/xml")
+                        time.sleep(REQUEST_DELAY_SEC)
+                        previous = parse_infotable_xml(prior_xml, report_date, None)
+                        if previous:
+                            apply_quarter_comparison(parsed, previous)
+                except (OSError, ValueError, ET.ParseError) as exc:
+                    print(f"[warn] {name}: previous quarter not comparable ({exc})")
+
             entry_payload = {
                 "name": name,
                 "firm": firm,
@@ -800,3 +842,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
