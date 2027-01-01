@@ -899,7 +899,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       <!-- Dual Top Match Hero Cards: Superinvestor + Mega Fund Benchmark -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Closest Superinvestor -->
-        <button id="hero-card-super" type="button" class="text-left rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-slate-900 text-white p-5 sm:p-6 shadow-md relative overflow-hidden hover:brightness-105 transition-all">
+        <div id="hero-card-super" class="text-left rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-slate-900 text-white p-5 sm:p-6 shadow-md relative overflow-hidden hover:brightness-105 transition-all">
           <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
           <div class="relative flex items-start justify-between gap-4">
             <div class="flex items-start gap-3.5 min-w-0">
@@ -911,7 +911,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 </div>
                 <h2 id="hero-super-name" class="text-xl sm:text-2xl font-extrabold tracking-tight truncate">—</h2>
                 <p id="hero-super-firm" class="text-xs text-blue-100/90 truncate">—</p>
-                <p id="hero-super-shared" class="text-[11px] text-blue-100/80 pt-0.5 line-clamp-2">—</p>
+                <div id="hero-super-shared" class="text-[11px] text-blue-100/80 pt-0.5" style="overflow-wrap:anywhere">—</div>
               </div>
             </div>
             <div class="text-right shrink-0">
@@ -919,10 +919,11 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <div class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold mt-0.5"> <span data-i18n="match.overallScore">Overall match</span></div>
             </div>
           </div>
-        </button>
+          <button type="button" id="hero-open-super" class="absolute inset-0 w-full h-full" aria-labelledby="hero-super-name hero-super-score"></button>
+        </div>
 
         <!-- Closest Mega Fund / Market Benchmark -->
-        <button id="hero-card-mega" type="button" class="text-left rounded-2xl bg-gradient-to-br from-slate-800 via-teal-800 to-slate-950 text-white p-5 sm:p-6 shadow-md relative overflow-hidden hover:brightness-105 transition-all">
+        <div id="hero-card-mega" class="text-left rounded-2xl bg-gradient-to-br from-slate-800 via-teal-800 to-slate-950 text-white p-5 sm:p-6 shadow-md relative overflow-hidden hover:brightness-105 transition-all">
           <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-teal-400/15 blur-2xl pointer-events-none"></div>
           <div class="relative flex items-start justify-between gap-4">
             <div class="flex items-start gap-3.5 min-w-0">
@@ -934,7 +935,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
                 </div>
                 <h2 id="hero-mega-name" class="text-xl sm:text-2xl font-extrabold tracking-tight truncate">—</h2>
                 <p id="hero-mega-firm" class="text-xs text-teal-100/90 truncate">—</p>
-                <p id="hero-mega-shared" class="text-[11px] text-teal-100/80 pt-0.5 line-clamp-2">—</p>
+                <div id="hero-mega-shared" class="text-[11px] text-teal-100/80 pt-0.5" style="overflow-wrap:anywhere">—</div>
               </div>
             </div>
             <div class="text-right shrink-0">
@@ -942,7 +943,8 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <div class="text-[10px] uppercase tracking-wider text-teal-200 font-semibold mt-0.5"> <span data-i18n="match.overallScore">Overall match</span></div>
             </div>
           </div>
-        </button>
+          <button type="button" id="hero-open-mega" class="absolute inset-0 w-full h-full" aria-labelledby="hero-mega-name hero-mega-score"></button>
+        </div>
       </div>
 
       <div id="match-formula-note" class="min-w-0 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3.5 py-2 leading-relaxed">
@@ -950,7 +952,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           <div style="font-size:12px;line-height:1.6;overflow-wrap:anywhere" class="text-slate-700 dark:text-slate-200">
             <section style="margin:10px 0;border-inline-start:3px solid #10b981;padding-inline-start:10px">
               <h4 class="font-bold" data-i18n="scoreGuide.chem">Investment Chemistry</h4>
-              <p class="" data-i18n="scoreGuide.chemDesc">The Roast card compares how you split your investments across sectors.</p>
+              <p class="" data-i18n="scoreGuide.chemDesc">Compares how you allocate your portfolio across sectors. The Roast card uses this score too.</p>
               <p class="font-semibold" data-i18n="scoreGuide.chemMix">100% sectors</p>
             </section>
             <section style="margin:10px 0;border-inline-start:3px solid #3b82f6;padding-inline-start:10px">
@@ -970,7 +972,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
               <p class="mb-2" data-i18n="scoreGuide.overlap">Weight overlap sums the smaller weight for each shared stock, expressed as a fraction. The Jaccard index divides the number of shared stocks by the number of distinct stocks across both portfolios. Investor positions of 0.01% or less are excluded from this score.</p>
               <p class="mb-2" data-i18n="scoreGuide.cos">Sector and theme scores use cosine similarity between weight distributions. Each stock’s weight is split equally across its known themes.</p>
               <p class="mb-2" data-i18n="scoreGuide.blend">The slider splits 70% of Overall Match between holdings and sectors. Themes account for the other 30%.</p>
-              <p class="mb-2" data-i18n="scoreGuide.fallback">If less than 50% of either portfolio’s weight has a known theme, the slider splits all 100% between holdings and sectors. Style DNA then uses sectors alone and appears as Sector DNA.</p>
+              <p class="mb-2" data-i18n="scoreGuide.fallback">If known themes cover less than 50% of either portfolio by weight, Overall Match uses only holdings and sectors in the slider ratio. Style DNA would equal Investment Chemistry, so we show Investment Chemistry once and explain the missing theme data under ⓘ.</p>
             </details>
           </div>
         </div></details>
@@ -2487,7 +2489,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'quick.equal': "Quick Match · {n} × {w}%",
         'quick.remove': "Remove",
         'scoreGuide.chem': "Investment Chemistry",
-        'scoreGuide.chemDesc': "The Roast card compares how you split your investments across sectors.",
+        'scoreGuide.chemDesc': "Compares how you allocate your portfolio across sectors. The Roast card uses this score too.",
         'scoreGuide.chemMix': "100% sectors",
         'scoreGuide.overall': "Overall Match",
         'scoreGuide.overallDesc': "The Classic card compares the stocks you hold, their weights, and the sectors and themes you invest in.",
@@ -2501,7 +2503,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'scoreGuide.overlap': "Weight overlap sums the smaller weight for each shared stock, expressed as a fraction. The Jaccard index divides the number of shared stocks by the number of distinct stocks across both portfolios. Investor positions of 0.01% or less are excluded from this score.",
         'scoreGuide.cos': "Sector and theme scores use cosine similarity between weight distributions. Each stock’s weight is split equally across its known themes.",
         'scoreGuide.blend': "The slider splits 70% of Overall Match between holdings and sectors. Themes account for the other 30%.",
-        'scoreGuide.fallback': "If less than 50% of either portfolio’s weight has a known theme, the slider splits all 100% between holdings and sectors. Style DNA then uses sectors alone and appears as Sector DNA.",
+        'scoreGuide.fallback': "If known themes cover less than 50% of either portfolio by weight, Overall Match uses only holdings and sectors in the slider ratio. Style DNA would equal Investment Chemistry, so we show Investment Chemistry once and explain the missing theme data under ⓘ.",
         'explore.superDesc': "Individual conviction investors separated from index-heavy mega funds so concentrated bets stand out clearly.",
         'explore.megaDesc': "Large asset managers, sovereign funds & quant shops — often mirror broad market weights rather than single-idea bets.",
         'gov.notice': 'GuruMap is independent, has no government affiliation and does not represent any government or political entity.',
@@ -2837,7 +2839,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'quick.equal': "퀵 매칭 · {n}개 × {w}%",
         'quick.remove': "선택 해제",
         'scoreGuide.chem': "투자 궁합",
-        'scoreGuide.chemDesc': "매운맛 카드에서 업종별 투자 비중이 얼마나 비슷한지 보여줘요.",
+        'scoreGuide.chemDesc': "업종별 투자 비중이 얼마나 비슷한지 보여줘요. 매운맛 카드에도 같은 점수를 사용해요.",
         'scoreGuide.chemMix': "섹터 100%",
         'scoreGuide.overall': "종합 유사도",
         'scoreGuide.overallDesc': "일반 카드에서 보유 종목과 비중, 투자한 업종과 테마를 종합해 비교해요.",
@@ -2851,7 +2853,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         'scoreGuide.overlap': "비중 중복도는 공통 종목마다 두 비중 중 작은 값을 더해 0~1로 나타낸 값이에요. 자카드 지수는 공통 종목 수를 양쪽 전체 종목 수(중복 제외)로 나눈 값이에요. 비교 대상 투자자의 비중이 0.01% 이하인 종목은 종목 점수 계산에서 제외해요.",
         'scoreGuide.cos': "섹터와 테마 점수는 각각 비중 분포의 코사인 유사도로 계산해요. 한 종목에 여러 테마가 있으면 비중을 균등하게 나눠요.",
         'scoreGuide.blend': "종합 유사도에서 테마 30%를 제외한 70%는 슬라이더로 종목과 섹터에 나눠 배분해요.",
-        'scoreGuide.fallback': "어느 한쪽이라도 테마가 확인된 종목의 비중이 50% 미만이면 슬라이더로 종목과 섹터에 100%를 배분해요. 이때 스타일 DNA는 섹터만으로 계산하고 ‘섹터 DNA’로 표시해요.",
+        'scoreGuide.fallback': "두 포트폴리오 중 하나라도 테마가 확인된 종목의 비중이 50% 미만이면 종합 유사도는 슬라이더 비율에 따라 종목과 섹터만으로 계산해요. 이때 스타일 DNA는 투자 궁합과 같아져서 투자 궁합만 표시하고 ⓘ에서 이유를 안내해요.",
         'explore.superDesc': "집중 투자 성향을 비교할 수 있도록 대형 인덱스 중심 운용사와 구분했습니다.",
         'explore.megaDesc': "대형 자산운용사, 국부펀드 및 퀀트 운용사입니다.",
         'gov.notice': 'GuruMap은 독립 서비스로 정부 기관과 제휴 관계가 없으며, 정부나 정치 단체를 대표하지 않습니다.',
@@ -4151,13 +4153,38 @@ body:not(.feed-pending) #feed-startup { display:none; }
       return (state.lang === 'ko' ? '투자 궁합 ' : 'Investment Chemistry ') + r.sectorCosinePct.toFixed(1) + '%';
     }
 
-    function sectorDnaLabel(r) {
-      return (state.lang==='ko'?'섹터 DNA ':'Sector DNA ') + r.sectorCosinePct.toFixed(1) + '%';
+    function renderHeroScores(kind, result) {
+      const box = document.getElementById('hero-'+kind+'-shared');
+      const ko = state.lang === 'ko';
+      if (!result) {
+        box.textContent = ko ? '종목을 추가해 비교해 보세요' : 'Add stocks to compute match';
+        return;
+      }
+      box.textContent = chemistryLabel(result) + ' · ';
+      if (result.themePct == null) {
+        const info = document.createElement('details');
+        info.style.cssText = 'display:inline;position:relative;z-index:1';
+        const toggle = document.createElement('summary');
+        toggle.style.cssText = 'display:inline-block;cursor:pointer;min-height:24px;line-height:24px';
+        toggle.textContent = ko ? '스타일 DNA ⓘ' : 'Style DNA ⓘ';
+        toggle.setAttribute('aria-label', ko ? '스타일 DNA가 표시되지 않는 이유' : 'Why Style DNA is unavailable');
+        const note = document.createElement('div');
+        note.textContent = ko
+          ? '한쪽 이상의 포트폴리오에서 테마가 확인된 종목 비중이 50% 미만이라 스타일 DNA를 따로 표시하지 않아요.'
+          : 'Known themes cover less than 50% of at least one portfolio by weight, so Style DNA is not shown separately.';
+        info.append(toggle, note);
+        box.append(info);
+      } else {
+        box.append(dnaLabel(result));
+      }
+      const shared = document.createElement('div');
+      shared.textContent = formatMatchShared(result);
+      box.append(shared);
     }
 
     function dnaLabel(r) {
       if (!Number.isFinite(r?.styleDNA)) return '';
-      if (r.themePct == null) return sectorDnaLabel(r);
+      if (r.themePct == null) return chemistryLabel(r);
       const label = state.lang==='ko'?'스타일 DNA':'Style DNA';
       return label+' '+r.styleDNA.toFixed(1)+'%';
     }
@@ -4168,7 +4195,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       const extra = count > 5 ? (ko ? ' 외 ' + (count - 5) + '개' : ' +' + (count - 5) + ' more') : '';
       const shared = !count ? (ko ? '공통 종목 없음' : '0 shared stocks')
         : (ko ? '공통 종목 ' + count + '개: ' : count + ' shared: ') + shown + extra;
-      return result.themePct == null ? shared : sectorDnaLabel(result) + ' · ' + shared;
+      return shared;
     }
 
     function companyWeights(weights) {
@@ -6254,9 +6281,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         document.getElementById('hero-super-score').textContent = topSuper.overall.toFixed(1)+'%';
         if (state.includeSignalsInMatch) document.getElementById('hero-super-firm').textContent =
           (koMode?'추정 매칭 · ':'Estimated · ')+'13F '+topSuper.baselineOverall.toFixed(1)+'% → '+topSuper.overall.toFixed(1)+'%';
-        document.getElementById('hero-super-shared').textContent = myStats.items.length > 0
-          ? dnaLabel(topSuper) + " · " + formatMatchShared(topSuper)
-          : (state.lang === 'ko' ? '종목을 추가해 비교해 보세요' : 'Add stocks to compute match');
+        renderHeroScores('super', myStats.items.length ? topSuper : null);
       }
       if (topMega) {
         document.getElementById('hero-mega-avatar').innerHTML = getEditorialPortraitSVG(topMega.investor);
@@ -6265,9 +6290,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
         document.getElementById('hero-mega-score').textContent = topMega.overall.toFixed(1)+'%';
         if (state.includeSignalsInMatch) document.getElementById('hero-mega-firm').textContent =
           (koMode?'추정 매칭 · ':'Estimated · ')+'13F '+topMega.baselineOverall.toFixed(1)+'% → '+topMega.overall.toFixed(1)+'%';
-        document.getElementById('hero-mega-shared').textContent = myStats.items.length > 0
-          ? dnaLabel(topMega) + " · " + formatMatchShared(topMega)
-          : (state.lang === 'ko' ? '종목을 추가해 비교해 보세요' : 'Add stocks to compute match');
+        renderHeroScores('mega', myStats.items.length ? topMega : null);
       }
 
       // Scope toggle buttons
@@ -7970,7 +7993,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
       document.getElementById('kpi-top-match-btn').addEventListener('click', jumpToTopMatch);
       const mobTopMatchBtn = document.getElementById('mob-kpi-top-match-btn');
       if (mobTopMatchBtn) mobTopMatchBtn.addEventListener('click', jumpToTopMatch);
-      document.getElementById('hero-card-super').addEventListener('click', () => {
+      document.getElementById('hero-open-super').addEventListener('click', () => {
         const { superResults } = representativeScores();
         if (superResults[0]) {
           state.comparedInvestorId = superResults[0].investor.id;
@@ -7978,7 +8001,7 @@ body:not(.feed-pending) #feed-startup { display:none; }
           renderMatcherTab();
         }
       });
-      document.getElementById('hero-card-mega').addEventListener('click', () => {
+      document.getElementById('hero-open-mega').addEventListener('click', () => {
         const { megaResults } = representativeScores();
         if (megaResults[0]) {
           state.comparedInvestorId = megaResults[0].investor.id;
