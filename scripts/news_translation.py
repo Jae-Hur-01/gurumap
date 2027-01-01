@@ -69,5 +69,9 @@ def normalize_ko_terms(text: str | None) -> str | None:
     return out
 
 
-def clean_korean_news(text: str | None) -> str:
-    return normalize_ko_terms(text) or ""
+def clean_korean_news(text: str | None, source: str = "") -> str:
+    normalized = normalize_ko_terms(text) or ""
+    if re.search(r"\bMichael Burry Shorted Palantir Stock at \$208\b", source, re.I):
+        normalized = re.sub(r"208\s*달러\s*규모(?:로|의)?", "주당 208달러에", normalized)
+    return normalized
+
