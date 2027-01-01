@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T16:54:45Z",
+  "updatedAt": "2027-01-01T18:56:43Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -87,6 +87,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "scion-news-2027-01-01-c9ecf7c0fae8e262b0aa",
+      "investorId": "scion",
+      "entity_id": "scion",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Michael Burry Picks Chip Suppliers Over Micron — But Warns Memory Producers Could Sell Off 'Intensely' - Stocktwits",
+      "source": "Stocktwits",
+      "publishedAt": "2027-01-01T02:57:14+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNczJIc0xtNVdKenJ6cEdfNkVxWVAxeG5QUVRqUFpsamFGZXRRODBmN0UzMVVnSU5CNU44ZUFwNGVFUlpWakF2U0ltQzZRaGtvVTJRUnhPUDY0UzZIQ2ZsQzFJaGZRSUJsbFZIVmhDNVMzUDdKX3RPZlhoaXdkYlFMTnhiZmw5cnBTY0VqVHV0a0FZVU16U3ZRSnRkMVVScDdaT2o4T0NrVkh2MFZoQUJ2WG1zb3B4RXJMX0EzTnJ0Wjc0SXFzc1RFMTVHaDVrZVNkbVc0UThZSEhHVG5VSnQ0?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "마이클 베리, 마이크론 대신 반도체 장비주 선택… 다만 메모리 생산업체 '강한' 매도세 경고 - Stocktwits",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "ark-news-2027-01-01-34b82f3e38de0d893b9a",
       "investorId": "ark",
       "entity_id": "ark",
@@ -104,7 +125,8 @@
       "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQYkdfZ21XR1lmMl9NNTRuaUZYdEx6SzNoN3Y3VHlHQjgzV2Z4Y3E3dTdlcVBKbDZvdkktT1VJczdMS0FwLW5qeUdIRzdKX3hBZU1Qam12TkdrZ1lFZkNQVVhlSTRka25Zb0pUakxzOXJuSjlGSHVqRmV5cGItUTZfMWN2VkR0XzZrYldya1V4d3JjZW50bUcwVnVMajR0ZWR1SnJIOU8wSFFRRGR2SWMyYTFEbDNoVHVDb3FkZ2J3Vms2T0JnTGtCWEFBZ0YzNWo3ZjFhSVdQSQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "캐시 우드, GOOGL 주식 매도… AVAV는 이틀 연속 매수 - 스탁위츠"
+      "title_ko": "캐시 우드, GOOGL 주식 매도… AVAV는 이틀 연속 매수 - 스탁위츠",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2027-01-01-f92053801d709f643c31",
@@ -212,6 +234,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "pershing-news-2027-01-01-da883ad4af5f718b955d",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Billionaire Bill Ackman Warns of a 'Massive' Cybersecurity Threat and These 2 Stocks Could Benefit - 24/7 Wall St.",
+      "source": "24/7 Wall St.",
+      "publishedAt": "2027-01-01T17:07:00+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQbWNnVHp2RFF3REo5d29zemNwVWJXYjI0UHJfLVh5WjB2LUpRb29CaUV2LWlqTnBPY3RpNnM1MGtDallLSXpuZFdXa3JHSlRkb1BVNG44OVhsSEhMRlBsWVZNVzFZZ3AzR3FKWEp1dGpnV1BRX0RETnBJdS1vbDB5a1lEdUlWVkpDVWdhRFFLSUxXMGFOM0NTTWU1eFBYUFhIcFVWU0FHaWszNUVqeEY0WE9hNzFzVi1Pai00dU5CT0pNckgxcjVreWRhUFBiblNLRjVLNXpyYw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "억만장자 빌 애크먼, '대규모' 사이버 보안 위협 경고하며 이들 2개 종목 수혜 가능성 언급 - 24/7 Wall St.",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "ark-news-2027-01-01-45eda3124cf4b14c5355",
       "investorId": "ark",
       "entity_id": "ark",
@@ -229,7 +272,8 @@
       "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPRndDRnBYdFdRaDlodk41ck81T3U1RlpTZUxfMHBkdDlOSk9zLV9XOG8tQWZ2X3RSWHdIc2FURDBzUnBYRnhkaFFVVDczNmlSNHQxUVQydEJyWEdUMzhsM0xKOXhwR2NvUlgxeTVwWVpZcmpXUEgxSk1Hd0tESHp4NmhsVVVFLWhPVzhEN0ZYN09hX3M5R3VYVER0dGNMbzAtX0xDcWJPeUpqOEJrWmgyRDJfT0x3d3ZmZHdXbTZmUVpTcWlFUlFuRllMcE80WXdYZjUtQkl0M1dzcHU3Q2JjSTZ5OUhfLTdtUU4zSERyUWE4LXQtSS1Lb2tBdlI1THc?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "캐시 우드의 ARK, 2026년 말 TSMC 주식 계속 추가 매수… TSM 주가 연간 13% 상승 후 12월 7% 하락 - 24/7 Wall St."
+      "title_ko": "캐시 우드의 ARK, 2026년 말 TSMC 주식 계속 추가 매수… TSM 주가 연간 13% 상승 후 12월 7% 하락 - 24/7 Wall St.",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "pershing-news-2027-01-01-ec3c0f350cec6e1b7837",
@@ -271,6 +315,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "빌 애크먼, '대규모' 사이버 보안 위협에 대한 엄중 경고로 은퇴자들 사이에서 큰 우려 제기 - FinanceBuzz",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "pershing-news-2027-01-01-60aaaee5a31c9345471f",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Bill Ackman Warns Fed May Have Made A ‘Mistake’, Says AI Could Break Its Inflation Model - Stocktwits",
+      "source": "Stocktwits",
+      "publishedAt": "2027-01-01T09:34:43+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUkhZT2pRY0VmUnFJREMyczdVTW1jUWxNN1ctQ09VYzl3WVBDaFd6UHpGdE52NzNXbVBsNnlNY3lPTkJqNXBIT0FBZmEySXpiVUhLcXFkVjNNUzJ1NHZodmpGUVctOFFZNHZJR2hYMkpZQlJwUjlOTERRUkIzVS1NYlNlc2dfQ2gyYUVHb2M0aW5nUmpsSjZqNzFtZ1ZLNkJTVnpkQzBOdlVLTUpObDhfSlRDeEhncDFPTFUzQ0N3UTc?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "빌 애크먼, 연준이 '실수' 저질렀을 수 있다고 경고하며 AI가 연준의 인플레이션 모델을 흔들 수 있다고 언급 - Stocktwits",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -379,6 +444,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "tci-news-2027-01-01-a6eb9795e6f1f4b4578d",
+      "investorId": "tci",
+      "entity_id": "tci",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Billionaire Chris Hohn Has $4.9 Billion Invested in These 2 Railroad Stocks, More Than His Entire Google Stake - AOL.com",
+      "source": "AOL.com",
+      "publishedAt": "2027-01-01T18:27:01+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9EcXYyd3UwTld5bi1ORDVEbGNUNW5nN1lZY2tMU3Z0WGtxVWVvNXV5cEhyaGNqT1pJNDhxZWhZektxSlZpYVhRQkpOWU1pdlJWZHdXcFlkbWd4Qm15QXh1cFdfSi1MZnAzR0JFTS15VFo4RGdTTF9IR2xR?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "억만장자 크리스 촌, 구글 전체 지분보다 많은 49억 달러를 이들 2개 철도 주식에 투자 - AOL.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "duquesne-news-2027-01-01-6020447e73ab7baa8324",
       "investorId": "duquesne",
       "entity_id": "duquesne",
@@ -396,7 +482,8 @@
       "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQSlktdUdSOFJ2VHRhYWYxQjNpUGdEZXltLXpFeEpRcEFLTl85enBJcjBVUWRTdi16d0JDSVQxOWtMcTQzRkszRVBZWVZQRkdFR2RVQTA0amRPdTluVktKSE15TnZKWlVXUXl6ekNqcklwRmlGRkplSzVnTmE2RFE5dmt2VDFuY250TG9KN3lPWDJxa0dSbEEzZlRZMzdpOWZ3ZjUyNjNMZUFvY2x5ZzNmNm9wQnBLZEVtd2dwUlhEWFlPTGgzaDZQbGZSWGhhWEpUZEhNTEc1ZDlxNUhaamJWV3pxaUZ4OGc?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "SPCX, 인텔 제치고 엔비디아 최대 보유 종목으로… 드러켄밀러 신규 매수·테퍼 지분 1,600% 이상 확대 - 스탁위츠"
+      "title_ko": "SPCX, 인텔 제치고 엔비디아 최대 보유 종목으로… 드러켄밀러 신규 매수·테퍼 지분 1,600% 이상 확대 - 스탁위츠",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "tci-news-2027-01-01-17153c71b8287f0a54f5",
@@ -416,7 +503,8 @@
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxObEJqQmxzVGpkdHZjTkUxcVI5LU9KXzJxRFhtaC1uZTVmU1ByY2VlNlJRS2NUWVFkdGloakFyRWUtbHpiOEVRaktnTFQ3aFpnOU1xYmo4QlBoVkhuNFlqbDRPM0cyS1hCWUVDRjBtQ01YSFZMc3VCM2sxTHlSU3JFWXNkSUs3UHhYRkRLSmpPNjNOdWRubEtCbkpRc0dqQzVu?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "영국의 워런 버핏 크리스 혼, TCI에서 단 12개 종목 보유… 주목할 종목은 - 야후 파이낸스"
+      "title_ko": "영국의 워런 버핏 크리스 혼, TCI에서 단 12개 종목 보유… 주목할 종목은 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "tci-news-2027-01-01-c5390b6d3d3c6b68e307",
@@ -436,7 +524,8 @@
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ObFRETTI0V09hT01JRlFSWUNoQ05VbGpMUWdYdWNDdVFXQmRHS3hWWVZFbGF6VkVaOGJScnFzdm11NzlrYnJSZFg5aGZxVzhrdVZKUUtWb1lVdVczQTJpd3h3UHd1dWJIVUktZ0JyRU05MzJNUzY3TC1R?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "크리스 혼의 TCI 포트폴리오 분석 - Pluang"
+      "title_ko": "크리스 혼의 TCI 포트폴리오 분석 - Pluang",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "duquesne-news-2027-01-01-71eae1a81d213713f441",
@@ -456,7 +545,8 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPV29vNzdILWtVS2hFc29QM01RUmVaWWx5bnVfYlIwS2R5OEFVdU5Qbm1fQWVmYjZ3cjk3R0lJVWJzazJkOFlPRG5oWXdDSjZzSnJPSU8yU1VKMTM1WS1xUmtDX2gwOHJFMDZzWHBTQnlybEd1cno4el93Y3k5Qmh5LWdrMnVWaFNlMjd5RnE2VVJubWtfUkxvdmpB?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "스탠리 드러켄밀러, 저렴한 주택을 공급하는 기업 2곳의 지분 각각 40% 이상 확대 - AOL.com"
+      "title_ko": "스탠리 드러켄밀러, 저렴한 주택을 공급하는 기업 2곳의 지분 각각 40% 이상 확대 - AOL.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "altimeter-news-2027-01-01-eb99ecf3be8f9ab3faf5",
@@ -476,7 +566,8 @@
       "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxOWWw4X0Q1TXk4bl9FVXpMdEpDS2xsb0Rtc2hHLUJ1UWx4VUxvX3BYMUVMYjZIQmRNOTRreFhzMXQybHliRUxrNS1yWlF3TUpaLVVNQ3cxRnNucE51QTlHbm9ybTZXM09ZbDQ1X09WYjBkSHVmRTBmQUVpWFdQb21iTEFyQTdYWXVBbm9xa1ZXeV93eEtBRFRCZmhiN0JRMWtSNWxyZzZJRXp5c2hsRjNpUi1kSmxDcHFhNUVNdFZBQW5NUHVTT2ptODM2NlluQVRnNUF5MENYOGtPbTRia3pZUnF3RU55bW1pZGFGbHNWWVpLMHp6RU9RU3NHUllqc1RNaWdjem9HMmxmbzFLT2dSdlFHc0FrbVJaRWc?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "‘빅 쇼트’ 스티브 아이즈먼은 코어위브 파산 가능성 경고… 브래드 거스트너는 “무시하기엔 너무 싸다” 평가 - The Globe and Mail"
+      "title_ko": "‘빅 쇼트’ 스티브 아이즈먼은 코어위브 파산 가능성 경고… 브래드 거스트너는 “무시하기엔 너무 싸다” 평가 - The Globe and Mail",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "bridgewater-news-2027-01-01-0be5e52a50e8aba113f1",
@@ -496,7 +587,8 @@
       "url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxQTlpROGxYa3BpME03TzBCYlZtSHRVMUJrUktxMVVrakRhSGJCWWxxeFN1WlczQllOTHl5ZnUxMWRiTmVIWUN5cDctWTBsajlYbVVXeDNKa2dRdS0ya3V1dk9EOVFrZVlfU3NDQ3JvcVpxZUVPaEFNMmRSdmcxT1A0Rkh1WDVpbEdrYWFCbThWWmNYZmZfaFRaZ253VnJpaFI1X1hCZjN4LTN6YjRyQWhRQWNJUnF2UlNMdFZjR2ZXZldUY2dEd0czdjY0T2tVaUs3bGdIWWIyZlBWSDVDYjZjTGhDNlc5dTdYWnN0R3lFRWZmWXg5cG9wT1FBaXB4QkFLTnM4dk83MnREX2tjUVk2MUt6bXFYT3Z3ZHlMTE8zZzhFZXAzVlhYWW9YaUNQNmxXT2Y4aG9XNA?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "레이 달리오, 빅테크 차입 급증 속 미국 부채 9조 달러 차환 우려… 포트폴리오 충격 대비 촉구 - MSN"
+      "title_ko": "레이 달리오, 빅테크 차입 급증 속 미국 부채 9조 달러 차환 우려… 포트폴리오 충격 대비 촉구 - MSN",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "thiel-news-2027-01-01-bd2c1e4e6666c006e613",
@@ -516,7 +608,8 @@
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1BWlVZSnRsWmo3dGM5TThaaU12NkRCTlVWblE3NWRDaXExUi1fNG1MYnEwa2c5UjNwdXdkODZNSV9aUHFtaFdIb2ZHNmZyZw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Matt Danzeisen의 금융 및 결혼에서 Peter Thiel - https://famebio.co.uk/"
+      "title_ko": "맷 댄하이젠의 금융계 경력과 피터 틸과의 결혼",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "oaktree-news-2027-01-01-2e24dec9d7dd3ebefb44",
@@ -536,7 +629,8 @@
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB1cXJ1YnhsSEE2ZW1XYzNESUNsSGd3X3JxVTJRenRtVGx1RGJuU0NlQW8xaEUzV3VpQ1F4bFpzd0hYYjk3YUJWNDM4aFZpb1h4WVRDdGVjUjNiMFF1d2gzMVRsWkpidw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Brookfield Corp (BNPR-PN.TO) 분석 평가, 견적 및 예측 - Yahoo Finance - Yahoo! 금융 캐나다"
+      "title_ko": "브룩필드 사(BNPR-PN.TO) 애널리스트 등급, 추정치 및 전망",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "altimeter-news-2027-01-01-eaa0ff604ed8618633d3",
@@ -556,7 +650,8 @@
       "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPYWhYdnlzVGs2dlZ2S2ltdlBNcFAxalRWTWhkVm9YelJWT1BCM0w0RmpaTG01M3k3S3VhVFVqWlJBTnRwRjY4cWFUM2JpVWxlamxsVXoyRlMyZEliQi16Rmk0SlA1MUxOeHc5UnV6X3ljX2g2SEJrcGY2cW5wTHhBSi1HWU5YRF9qZGFYZl80c2U2QVlCVU1XZnlxWWlVOWdmQ0tycm9tOHNnTDZ5Wm5FUDVXSExLekV1elJVWU5RU05wSmZCbmRKSTc0TnpzSkdzUjBKcEN5SUtCQXFxRHBYTVd2N1JLaDI4RXhsMXdlSVF4YmdkWUNJc25R?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "알티미터의 브래드 거스트너, 급락 후 엔비디아·코어위브 매수… “무시하기엔 너무 싸다” - 스탁위츠"
+      "title_ko": "알티미터의 브래드 거스트너, 급락 후 엔비디아·코어위브 매수… “무시하기엔 너무 싸다” - 스탁위츠",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "oaktree-news-2027-01-01-1f4d06832137145b7ca8",
@@ -765,7 +860,8 @@
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOcElYeDF1amJuSURtTk9hYzNpai1vSkpKNUVPci1wMXQ3Tnk3aU1rQzBQNTY0QTVQakdkWFFDTlBsNGFDbmNlRVFGa1J2ZllTc2E2NlV1ZGd3NFBXSUhxNFE4WktOQk9oVDJvT3h2UzA3dGMxNzhUTlRGTVl5TktXZVN4UnlaZXg5LVBiZTFvWXlaaG9SZW1CVWx0dTFpdUs4MlFxYmlrUHh6VllqLUJBbC16TXk2S21KQk83UWIzTVJlTDQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "빌 애크먼의 강력한 사이버 보안 경고 속 세일포인트 주가 급등 - NewsBreak"
+      "title_ko": "빌 애크먼의 강력한 사이버 보안 경고 속 세일포인트 주가 급등 - NewsBreak",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "pershing-news-2026-12-31-cb648baf10947bda12d9",
@@ -785,7 +881,8 @@
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOOThMZlYtbENPY0dhanV1RHZweEhNU29aNU01azJJc044bWpBQ296djZ3bHZLcnVkTlYyckdzN2MwRUx1UmVHUWxBZXBpSkV2OG1semR2bDliNnN0a3NERnppZDVaV29yVDJ4TDJuSEFSdGt2ZDJDb3FwbEh3RVJ2LW5RRE1GN2V4TUtnRGJXbmpxSGdzdElmVTFqWVR3YTNWaVJEOFBVTUZObG5heGVKUnFsbXIyakV1?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "빌 애크먼, \"대규모 글로벌 사이버 보안 문제\" 경고. 팔로 알토에는 엄청난 호재 - TIKR.com"
+      "title_ko": "빌 애크먼, “대규모 글로벌 사이버 보안 문제” 경고. 팔로알토에는 호재",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "scion-news-2026-12-31-f92af3d81d6576fb82d4",
@@ -805,27 +902,7 @@
       "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQS1E5NUVzX1RaZUNrSFpnTm82UkdUWHR6LXIxQVN1YVJYcVBodmx6eVpsLVE0RkhvM053NjdwcTV2S1VsZTFwQl85amNIY2hYd3l5M3VCLXRfNFlpRWg3TnFyRmxDXzBjWUxjRThxS0dmRjUydTdzQzB2RlNUWUloeklMbE1sQndrRTFSM21DT1B4djFvb1c3Ynd1WHJySVgwRDY4Y0pxT3ZsM2hld0dnbHpRcTB2RnZaSDlibHZKQUdJRUQwc2RibHEzdTBrV0RhSGRWcGVEdlprNWRVdTF4cW9STllLRjJyVTRBYWFjVHZuQQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "마이클 버리, MU·NBIS·NVDA·PLTR 공매도를 풋옵션으로 전환… AI 거품이 “예상보다 빨리” 터질 수 있다고 경고 - 스탁위츠"
-    },
-    {
-      "id": "pershing-news-2026-12-31-60aaaee5a31c9345471f",
-      "investorId": "pershing",
-      "entity_id": "pershing",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Bill Ackman Warns Fed May Have Made A ‘Mistake’, Says AI Could Break Its Inflation Model - Stocktwits",
-      "source": "Stocktwits",
-      "publishedAt": "2026-12-31T23:03:50+00:00",
-      "relativeDate": "Dec 31, 2026",
-      "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUkhZT2pRY0VmUnFJREMyczdVTW1jUWxNN1ctQ09VYzl3WVBDaFd6UHpGdE52NzNXbVBsNnlNY3lPTkJqNXBIT0FBZmEySXpiVUhLcXFkVjNNUzJ1NHZodmpGUVctOFFZNHZJR2hYMkpZQlJwUjlOTERRUkIzVS1NYlNlc2dfQ2gyYUVHb2M0aW5nUmpsSjZqNzFtZ1ZLNkJTVnpkQzBOdlVLTUpObDhfSlRDeEhncDFPTFUzQ0N3UTc?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "빌 애크먼, 연준이 '실수'를 저질렀을 수 있다고 경고하며 AI가 인플레이션 모델을 무너뜨릴 수 있다고 언급 - Stocktwits",
+      "title_ko": "마이클 버리, MU·NBIS·NVDA·PLTR 공매도를 풋옵션으로 전환… AI 거품이 “예상보다 빨리” 터질 수 있다고 경고 - 스탁위츠",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -847,27 +924,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "그렉 아벨, 버크셔 해서웨이 이끈 첫해 S&P 500 능가: 주요 종목 선정 성과 - Benzinga",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "scion-news-2026-12-31-7cc6eb34bb8424f23497",
-      "investorId": "scion",
-      "entity_id": "scion",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "NVDA Stock Hovers Near The Bottom Of Mag 7 After Huang Turmoil — But Burry Spots A ‘Mechanical Bid’ Keeping Sellers At Bay - Stocktwits",
-      "source": "Stocktwits",
-      "publishedAt": "2026-12-31T22:09:19+00:00",
-      "relativeDate": "Dec 31, 2026",
-      "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPdFNfS2FBRW9fYm9JRktjWk1lbGxEMmVVQldMdzZaTVNUNWd5OUdUTlFDZmI2M2pvbmFfc2FtSWRfTFF1RGwwdHdYV0c4VkJ2MnNaaUNYMUt0Ukd1ZlpuR2RVcXk2SW02NVNnLUpkM2xIZ01hN0RZOFNUT0tQZW5ka1BMWmpMbG1yYU04OGN4TWZBRllPYlFidFJabF9Jcm42X1Nxd0YwR0RVSUl5R3BELUs1b25nMHRBN0tueEVaQ2F0QW5VREJJYW82YUFBR0JVZHBxLXZod1JPNWU3TXBJQw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "NVDA 주식, 젠슨 황 혼란 속 매그니피센트 7 최하단 근처에서 맴돌아… 그러나 버리는 매도세를 막아주는 '기계적 매수세' 포착 - Stocktwits",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1060,6 +1116,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "oaktree-news-2026-12-31-18e3e201134af1f91db9",
+      "investorId": "oaktree",
+      "entity_id": "oaktree",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Brookfield Corp (BNPR-PN.TO) Balance Sheet - Yahoo Finance - Yahoo! Finance Canada",
+      "source": "Yahoo! Finance Canada",
+      "publishedAt": "2026-12-31T18:58:08+00:00",
+      "relativeDate": "Dec 31, 2026",
+      "dateISO": "2026-12-31",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1rOTEwRC1hNTRzeEJZTnhWR3BITDFlQlNXc1lLbk5GSjFOdEtVWjhXV19fdlpKbzlYM295Q2lseVZKdC1IazhRTFZTR3dLVEpJN09KTzZseWZsdzF5ZXhNTVFFNkVaOE83NHVhdg?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "브룩필드 사(BNPR-PN.TO) 대차대조표",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "altimeter-news-2026-12-31-73045c7f3cb87e51acc0",
       "investorId": "altimeter",
       "entity_id": "altimeter",
@@ -1123,24 +1200,24 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "oaktree-news-2026-12-31-0405da6fb47c9d3a5050",
-      "investorId": "oaktree",
-      "entity_id": "oaktree",
+      "id": "bridgewater-news-2026-12-31-c74dff324ee59ab87982",
+      "investorId": "bridgewater",
+      "entity_id": "bridgewater",
       "category": "media",
       "ticker": "MEDIA",
       "action": "MEDIA",
       "tier": "News",
       "deltaWeight": 0,
-      "headline": "Brookfield Corporation Ltd. (BN) Stock Forecasts - Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "publishedAt": "2026-12-31T02:16:57+00:00",
+      "headline": "Ray Dalio’s $60M gift puts $250 in Trump Accounts of nearly 230,000 CT kids - Hartford Business Journal",
+      "source": "Hartford Business Journal",
+      "publishedAt": "2026-12-31T00:31:34+00:00",
       "relativeDate": "Dec 31, 2026",
       "dateISO": "2026-12-31",
       "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQNWJVTzYxd2NaNFBhLVFJSnJnV1RsSnlILUJ2NTI2ZWJPUF9ad2x0YnNUOVZ3eW1XNDl6MnE0ZDZqTUY5cE5tbkVCMmlRYmJfQS1Nc0t6enJRT0FCS09tZi1aWVI5WGt1MEpMam1qcEFWeS1WdGxBcnhsRXprdURJX2lqbnNZbEVPVDlaTDZmblowTHc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMlJ5ZDRLYzJRNUVuM1V5Q1VXSnUtT3pyVkZzLV90Q3B2Rm5VUFZDNVUzc3NEMUNxREFmeW1YMkl5X0FMcXZRSjlRUFZzNDd3WUhhb2ZJUUZNSkk4QU00Q2tsSXcteXhsejRNa1VpaWRiNmVPY3VlU3ozZ25TM3NMalJTd3g1c2JmNWhnQktGZWtCcTVIbXEtNmVnb2EyUk52eVFURlFZc2Jqa2hTcEE?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브룩필드 코퍼레이션(BN) 주가 전망 - 야후 파이낸스 캐나다",
+      "title_ko": "레이 달리오의 6,000만 달러 증여로 코네티컷주 아동 약 23만 명의 트럼프 계좌에 250달러 적립",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1312,27 +1389,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "pershing-news-2026-12-30-041f0cbb1fb81c3bf11e",
-      "investorId": "pershing",
-      "entity_id": "pershing",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Bill Ackman Says Stocks Are “Stupid Cheap.” 5 Undervalued Stocks With Massive Upside According to Wall Street - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-30T20:28:28+00:00",
-      "relativeDate": "Dec 30, 2026",
-      "dateISO": "2026-12-30",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPazFheUpqRFN0QnRIZVlfYkhoOXV3b3dtUWdIenhYQzFkc0NST2toQVJreTlGeHBHd1RuZjd1U29ucGdvQXdsWURLTkJyR0Z3di0zYUFJMVpXM0hUbGV3ZUFRdDNlazBGVkNidFRockhUTVNuaDIyeUJaMml5Ql9HXzVKbldLdEwzcWplLVRtZjlLWXR2WUJSQ0FGMA?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "빌 애크먼, 주식은 '터무니없이 싸다'고 밝혀… 월스트리트가 꼽은 엄청난 상승 여력이 있는 저평가 주식 5선 - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "berkshire-news-2026-12-30-af653e40930be8b20f11",
       "investorId": "berkshire",
       "entity_id": "berkshire",
@@ -1480,6 +1536,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "bridgewater-news-2026-12-30-cf48d18f0d31e9cd5604",
+      "investorId": "bridgewater",
+      "entity_id": "bridgewater",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Ray Dalio Joins Trump Accounts Push With Nearly $60 Million Gift for Connecticut Kids, Scott Bessent Says 'Children Will Have a Stake...' - TradingView",
+      "source": "TradingView",
+      "publishedAt": "2026-12-30T08:17:46+00:00",
+      "relativeDate": "Dec 30, 2026",
+      "dateISO": "2026-12-30",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNRHlORk90QkQ2XzBrblhCYlFIVHJGanRwTDVyZ25oQ1VLY2UxemFMR3ZSWGNwWXRCZXVZT3BESXBjSy0xNTU0ZnpCb3dOTmNSSFFEcVJZdUhrdXFuSzdEdVFwZzZtRnRra1VqempsTmtxTlV6eDdydjFxTnppei01ZkhWM1dRVzF2aUFONTJvZjZKeF9nSmhuU1E0TERJazVJaHVTZDA3WmZQak5DaHRpZVdmZTJlcUwzMXhwV002YWU3VTBaNncyTVRlbl9sZUJyOFF6dERybzVkSlR1VnotUk1CX2U4OFFNTzMtbEJLRExzR1BzM3NRWVk5SWpRa1o1NFV6U2JqMDR3a25IVU5pX3BDdjFYQ1Z5?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "레이 달리오, 코네티컷 어린이들에게 거의 6,000만 달러 규모의 기부로 트럼프의 계좌 장려 정책에 동참… 스콧 베센트 \"아이들이 지분을 갖게 될 것\"",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "altimeter-news-2026-12-30-1c7a7ec12ae33b9aa5ae",
       "investorId": "altimeter",
       "entity_id": "altimeter",
@@ -1540,27 +1617,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "국민연금, 이규홍 CIO 취임 후 첫 임원 인사에서 최형돈을 전략부문장에 임명",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "nps-news-2026-12-30-e8f88d2f8775f533a6dd",
-      "investorId": "nps",
-      "entity_id": "nps",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "South Korea's National Pension Service Opens Public Recruitment for 20 Fund Managers to Oversee approximately $1.2 Trillion Fund, Adds AI Cheating Prevention to Interviews - BigGo ",
-      "source": "BigGo Finance",
-      "publishedAt": "2026-12-30T07:26:34+00:00",
-      "relativeDate": "Dec 30, 2026",
-      "dateISO": "2026-12-30",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1faXRsWm9ENFNLX0EtVzF6VUVMNWgtV2xBODVuYlNGMDR0QzI5T1RiRV9uZmhWcUJLbm10RHQ0NjdyWXRrekVLZ2NTbVRyamJ6S3RZS3lxZ3ZkLUFkbF9rQ2xMenJuR1d5bEpxRmlXTWVsMWxUOFE?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "국민연금, 약 1조 2,000억 달러 운용할 펀드매니저 20명 공개 모집… 면접에 AI 부정행위 방지 도입 - 빅고",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -2119,9 +2175,7 @@
       "impactNote": "Theme coverage · Not holdings",
       "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQVU9JOEZEcUdFaVNaNkI0SEtURDdSQlZvWWgwM2hTT0hHakVIVG9YVGpvQnRpZll2cVF5N29QNV9aLW1HVktEMjQ4clN2c3pRWjJBOUVBckpGMkVpWTQ5R2pmTG43QUhiZGoyeUNCMjFsT0lkeVpOeHZSOUg4RWpRbkU2MTBUUFBZV3g3MGlVeTlHSHR4Vm9QbGFPbWlaTFB4T19TOWdNRl90QjNmYUtaNTVvYXhCWTVkQ3paZGdPeGJtLXktQUlGTGxHOVBzUmhyQ2ZCQ1B0VGZlT2NRelZmdE9xYnlTSVZTTk9tV1Nva3NCakk2ZnM5LXYyZk9vOG4tZ0ljbzdHUkN5NW16ZXN5eUVZNm9Ld2dYNHNpcjNjSkNDeE52Z2FfdldRdFdDb3c4OGdCU0FvbEVuaU0?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "짐 크레이머 “매수 후 보유는 전략이 아니다”… ‘매드 머니’ 시작 때 S&P 500 인덱스 펀드에 10만 달러를 넣고 보유했다면? - 24/7 Wall St.",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "wall_street_tv-news-2026-12-10-7b8b8a4f67fd47f192aa",
