@@ -346,7 +346,8 @@ def enrich_korean_translations(existing: list[dict], merged: list[dict]) -> int:
     for row in merged:
         for field in ('title_ko','summary_ko'):
             if row.get(field):
-                row[field] = clean_korean_news(row[field])
+                source = (row.get("headline") or row.get("title") or "") if field == "title_ko" else (row.get("summary") or "")
+                row[field] = clean_korean_news(row[field], source)
     missing = sum(1 for x in merged if isinstance(x, dict) and x.get("tier") == "News" and not x.get("title_ko"))
     print(f"[translation] {translated_count} new translations; {missing} news headlines pending")
     return translated_count
@@ -1023,5 +1024,6 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
 
