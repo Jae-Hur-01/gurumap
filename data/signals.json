@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T07:01:47Z",
+  "updatedAt": "2027-01-02T08:52:14Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -906,6 +906,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "altimeter-news-2027-01-01-6f73276e1b1192b5d7e0",
+      "investorId": "altimeter",
+      "entity_id": "altimeter",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "OpenAI’s Altman Pushes For AI Oversight Agency – Brad Gerstner Says ‘Never Been More Cooperation’ Between Tech Giants On Safety - Stocktwits",
+      "source": "Stocktwits",
+      "publishedAt": "2027-01-01T02:02:44+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxNTzh2WVItbXkzb0otRjNYMWxpMjNOUkxuV2tlZFNLRkNVUTh0Qzc1cjFMaDNqdmwxSkZmLXAwdDJvQ3NZRHRJYXNxb3NQWnZncXNIblR6aVIwLTBFRldqX0ZfLTYyTVo3NjVqOG8wN2ZoMTBNU2hBVVQ5YXpYQW01S2o1VFo4YU5BWDJXZGtrbFRmUi0tQkZscDgyRzJOTE50bkhTb1E0QTJsREI1Y2JMVUhwQll4cjRvOFQ4ODBnVHdkMjNFdTFKNFlHR2NFZGdlOXVsVk1wRksxbjF6Qk5WR0t4VE5pMUtDcmRRMDQyMGxwUHZsbHBiY01ORE5taDZWNVhsQkFCWFc5UGdPWmcxYURUY1Uycng2SGktb21yMXZWazBMeTVvOTUzSkFTYmM5eDVB?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "오픈아이에이의 올트먼, AI 규제 기관 촉구… 브래드 거스트너, 안전 관련 기술 거물 간 '전례 없는 협력' 있다고 언급 - 스탁위츠",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "oaktree-news-2027-01-01-9929fc4ed3b4e2ed8848",
       "investorId": "oaktree",
       "entity_id": "oaktree",
@@ -1599,27 +1620,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "altimeter-news-2026-12-30-1c7a7ec12ae33b9aa5ae",
-      "investorId": "altimeter",
-      "entity_id": "altimeter",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Trump Accounts Get Fresh Backing From Brad Gerstner With $50 Match — 15,000 Children Already Qualify - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-30T03:47:06+00:00",
-      "relativeDate": "Dec 30, 2026",
-      "dateISO": "2026-12-30",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNkZ2V2FISjZNRXRuZ0laMk1SMEw3Q3pMZGctV3hNSHR5WVRHNjZlVnJVbDNvcUtrR0M3aUlwMEdZTVFnY3FFdi1uNTY3Z0Z4VHI3VWhUUGtPX3lOMlJHdGxqTGRDZVVTNVRGU0FnanRDRlVCaFFhdGxrekZlbXNKaENKYXkxRG9qcllRZ19WbVJaMHI0R1VZQlhZT0s3aUU?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브래드 거스트너, 50달러 매칭으로 트럼프 계정에 신규 후원… 어린이 1만 5,000명 이미 자격 충족 - 야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "edgar-icahn-000153949726003432",
       "investorId": "icahn",
       "ticker": "13D/G",
@@ -2175,7 +2175,9 @@
       "impactNote": "Theme coverage · Not holdings",
       "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQVU9JOEZEcUdFaVNaNkI0SEtURDdSQlZvWWgwM2hTT0hHakVIVG9YVGpvQnRpZll2cVF5N29QNV9aLW1HVktEMjQ4clN2c3pRWjJBOUVBckpGMkVpWTQ5R2pmTG43QUhiZGoyeUNCMjFsT0lkeVpOeHZSOUg4RWpRbkU2MTBUUFBZV3g3MGlVeTlHSHR4Vm9QbGFPbWlaTFB4T19TOWdNRl90QjNmYUtaNTVvYXhCWTVkQ3paZGdPeGJtLXktQUlGTGxHOVBzUmhyQ2ZCQ1B0VGZlT2NRelZmdE9xYnlTSVZTTk9tV1Nva3NCakk2ZnM5LXYyZk9vOG4tZ0ljbzdHUkN5NW16ZXN5eUVZNm9Ld2dYNHNpcjNjSkNDeE52Z2FfdldRdFdDb3c4OGdCU0FvbEVuaU0?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "짐 크레이머 “매수 후 보유는 전략이 아니다”… ‘매드 머니’ 시작 때 S&P 500 인덱스 펀드에 10만 달러를 넣고 보유했다면? - 24/7 Wall St.",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "wall_street_tv-news-2026-12-10-7b8b8a4f67fd47f192aa",
