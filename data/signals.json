@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T04:55:11Z",
+  "updatedAt": "2027-01-02T07:01:47Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -507,6 +507,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "scion-news-2027-01-01-f92af3d81d6576fb82d4",
+      "investorId": "scion",
+      "entity_id": "scion",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Michael Burry Swaps MU, NBIS, NVDA, PLTR Shorts For Puts — Says AI Bubble May Burst ‘Sooner Than Later’ - Stocktwits",
+      "source": "Stocktwits",
+      "publishedAt": "2027-01-01T03:15:37+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQS1E5NUVzX1RaZUNrSFpnTm82UkdUWHR6LXIxQVN1YVJYcVBodmx6eVpsLVE0RkhvM053NjdwcTV2S1VsZTFwQl85amNIY2hYd3l5M3VCLXRfNFlpRWg3TnFyRmxDXzBjWUxjRThxS0dmRjUydTdzQzB2RlNUWUloeklMbE1sQndrRTFSM21DT1B4djFvb1c3Ynd1WHJySVgwRDY4Y0pxT3ZsM2hld0dnbHpRcTB2RnZaSDlibHZKQUdJRUQwc2RibHEzdTBrV0RhSGRWcGVEdlprNWRVdTF4cW9STllLRjJyVTRBYWFjVHZuQQ?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "마이클 버리, MU·NBIS·NVDA·PLTR 공매도를 풋옵션으로 전환… AI 거품이 “예상보다 빨리” 터질 수 있다고 경고 - 스탁위츠",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "scion-news-2027-01-01-10afadf6b43f87f149cb",
       "investorId": "scion",
       "entity_id": "scion",
@@ -945,27 +966,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "빌 애크먼의 퍼싱 스퀘어가 315만 주 규모의 신규 지분을 공시하면서 넷플릭스 반등 - BigGo Finance",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "scion-news-2026-12-31-ee71b40c5d5a5f7e16f9",
-      "investorId": "scion",
-      "entity_id": "scion",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Michael Burry just reopened a bet against one of 2026’s hottest stocks - TheStreet",
-      "source": "TheStreet",
-      "publishedAt": "2026-12-31T21:37:00+00:00",
-      "relativeDate": "Dec 31, 2026",
-      "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE44TkNxTlFETmExX09RRU4zTjVfUTAxaF9ncU5hOXVZRlRjUEFrOFRXM1k2SVNZQmo0SjJFcUgxS1B0Wk1BdHQ4dE9fTDU0MnZmWUZiOC01RDVVR285WERaZ2ZFaHEyQ3FqT3dxcjFvbjdHaHJYVHp2MA?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "마이클 버리, 2026년 가장 주목받는 주식 중 하나에 대한 하락 베팅 재개 - TheStreet",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -2175,9 +2175,7 @@
       "impactNote": "Theme coverage · Not holdings",
       "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQVU9JOEZEcUdFaVNaNkI0SEtURDdSQlZvWWgwM2hTT0hHakVIVG9YVGpvQnRpZll2cVF5N29QNV9aLW1HVktEMjQ4clN2c3pRWjJBOUVBckpGMkVpWTQ5R2pmTG43QUhiZGoyeUNCMjFsT0lkeVpOeHZSOUg4RWpRbkU2MTBUUFBZV3g3MGlVeTlHSHR4Vm9QbGFPbWlaTFB4T19TOWdNRl90QjNmYUtaNTVvYXhCWTVkQ3paZGdPeGJtLXktQUlGTGxHOVBzUmhyQ2ZCQ1B0VGZlT2NRelZmdE9xYnlTSVZTTk9tV1Nva3NCakk2ZnM5LXYyZk9vOG4tZ0ljbzdHUkN5NW16ZXN5eUVZNm9Ld2dYNHNpcjNjSkNDeE52Z2FfdldRdFdDb3c4OGdCU0FvbEVuaU0?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "짐 크레이머 “매수 후 보유는 전략이 아니다”… ‘매드 머니’ 시작 때 S&P 500 인덱스 펀드에 10만 달러를 넣고 보유했다면? - 24/7 Wall St.",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "wall_street_tv-news-2026-12-10-7b8b8a4f67fd47f192aa",
