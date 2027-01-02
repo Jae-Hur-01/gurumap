@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T16:45:40Z",
+  "updatedAt": "2027-01-02T18:52:54Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -20,7 +20,29 @@
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbHlJZm1TQ1NRQUNiUXFjb1hweHNUdTRDQ2loOXJlU19KcnVJekx5ZUp2WUY5TnhxTnVzMURRRTNyVkZwdGVNWlk3Y3BKNklxbWVDZHFPN3FVSzRUTFpYN3ZLNzBRYkdablF4a3ctV3l1NUR3amx5T3pCMWE1cml6cTJ2TTd2TVlBQ2N0Sm83N0ppQQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie Wood Just Sold 800만 달러 의 10x Genomics - Yahoo Finance"
+      "title_ko": "캐시 우드, 10x 지노믹스 주식 800만 달러어치 매각 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "icahn-news-2027-01-02-37005b1ae40b9921c7e4",
+      "investorId": "icahn",
+      "entity_id": "icahn",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Activist investor Carl Icahn's company buys $260 million of bonds at 57 cents - Billionaires.Africa",
+      "source": "Billionaires.Africa",
+      "publishedAt": "2027-01-02T18:43:19+00:00",
+      "relativeDate": "Jan 2, 2027",
+      "dateISO": "2027-01-02",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOc1ZiUkR4TTVCZ3Y5NmxPMGVZWnoybXA5WDdtTW5FcURQc0M5bUsxMWFjd3JaMGduUWJKSnFRM2lrU3A0aU9SQ3plb0Z1R0pYTlZwd1VwN1lPMUhZbjRMR1pSZk5vOVlCUVJQLTN0VTVSVjFHbnRoVUdIcWM5bk1BY1hBQnFRZFVYVHRiNy0zclNTMnlUemZncm4zT2JQTl82VVE1d2JLQ19YZzhjaXFNWEJNaldEald2NlZB?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "행동주의 투자자 칼 아이칸의 회사, 채권 2억 6,000만 달러어치 57센트에 매수 - 빌리어네어즈 아프리카",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2027-01-02-c64bad69172ae3954002",
@@ -40,7 +62,71 @@
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMjZPRmRzX1p2ZjNXdUhleDNXbVBnT1JJdE9ta3YzUGt0WXlvRTJQUkxNU1pUQURJSGsxUXdLVjdMc1hWeVRsZzB1d3BEZ3ZLZUhpN0p1Wm91aE9VQnZtbEo0dlVVWVdvSE1yOWdDRUZMTVpoZkZ2S3JiUlVwRXA2dDd2ZXEtQzFtTTZTeE9vYTIwWEotTThLXw?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Cathie 목재 덤프 1,040만 달러 인기있는 기술 주식 - TheStreet"
+      "title_ko": "캐시 우드, 인기 기술주 1,040만 달러어치 처분 - 더스트리트",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "tci-news-2027-01-02-6bfd76a5755ef0934a3c",
+      "investorId": "tci",
+      "entity_id": "tci",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Chris Hohn’s TCI Fund Awards Top Bosses $307 Million in Pay - Bloomberg",
+      "source": "Bloomberg",
+      "publishedAt": "2027-01-02T10:56:42+00:00",
+      "relativeDate": "Jan 2, 2027",
+      "dateISO": "2027-01-02",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWDMwT3E1RFM5NG84a0VYTjAzUUJ2TXVKeXFXMVVkQXMzYlAza2txRnp5RzJfOFRwX2h5eTVmVDZYZTNSaGpxQ1JzM2dFbnFQdk5hNW5nZlU3bEJRMlNYb2lOWkNWai1nZHgwMDl6MG9YSm9qOWtEUi1vWGtJNkIwb2JaWkU2Skhzbkl2amdMUnNDWEdOUkJZeWJ2S2hjSXJhTEF4V1lvaElEZlVHeXpud1AtaWYtdVk?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "크리스 혼의 TCI 펀드, 최고 경영진에게 3억 700만 달러 보상 지급 - 블룸버그",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "tci-news-2027-01-02-7970df9ecbaa6be3816f",
+      "investorId": "tci",
+      "entity_id": "tci",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "British billionaire Chris Hohn's hedge fund gave $1.35 billion to charity in 2025 - Billionaires.Africa",
+      "source": "Billionaires.Africa",
+      "publishedAt": "2027-01-02T18:43:19+00:00",
+      "relativeDate": "Jan 2, 2027",
+      "dateISO": "2027-01-02",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPdnY1blpXZmZLUUpDT0llbnZBRVVwNnF5RjFpZngwTnBFc21kZE82Z3ZRZW9uOWN2OUxQQTFNTy1ManZKLVV6cFZZQk51ZVpiUkVKT0gyb3N0b05ib0ItazNqSU9ha3BiMTMtNk1EdkQ4MUNzT25DRXVGSXRXbV9EWTMtMzEtQkdDU3NOS0IzaWRyMUtZNkI5X21xZnJVTkp6dVlrZGhZWmJRMGNTOTRqMV9LcldDdDlkd0ktSmotZXQ?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "영국 억만장자 크리스 혼의 헤지펀드, 2025년에 13억 5,000만 달러를 자선단체에 기부 - 빌리어네어즈 아프리카",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "gates-news-2027-01-02-de0ff178b316c5980f85",
+      "investorId": "gates",
+      "entity_id": "gates",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Gates Foundation Trust Reports 25 Stocks, None Is Microsoft - FourWeekMBA",
+      "source": "FourWeekMBA",
+      "publishedAt": "2027-01-02T17:16:55+00:00",
+      "relativeDate": "Jan 2, 2027",
+      "dateISO": "2027-01-02",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBVTi04T0NBWHo0U3JUN3lEck1IeHAyV25TWDMtaHFFR0hUS2RGMVNqaW5rckJxVGthaHBBSXdRbGRpclYwektMWkJ3XzE5YVlMNndhRGV3S21POVd2X3N2RlBRWUtaNFlL?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "게이츠 재단 트러스트, 25개 종목 보고… 마이크로소프트는 없어 - 포위크MBA",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "altimeter-news-2027-01-02-50228f75a1e1d8ef957c",
@@ -60,7 +146,8 @@
       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNaDlOaDB0S0ZjRVJpN3QzQi1MckFHdm4waktLUGxmY1BQUmdVZ1FYOFJYOVlpazgweHhKVFRzS0pRTnlPNlpzNnQxOTlBbXllb0h6ZDNGbWZuei1INnB6Tk5iWjVuUi1id2ZNNU54SjBQbWd1VGloeWtpa01VSmQ0and6SUtkTG9FSVE1WkctRjRqX0lQandDakhMbFJ4OHhud3RWNVo3WV9vOVZxZjl5a0RCTW1NSmtMX3hvOXgzbmVDNXozc1E2VEJvTFo2aGNRQmFj?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "“Many Companies Will follow” SpaceX의 Trump 계정 선물, Predicts Brad Gerstner. 그것은 Robinhood에 대한 훌륭한 뉴스 - TIKR.com"
+      "title_ko": "브래드 거스트너, 스페이스X의 트럼프 계좌 기부금에 \"많은 기업이 따를 것\" 예측… 로빈후드에는 호재 - TIKR.com",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "ark-news-2027-01-01-defab9af0c26fb3a1444",
@@ -416,7 +503,8 @@
       "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQZFAwQTlqQjRBeXNBQlZDbGZaOGh5WkdsX1c2SU1PN3pfMjAtcThfTktYS2paVnlhWnliNWI0X0pPMEhraExkbVRsQ0NKTHRvb1J5d0pRb2NTUXJyZF9WTnpwYzlZQVRpQzBlY3dYcEZVVVpScUU3LWF5OC1zcVRNZktXZ1pyMGU5ZzdqQ21lWDNjRC1FbGtNWXNlZHJHWmZEYUpwNzBHM0JtTTBrckNoZ2JIMnpWVnZ0UnJyclN2QU81Q2NDaHVDZVdxSTNZaU1HakxpTW5Qay1vZFdjMDQ2cU05VkRXaXdKd01ZQnQ5bVFZNUhyaHpVdHlIZ3V0QQ?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "빌 Ackman's Pershing Square Says Wall Street는 빌드 아웃 비용을위한 'Penalizing Hyperscalers', 성장 잠재력을 무시 - Stocktwits"
+      "title_ko": "빌 애كمان의 퍼싱 스퀘어, 월스트리트가 인프라 구축 비용 때문에 성장 잠재력은 무시하고 '하이퍼스케일러에 페널티를 부과하고 있다'고 밝혀 - 스탁위츠",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "pershing-news-2027-01-01-ec3c0f350cec6e1b7837",
@@ -524,6 +612,48 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "pershing-news-2027-01-01-b575ef8dfa05f0982b5b",
+      "investorId": "pershing",
+      "entity_id": "pershing",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Bill Ackman Blasts Mamdani on US-Iran Strikes, Says History Will Judge Him Right - Benzinga",
+      "source": "Benzinga",
+      "publishedAt": "2027-01-01T08:00:00+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNUXVoUVpkNVN4VlVkeW81T1ZZeENneFcwWW5PdkFBRkRoUGpGZEdlY0djRDdCRGc5SzhrWi1ZejRyZExjTXBoc013eFBXdnMtLTNhU2JqMjlYT0sxcUJPTGEwNUg2VExQODdCMEpidmhuZ1FUcy1ma3Z4OVhTQ3FybDhUbFJwd2NUNmw3RlpkZkU3aFdPVU04RFF2ODk1bVJYYmZmZU5qeXBpOVpFVTMxWjZSTDlNVzJzQzJoRVZzU1VTRUROS2JrcWtn?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "빌 애كمان, 미국-이란 공습 관련해 맘다니 비판… 역사가 자신을 옳다고 평가할 것이라고 주장 - 벤징가",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "scion-news-2027-01-01-aba799506b391357c3e8",
+      "investorId": "scion",
+      "entity_id": "scion",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Michael Burry Re-Enters LULU On Weakness, Boosts Positions In MercadoLibre, PayPal, JD And More - Stocktwits",
+      "source": "Stocktwits",
+      "publishedAt": "2027-01-01T04:14:40+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxONW43aWU0eElSSGJfenZ0aXZrakRYeVZHTGZxNnZDeDItbzM2enlYTnVrZWhXVVhPRmZSbmNld3BWMmlDemtULTFuOUZsRmZhRjBwYi02YWVxZFJsbW9DYWdCQ1plLU1VaDlNV1N2Ui02TTN3cFFEMmxMV2EzMVg2LWlVdlZ2Q2U2TDJCSkhCUER2S2wtczBIWWpHOGE0eVY5eFdqd2Zfcy1Wb2VILU5RNzhFTlhvMjZrVTVSTzlRQ1FhQ2M4RGRYX3hibHhUS090b0FPbU9tMThzZEV2RWFkbmlNNDQ2RjJaa190c1cwYw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "마이클 버리, 약세 틈타 LULU 재진입 및 메르카도리브레·페이팔·JD 등 지분 확대 - 스탁위츠",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "scion-news-2027-01-01-2a5c03ee58d27a66a013",
       "investorId": "scion",
       "entity_id": "scion",
@@ -584,27 +714,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "앤스로픽, ‘낙관론에 전 존재를 베팅 중’: 마이클 버리, AI 기업의 수정된 S-1 공시 후 위험 지적하며 IPO 주식 매수하지 않겠다고 밝혀 - 스탁위츠",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "scion-news-2027-01-01-7cc6eb34bb8424f23497",
-      "investorId": "scion",
-      "entity_id": "scion",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "NVDA Stock Hovers Near The Bottom Of Mag 7 After Huang Turmoil — But Burry Spots A ‘Mechanical Bid’ Keeping Sellers At Bay - Stocktwits",
-      "source": "Stocktwits",
-      "publishedAt": "2027-01-01T00:37:00+00:00",
-      "relativeDate": "Jan 1, 2027",
-      "dateISO": "2027-01-01",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPdFNfS2FBRW9fYm9JRktjWk1lbGxEMmVVQldMdzZaTVNUNWd5OUdUTlFDZmI2M2pvbmFfc2FtSWRfTFF1RGwwdHdYV0c4VkJ2MnNaaUNYMUt0Ukd1ZlpuR2RVcXk2SW02NVNnLUpkM2xIZ01hN0RZOFNUT0tQZW5ka1BMWmpMbG1yYU04OGN4TWZBRllPYlFidFJabF9Jcm42X1Nxd0YwR0RVSUl5R3BELUs1b25nMHRBN0tueEVaQ2F0QW5VREJJYW82YUFBR0JVZHBxLXZod1JPNWU3TXBJQw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "황의 혼란 속 마그니피센트 7 하위권 맴도는 NVDA 주가… 그러나 버리가 매도세 막는 '기계적 매수세' 포착 - Stocktwits",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -751,7 +860,8 @@
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVV9ob0JxZEt2WmZQQVpNYVlUYy1IVzJOc1RmemNfOHVmS29uNEkxcHd0akI2VkJYMUttV2E5V0JQbnUyNnYxVWRzQ0o0eVpDd0oyWWZBbzlHT01UYV9GaUNsVU16SzJnZFlzMFdYXzdNSy1NUl9obTV6TklKTHBOTVNIdjFUdnZHaE9Fc0ZR?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Ray Dalio는 9조 달러 미국 부채 롤오버는 기술 거인이 빌릴 때 문제가 될 것입니다. 포트폴리오를 추적 - Yahoo Finance"
+      "title_ko": "레이 달리오, 테크 대기업들의 차입 확대 속 9조 달러 미국 국채 차환이 '문제가 되고 있다'고 경고. 포트폴리오 대비책 마련해야 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "bridgewater-news-2027-01-01-0d84971ad9d40e176941",
@@ -793,27 +903,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "크리스 혼의 TCI 포트폴리오 분석 - Pluang",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "tci-news-2027-01-01-ff7929df0700438e2b79",
-      "investorId": "tci",
-      "entity_id": "tci",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Britain's Warren Buffett, Chris Hohn, Holds Just 12 Stocks… - Longbridge",
-      "source": "Longbridge",
-      "publishedAt": "2027-01-01T16:21:58+00:00",
-      "relativeDate": "Jan 1, 2027",
-      "dateISO": "2027-01-01",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1KdEl0VjZNdWZfaEd3UjRVaWlCeXlvN3RrUnZ2SzJtRDJnTmM5a3RvdldreDlMb1NScE81Sm45Qzc0VDlnMWg3dmR3MDF2Q3JEbWc?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "영국의 워런 버핏 크리스 횬, 단 12개 종목만 보유… - 롱브리지",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1111,27 +1200,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "pershing-news-2026-12-31-cb648baf10947bda12d9",
-      "investorId": "pershing",
-      "entity_id": "pershing",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Bill Ackman Warns of “a Massive Global Cyber Security Problem.” That’s Great News for Palo Alto - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-31T23:17:00+00:00",
-      "relativeDate": "Dec 31, 2026",
-      "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOOThMZlYtbENPY0dhanV1RHZweEhNU29aNU01azJJc044bWpBQ296djZ3bHZLcnVkTlYyckdzN2MwRUx1UmVHUWxBZXBpSkV2OG1semR2bDliNnN0a3NERnppZDVaV29yVDJ4TDJuSEFSdGt2ZDJDb3FwbEh3RVJ2LW5RRE1GN2V4TUtnRGJXbmpxSGdzdElmVTFqWVR3YTNWaVJEOFBVTUZObG5heGVKUnFsbXIyakV1?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "빌 애크먼, “대규모 글로벌 사이버 보안 문제” 경고. 팔로알토에는 호재",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "berkshire-news-2026-12-31-bd2bcc82cd9a54b92a58",
       "investorId": "berkshire",
       "entity_id": "berkshire",
@@ -1233,7 +1301,8 @@
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAxNVVycU5mUW5ESmVzRmI0LVUtMi12SlliLXlmR2ttZ2F2Sk9TdmE1LXZJQm5YcTVHaVBfdlVwb2x5M3pRMHllWXZ2YlVaQUNkV2otVWFBbGJBekRrUXA2a2JBVTI?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Brookfield Corp (BNPR-PX.TO) 옵션 체인 - Yahoo Finance - Yahoo! 금융 캐나다"
+      "title_ko": "브룩필드(Brookfield Corp, BNPR-PX.TO) 옵션 체인 - 야후 파이낸스 캐나다",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "altimeter-news-2026-12-31-eada939cdc6c0132ef91",
@@ -1316,7 +1385,8 @@
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNWVN2MUhOU2d4MHlLQ2lCZTFVWWFFM0JNaFl1emQ1LTRGckx1UFhIN3Q2M0ppMTFybTBscng1UFhFWFhiMEtud25ZdXdXdGZvOENETExuaGhLeFFnT2VycmFIaFd2YXNwdUZvSFAtR0I5Ny14RkxjWG5oNjBCZ0ZxdVdoSHp6Y3lhOTlRbXJIMA?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "Sony Sues Trump Government 전체 관세 환급 받기 - Kotaku"
+      "title_ko": "소니, 관세 전액 환급 위해 트럼프 행정부를 상대로 소송 제기 - 코타쿠",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "america_first-news-2026-12-31-d8391e0a3f7f6c247f29",
@@ -1337,47 +1407,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "트럼프 새 관세에 구리 선물·광산주 급등 - Investor's Business Daily",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "duquesne-news-2026-12-31-0054a28ec9f8f2d218ce",
-      "investorId": "duquesne",
-      "entity_id": "duquesne",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "George Soros and 6 Other Big Funds Bought IREN Last Quarter. Stanley Druckenmiller and 9 Others Sold. Who’s Right? - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-31T19:07:00+00:00",
-      "relativeDate": "Dec 31, 2026",
-      "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNWHRUdFVzeGNnMnkwaTRFNmRsSFd5VjZBbTVpSUl0Z2tfZlplbDBYUHFrUHNHQWJRRU1VSjVZR3VTR0dRbllIWlpqcTFTQ0pGR1BpaGFVajBwYjZrXy1OVzdlQVlSM3hDaGNfTm5xcWtmYkJWV3FObXg5VVEyTXlwTERKZXhfWU5XRGNEbTNaMkFrT2R1RUVfODBOOXg2T1dpZUlTT1JicGRDZFRiZHpHTS1hSFY5R0NRTExDdFc3T2UxZzZWZW5hOUkzN1RvSnU0NW1zU092UEtiWHFldVNHT08yaw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "George Soros 및 6 다른 큰 기금 버핏 IREN 마지막 쿼터. Stanley Druckenmiller 및 9 다른 사람 판매. 누가 맞나요? (주)티코"
-    },
-    {
-      "id": "duquesne-news-2026-12-31-29ba50f2a59612f970cf",
-      "investorId": "duquesne",
-      "entity_id": "duquesne",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Stanley Druckenmiller and 11 Other Big Funds Bought Seagate Last Quarter. It’s Down 34% Since. Time to Buy? - TIKR.com",
-      "source": "TIKR.com",
-      "publishedAt": "2026-12-31T02:37:30+00:00",
-      "relativeDate": "Dec 31, 2026",
-      "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOYWlQNnl5TnFQTzh0emdYZ2dFanl5aVFuRGNETHpxNG9ZTUd2ZWw3U0sweW9remdycFBOem1RMWQ3YmplbnB4b0JoU3JhUURxTmxJTnJvRmZ1a1RHci1wc3E5QXFyX2lMRGdVMlBuckJBeHY5azNDcjRYZXMzcGM5MjNfRTZ4RFhpdXFUTnZVRVJTXzVETjJCcmhLNDlDc0JJNWQtTnhMUGxxLW5OYklqUnFzMDN4MDAxRTd2b3lBTy1aTThjbHNn?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "스탠리 드러켄밀러와 11개 대형 펀드, 지난 분기 시게이트 매수… 이후 34% 하락. 지금 살 때인가? - TIKR.com",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1766,27 +1795,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "icahn-news-2026-12-27-865fefd0b634e47f189f",
-      "investorId": "icahn",
-      "entity_id": "icahn",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Carl Icahn Loses 96 Percent of Fortune, Down to $932 Million - upday News",
-      "source": "upday News",
-      "publishedAt": "2026-12-27T13:34:01+00:00",
-      "relativeDate": "Dec 27, 2026",
-      "dateISO": "2026-12-27",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWU95MldMYmhJNzV5VXVwdDBXMndkWWJPUVdkMk1vanlaMzZCaElhd2NJSUdtOHB4Si1sblJXczRib2h1OGJNS01zRVhRcjZ2d054NGhmSFcwWGp1d3FSdERkQUxVNHBnUkVrYVAzbmstVF92czZWeGwwd3M1TUdkQTY5WGZpVy1VOVBDd1VoY25UWEdWLThvT0ljLVN1Zw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "칼 아이칸, 재산의 96퍼센트 잃고 9억 3,200만 달러로 쪼그라들어 - 업데이 뉴스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "kr_retail-news-2026-12-26-825050e5fb83b9df0a4f",
       "investorId": "kr_retail",
       "entity_id": "kr_retail",
@@ -2168,7 +2176,8 @@
       "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQVU9JOEZEcUdFaVNaNkI0SEtURDdSQlZvWWgwM2hTT0hHakVIVG9YVGpvQnRpZll2cVF5N29QNV9aLW1HVktEMjQ4clN2c3pRWjJBOUVBckpGMkVpWTQ5R2pmTG43QUhiZGoyeUNCMjFsT0lkeVpOeHZSOUg4RWpRbkU2MTBUUFBZV3g3MGlVeTlHSHR4Vm9QbGFPbWlaTFB4T19TOWdNRl90QjNmYUtaNTVvYXhCWTVkQ3paZGdPeGJtLXktQUlGTGxHOVBzUmhyQ2ZCQ1B0VGZlT2NRelZmdE9xYnlTSVZTTk9tV1Nva3NCakk2ZnM5LXYyZk9vOG4tZ0ljbzdHUkN5NW16ZXN5eUVZNm9Ld2dYNHNpcjNjSkNDeE52Z2FfdldRdFdDb3c4OGdCU0FvbEVuaU0?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "짐 크레이머 “매수 후 보유는 전략이 아니다”… ‘매드 머니’ 시작 때 S&P 500 인덱스 펀드에 10만 달러를 넣고 보유했다면? - 24/7 Wall St."
+      "title_ko": "짐 크레이머 “매수 후 보유는 전략이 아니다”… ‘매드 머니’ 시작 때 S&P 500 인덱스 펀드에 10만 달러를 넣고 보유했다면? - 24/7 Wall St.",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "wall_street_tv-news-2026-12-10-7b8b8a4f67fd47f192aa",
