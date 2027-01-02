@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T01:05:16Z",
+  "updatedAt": "2027-01-02T02:55:18Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -402,6 +402,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "scion-news-2027-01-01-aab0b54979e579daaac5",
+      "investorId": "scion",
+      "entity_id": "scion",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Michael Burry Says Adobe’s Weak Revenue Outlook Is ‘Feeding The Doom Loop’ – But Sees A ‘Competitive Advantage In All That Complexity’ - Stocktwits",
+      "source": "Stocktwits",
+      "publishedAt": "2027-01-01T13:56:30+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT2txanBlYlROZGJ2WTNSaE1GaHdPZ2ZEbHBSWElTX1E4a2FwdXNmMG5ROW1Ld0txWnp4dlVBdVBxdU1YcGM1N1UwV1B0Q0Zia0dpemU5a3NINTgzMHU4YUZNVWkzdF9tSnVIQllsdDBqV1NvdUc1UWQtVmMycUhYLUo2QTlxajBteV9nb0lNVkVOcE1oMUtwX0NBdnU1NHVKUVFzNkZCNXlmdHNPclNlU3pQendrTEg3V1ZnVHVB?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "마이클 버리 \"어도비의 부진한 매출 전망이 '파멸의 악순환' 부채질해\"… 하지만 \"복잡성 속에서 경쟁 우위\" 찾아내 - Stocktwits",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "pershing-news-2027-01-01-3dab800c06ab06e8ce91",
       "investorId": "pershing",
       "entity_id": "pershing",
@@ -504,6 +525,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "앤스로픽, ‘낙관론에 전 존재를 베팅 중’: 마이클 버리, AI 기업의 수정된 S-1 공시 후 위험 지적하며 IPO 주식 매수하지 않겠다고 밝혀 - 스탁위츠",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "scion-news-2027-01-01-7cc6eb34bb8424f23497",
+      "investorId": "scion",
+      "entity_id": "scion",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "NVDA Stock Hovers Near The Bottom Of Mag 7 After Huang Turmoil — But Burry Spots A ‘Mechanical Bid’ Keeping Sellers At Bay - Stocktwits",
+      "source": "Stocktwits",
+      "publishedAt": "2027-01-01T00:37:00+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPdFNfS2FBRW9fYm9JRktjWk1lbGxEMmVVQldMdzZaTVNUNWd5OUdUTlFDZmI2M2pvbmFfc2FtSWRfTFF1RGwwdHdYV0c4VkJ2MnNaaUNYMUt0Ukd1ZlpuR2RVcXk2SW02NVNnLUpkM2xIZ01hN0RZOFNUT0tQZW5ka1BMWmpMbG1yYU04OGN4TWZBRllPYlFidFJabF9Jcm42X1Nxd0YwR0RVSUl5R3BELUs1b25nMHRBN0tueEVaQ2F0QW5VREJJYW82YUFBR0JVZHBxLXZod1JPNWU3TXBJQw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "황의 혼란 속 마그니피센트 7 하위권 맴도는 NVDA 주가… 그러나 버리가 매도세 막는 '기계적 매수세' 포착 - Stocktwits",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -630,6 +672,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "억만장자 스탠리 드러켄밀러, 이 2개의 저렴한 주택 관련 주식 지분을 각각 40% 이상 늘렸다 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "bridgewater-news-2027-01-01-0d84971ad9d40e176941",
+      "investorId": "bridgewater",
+      "entity_id": "bridgewater",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Ray Dalio Says Humans Have ‘Invented a New Species’ With AI, Warns It Will ‘Probably Be More Intelligent and More Powerful Than Man’ - Yahoo Tech",
+      "source": "Yahoo Tech",
+      "publishedAt": "2027-01-01T19:30:07+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNQVNkM2pKd2pEQVZYQUFVQXhnREdOSUhKY1VmSFNubjRJWmNkZTU2Z251bmVuWDRDcG1tdTlEYTAzSmJ6Q29xdGgwM2tQTTZoM1ZhLTRxQk8teGdoUVkzXzdmQnczTV9naHdzVmdBbEQ2empETDhlblVPalJZN1c2TVdDdUxNZ00?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "레이 달리오 \"인간이 AI로 '새로운 종'을 발명했다\"… \"아마 인간보다 더 지능적이고 강력할 것\" 경고 - Yahoo Tech",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -927,27 +990,6 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "scion-news-2026-12-31-a02a91b24799c1c15db1",
-      "investorId": "scion",
-      "entity_id": "scion",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Michael Burry Declares Broadcom a ‘Natural Winner’ Amid Nvidia Woes. What This Means for AVGO Stock. - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-31T14:30:03+00:00",
-      "relativeDate": "Dec 31, 2026",
-      "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWGc0eVpOS0lkRExjaHRyX2dRaWFrYTNpZnBDemZHRkVqZVByYWNYZUw5WjVMZzZVLWRXZkpSTmItZ1FldHlKRlNrcmNHRlVMWENVMjlpS2Y0OVFha0dCN3Y4ZGctZTlEcTFxVzV2TnN5Y0d4RUFsVm1rSzFGaHFhanFwNG05T1M4cGtyRF9JOW1fdXk1QXBCeV81aVhNUEd5Z1JTSkxscw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "마이클 버리, 엔비디아 부진 속 브로드컴을 '천생 승자'로 꼽아... AVGO 주식의 의미 -야후 파이낸스",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "berkshire-news-2026-12-31-f74dd323e4b0f88d3534",
       "investorId": "berkshire",
       "entity_id": "berkshire",
@@ -966,27 +1008,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "워런 버핏의 후계자 그레그 아벨, 버크셔 해서웨이 3,520억 달러 포트폴리오의 61%를 5개 유망 주식에 담은 채 2027년 진입 - Yahoo Finance",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "scion-news-2026-12-31-557052be4d24e701e123",
-      "investorId": "scion",
-      "entity_id": "scion",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Michael Burry sends a strong signal to Nvidia stock investors - TheStreet",
-      "source": "TheStreet",
-      "publishedAt": "2026-12-31T03:07:00+00:00",
-      "relativeDate": "Dec 31, 2026",
-      "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNV1VHUHJZRVlvUnFDVVB4WDVGVmVyQkxoU1BZZEhDQ1BLOENfYjRGRFY3SVREeDlQRU5lVjNYMVNFMlpUUDNKX0pQZV9PS0gwaWYyS1RKX3RUNEtFRFJsdHRXaGMyUWlQZS1Rc1Y5TFY1YUl5b0dNcFAwQzJqR3FfVnE2MDNLUE5fUERFS3FabnI?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "마이클 버리, 엔비디아 주식 투자자들에게 강력한 신호 보낸다 - TheStreet",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1281,27 +1302,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "트럼프 새 관세에 구리 선물·광산주 급등 - Investor's Business Daily",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "bridgewater-news-2026-12-31-c74dff324ee59ab87982",
-      "investorId": "bridgewater",
-      "entity_id": "bridgewater",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Ray Dalio’s $60M gift puts $250 in Trump Accounts of nearly 230,000 CT kids - Hartford Business Journal",
-      "source": "Hartford Business Journal",
-      "publishedAt": "2026-12-31T00:31:34+00:00",
-      "relativeDate": "Dec 31, 2026",
-      "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMlJ5ZDRLYzJRNUVuM1V5Q1VXSnUtT3pyVkZzLV90Q3B2Rm5VUFZDNVUzc3NEMUNxREFmeW1YMkl5X0FMcXZRSjlRUFZzNDd3WUhhb2ZJUUZNSkk4QU00Q2tsSXcteXhsejRNa1VpaWRiNmVPY3VlU3ozZ25TM3NMalJTd3g1c2JmNWhnQktGZWtCcTVIbXEtNmVnb2EyUk52eVFURlFZc2Jqa2hTcEE?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "레이 달리오의 6,000만 달러 증여로 코네티컷주 아동 약 23만 명의 트럼프 계좌에 250달러 적립",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -2175,9 +2175,7 @@
       "impactNote": "Theme coverage · Not holdings",
       "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQVU9JOEZEcUdFaVNaNkI0SEtURDdSQlZvWWgwM2hTT0hHakVIVG9YVGpvQnRpZll2cVF5N29QNV9aLW1HVktEMjQ4clN2c3pRWjJBOUVBckpGMkVpWTQ5R2pmTG43QUhiZGoyeUNCMjFsT0lkeVpOeHZSOUg4RWpRbkU2MTBUUFBZV3g3MGlVeTlHSHR4Vm9QbGFPbWlaTFB4T19TOWdNRl90QjNmYUtaNTVvYXhCWTVkQ3paZGdPeGJtLXktQUlGTGxHOVBzUmhyQ2ZCQ1B0VGZlT2NRelZmdE9xYnlTSVZTTk9tV1Nva3NCakk2ZnM5LXYyZk9vOG4tZ0ljbzdHUkN5NW16ZXN5eUVZNm9Ld2dYNHNpcjNjSkNDeE52Z2FfdldRdFdDb3c4OGdCU0FvbEVuaU0?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "짐 크레이머 “매수 후 보유는 전략이 아니다”… ‘매드 머니’ 시작 때 S&P 500 인덱스 펀드에 10만 달러를 넣고 보유했다면? - 24/7 Wall St.",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "verificationStatus": "source_linked_not_independently_verified"
     },
     {
       "id": "wall_street_tv-news-2026-12-10-7b8b8a4f67fd47f192aa",
