@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T02:55:18Z",
+  "updatedAt": "2027-01-02T04:55:11Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -21,6 +21,27 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "캐시 우드, 3개 ARK 펀드를 통해 Circle Internet 주식 800만 달러 규모 방금 매수 - 야후 파이낸스",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "ark-news-2027-01-01-5f9a2b42e3e44c377a0a",
+      "investorId": "ark",
+      "entity_id": "ark",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "PLTR Slides More Despite Strong Results And Forecast — Cathie Wood’s ARK Buys The Dip As Analysts Raise Price Targets - Stocktwits",
+      "source": "Stocktwits",
+      "publishedAt": "2027-01-01T14:08:33+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNYnQwSERFZ1dQX3p2YUVudHI2V0JwcFIwNDJfczNaREVXVi1MN3dJcDEtc2R4TElacGFDSExTNDQ4VFNjaGp5aXQ2eWQ3OHp4Vk9WZXkzbWd1VG9tSGN1WHAwRlpuMVRXX3Baa0xWcjB0bHR0RTBSMVdRWEFmeGJ2NUxwR3d5bmRNY0dvLVowM1pKZlk4X3RWU2NmT3Jjbks2TnJHSkg0Wjh5U09XblZlZkVaTkhhaFlHNVFKZTN1VGtQYlBlS0VJRnVWWWJNNzBNTXNldjhWbTRMemFaVF84SXRjaEdnQkdtYU8yLS1mNWpxc0hGNHlrM3p1RlN5TmFCNVVlR2poU3dqX28?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "실적과 전망 호조에도 팔란티어(PLTR) 추가 하락 — 분석가들 목표가 상향 속 캐시 우드의 ARK, 저가 매수 - Stocktwits",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -357,27 +378,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "억만장자 빌 애크먼, '대규모' 사이버 보안 위협 경고하며 이들 2개 종목 수혜 가능성 언급 - 24/7 Wall St.",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "ark-news-2027-01-01-a34e68422497136051b5",
-      "investorId": "ark",
-      "entity_id": "ark",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "RKLB Stock Eyes Worst Month Ever, But Cathie Wood Keeps Buying — ARK Adds Rocket Lab, Cuts Exposure To $8B Takeover Target - Stocktwits",
-      "source": "Stocktwits",
-      "publishedAt": "2027-01-01T16:28:43+00:00",
-      "relativeDate": "Jan 1, 2027",
-      "dateISO": "2027-01-01",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSnB2dnBDRHVRd2xnV1oyNUVWNUJyUm1HdHBZQ1BMbk1YWDVualJCV09ybnZqTUY3WUw4S2VKVUktenZTT0Rzc202UFlFM0Z4QU5VdU92WmlqVUFVY1ZkLTdFczN5NGk1Z3NMMElsbXFtM0lZdDQzLXNVZldEY2JFQ0dLZ0F3T2dPblVPV1B6aEhGbW5IYVJfOGhrd0twUXJ0dzF6SXllWVZvejJkSGQ0dkhuOWdvRDRDYUNWXw?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "역대 최악의 한 달 맞이하는 RKLB 주식, 그러나 매수 이어가는 캐시 우드… ARK, 로켓랩 추가 매수 및 80억 달러 인수 대상 기업 비중 축소 - Stocktwits",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1221,6 +1221,27 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
+      "id": "oaktree-news-2026-12-31-e963209b09a5f447004d",
+      "investorId": "oaktree",
+      "entity_id": "oaktree",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Brookfield Corp (BNPR-PX.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+      "source": "Yahoo! Finance Canada",
+      "publishedAt": "2026-12-31T20:54:19+00:00",
+      "relativeDate": "Dec 31, 2026",
+      "dateISO": "2026-12-31",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sc3V3eGlpQVh1Mm15MkllYmtmZkFzSkZfaXdMaFlSbDYzU01oQS1EaVlWQUVQSVI1SkhIT3hQZWh3aG8yWUI3QWdfaWtiRXBFUVFlNm9EYVVwZw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "브룩필드 사(BNPR-PX.TO) 주가, 뉴스, 호가 및 이력 - 야후 파이낸스 캐나다",
+      "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
       "id": "bridgewater-news-2026-12-31-0b30e0b8c538e6271048",
       "investorId": "bridgewater",
       "entity_id": "bridgewater",
@@ -1239,27 +1260,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "레이 달리오와 아내 바바라, 트럼프 계정을 통해 코네티컷 아이들에게 6,000만 달러 규모의 기부 발표 - The Times of India",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "oaktree-news-2026-12-31-18e3e201134af1f91db9",
-      "investorId": "oaktree",
-      "entity_id": "oaktree",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Brookfield Corp (BNPR-PN.TO) Balance Sheet - Yahoo Finance - Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "publishedAt": "2026-12-31T18:58:08+00:00",
-      "relativeDate": "Dec 31, 2026",
-      "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1rOTEwRC1hNTRzeEJZTnhWR3BITDFlQlNXc1lLbk5GSjFOdEtVWjhXV19fdlpKbzlYM295Q2lseVZKdC1IazhRTFZTR3dLVEpJN09KTzZseWZsdzF5ZXhNTVFFNkVaOE83NHVhdg?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "브룩필드 사(BNPR-PN.TO) 대차대조표",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -2175,7 +2175,9 @@
       "impactNote": "Theme coverage · Not holdings",
       "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQVU9JOEZEcUdFaVNaNkI0SEtURDdSQlZvWWgwM2hTT0hHakVIVG9YVGpvQnRpZll2cVF5N29QNV9aLW1HVktEMjQ4clN2c3pRWjJBOUVBckpGMkVpWTQ5R2pmTG43QUhiZGoyeUNCMjFsT0lkeVpOeHZSOUg4RWpRbkU2MTBUUFBZV3g3MGlVeTlHSHR4Vm9QbGFPbWlaTFB4T19TOWdNRl90QjNmYUtaNTVvYXhCWTVkQ3paZGdPeGJtLXktQUlGTGxHOVBzUmhyQ2ZCQ1B0VGZlT2NRelZmdE9xYnlTSVZTTk9tV1Nva3NCakk2ZnM5LXYyZk9vOG4tZ0ljbzdHUkN5NW16ZXN5eUVZNm9Ld2dYNHNpcjNjSkNDeE52Z2FfdldRdFdDb3c4OGdCU0FvbEVuaU0?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "짐 크레이머 “매수 후 보유는 전략이 아니다”… ‘매드 머니’ 시작 때 S&P 500 인덱스 펀드에 10만 달러를 넣고 보유했다면? - 24/7 Wall St.",
+      "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
       "id": "wall_street_tv-news-2026-12-10-7b8b8a4f67fd47f192aa",
