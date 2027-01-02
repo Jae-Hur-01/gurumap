@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T14:45:05Z",
+  "updatedAt": "2027-01-02T16:45:40Z",
   "source": "source-linked filings and media; not independently verified",
   "signals": [
     {
@@ -21,6 +21,26 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "Cathie Wood Just Sold 800만 달러 의 10x Genomics - Yahoo Finance"
+    },
+    {
+      "id": "ark-news-2027-01-02-c64bad69172ae3954002",
+      "investorId": "ark",
+      "entity_id": "ark",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Cathie Wood dumps $10.4 million of popular tech stocks - TheStreet",
+      "source": "TheStreet",
+      "publishedAt": "2027-01-02T16:17:00+00:00",
+      "relativeDate": "Jan 2, 2027",
+      "dateISO": "2027-01-02",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMjZPRmRzX1p2ZjNXdUhleDNXbVBnT1JJdE9ta3YzUGt0WXlvRTJQUkxNU1pUQURJSGsxUXdLVjdMc1hWeVRsZzB1d3BEZ3ZLZUhpN0p1Wm91aE9VQnZtbEo0dlVVWVdvSE1yOWdDRUZMTVpoZkZ2S3JiUlVwRXA2dDd2ZXEtQzFtTTZTeE9vYTIwWEotTThLXw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Cathie 목재 덤프 1,040만 달러 인기있는 기술 주식 - TheStreet"
     },
     {
       "id": "altimeter-news-2027-01-02-50228f75a1e1d8ef957c",
@@ -250,27 +270,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "캐시 우드, GOOGL 주식 매도… AVAV는 이틀 연속 매수 - 스탁위츠",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "ark-news-2027-01-01-f92053801d709f643c31",
-      "investorId": "ark",
-      "entity_id": "ark",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Cathie Wood’s ARK sells Amazon stock, buys Bullish and Coinbase - Investing.com",
-      "source": "Investing.com",
-      "publishedAt": "2027-01-01T01:22:35+00:00",
-      "relativeDate": "Jan 1, 2027",
-      "dateISO": "2027-01-01",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQXNpTHk1UzljVE51TFFmWDVMSXo0Q2pZTXgxd2YzT3I3c3habE5IODNIVFZGY25mTGJqTjVhaEZrQlUyNTdMNUoyUlVBcGROdm04TmdIc3phVW1DX0V2QzlNb1czSk00MmNjdW8zQWlqU0IwM19QZUZaTDhIbU4tTmpSc2RlSEdpbWd0dmM3TFo4UDVOeFVIWXU4dXhwTGdDNnVZUHlCcWpQNFNjVEZPSVFBakltd0EtaFE?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "캐시 우드의 ARK, 아마존 주식 매도 후 불리시 및 코인베이스 매수 - Investing.com",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -733,6 +732,26 @@
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "억만장자 스탠리 드러켄밀러, 이 2개의 저렴한 주택 관련 주식 지분을 각각 40% 이상 늘렸다 - 야후 파이낸스",
       "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "bridgewater-news-2027-01-01-eb09e4c8b82a36377190",
+      "investorId": "bridgewater",
+      "entity_id": "bridgewater",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "Ray Dalio says a $9T US debt rollover is ‘becoming a problem’ as tech giants ramp up borrowing. Brace your portfolio - Yahoo Finance",
+      "source": "Yahoo Finance",
+      "publishedAt": "2027-01-01T12:40:00+00:00",
+      "relativeDate": "Jan 1, 2027",
+      "dateISO": "2027-01-01",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVV9ob0JxZEt2WmZQQVpNYVlUYy1IVzJOc1RmemNfOHVmS29uNEkxcHd0akI2VkJYMUttV2E5V0JQbnUyNnYxVWRzQ0o0eVpDd0oyWWZBbzlHT01UYV9GaUNsVU16SzJnZFlzMFdYXzdNSy1NUl9obTV6TklKTHBOTVNIdjFUdnZHaE9Fc0ZR?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "Ray Dalio는 9조 달러 미국 부채 롤오버는 기술 거인이 빌릴 때 문제가 될 것입니다. 포트폴리오를 추적 - Yahoo Finance"
     },
     {
       "id": "bridgewater-news-2027-01-01-0d84971ad9d40e176941",
@@ -1280,25 +1299,24 @@
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
-      "id": "bridgewater-news-2026-12-31-0b30e0b8c538e6271048",
-      "investorId": "bridgewater",
-      "entity_id": "bridgewater",
+      "id": "america_first-news-2026-12-31-dee01a6157287d22984f",
+      "investorId": "america_first",
+      "entity_id": "america_first",
       "category": "media",
-      "ticker": "MEDIA",
+      "ticker": "POLICY",
       "action": "MEDIA",
       "tier": "News",
       "deltaWeight": 0,
-      "headline": "Ray Dalio and wife Barbara announce nearly $60 million gift for Connecticut children through Trump Accounts - The Times of India",
-      "source": "The Times of India",
-      "publishedAt": "2026-12-31T20:24:00+00:00",
+      "headline": "Sony Sues Trump Government To Get Its Full Tariff Refund Back - Kotaku",
+      "source": "Kotaku",
+      "publishedAt": "2026-12-31T15:15:46+00:00",
       "relativeDate": "Dec 31, 2026",
       "dateISO": "2026-12-31",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMinANBVV95cUxNeDlPc3M3cV9ESmxGZU5FYXBTYVdoOXdFUkdxYTNwUHNmd1FIVWROY2xLZ20zbmhwNmlWOUdXWHo5ODhLMkxoZmpXTGhDZk5xQ1E4eG1seXRhRFhJQ2MwQzRQUndfOHYtR1VEUTRPZkY1VVVOWTM3bC0zWUJQcWZqTTJRS1hEUldFMFE4Q1Y5YUE3S2FrallIUGZLOExYNzIwSGxDdjY1emg2MDF4NHJCb0NhM19iTnFmcnc0dkZKOU9HSkpjNWRDWkJtVk11dXhJRVVTdElxYndzclZmLUlEX0dyWGppNzA3bWNPNy1PaGJMa3kyYXctN1FTNlVicW5LN25KclVSeHBkbXhsS2FyU1VNWWRQS25zWW5JTGM0amRyNzVWd3o2ZnJqS3lGVHpIaDlXb3EwdUpxcUp3aXZxQU1KRGwwUzVSbkhsSzJKOXNmOElxcDQyTmZkcXppTy15MC1ET1BvODRuWFU4UXgtdUp0cmx6MzZnQWQzWkJmaUprakM2N20tNDEyTFdXMmJ2SFB5R1NBNnMxa2Rf0gGiA0FVX3lxTE9QcWhKblFrLVl1S2tDOGYtcVIyazlxSzNtWEFRNlFyekJEdkdVUGxXSVBhakM2WUxZemwtMldhcWtaRXhxdG5pLWw1ZjZ4cUIxbDFabFJVSmxCT19iRi1zTDdSSFY5RUtidmJpX0ZuWHNLN21vM3FJNzFQemM5MVQ0WFpsM2ZsQi01MW5BWS10WTVxMnNaQWdCUXpyQXRKZU5GMUc2MkN5YTBnbS04OWJKY1hlamlUUVkzVkVOdlUxSzdrU18xRmJIQVZwNmR5VkFmM1FVMXJQNzQxWS1BN1VPRmsxYWt5LWpaSEgzZVBxTi1sS0Utem1OWHF2Y3pnZEtpUnctUEQtdUU1SHR5OHZ4VU04bmhDZFYyWF9RUzB4UTVHNHJub2lKT2w5OWFqYWZGbmFqREE3T0pfc1Qtb2hTWUllUUllUEFEamZhME9fOWEzU2hqSTBzTWcxZHM0V0xPc1B4Z1M2M0d4Z1RGOVVYZlZmRlp0TmJGQmRDODhzV1RRYlMxQ1lKMVlHMURTSEc2TmdvRjk4eFp0cFdPSUpmZlE?oc=5",
+      "impactNote": "Theme coverage · Not holdings",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNWVN2MUhOU2d4MHlLQ2lCZTFVWWFFM0JNaFl1emQ1LTRGckx1UFhIN3Q2M0ppMTFybTBscng1UFhFWFhiMEtud25ZdXdXdGZvOENETExuaGhLeFFnT2VycmFIaFd2YXNwdUZvSFAtR0I5Ny14RkxjWG5oNjBCZ0ZxdVdoSHp6Y3lhOTlRbXJIMA?oc=5",
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "레이 달리오와 아내 바바라, 트럼프 계정을 통해 코네티컷 아이들에게 6,000만 달러 규모의 기부 발표 - The Times of India",
-      "titleKoProvider": "gemini-3.5-flash-lite"
+      "title_ko": "Sony Sues Trump Government 전체 관세 환급 받기 - Kotaku"
     },
     {
       "id": "america_first-news-2026-12-31-d8391e0a3f7f6c247f29",
@@ -1320,6 +1338,26 @@
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "트럼프 새 관세에 구리 선물·광산주 급등 - Investor's Business Daily",
       "titleKoProvider": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "duquesne-news-2026-12-31-0054a28ec9f8f2d218ce",
+      "investorId": "duquesne",
+      "entity_id": "duquesne",
+      "category": "media",
+      "ticker": "MEDIA",
+      "action": "MEDIA",
+      "tier": "News",
+      "deltaWeight": 0,
+      "headline": "George Soros and 6 Other Big Funds Bought IREN Last Quarter. Stanley Druckenmiller and 9 Others Sold. Who’s Right? - TIKR.com",
+      "source": "TIKR.com",
+      "publishedAt": "2026-12-31T19:07:00+00:00",
+      "relativeDate": "Dec 31, 2026",
+      "dateISO": "2026-12-31",
+      "impactNote": "Reported investment news; not an independently verified trade",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNWHRUdFVzeGNnMnkwaTRFNmRsSFd5VjZBbTVpSUl0Z2tfZlplbDBYUHFrUHNHQWJRRU1VSjVZR3VTR0dRbllIWlpqcTFTQ0pGR1BpaGFVajBwYjZrXy1OVzdlQVlSM3hDaGNfTm5xcWtmYkJWV3FObXg5VVEyTXlwTERKZXhfWU5XRGNEbTNaMkFrT2R1RUVfODBOOXg2T1dpZUlTT1JicGRDZFRiZHpHTS1hSFY5R0NRTExDdFc3T2UxZzZWZW5hOUkzN1RvSnU0NW1zU092UEtiWHFldVNHT08yaw?oc=5",
+      "linkLabel": "Read article",
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "George Soros 및 6 다른 큰 기금 버핏 IREN 마지막 쿼터. Stanley Druckenmiller 및 9 다른 사람 판매. 누가 맞나요? (주)티코"
     },
     {
       "id": "duquesne-news-2026-12-31-29ba50f2a59612f970cf",
@@ -1592,27 +1630,6 @@
       "linkLabel": "Read article",
       "verificationStatus": "source_linked_not_independently_verified",
       "title_ko": "아이칸 Schedule 13D 정정 87: 칼 아이칸 지분 88.92% - kalkine.com",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "duquesne-news-2026-12-30-750a638d083e86ba43cd",
-      "investorId": "duquesne",
-      "entity_id": "duquesne",
-      "category": "media",
-      "ticker": "MEDIA",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Billionaire Investor Stanley Druckenmiller Eliminated His Fund's Position in Alphabet and Piled Into a Stock That Is Positioning Itself Like Shopify But for Videogames - Yahoo Fina",
-      "source": "Yahoo Finance",
-      "publishedAt": "2026-12-30T17:05:02+00:00",
-      "relativeDate": "Dec 30, 2026",
-      "dateISO": "2026-12-30",
-      "impactNote": "Reported investment news; not an independently verified trade",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUko4bkU1OWp6WEd5ckliY19PNXhCQkRpWFFoYUdySjhpbUZUTHhfTXJIcUN2MTFDT0lzUEE3djlxN0JxNUd1d3VGelg4UzJMYllkd1JOY2k4MDZMWnZLb3JfLWFqNGRpQ1liamRKa3I5MHlLRlpLRE5HaU9lTVlPZ1pXSkphQ2NJdE9Jd0dwbUlrdUJTNnBRS0hpY2txX1FMaUh1WDQ4RDlwMlBmRFlGZG80ZHkyZU5NUnc?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "억만장자 투자자 스탠리 드러켄밀러, 알파벳 지분 전량 매각하고 쇼피파이와 유사하게 비디오게임 시장 공략하는 종목에 대거 투자",
       "titleKoProvider": "gemini-3.5-flash-lite"
     },
     {
@@ -1914,27 +1931,6 @@
       "title_ko": "결합된 13F (Oaktree 포함) EDGAR 기록은 SEC 모양 SCHEDULE 13D/A를 포함합니다."
     },
     {
-      "id": "america_first-news-2026-12-23-2d1694466a86e1618252",
-      "investorId": "america_first",
-      "entity_id": "america_first",
-      "category": "media",
-      "ticker": "POLICY",
-      "action": "MEDIA",
-      "tier": "News",
-      "deltaWeight": 0,
-      "headline": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’ - CNBC",
-      "source": "CNBC",
-      "publishedAt": "2026-12-23T09:57:33+00:00",
-      "relativeDate": "Dec 23, 2026",
-      "dateISO": "2026-12-23",
-      "impactNote": "Theme coverage · Not holdings",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBZUVZsZld6QkNHdDdsdHdncnd3NTdsdnlpRXNkdWJlZUV2djhyX0N3NHBqWFJ0cWxQb1BrRWh2dWJmcm9vUnZPZHQ4LTgweTRIU0J4R0h2Q2FKYmhFN2FqZW45aWFxRkhsbjJHenBnRlBRY2ZEa0tPWFB5Y2huU3PSAYQBQVVfeXFMT0VWeGZ4ZFgtZ01qTUlpUkNPbEdYM1ppVGNaNEhLMnl6RlM1d0NNWmlGRzJWM09EbkdoSVcwaUotU0puWXQ2X1RDY2RQUHpKQ3VMSVEzMlJWRUFkNDVSSmFCbVA0N3U5cFdrYUU3X1QzU2dXNGNncHVTY1Npb3dhTk83Rlhu?oc=5",
-      "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified",
-      "title_ko": "트럼프, AI 칩 수출 제한이 '대규모 무역 전쟁'을 초래할 위험이 있다고 경고한 것으로 전해져 - CNBC",
-      "titleKoProvider": "gemini-3.5-flash-lite"
-    },
-    {
       "id": "edgar-soros-000090266426004953",
       "investorId": "soros",
       "ticker": "13D/G",
@@ -2171,7 +2167,8 @@
       "impactNote": "Theme coverage · Not holdings",
       "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQVU9JOEZEcUdFaVNaNkI0SEtURDdSQlZvWWgwM2hTT0hHakVIVG9YVGpvQnRpZll2cVF5N29QNV9aLW1HVktEMjQ4clN2c3pRWjJBOUVBckpGMkVpWTQ5R2pmTG43QUhiZGoyeUNCMjFsT0lkeVpOeHZSOUg4RWpRbkU2MTBUUFBZV3g3MGlVeTlHSHR4Vm9QbGFPbWlaTFB4T19TOWdNRl90QjNmYUtaNTVvYXhCWTVkQ3paZGdPeGJtLXktQUlGTGxHOVBzUmhyQ2ZCQ1B0VGZlT2NRelZmdE9xYnlTSVZTTk9tV1Nva3NCakk2ZnM5LXYyZk9vOG4tZ0ljbzdHUkN5NW16ZXN5eUVZNm9Ld2dYNHNpcjNjSkNDeE52Z2FfdldRdFdDb3c4OGdCU0FvbEVuaU0?oc=5",
       "linkLabel": "Read article",
-      "verificationStatus": "source_linked_not_independently_verified"
+      "verificationStatus": "source_linked_not_independently_verified",
+      "title_ko": "짐 크레이머 “매수 후 보유는 전략이 아니다”… ‘매드 머니’ 시작 때 S&P 500 인덱스 펀드에 10만 달러를 넣고 보유했다면? - 24/7 Wall St."
     },
     {
       "id": "wall_street_tv-news-2026-12-10-7b8b8a4f67fd47f192aa",
